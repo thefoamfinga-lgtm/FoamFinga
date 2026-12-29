@@ -153,7 +153,10 @@ def load_music(path):
 
 def chunks(words, key, max_words=3, max_chars=15):
     """Caption groups of a few words; each word marked if it is part of the key phrase."""
-    keys = {k.strip(".,!?").lower() for k in (key or "").split()}
+    norm = lambda w: w.strip('.,!?"').lower()
+    ks, ws = [norm(k) for k in (key or "").split()], [norm(w[0]) for w in words]
+    at = next((i for i in range(len(ws) - len(ks) + 1) if ks and ws[i:i + len(ks)] == ks), None)      # the phrase itself, not every "a" or "it" in the line
+    hot = {id(w) for w in words[at:at + len(ks)]} if at is not None else {id(w) for w, n in zip(words, ws) if n in ks}
     groups, cur = [], []
     for wd in words:
         cur.append(wd)
@@ -163,7 +166,7 @@ def chunks(words, key, max_words=3, max_chars=15):
             cur = []
     if cur:
         groups.append(cur)
-    return [([(x[0], x[0].strip(".,!?").lower() in keys) for x in g], g[0][1], g[-1][2]) for g in groups]
+    return [([(x[0], id(x) in hot) for x in g], g[0][1], g[-1][2]) for g in groups]
 
 
 # ------------------------------------------------------------------ sound
