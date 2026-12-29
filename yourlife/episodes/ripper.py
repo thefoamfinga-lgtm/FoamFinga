@@ -100,8 +100,20 @@ def sheets(c, t, d):
             S.sheeted(c, x, 1200, 1.35, 0.85)
 
 
+def corner(c, t, d):
+    """He comes by, and he goes. The corner stays."""
+    u = t / d
+    M.cop(c, C["cop"], 980 - 760 * u, 960 + 6 * abs(math.sin(t * 6)), 0.92, "calm", 0.5, lamp=True, look=(-0.7, 0))
+
+
+def after_him(c, t, d):
+    person(c, C["you"], 330, 930, 0.98, look=(0, 0) if t < d * 0.6 else (0.8, 0), **S.mood("calm" if t < d * 0.6 else "fear", S.ease((t - d * 0.6) / 0.5)))
+    M.shade(c, K, 800, 940, 0.50, RED, eyes=S.ease((t - d * 0.62) / 0.35))
+
+
 SPEC, BEATS = S.episode("ripper", RED, C["you"], [
-    S.shot(blank, PL.rays, cam="slow", music=-3, sfx=[("rub", 0.0)], pitch=11),
+    S.shot(corner, M.square, cam="slow", over=S.words("EVERY 14 MINUTES", 210, 380), music=-3, sfx=[("creak", 0.4)]),
+    S.shot(after_him, M.square, cam="push", music=0, sfx=[("bow", "end")], pause=0.6),
     S.shot(poor, M.lane, cam="push", over=lambda c, t: S.rain(c, t), music=-3, sfx=[("drops", 0.0)]),
     S.shot(lambda c, t, d: M.bed(c), S.hutroom, cam="slow", over=S.words("4 PENNIES", 200, 420, t0=0.8), music=-3, calm=True),
     S.one(C["you"], facing="back", bg=M.lane, y=980, s=0.98, cam="slow", music=-1, sfx=[("creak", 0.0)], out="shut"),

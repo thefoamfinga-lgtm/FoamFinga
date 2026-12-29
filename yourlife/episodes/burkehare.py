@@ -184,8 +184,28 @@ def report(c, t, d):
         person(c, w, x, y, s, look=(0.8, -0.1), **S.mood("fear", 0.6))
 
 
+def cages(c, t, d):
+    for x, y, s in ((230, 1010, 0.66), (850, 1020, 0.66), (540, 1330, 1.15)):
+        M.caged_grave(c, x, y, s)
+
+
+def keep_out(c, t, d):
+    u = S.ease((t - d * 0.40) / 0.7)
+    if u > 0 and not I.HIDE[0]:                               # somebody, far back, with a lamp
+        M.shade(c, "hare", 800, 760 + 60 * (1 - u), 0.62, GRN, eyes=0); M.lantern(c, 905, 1090, 0.6, (1.0, 0.95, 0.85), 0.7 * u)
+    M.caged_grave(c, 440, 1330, 1.35)
+
+
+def dug_up(c, t, d):
+    M.caged_grave(c, 270, 1290, 0.95)
+    c.save(); c.translate(780, 1290); c.scale(1, 0.40); c.arc(0, 0, 190, 0, 7); c.restore(); c.set_source_rgb(0, 0, 0); c.fill_preserve(); c.set_source_rgb(*g(0.5)); c.set_line_width(14); c.stroke()
+    light(c, 780, 1290, 260, GRN, 0.7 * S.ease(t / (d * 0.5)))
+    shape(c, [(920, 1330), (980, 1230), (1060, 1300), (1100, 1360)], g(0.14), 8)
+
+
 SPEC, BEATS = S.episode("burkehare", GRN, C["you"], [
-    S.shot(friendly, M.lane, cam="push", music=-3),
+    S.shot(cages, PL.graves, cam="push", music=-2, sfx=[("creak", 0.3)], calm=True),
+    S.shot(keep_out, PL.graves, cam="slow", music=0, sfx=[("gong_soft", "end")], calm=True, pause=0.6),
     S.one(C["you"], "sick", M.lane, y=800, s=1.2, over=lambda c, t: S.rain(c, t), cam="slow", music=-3, sfx=[("drops", 0.0)]),
     S.shot(meets, M.shop, cam="push", music=-3),
     S.shot(invite, S.hutroom, cam="slow", music=-3, sfx=[("creak", 0.2)], out="shut"),
@@ -197,6 +217,7 @@ SPEC, BEATS = S.episode("burkehare", GRN, C["you"], [
     S.shot(lambda c, t, d: S.sheeted(c, 540, 1180, 2.0, 0.86), S.cellar, cam="push", over=S.words("WHY?", 300, 430, GRN, t0=2.4), music=-3, calm=True),
     S.shot(tag, S.cellar, cam="slow", music=0, calm=True, sfx=[("gong_soft", 0.4)], out="bars", pause=0.6),
     S.shot(lecture, PL.office, cam="right", music=-2),
+    S.shot(dug_up, PL.graves, cam="slow", music=0, sfx=[("drag", 0.2)], calm=True, pause=0.5),
     S.shot(paid, PL.office, cam="push", music=-1),
     S.shot(accident, S.hutroom, cam="slow", music=1, sfx=[("bow", 1.2)]),
     S.shot(coins, S.cellar, cam="down", over=S.words("£7", 300, 430, GRN, t0=1.4), music=0, calm=True, sfx=[("slam", 0.3, 0.5)]),

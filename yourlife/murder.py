@@ -505,12 +505,12 @@ def lens(c, t, d, col, id_="petiot"):
     c.restore()
 
 
-def digger(c, x, y, s, t, col, id_="gunness"):
+def digger(c, x, y, s, t, col, id_="gunness", eyes=0.9):
     """Her outline, digging by lantern light."""
     if I.HIDE[0]:
         return
     a = 0.22 * math.sin(t * 2.4)
-    c.save(); c.translate(x, y); c.rotate(0.10 + a * 0.5); c.translate(-x, -y); shade(c, id_, x, y, s, col, eyes=0.9); c.restore()
+    c.save(); c.translate(x, y); c.rotate(0.10 + a * 0.5); c.translate(-x, -y); shade(c, id_, x, y, s, col, eyes=eyes); c.restore()
     c.save(); c.translate(x + 90 * s, y + 420 * s); c.rotate(0.5 + a); c.scale(s, s)
     shape(c, [(-13, -420), (13, -420), (13, 260), (-13, 260)], g(0.45), 6, smooth=False); shape(c, [(-64, 250), (64, 250), (56, 400), (0, 440), (-56, 400)], g(0.75), 7); c.restore()
     r = random.Random(int(t * 2.4 / 6.283) + 2)
@@ -569,3 +569,21 @@ def count(to, col, y=440, size=340, t0=0.1, dur=1.1, pre="", post=""):
             u = min(1, (t - t0) / dur); n = int(round(to * (1 - (1 - u) ** 2.2)))
             S.words(f"{pre}{n:,}{post}", size, y, col)(c, 9 if u < 1 else 9)
     return f
+
+
+def caged_grave(c, x, y, s, lit=0.0, col=(1, 1, 1), open_=False):
+    """A grave locked under an iron cage (a mortsafe: Scotland, early 1800s)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    shape(c, [(-70, -250), (-70, -420), (0, -480), (70, -420), (70, -250)], g(0.42), 8)
+    brush(c, [(-36, -400), (0, -404), (36, -400)], 7, g(0.12)); brush(c, [(-36, -360), (0, -364), (36, -360)], 7, g(0.12))
+    shape(c, [(-190, 0), (-150, -250), (150, -250), (190, 0)], g(0.02 if open_ else 0.17), 9, smooth=False)
+    if lit:
+        light(c, 0, -120, 260, col, lit)
+    for k in range(6):                                        # the bars, bent over the mound
+        q = -1 + 2 * k / 5
+        brush(c, [(q * 200, 20), (q * 190, -170), (q * 160, -290)], 17, g(0.62), taper=0.03, salt=k)
+    for yy, w in ((8, 206), (-150, 190), (-286, 164)):
+        shape(c, [(-w, yy - 11), (w, yy - 11), (w, yy + 11), (-w, yy + 11)], g(0.5), 6, smooth=False)
+    shape(c, [(-30, -176), (30, -176), (30, -112), (-30, -112)], g(0.85), 7, smooth=False)      # the lock
+    c.arc(0, -178, 20, math.pi, 0); c.set_source_rgb(*g(0.7)); c.set_line_width(9); c.stroke()
+    c.restore()

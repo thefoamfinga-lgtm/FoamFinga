@@ -200,8 +200,19 @@ def franc_words(c, t):
         S.words("25,000 FRANCS", 220, 420, BLU, t0=0.6)(c, t)
 
 
+def cases(c, t, d):
+    M.pile(M.suitcase, 28, 5, 1640, 212, 168, 0.76, t0=-2.0, t1=-1.0)(c, t, d)
+
+
+def not_his(c, t, d):
+    HU.figure(c, K, 720, 800, 1.15, q=0.20 * S.ease((t - d * 0.3) / 0.8), lit=False, legs=False)
+    person(c, C["you"], 300, 880, 1.05, legs=False, look=(0.3, 0.9) if t < d * 0.6 else (0.8, -0.1), **S.mood("fear", 0.25))
+    M.counter(c, 1290); M.suitcase(c, 540, 1300, 1.0, 0.45, 4)
+
+
 SPEC, BEATS = S.episode("petiot", BLU, C["you"], [
-    S.shot(man_only, PL.office, cam="push", music=-3),
+    S.shot(cases, M.cell_room, cam="pull", music=-2, calm=True, sfx=[("creak", 0.4)]),
+    S.shot(not_his, PL.office, cam="push", music=-1, sfx=[("rub", 0.4)], pause=0.6),
     S.shot(hiding, PL.home, cam="push", pulse=60, music=0, sfx=[("engine", 0.0)]),
     S.shot(trapped, M.lane, cam="slow", music=-1),
     S.shot(secret, PL.alley, cam="slow", music=-3),

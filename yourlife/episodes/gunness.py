@@ -186,8 +186,17 @@ def got_away(c, t, d):
     M.suitcase(c, 760 - 40 * u, 1560 - 130 * u, 0.85 - 0.2 * u, 0.45, 3)
 
 
+def at_night(c, t, d):
+    M.lantern(c, 260, 1240, 0.9, (1.0, 0.95, 0.85), 0.6); M.digger(c, 600, 900, 0.72, t, ROSE, eyes=0)
+
+
+def garbage(c, t, d):
+    HU.figure(c, K, 540, 760, 1.35, q=0.22 * S.ease((t - d * 0.2) / 0.8), lit=False, legs=False, tilt=0.03)
+
+
 SPEC, BEATS = S.episode("gunness", ROSE, C["you"], [
-    S.shot(in_love, PL.home, cam="push", music=-3),
+    S.shot(at_night, M.farm, cam="slow", music=-2, sfx=[("drag", 0.2), ("drag", 1.8)], calm=True),
+    S.shot(garbage, PL.home, cam="push", music=-1, sfx=[("creak", 0.6)], pause=0.6),
     S.shot(farmer, S.pasture, cam="slow", music=-4),
     S.shot(lonely, PL.home, cam="push", music=-3),
     S.shot(M.pile(envelope, 20, 4, 1560, 230, 175, 0.86), PL.rays, cam="slow", over=M.count(80, ROSE, y=430, t0=1.5, dur=1.8), music=0, calm=True, pool=(540, 900, 1000, 0.7)),

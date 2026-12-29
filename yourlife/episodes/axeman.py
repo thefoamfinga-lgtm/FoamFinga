@@ -171,8 +171,24 @@ def loves_jazz(c, t, d):
         M.notes(c, t, AMB, 7, 1200, 100)
 
 
+def lit_up(c, t, d):
+    light(c, 540, 1100, 1300, AMB, 0.6); M.notes(c, t, AMB, 26, 1700, 300)
+
+
+def awake(c, t, d):
+    M.bed(c, C["you"], "wake", 1010); q = max(0.0, 1 - t / (d * 0.75))      # the music gets thin
+    if q > 0:
+        c.push_group(); M.notes(c, t, AMB, 9, 900, 250); c.pop_group_to_source(); c.paint_with_alpha(q)
+
+
+def back_in_time(c, t, d):
+    M.clock(c, 0, 15 - 300 * S.ease(t / d), col=tuple(0.8 * v for v in AMB))
+
+
 SPEC, BEATS = S.episode("axeman", AMB, C["you"], [
-    S.shot(window, M.lane, fg=f_frame, cam="push", music=-2, sfx=[("bow", 0.6)]),
+    S.empty(M.roofs, lit_up, cam="slow", music=0, shadow=(0, 0, 1.0), pool=(540, 900, 1500, 1.5)),
+    S.shot(awake, PL.home, cam="push", music=-2, sfx=[("gong_soft", "end")], pause=0.6),
+    S.shot(back_in_time, PL.rays, cam="slow", music=0, calm=True, sfx=[("rub", 0.0)], pool=(540, 800, 900, 0.5)),
     S.shot(store, M.shop, cam="push", music=-3),
     S.shot(lambda c, t, d: M.bed(c, C["you"], "sleep"), PL.home, cam="slow", music=-3, sfx=[("creak", 0.4)]),
     S.shot(bread, M.lane, cam="slow", music=-3, sfx=[("slam", 2.2, 0.35), ("slam", 2.8, 0.35)], out="shut"),
