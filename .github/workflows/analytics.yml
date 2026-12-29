@@ -1,0 +1,31 @@
+name: Pull video stats
+
+on:
+  schedule:
+    - cron: "41 13 * * 1"   # Mondays 13:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull views and retention
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python analytics.py
+      - name: Save stats
+        run: |
+          git config user.name "foam-finger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add history/
+          git diff --cached --quiet || (git commit -m "Video stats $(date -u +%F)" && git push)

@@ -1,0 +1,126 @@
+{
+ "place": "BURKE AND HARE",
+ "year": "1828",
+ "search": "burke and hare",
+ "hunt": {
+  "id": "burkehare",
+  "first": "BURKE AND",
+  "last": "HARE",
+  "where": "EDINBURGH, 1828",
+  "color": [
+   0.62,
+   0.95,
+   0.22
+  ]
+ },
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Burke and Hare. Edinburgh, 1828.",
+   "say": "Burke and Hair. Edin-burruh. Eighteen twenty-eight."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "But right now they're just two friendly men.",
+   "key": "two friendly men"
+  },
+  {
+   "line": "It's 1828 in Edinburgh. You're poor and you're new in town. You have nowhere to sleep.",
+   "key": "nowhere to sleep",
+   "say": "It's eighteen twenty-eight in Edinburgh. You're poor and you're new in town. You have nowhere to sleep."
+  },
+  {
+   "line": "You meet a man in a shop. He says his mother had the same last name as you.",
+   "key": "same last name"
+  },
+  {
+   "line": "So maybe you're family. He invites you to stay at his house.",
+   "key": "invites you"
+  },
+  {
+   "line": "He pours you a whisky. His friend comes over. They keep filling your glass.",
+   "key": "filling your glass"
+  },
+  {
+   "line": "The next day a couple who lives there asks where you went. They say you had to leave.",
+   "key": "had to leave"
+  },
+  {
+   "line": "But something is off. They won't let anyone near the bed.",
+   "key": "near the bed"
+  },
+  {
+   "line": "So the couple waits until they're alone. Then they look under the straw.",
+   "key": "under the straw"
+  },
+  {
+   "line": "It's you.",
+   "key": "you"
+  },
+  {
+   "line": "But you had nothing to steal. So why would they kill you?",
+   "key": "why"
+  },
+  {
+   "line": "Because your body is worth money.",
+   "key": "worth money"
+  },
+  {
+   "line": "Back then doctors needed bodies to teach their students. The law gave them almost none.",
+   "key": "needed bodies"
+  },
+  {
+   "line": "So one doctor paid cash. He didn't ask where they came from.",
+   "key": "didn't ask"
+  },
+  {
+   "line": "Burke and Hare found that out by accident. A man died in their house and he owed them rent.",
+   "key": "by accident",
+   "say": "Burke and Hair found that out by accident. A man died in their house and he owed them rent."
+  },
+  {
+   "line": "So they sold his body. They got seven pounds for it.",
+   "key": "seven pounds"
+  },
+  {
+   "line": "After that they stopped waiting for people to die.",
+   "key": "stopped waiting"
+  },
+  {
+   "line": "They looked for people nobody would miss. They got them drunk. Then they covered their faces.",
+   "key": "nobody would miss"
+  },
+  {
+   "line": "It worked sixteen times in ten months.",
+   "key": "sixteen times"
+  },
+  {
+   "line": "They offered the couple money to stay quiet. The couple went to the police.",
+   "key": "went to the police"
+  },
+  {
+   "line": "Hare blamed everything on Burke. So Hare went free.",
+   "key": "went free",
+   "say": "Hair blamed everything on Burke. So Hair went free."
+  },
+  {
+   "line": "Burke was hanged. Then his own body was given to the doctors.",
+   "key": "given to the doctors"
+  },
+  {
+   "line": "His skeleton is still in a museum in Edinburgh. You can go and see it.",
+   "key": "still in a museum"
+  },
+  {
+   "line": "Look up Burke and Hare.",
+   "key": "Burke and Hare",
+   "say": "Look up Burke and Hair.",
+   "end": true
+  }
+ ],
+ "pace": 1.3
+}

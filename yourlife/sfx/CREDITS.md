@@ -1,0 +1,61 @@
+Recorded sounds, all CC0 / public domain according to github.com/Robj1925/free-sfx-library (folder `sounds/`, 12/28/2026). Trimmed and levelled.
+
+- `knife_a.ogg`: lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 9.wav
+- `knife_b.ogg`: lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 4.wav
+- `knife_c.ogg`: lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 5.wav
+- `saw_a.ogg`: lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Scrape 02.wav
+- `saw_wobble.ogg`: lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Wobble 04.wav
+- `fan.ogg`: lavender-cc0-sounds/bb - Fans and Drones (Jul 2021)/Furnace Fan.wav
+- `ac.ogg`: lavender-cc0-sounds/bb - Fans and Drones (Jul 2021)/Outdoor AC Unit.wav
+- `vent.ogg`: lavender-cc0-sounds/bb - Fans and Drones (Jul 2021)/Air Vent.wav
+- `thunder_mat.ogg`: lavender-cc0-sounds/Micro Pack - Chairmat/Fake Thunder 2.wav
+- `thunder.ogg`: stargate-sample-pack/fugue-state-audio/found-sounds/thunder.wav
+- `train.ogg`: lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Vehicles/wav/TrainLoop1.wav
+- `bang.ogg`: lavender-cc0-sounds/25-CC0-bang-sfx/bang_03.ogg
+- `snap.ogg`: lavender-cc0-sounds/bb - Toolbox Rummaging (Sept 2021)/SNAP.wav
+- `chain.ogg`: stargate-sample-pack/karoryfer/percussion/chain_drop.wav
+- `metal_slam.ogg`: lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_slam_01.ogg
+- `metal_sheet.ogg`: lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_sheet_03.ogg
+- `metal_fall.ogg`: lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_falling_01.ogg
+- `debris.ogg`: lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_metal_falling_01.ogg
+- `slam.ogg`: lavender-cc0-sounds/100-CC0-SFX/slam_02.ogg
+- `low_blast.ogg`: lavender-cc0-sounds/sci-fi-sounds/Audio/lowFrequency_explosion_000.ogg
+- `cine_slam.ogg`: sfx-kit/cinematic-hits/cinematic-slam-massive.wav
+- `cine_drum.ogg`: sfx-kit/cinematic-hits/cinematic-drum-massive.wav
+- `riser_hit.ogg`: barty-motion-graphics/riser/fs-396161-scary-hits-risers-001.ogg
+- `nails.ogg`: lavender-cc0-sounds/bb - Toolbox Rummaging (Sept 2021)/Shake Nail Box 5.wav
+- `rummage.ogg`: lavender-cc0-sounds/bb - Toolbox Rummaging (Sept 2021)/Rummage 4.wav
+- `drawer.ogg`: lavender-cc0-sounds/bb - Toolbox Rummaging (Sept 2021)/Drawer Move.wav
+- `hinge.ogg`: lavender-cc0-sounds/bb - Toolbox Rummaging (Sept 2021)/Metal Hinge 1.wav
+- `thunk.ogg`: lavender-cc0-sounds/bb - Toolbox Rummaging (Sept 2021)/Good Thunk.wav
+- `creak.ogg`: jinglescript-sfx/door-creak.wav
+- `wood_slam.ogg`: lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_slam_04.ogg
+- `eerie.ogg`: redeclipse-ambience/eerie_ambience.ogg
+- `ominous.ogg`: redeclipse-ambience/ominous.ogg
+- `wind.ogg`: redeclipse-ambience/eerie_wind.ogg
+- `drops.ogg`: redeclipse-ambience/water_drops.ogg
+- `scream_raw.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, MMRetroArcadeSoundsPack1_0_5/Vocal/wav/Death10.wav
+- `scream_fall.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, warfork-cc0/sounds/players/female/falldeath.ogg
+
+Music (recorded instruments):
+- `cello_c2.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, bb - Novice Cello (Nov 2021)/C2 - Sustain 1.wav
+- `cello_g2.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, bb - Novice Cello (Nov 2021)/G2 - Sustain 1.wav
+- `cello_d3.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, bb - Novice Cello (Nov 2021)/D3 - Sustain 1.wav
+- `cello_a3.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, bb - Novice Cello (Nov 2021)/A3 - Sustain 1.wav
+- `cello_hit.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, bb - Novice Cello (Nov 2021)/C2 - Sforzando 2.wav
+- `piano_broken.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, BB_2HTC Samples Vol 4/Solos/2023-05-03 Understanding Replacement - Broken Piano.wav
+- `vocal_mist.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, BB_2HTC Samples Vol 4/Pads/2022-10-26 Fire in the Mist - Vocal Mist.wav
+- `haunted.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, BB_2HTC Samples Vol 4 Addendum/Solos/2023-12-13 A Call From the Other Side - Haunted Synth.wav
+- `foggy.ogg`: github.com/lavenderdotpet/CC0-Public-Domain-Sounds, BB_2HTC Samples Vol 4/Pads/2023-05-03 Understanding Replacement - Foggy Pads.wav
+
+Orchestra (CC0, Versilian Studios / Sam Gossner: github.com/sgossner/VSCO-2-CE and VCSL):
+- `gong.ogg`: gongHit_f.wav
+- `gong_soft.ogg`: gongHit_mf.wav
+- `gong_scrape.ogg`: gongscrape_mf.wav
+- `drum_rub_a.ogg`: bassdrum_rub1_v1.wav
+- `drum_rub_b.ogg`: bassdrum_rub2_v1.wav
+- `cymbal_bow.ogg`: susCymb1-bow-4.wav
+- `bass_drum.ogg`: BDrumNew_hit_v3_rr1_Sum.wav
+- `violin_c.ogg`: LLVln_trem_C4_v1_rr1.wav
+- `violin_a.ogg`: LLVln_trem_A4_v1_rr1.wav
+- `bass_trem.ogg`: BKCtbss_Trem_C1_v1_rr1.wav

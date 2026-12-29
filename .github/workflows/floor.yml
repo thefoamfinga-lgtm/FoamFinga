@@ -1,0 +1,41 @@
+name: the.floor.below - schedule today's TikToks
+on:
+  schedule:
+    - cron: "17 13 * * *"      # 8:17 am Eastern in winter, 9:17 in summer; posts go out at the times in floor/config.json
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "plan (posts nothing), today, now EPISODE, or youtube EPISODE"
+        default: plan
+permissions:
+  contents: write
+concurrency:
+  group: floor
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Schedule through Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
+          TIKTOK_KEEP_DAYS: "3"      # five videos of 50 MB a day would fill the free site
+          TIKTOK_AI_LABEL: "0"       # hand-coded cartoon, generic narrator
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TIKTOK_MIN_SECONDS: "0"    # no padding
+          PYTHONUNBUFFERED: "1"
+          WHAT: ${{ inputs.what || 'today' }}
+        run: python floor/post.py $WHAT
+      - name: Save what was posted
+        if: always()
+        run: |
+          git config user.name "foam-finger-bot"; git config user.email "actions@users.noreply.github.com"
+          git add history/floor.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Scheduled for the.floor.below $(date -u +%F)" && git pull --rebase -q && git push)

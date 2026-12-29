@@ -1,0 +1,121 @@
+{
+ "place": "DOCTOR PETIOT",
+ "year": "1944",
+ "search": "marcel petiot",
+ "hunt": {
+  "id": "petiot",
+  "first": "DOCTOR",
+  "last": "PETIOT",
+  "where": "PARIS, 1944",
+  "color": [
+   0.2,
+   0.72,
+   1.0
+  ]
+ },
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Doctor Petiot. Paris, 1944.",
+   "say": "Doctor Petty-oh. Paris. Nineteen forty-four."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "But to you he's the man who can save your life.",
+   "key": "save your life"
+  },
+  {
+   "line": "It's 1943 in Paris. The Nazis are in control and they're arresting Jews. You're Jewish.",
+   "key": "You're Jewish",
+   "say": "It's nineteen forty-three in Paris. The Nazis are in control and they're arresting Jews. You're Jewish."
+  },
+  {
+   "line": "You have to get out. But you're not allowed to leave the country.",
+   "key": "get out"
+  },
+  {
+   "line": "Then a friend tells you a secret. A doctor is helping people escape to Argentina.",
+   "key": "a secret"
+  },
+  {
+   "line": "It costs 25,000 francs. He says to bring your money and your jewelry too.",
+   "key": "25,000 francs",
+   "say": "It costs twenty-five thousand francs. He says to bring your money and your jewelry too."
+  },
+  {
+   "line": "So one night you go to his house. He's calm. He's kind.",
+   "key": "He's kind"
+  },
+  {
+   "line": "He says Argentina won't let you in without a vaccine. That makes sense. So you roll up your sleeve.",
+   "key": "a vaccine"
+  },
+  {
+   "line": "Then he asks you to wait in a little room.",
+   "key": "a little room"
+  },
+  {
+   "line": "Nobody ever hears from you again. Your friends think you made it.",
+   "key": "you made it"
+  },
+  {
+   "line": "Then in 1944 the neighbors complain. Black smoke has been coming from his chimney for days.",
+   "key": "Black smoke",
+   "say": "Then in nineteen forty-four the neighbors complain. Black smoke has been coming from his chimney for days."
+  },
+  {
+   "line": "Firemen go down to the basement. They look inside the stove. He's burning people.",
+   "key": "burning people"
+  },
+  {
+   "line": "Then a man rides up on a bicycle. He says these were Nazis and traitors.",
+   "key": "Nazis and traitors"
+  },
+  {
+   "line": "The police want to believe him. So they let him go.",
+   "key": "let him go"
+  },
+  {
+   "line": "That was the doctor.",
+   "key": "the doctor"
+  },
+  {
+   "line": "There was never any escape. The vaccine was poison. He just wanted what you packed.",
+   "key": "was poison"
+  },
+  {
+   "line": "They find seventy-two suitcases.",
+   "key": "seventy-two suitcases"
+  },
+  {
+   "line": "So he grows a beard and changes his name. He even gets a job with the people hunting him.",
+   "key": "hunting him"
+  },
+  {
+   "line": "Then a newspaper writes about the murders. He sends a letter to say it's all lies.",
+   "key": "a letter"
+  },
+  {
+   "line": "That's how they know he's still in Paris. They catch him at a train station.",
+   "key": "They catch him"
+  },
+  {
+   "line": "He was found guilty of twenty-six murders. He said there were sixty-three.",
+   "key": "sixty-three"
+  },
+  {
+   "line": "He was executed. But nobody knows how many people sat in that room.",
+   "key": "how many people"
+  },
+  {
+   "line": "Look up Marcel Petiot.",
+   "key": "Marcel Petiot",
+   "end": true
+  }
+ ],
+ "pace": 1.3
+}

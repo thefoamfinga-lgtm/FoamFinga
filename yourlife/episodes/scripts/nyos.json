@@ -1,0 +1,110 @@
+{
+ "place": "LAKE NYOS",
+ "year": "1986",
+ "search": "lake nyos",
+ "head": ["A LAKE KILLED", "1,746 PEOPLE", "IN ONE NIGHT"],
+ "globe": {"country": "Cameroon", "lat": 6.44, "lon": 10.3, "say": "Lake Nee-ohs, Cameroon. Nineteen eighty-six.", "key": "Lake Nyos", "pause": 0.722667},
+ "tease": "This floor went to sleep, and never woke up.",
+ "hot": "never woke up",
+ "lines": [
+  {
+   "line": "You must get off here. This floor went to sleep, and never woke up."
+  },
+  {
+   "line": "Cameroon.",
+   "key": "Cameroon"
+  },
+  {
+   "line": "It's market day. Everyone goes to bed early.",
+   "key": "early"
+  },
+  {
+   "line": "Around nine, the lake makes a sound.",
+   "key": "sound"
+  },
+  {
+   "line": "Like many voices, shouting.",
+   "key": "shouting"
+  },
+  {
+   "line": "Then a white mist climbs out of the water.",
+   "key": "climbs out"
+  },
+  {
+   "line": "It's heavier than air. So it comes downhill.",
+   "key": "downhill"
+  },
+  {
+   "line": "It finds the houses in the dark.",
+   "key": "in the dark"
+  },
+  {
+   "line": "You don't run. You drop where you stand.",
+   "key": "drop"
+  },
+  {
+   "line": "In the morning, you wake up.",
+   "key": "wake up"
+  },
+  {
+   "line": "Nobody else does.",
+   "key": "Nobody else"
+  },
+  {
+   "line": "You shake your father. He won't wake up.",
+   "key": "won't wake up"
+  },
+  {
+   "line": "There are no birds. There are no insects.",
+   "key": "no insects"
+  },
+  {
+   "line": "There are no flies on the dead. The flies are dead too.",
+   "key": "dead too"
+  },
+  {
+   "line": "The cows are lying down. All of them.",
+   "key": "All of them"
+  },
+  {
+   "line": "There isn't a mark on anyone.",
+   "key": "isn't a mark"
+  },
+  {
+   "line": "1,746 people. One night.",
+   "key": "1,746",
+   "say": "One thousand, seven hundred and forty-six people. One night."
+  },
+  {
+   "line": "The lake was blue. Now it's red.",
+   "key": "red"
+  },
+  {
+   "line": "It was gas. It had been waiting at the bottom.",
+   "key": "waiting"
+  },
+  {
+   "line": "Two years before, another lake did the same thing.",
+   "key": "another lake"
+  },
+  {
+   "line": "Today, a pipe lets the gas out. Day and night.",
+   "key": "Day and night"
+  },
+  {
+   "line": "There's a third lake. It's 2,000 times bigger.",
+   "key": "2,000 times bigger",
+   "say": "There's a third lake. It's two thousand times bigger."
+  },
+  {
+   "line": "People live all around it.",
+   "key": "live all around it"
+  },
+  {
+   "line": "Look up Lake Nyos. Going down.",
+   "key": "Going down",
+   "end": true,
+   "say": "Look up Lake Nee-ohs. Going down."
+  }
+ ]
+}

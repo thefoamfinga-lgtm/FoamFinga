@@ -1,0 +1,476 @@
+"""The serial-killer opening (12/29): a row of dark cells slides past under one swinging lamp, stops, a gate goes up, and he comes for you.
+`BEATS = hunt.opening(spec) + story + [hunt.ending(...)]`; in script JSONs: "hunt": {id, first, last, where, color}.
+python -m yourlife.hunt --still OUT.png ID t1 t2 ...    (n1.0 = 1 s into the name, c1.0 = into "cooked", e1.0 = into the ending)
+
+A line-up that stops on somebody is a common format;
+the cells, the lamp, the empty cell at the end, the drawing and the words around it are ours. Every face here is invented: none is drawn from a photograph or a portrait.
+"""
+import math
+import random
+import sys
+
+import cairocffi as cairo
+import cv2
+import numpy as np
+
+from . import dread, elevator as lift, globe as G, ink as I, kit as K, noir, plate
+from .ink import brush, g, light, shape
+
+W, H, FPS = 1080, 1920, 30
+CW, FLOOR = 600, 1716                                         # width of a cell, the floor
+STOP, COOK = 2.1, 0.92                                        # the row stands still; "cooked" is said this long after the beat starts
+ease = G.ease
+over = G.over
+_M, _L = {}, {}
+
+# ------------------------------------------------------------------ the row (invented faces)
+ROW = ["holmes", "ripper", "dyer", "axeman", "landru", "gunness", "cream", "burkehare", "petiot"]
+NAMES = dict(holmes="H. H. HOLMES", ripper="JACK THE RIPPER", dyer="AMELIA DYER", axeman="THE AXEMAN", landru="HENRI LANDRU", gunness="BELLE GUNNESS", cream="DR. CREAM",
+             burkehare="BURKE & HARE", petiot="DR. PETIOT")
+WHO = {
+    "ripper": dict(hair="slick", hair_v=0.10, tone=0.72, top=0.07, pants=0.05, jaw=0.92, age=0.4, bags=1.1, long=1.05, brow=15, collar=False),
+    "axeman": dict(hair="short", hair_v=0.05, tone=0.62, top=0.13, pants=0.08, jaw=1.12, age=0.6, bags=1.2, stubble=True, build=1.16, brow=17),
+    "gunness": dict(hair="slick", hair_v=0.16, tone=0.84, top=0.10, pants=0.08, jaw=1.04, age=0.7, bags=1.0, build=1.10, brow=9, collar=False),
+    "burke": dict(hair="short", hair_v=0.12, tone=0.76, top=0.22, pants=0.14, jaw=1.02, age=0.5, bags=1.0, stubble=True),
+    "hare": dict(hair="bald", hair_v=0.35, tone=0.80, top=0.36, pants=0.12, jaw=0.86, age=0.9, bags=1.3, build=0.86, long=1.08),
+    "petiot": dict(hair="slick", hair_v=0.05, tone=0.86, top=0.90, pants=0.16, jaw=0.94, age=0.4, bags=1.5, brow=14),
+    "holmes": dict(hair="slick", hair_v=0.07, tone=0.80, top=0.16, pants=0.10, jaw=0.96, age=0.3, mustache=True),
+    "dyer": dict(hair="slick", hair_v=0.55, tone=0.80, top=0.20, pants=0.12, jaw=0.98, age=1.0, build=1.05, collar=False),
+    "landru": dict(hair="bald", hair_v=0.10, tone=0.80, top=0.24, pants=0.12, jaw=0.92, age=0.8, brow=16),
+    "cream": dict(hair="slick", hair_v=0.12, tone=0.82, top=0.12, pants=0.10, jaw=1.0, age=0.5, mustache=True),
+}
+
+
+def wear(c, who):
+    """Hats and hair, in head coordinates, over the head."""
+    if who in ("ripper", "cream"):
+        h = 210 if who == "ripper" else 150
+        shape(c, [(-84, -118), (-92, -118 - h), (92, -118 - h), (84, -118), (0, -106)], g(0.05), 6, smooth=False, salt=800)
+        shape(c, [(-85, -146), (0, -132), (85, -146), (84, -118), (0, -104), (-84, -118)], g(0.34), 4, smooth=False, salt=801)
+        shape(c, [(-150, -124), (-80, -112), (0, -106), (80, -112), (150, -124), (136, -96), (0, -78), (-136, -96)], g(0.09), 6, salt=802)
+    elif who == "axeman":
+        shape(c, [(-88, -112), (-82, -196), (-30, -226), (6, -206), (44, -228), (86, -190), (90, -112), (0, -96)], g(0.10), 6, salt=803)
+        shape(c, [(-90, -134), (0, -116), (90, -134), (92, -108), (0, -90), (-92, -108)], g(0.40), 4, smooth=False, salt=804)
+        shape(c, [(-196, -92), (-120, -118), (0, -104), (120, -118), (200, -70), (130, -76), (0, -58), (-126, -72)], g(0.08), 6, salt=805)
+    elif who in ("holmes", "landru"):
+        shape(c, [(-94, -112), (-90, -178), (-50, -222), (0, -232), (50, -222), (90, -178), (94, -112), (0, -98)], g(0.07), 6, salt=806)
+        shape(c, [(-138, -120), (0, -100), (138, -120), (124, -92), (0, -76), (-124, -92)], g(0.12), 6, salt=807)
+    elif who == "burke":
+        shape(c, [(-86, -114), (-78, -250), (-10, -262), (88, -236), (86, -114), (0, -102)], g(0.20), 6, smooth=False, salt=808)
+        shape(c, [(-134, -120), (0, -98), (134, -120), (118, -90), (0, -76), (-118, -90)], g(0.14), 6, salt=809)
+        for sx in (-1, 1):
+            shape(c, [(sx * 96, -60), (sx * 100, 20), (sx * 84, 66), (sx * 72, 20), (sx * 82, -50)], g(0.10), 3, salt=810 + sx)
+    elif who == "gunness":                                    # parted hair and a heavy bun
+        c.arc(0, -206, 66, 0, 7); c.set_source_rgb(*g(0.14)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(6); c.stroke()
+        for sx in (-1, 1):
+            shape(c, [(0, -172), (sx * 60, -168), (sx * 108, -118), (sx * 118, -30), (sx * 100, -20), (sx * 88, -84), (sx * 40, -122), (0, -138)], g(0.18), 5, salt=812 + sx)
+            for k in range(4):
+                brush(c, [(sx * 6, -164 + k * 7), (sx * (54 + k * 4), -150 + k * 9), (sx * (98 - k * 2), -96 + k * 12)], 3, g(0.5), salt=814 + k + sx)
+    elif who == "dyer":
+        shape(c, [(-122, 30), (-134, -90), (-70, -196), (0, -214), (70, -196), (134, -90), (122, 30), (98, -40), (70, -120), (0, -148), (-70, -120), (-98, -40)], g(0.12), 6, salt=820)
+    if who == "landru":                                       # a big square beard
+        shape(c, [(-92, 40), (-60, 78), (0, 70), (60, 78), (92, 40), (86, 150), (40, 226), (0, 236), (-40, 226), (-86, 150)], g(0.08), 5, salt=822)
+    if who == "cream":
+        for sx in (-1, 1):
+            c.arc(sx * 47, -10, 42, 0, 7); c.set_source_rgb(*g(0.75)); c.set_line_width(6); c.stroke()
+
+
+def coat(c, who):
+    """Over the body; origin = pit of the neck."""
+    if who == "ripper":                                       # cape and a turned-up collar
+        shape(c, [(-60, -40), (-150, 30), (-236, 260), (-262, 700), (-90, 740), (0, 700), (90, 740), (262, 700), (236, 260), (150, 30), (60, -40), (0, 90)], g(0.055), 7, salt=830)
+        for sx in (-1, 1):
+            shape(c, [(sx * 8, 96), (sx * 40, -30), (sx * 96, -92), (sx * 128, -10), (sx * 92, 60)], g(0.16), 6, salt=831 + sx)
+            brush(c, [(sx * 120, 120), (sx * 168, 400), (sx * 176, 690)], 7, g(0.34), salt=833 + sx)
+    elif who == "axeman":
+        for sx in (-1, 1):
+            shape(c, [(sx * 6, 150), (sx * 52, 4), (sx * 104, 30), (sx * 70, 130), (sx * 40, 250)], g(0.24), 5, smooth=False, salt=834 + sx)
+    elif who in ("gunness", "dyer"):                          # a long black dress
+        shape(c, [(-120, 330), (120, 330), (250, 1060), (-250, 1060)], g(0.09 if who == "gunness" else 0.16), 7, salt=836)
+        for k in range(7):
+            brush(c, [(-80 + k * 27, 360), (-120 + k * 40, 700), (-180 + k * 60, 1040)], 6, g(0.30), salt=837 + k)
+        shape(c, [(-58, -46), (0, -30), (58, -46), (64, 4), (0, 26), (-64, 4)], g(0.78), 5, salt=845)
+        c.arc(0, 6, 13, 0, 7); c.set_source_rgb(*g(0.4)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(4); c.stroke()
+    elif who == "petiot":                                     # doctor: open coat over a dark waistcoat, bow tie
+        shape(c, [(-34, 0), (34, 0), (62, 480), (-62, 480)], g(0.10), 6, smooth=False, salt=846)
+        for sx in (-1, 1):
+            shape(c, [(0, 22), (sx * 44, -4), (sx * 46, 46)], g(0.03), 4, smooth=False, salt=847 + sx)
+
+
+def axe(c):
+    c.save(); c.translate(196, 470); c.rotate(-0.16)
+    shape(c, [(-13, -560), (13, -560), (16, 300), (-16, 300)], g(0.50), 6, smooth=False, salt=850)
+    shape(c, [(-20, -540), (-20, -400), (60, -408), (150, -352), (176, -470), (150, -590), (60, -534)], g(0.80), 7, smooth=False, salt=851)
+    shape(c, [(150, -590), (176, -470), (150, -352), (132, -470)], g(1.0), 4, smooth=False, salt=852)
+    c.restore()
+
+
+def man(c, who, x, y, s, q=0.0, glow=0.0, col=(1, 0, 0), tilt=0.0, legs=True, lit=False):
+    """One of them. q 0 = blank stare, 1 = the grin. Always looking at you."""
+    a = WHO[who]
+    b = math.sin(I._time[0] * 1.7 + x * 0.01)
+    c.save(); c.translate(x, y + 3 * b * s); c.scale(s, s)
+    I.body(c, a, False, "down", -1, legs, 0.5 * glow, col)
+    coat(c, who)
+    if who == "axeman":
+        axe(c); I.hand(c, 176 * 1.16, 476, 0.0, 0.62, 0.95, 1, 0.1, 5)
+    c.translate(0, -70); c.rotate(tilt + 0.012 * math.sin(I._time[0] * 1.2 + x)); c.translate(0, -150)
+    I.head(c, a, look=(0, 0), opn=1.12 + 0.40 * min(1, q), smile=0.0, brow=0.3 + 0.7 * min(1, q), glow=glow, col=col, eye_col=col if lit else None, shade=-1)
+    if q > 0.02:
+        c.save(); I.clip(c, [(x2 * 1.10, y2) for x2, y2 in I._outline(a)]); G.grin(c, min(1.12, q), col); c.restore()
+    wear(c, who)
+    if who in ("ripper", "axeman") and glow < 0.4:            # the hat keeps his face dark; the eyes don't care
+        for sx in (-1, 1):
+            I.eye(c, sx, a, (0, 0), 1.12, 0, None)
+    c.restore()
+
+
+def figure(c, id_, x, y, s, **k):
+    if I.HIDE[0]:
+        return
+    if id_ == "burkehare":
+        man(c, "hare", x + 128 * s, y + 26 * s, s * 0.90, **{**k, "tilt": k.get("tilt", 0) + 0.06}); man(c, "burke", x - 104 * s, y + 6 * s, s * 0.95, **{**k, "tilt": k.get("tilt", 0) - 0.04})
+    else:
+        man(c, id_, x, y, s, **k)
+
+
+NECK, SIZE = 912, 0.76
+LOW = 130                                                     # the whole picture sits lower: TikTok covers the top 250 px
+
+
+# ------------------------------------------------------------------ the cells
+def _paint(fn, w=CW, kw=None):
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, H)
+    fn(cairo.Context(s)); s.flush()
+    m = np.frombuffer(s.get_data(), np.uint8).reshape(H, w, 4).copy()
+    return plate.engrave(m, 0, **(kw or dict(ang=0.34, pitch=9.0)))
+
+
+def cell(c, name, k):
+    r = random.Random(k + 3)
+    c.set_source_rgb(*g(0.20)); c.paint()
+    for q in range(17):                                       # blocks of stone
+        y = 440 + q * 84
+        for p in range(-1, 4):
+            x = p * 200 + (q % 2) * 100
+            shape(c, [(x + 4, y + 4), (x + 196, y + 4), (x + 196, y + 80), (x + 4, y + 80)], g(0.24 + r.uniform(-0.06, 0.06)), 4, smooth=False, salt=k * 90 + q * 5 + p)
+    gr = cairo.LinearGradient(0, 560, 0, FLOOR)
+    for a, v in ((0, 0.05), (0.5, 0.15), (1, 0.09)):
+        gr.add_color_stop_rgb(a, v, v, v)
+    I.trace(c, [(62, FLOOR), (62, 640), (120, 572), (300, 546), (480, 572), (538, 640), (538, FLOOR)]); c.set_source(gr); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(16); c.stroke()
+    for n, x in enumerate((110, 490)):                         # tally marks
+        for q in range(3):
+            for m in range(4):
+                brush(c, [(x + m * 9 - 14, 760 + q * 70), (x + m * 9 - 12, 800 + q * 70)], 4, g(0.42), salt=n * 20 + q * 5 + m)
+            brush(c, [(x - 20, 794 + q * 70), (x + 18, 766 + q * 70)], 4, g(0.42), salt=60 + n * 9 + q)
+    shape(c, [(-10, FLOOR), (CW + 10, FLOOR), (CW + 10, H + 10), (-10, H + 10)], g(0.17), 9, smooth=False, salt=k)
+    for q in range(5):
+        brush(c, [(q * 150 - 20, FLOOR + 4), (q * 150 - 60, H)], 5, g(0.05), salt=q)
+    shape(c, [(70, 446), (530, 446), (530, 530), (70, 530)], g(0.55), 7, smooth=False, salt=700 + k)
+    for x in (88, 512):
+        c.arc(x, 488, 7, 0, 7); c.set_source_rgb(*g(0.1)); c.fill()
+    K.text(c, name, 300, 512, 62 if len(name) < 13 else 52, g(0.03), "Anton", bold=False)
+
+
+def bars(c):
+    for q in range(7):
+        x = 86 + q * 71.4
+        shape(c, [(x - 11, 540), (x + 11, 540), (x + 11, FLOOR + 6), (x - 11, FLOOR + 6)], g(0.44), 6, smooth=False, salt=880 + q)
+        brush(c, [(x - 4, 560), (x - 4, 1100), (x - 4, 1700)], 4, g(0.85), salt=890 + q, taper=0.1)
+    for y in (700, 1180, 1660):
+        shape(c, [(66, y - 13), (534, y - 13), (534, y + 13), (66, y + 13)], g(0.36), 6, smooth=False, salt=897 + y)
+
+
+def row():
+    """(closed cells side by side, empty cells side by side, one gate)."""
+    if "row" not in _M:
+        I.boil(0)
+        gate = _paint(bars)
+        full, bare = [], []
+        for k, n in enumerate(ROW):
+            b = _paint(lambda c: cell(c, NAMES[n], k), kw=dict(ang=0.30, pitch=14, calm=1.0))
+            b = b[:, :, :3] if b.ndim == 3 and b.shape[2] >= 3 else b
+            f = _paint(lambda c: figure(c, n, 300, NECK, SIZE))
+            sh = cv2.GaussianBlur(f[:, :, 3], (0, 0), 16)[:, :, None]
+            full.append(over(over(b * (1 - 0.6 * sh), f), gate)); bare.append(b)
+        _M["row"] = (np.concatenate(full, 1).astype(np.float32), np.concatenate(bare, 1).astype(np.float32), gate)
+    return _M["row"]
+
+
+def lamp(c, sw, lit=1.0, col=(1, 1, 1)):
+    """A tin lamp on a wire, swinging."""
+    c.save(); c.translate(540, -330); c.rotate(sw)
+    brush(c, [(0, -100), (2, 200), (0, 640)], 7, g(0.4), taper=0.02)
+    shape(c, [(-26, 610), (26, 610), (34, 650), (118, 706), (-118, 706), (-34, 650)], g(0.30), 7, smooth=False, salt=901)
+    if lit > 0:
+        c.arc(0, 716, 30, 0, 7); c.set_source_rgba(*(0.5 + 0.5 * v for v in col), lit); c.fill()
+    c.restore()
+
+
+def cone(sw, wide=430, floor_=0.24):
+    """What the lamp reaches."""
+    key = (round(sw, 3), wide)
+    yy, xx = np.mgrid[0:H // 8, 0:W // 8].astype(np.float32) * 8
+    cx = 540 - math.sin(sw) * (yy + 260)
+    w = wide * (0.50 + 0.62 * yy / H)
+    a = np.exp(-((xx - cx) / w) ** 2 * 1.5) * np.clip((yy - 330) / 110, 0, 1) * (1.50 - 0.45 * yy / H)
+    return cv2.resize(floor_ + (1 - floor_) * a, (W, H))[:, :, None]
+
+
+# ------------------------------------------------------------------ time
+def gone(t):
+    """Cells still to go before he is under the lamp."""
+    v = 6.5
+    b = STOP - 1.5
+    if t < b:
+        return v * (b - t) + gone(b)
+    if t < STOP:
+        u = (t - b) / (STOP - b)
+        return v * (STOP - b) / 3.4 * (1 - u) ** 3.4
+    s = t - STOP
+    return -0.05 * math.exp(-s * 9) * math.sin(s * 26)
+
+
+def picture(id_, back, n=1, dn=0.0, open_=False, src=None):
+    """The row with cell `id_` shifted `back` cells to the right of the lamp. n, dn: motion blur."""
+    full, bare, gate = row()
+    a = bare if src == "bare" else full
+    L = a.shape[1]
+    x = ROW.index(id_) * CW + 300 - 540
+    out = np.zeros((H, W, 3), np.float32)
+    for k in range(n):
+        i = int(round(x - (back + dn * k / n) * CW)) % L
+        out += a[:, i:i + W] if i + W <= L else np.concatenate([a[:, i:], a[:, :i + W - L]], 1)
+    return out / n
+
+
+def sway(t):
+    return 0.045 * math.sin(t * 2.6) + 0.02 * math.sin(t * 4.1)
+
+
+def words(f, items):
+    a4 = np.dstack([f, np.full((H, W), 255, np.uint8)])
+    sf = cairo.ImageSurface.create_for_data(memoryview(bytearray(a4.tobytes())), cairo.FORMAT_ARGB32, W, H, W * 4)
+    c = cairo.Context(sf)
+    for txt, y, size, col, u in items:
+        c.save(); c.translate(540, y); c.scale(u, u)
+        K.text(c, txt, 0, 0, size, col, "Anton", bold=False, outline=max(16, size * 0.18), ink=(0, 0, 0)); c.restore()
+    return noir.arr(sf)[:, :, :3]
+
+
+WHITE = (0.99, 0.99, 0.99)
+
+
+def warp(f, z, dx=0, dy=0, ro=0.0, at=(540, 960)):
+    M = cv2.getRotationMatrix2D(at, math.degrees(ro), z); M[:, 2] += (dx, dy)
+    return cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+def live(key, fn, pitch=9.0):
+    if _L.get("k") != key:
+        _L.update(k=key, im=G.layer(fn, dict(ang=0.34, pitch=pitch)))
+    return _L["im"]
+
+
+def spin(s, t, d, i):
+    """1: the row slides past."""
+    sp = abs(gone(t) - gone(t + 1 / FPS))
+    f = picture(s["id"], -gone(t), int(min(10, max(1, sp * 26))), sp * 0.55)
+    sw = sway(t) + 0.05 * min(1, sp * 4) * math.sin(t * 9)
+    f = f * cone(sw)
+    I.boil(int(t * 15) / 15)
+    f = over(f, G.layer(lambda c: lamp(c, sw), dict(ang=0.3, pitch=9.0)))
+    q = random.Random(i // 2)
+    f = noir.u8(np.clip(f, 0, 1))
+    j = 5 * min(1, sp * 5)
+    f = noir.finish(warp(f, 1.02 + 0.02 * ease(t / STOP), q.uniform(-j, j), LOW + q.uniform(-j, j)), i)
+    red = tuple(0.15 + 0.85 * v for v in (0.95, 0.10, 0.06))
+    return words(f, [("SERIAL KILLERS", 440, 106, red, 1), ("ONE OF THESE", 335, 64, WHITE, 1), ("IS AFTER YOU.", 522, 66, WHITE, 1)])
+
+
+def name(s, t, d, i):
+    """2: the lamp turns his colour, the gate goes up, he is smiling. The camera goes to him."""
+    col = np.float32(s["color"][::-1])
+    td = int(t * 15 + 1e-6) / 15
+    I.boil(td)
+    z = 1 + 0.62 * ease((t - 0.10) / 0.75) + 0.05 * t / d
+    up = 1 - math.exp(-max(0, t - 0.30) * 13) * math.cos(max(0, t - 0.30) * 20) if t > 0.30 else 0.0
+    fl = 0.25 if (0.0 < t < 0.30 and int(t * 30) % 5 < 2) else 1.0
+    at = (540, 800)
+    dy = LOW + 90 * ease((t - 0.1) / 0.75)
+    y1 = at[1] + (NECK - at[1]) * z + dy
+    bg = picture(s["id"], 0, src="bare")
+    side = picture(s["id"], 0)
+    m = np.zeros((1, W, 1), np.float32); m[:, 240:840] = 1    # only his cell is open; the others are still behind bars
+    bg = side * (1 - m) + bg * m
+    bg = warp(bg * cone(sway(t), 330, 0.07), z, 0, dy, 0, at)
+    on = ease(t / 0.12)
+    yy, xx = np.mgrid[0:H // 8, 0:W // 8].astype(np.float32) * 8
+    halo = cv2.resize(np.exp(-(((xx - 540) ** 2 + ((yy - 900) * 0.8) ** 2) / 560 ** 2)), (W, H))[:, :, None]
+    bg = bg * (1 - 0.35 * on) + (bg.max(2, keepdims=True) * 0.9 + 0.10) * halo * on * col * 0.95
+    him = live((s["id"], "n", td), lambda c: figure(c, s["id"], 540, y1, SIZE * z, q=up, glow=0.85 * on, col=s["color"], lit=True, tilt=0.05 * up))
+    sh = cv2.GaussianBlur(cv2.resize(him[:, :, 3], (W // 4, H // 4)), (0, 0), 7)
+    f = over(bg * (1 - 0.65 * cv2.resize(sh, (W, H)))[:, :, None], him)
+    g_ = 1.0 - ease(t / 0.38)                                 # the gate
+    if g_ > 0.01:
+        gate = row()[2]
+        full = np.zeros((H, W, 4), np.float32); full[:, 240:840] = gate
+        full = np.roll(full, -int(1200 * (1 - g_)), 0)
+        if g_ < 1:
+            full[H - int(1200 * (1 - g_)):] = 0
+        f = over(f, warp(full, z, 0, dy, 0, at))
+    f = f * fl
+    q = random.Random(i // 2)
+    e = math.exp(-t * 7)
+    f = noir.u8(np.clip(f, 0, 1))
+    f = noir.finish(warp(f, 1.02 + 0.05 * e, q.uniform(-30, 30) * e, 46 * e * math.cos(t * 40)), i)
+    if t < 0.07:
+        f = cv2.addWeighted(f, 0.5, np.full_like(f, 235), 0.5, 0)
+    u = 1 + 0.35 * math.exp(-t * 14)
+    c2 = tuple(0.15 + 0.85 * v for v in s["color"])
+    it = [(s["last"], 482, 136 if len(s["last"]) < 8 else 126, c2, u), (s["first"], 345, 68, WHITE, u)]
+    if t > s.get("where_at", 0.85):
+        it.append((s["where"], 1470, 74, WHITE, 1 + 0.3 * math.exp(-(t - s.get("where_at", 0.85)) * 14)))
+    return words(f, it)
+
+
+def cooked(s, t, d, i):
+    """3: the light fails. Every time it comes back he is closer."""
+    col = np.float32(s["color"][::-1])
+    td = int(t * 15 + 1e-6) / 15
+    I.boil(td + 40)
+    stage = 0 if t < COOK * 0.46 else 1 if t < COOK else 2
+    t0 = (0.0, COOK * 0.46, COOK)[stage]
+    v = t - t0
+    dark = stage < 2 and ((0.0, COOK * 0.46, COOK)[stage + 1] - t) < 0.10
+    size = (1.30, 1.85, 2.75)[stage] * (1 + 0.035 * v)
+    if s["id"] == "burkehare":
+        size *= (0.95, 0.86, 0.72)[stage]
+    ny = (1120, 1220, 1440 if s["id"] != "burkehare" else 1290)[stage]
+    bg = picture(s["id"], 0, src="bare")
+    bg = warp(bg * cone(0, 420, 0.05), (1.7, 1.9, 2.3)[stage], 0, 120, 0, (540, 800))
+    bg = cv2.GaussianBlur(cv2.resize(bg, (W // 4, H // 4)), (0, 0), (1.2, 2.5, 5)[stage]); bg = cv2.resize(bg, (W, H))
+    k = (0.55, 0.75, 1.25)[stage]
+    bg = bg * 0.5 + (bg.max(2, keepdims=True) * 0.8 + 0.07) * col * k
+    r = random.Random(i)
+    j = (0.0, 2.0, 9.0 * math.exp(-v * 2.2) + 2)[stage]
+    him = live((s["id"], "c", td), lambda c: figure(c, s["id"], 540, ny, size, q=1.0 + 0.10 * (stage == 2), glow=1.0, col=s["color"], lit=True, tilt=(0.05, -0.09, 0.03)[stage], legs=False),
+               (9.0, 9.5, 11.0)[stage])
+    f = over(bg, him)
+    if stage < 2 and r.random() < 0.18:
+        f = f * 0.45
+    if dark:
+        f = f * 0.02
+    f = noir.u8(np.clip(f, 0, 1))
+    e = math.exp(-v * 9) if stage else 0
+    f = noir.finish(warp(f, 1.02 + 0.10 * e, r.uniform(-j, j), r.uniform(-j, j), 0.004 * j * r.uniform(-1, 1)), i)
+    c2 = tuple(0.15 + 0.85 * q for q in s["color"])
+    it = [("YOU ARE ABSOLUTELY" if t > COOK * 0.46 else "YOU ARE", 1335, 72, WHITE, 1)] if t > 0.06 else []
+    if stage == 2:
+        it.append(("COOKED.", 1500, 176, c2, 1 + 0.4 * math.exp(-v * 15)))
+    f = words(f, it)
+    left = d - t
+    if left < 0.12:
+        f = (f * 0.0).astype(np.uint8)
+    return f
+
+
+GO = 0.7                                                      # the row starts to move again
+
+
+def closing(s, t, d, i):
+    """The end: his cell is open and empty. Then the row starts to move again."""
+    a = 8.5 / max(0.5, d - GO)
+    sp = a * max(0.0, t - GO) / FPS
+    off = 0.5 * a * max(0.0, t - GO) ** 2
+    full, bare, _ = row()
+    k = ROW.index(s["id"])
+    if "open" not in _M or _M["open"][0] != k:
+        x = full.copy(); x[:, k * CW:(k + 1) * CW] = bare[:, k * CW:(k + 1) * CW]; _M["open"] = (k, x)
+    keep, _M["row"] = _M["row"], (_M["open"][1], bare, _)
+    try:
+        f = picture(s["id"], -off, int(min(10, max(1, sp * 26))), -sp * 0.55)
+    finally:
+        _M["row"] = keep
+    sw = sway(t) + 0.10 * math.exp(-t * 0.8) * math.sin(t * 5)
+    f = f * cone(sw)
+    I.boil(int(t * 15) / 15)
+    f = over(f, G.layer(lambda c: lamp(c, sw), dict(ang=0.3, pitch=9.0)))
+    fl = 0.3 if t < 0.35 and int(t * 30) % 4 < 2 else 1.0
+    return noir.finish(warp(noir.u8(np.clip(f * fl, 0, 1)), 1.02, 0, LOW), i)
+
+
+# ------------------------------------------------------------------ sound
+def _clanks(o, pos, d, db):
+    """One iron clank for every cell that goes by."""
+    c = dread.tape("chain", 1.0)[:int(0.16 * dread.SR)] if (dread.DIR / "chain.ogg").exists() else dread.tape("thunk", 1.2)[:int(0.12 * dread.SR)]
+    c = dread.filt(c / np.abs(c).max() * dread.env(len(c), 0.001, 0.10), lo=250)
+    t2 = dread.tape("thunk", 1.0)[:int(0.12 * dread.SR)]; t2 = t2 / np.abs(t2).max() * dread.env(len(t2), 0.001, 0.09)
+    n = min(len(c), len(t2)); c = c[:n] * 0.6 + t2[:n]
+    last = None
+    for k in range(int(d * 1000)):
+        q = math.floor(pos(k / 1000) * 2 + 0.5)
+        if last is not None and q != last:
+            dread.add(o, dread.lv(c, db), k / 1000)
+        last = q
+
+
+def sound_spin(d):
+    keep = G.STOP, G.BRAKE
+    G.STOP, G.BRAKE = STOP, STOP - 1.0
+    try:
+        o = G.sound_spin(d, ticks=False)
+    finally:
+        G.STOP, G.BRAKE = keep
+    _clanks(o, gone, STOP, -22)
+    o[int((STOP - 0.10) * dread.SR):] = 0
+    return o
+
+
+def sound_name(d):
+    o = G.sound_land(d + G.DIVE + 0.01)                       # the crash; its second stroke lands exactly as the light fails
+    dread.add(o, dread.one("creak"), 0.05, 0.8)
+    return o
+
+
+def sound_cooked(d):
+    SR = dread.SR
+    o = np.zeros((int((d + 1.5) * SR), 2), np.float32)
+    for at, db in ((COOK * 0.46 - 0.10, -20), (COOK - 0.10, -18)):      # the lamp dies
+        y = dread.tape("snap", 0.7)[:int(0.2 * SR)]
+        dread.add(o, dread.lv(y * dread.env(len(y), 0.001, 0.12), db), at)
+    x = G.sound_land(max(0.6, d - COOK) + G.DIVE)[:int((d + 1.0 - COOK) * SR)]
+    f = int(0.5 * SR); x[-f:] *= np.linspace(1, 0, f)[:, None]
+    dread.add(o, x * 0.9, COOK)
+    return o
+
+
+def sound_end(d):
+    o = np.zeros((int(d * dread.SR), 2), np.float32)
+    a = 8.5 / max(0.5, d - GO)
+    dread.add(o, dread.one("creak"), 0.1, 0.9)
+    _clanks(o, lambda t: 0.5 * a * max(0.0, t - GO) ** 2, d, -24)
+    return o[:int(d * dread.SR)]
+
+
+# ------------------------------------------------------------------ into an episode
+def opening(s, line, say):
+    """Recordings: 00_0.ogg = whispered "One of these serial killers is after you." (voice/hunt/whisper/after.ogg), 01_* = name, place, year, 02_0 = "You are absolutely cooked." """
+    return [dict(line="One of these serial killers is after you.", nocap=True, raw=lambda t, d, i: spin(s, t, d, i), sound=sound_spin, ends_at=STOP, music_from=2, music_at=2),
+            dict(line=line, say=say, nocap=True, raw=lambda t, d, i: name(s, t, d, i), sound=sound_name, wait=0.10, gap=[0.18, 0.12], pause=0.22),
+            dict(line="You are absolutely cooked.", nocap=True, raw=lambda t, d, i: cooked(s, t, d, i), sound=sound_cooked, wait=0.0, pause=0.75)]
+
+
+def ending(s, line, say, ov):
+    return dict(line=line, say=say, raw=lambda t, d, i: closing(s, t, d, i), sound=sound_end, over=ov, min_dur=2.9)
+
+
+if __name__ == "__main__":
+    import json
+    from pathlib import Path
+    s = json.loads((Path(__file__).parent / f"episodes/scripts/{sys.argv[3]}.json").read_text())["hunt"]
+    F = []
+    for a in sys.argv[4:]:
+        fn, t, d = (name, a[1:], 4.2) if a[0] == "n" else (cooked, a[1:], 2.4) if a[0] == "c" else (closing, a[1:], 4.0) if a[0] == "e" else (spin, a, STOP)
+        F.append(fn(s, float(t), d, int(float(t) * FPS)))
+    cv2.imwrite(sys.argv[2], cv2.resize(np.hstack(F), None, fx=0.4, fy=0.4, interpolation=cv2.INTER_AREA))

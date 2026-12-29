@@ -1,0 +1,111 @@
+{
+ "place": "DONORA",
+ "year": "1948",
+ "search": "donora smog",
+ "head": [
+  "THE HALLOWEEN FOG",
+  "THAT KILLED 20 PEOPLE"
+ ],
+ "globe": {
+  "country": "Pennsylvania",
+  "lat": 40.17,
+  "lon": -79.86,
+  "say": "Duh-nora, Pennsylvania. Nineteen forty-eight.",
+  "key": "Donora smog",
+  "pause": 0.706
+ },
+ "tease": "This floor ran out of air.",
+ "hot": "out of air",
+ "lines": [
+  {
+   "line": "You must get off here. This floor ran out of air."
+  },
+  {
+   "line": "Pennsylvania.",
+   "key": "Pennsylvania"
+  },
+  {
+   "line": "It's almost Halloween. A fog comes in.",
+   "key": "fog"
+  },
+  {
+   "line": "It's yellow. Nobody worries.",
+   "key": "yellow"
+  },
+  {
+   "line": "The mills always smoke.",
+   "key": "always smoke"
+  },
+  {
+   "line": "You can't see your own feet.",
+   "key": "your own feet"
+  },
+  {
+   "line": "They hold the parade anyway.",
+   "key": "anyway"
+  },
+  {
+   "line": "You only see shadows go by.",
+   "key": "shadows"
+  },
+  {
+   "line": "They play the football game. Nobody can see the ball.",
+   "key": "Nobody can see"
+  },
+  {
+   "line": "The loudspeaker says a man is wanted at home.",
+   "key": "wanted at home"
+  },
+  {
+   "line": "He runs. He's too late.",
+   "key": "too late"
+  },
+  {
+   "line": "Firemen carry oxygen from house to house.",
+   "key": "oxygen"
+  },
+  {
+   "line": "It runs out.",
+   "key": "runs out"
+  },
+  {
+   "line": "The town runs out of caskets.",
+   "key": "caskets"
+  },
+  {
+   "line": "They put the dead in the hotel basement.",
+   "key": "hotel basement"
+  },
+  {
+   "line": "And the mills are still running.",
+   "key": "still running"
+  },
+  {
+   "line": "On Sunday, they finally shut down.",
+   "key": "shut down"
+  },
+  {
+   "line": "Then it rains, and you can breathe.",
+   "key": "breathe"
+  },
+  {
+   "line": "Twenty people are dead. Fifty more will be, within a month.",
+   "key": "Fifty more"
+  },
+  {
+   "line": "The next morning, the mills start up again.",
+   "key": "start up again"
+  },
+  {
+   "line": "Ten years later, people there were still dying more than they should.",
+   "key": "still dying"
+  },
+  {
+   "line": "Look up the Donora smog. Going down.",
+   "key": "Going down",
+   "end": true,
+   "say": "Look up the Duh-nora smog. Going down."
+  }
+ ],
+ "pace": 1.25
+}

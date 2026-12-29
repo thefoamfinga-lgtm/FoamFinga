@@ -1,0 +1,11417 @@
+{
+"nba-stocks": {
+"sport": "nba",
+"league": "NBA",
+"league_cap": "NBA",
+"game": "basketball",
+"credit": "ESPN box scores via sportsdataverse",
+"x_kind": "num",
+"y_kind": "num",
+"tags": [
+"#NBA",
+"#NBAstats",
+"#Basketball"
+],
+"period_cap": "through Dec 1",
+"through": "through the first 42 days of the season",
+"hist_cap": "through its first 42 days",
+"hist_say": "through its first forty-two days",
+"week_based": false,
+"subject": "defenders",
+"unit": "defender",
+"what": "games, 2+ steals plus blocks a game",
+"qual": "averaging 2+ steals + blocks",
+"qual_say": "averaging two-plus steals and blocks",
+"short": "DEFENSE",
+"phrase": "ON DEFENSE",
+"x_name": "steals plus blocks per game",
+"x_short": "STK",
+"x_say": "steals plus blocks per game",
+"x_per": "steals + blocks",
+"x_axis": "more steals and blocks",
+"y_name": "blocks per game",
+"lens": "stocks",
+"season": 2027,
+"week": 21,
+"season_label": "2026-27",
+"noun": "game",
+"count": "games",
+"nouns": "defense",
+"min_att": 13,
+"first_season": 2002,
+"extra_numbers": [
+42,
+21
+],
+"id": "nba-2027-d42-stocks-5104157",
+"n_qual": 38,
+"n_hist": 1183,
+"years": 26,
+"hook": "x",
+"tied": false,
+"score": 101.0,
+"leader": {
+"name": "Wembanyama",
+"full": "V.Wembanyama",
+"team": "SA",
+"att": 20,
+"first": "Victor",
+"x": 5.35,
+"y": 3.9,
+"rank_x": 4,
+"rank_y": 5,
+"games_left": 60
+},
+"second": {
+"name": "Daniels",
+"team": "ATL",
+"x": 3.35,
+"y": 0.4
+},
+"gap": {
+"value": 1.9999999999999996,
+"k": 38,
+"kth_name": "Risacher",
+"kth_x": 2.0,
+"spread": 1.35
+},
+"middle": [
+"McDaniels",
+"Sharpe",
+"Gafford"
+],
+"points": [
+{
+"label": "Wembanyama",
+"team": "SA",
+"x": 5.35,
+"y": 3.9,
+"att": 20
+},
+{
+"label": "Daniels",
+"team": "ATL",
+"x": 3.35,
+"y": 0.4,
+"att": 20
+},
+{
+"label": "Thybulle",
+"team": "LAL",
+"x": 3.1904761904761907,
+"y": 0.9523809523809523,
+"att": 21
+},
+{
+"label": "Kessler",
+"team": "LAL",
+"x": 3.0,
+"y": 2.0,
+"att": 20
+},
+{
+"label": "Flagg",
+"team": "DAL",
+"x": 2.9473684210526314,
+"y": 0.8947368421052632,
+"att": 19
+},
+{
+"label": "Barnes",
+"team": "TOR",
+"x": 2.8666666666666667,
+"y": 1.2,
+"att": 15
+},
+{
+"label": "Clingan",
+"team": "POR",
+"x": 2.857142857142857,
+"y": 2.2857142857142856,
+"att": 21
+},
+{
+"label": "Turner",
+"team": "MIL",
+"x": 2.789473684210526,
+"y": 2.263157894736842,
+"att": 19
+},
+{
+"label": "Thompson",
+"team": "DET",
+"x": 2.6315789473684212,
+"y": 1.0526315789473684,
+"att": 19
+},
+{
+"label": "Adebayo",
+"team": "MIA",
+"x": 2.55,
+"y": 0.7,
+"att": 20
+},
+{
+"label": "Murray-Boyles",
+"team": "TOR",
+"x": 2.5,
+"y": 1.0555555555555556,
+"att": 18
+},
+{
+"label": "Black",
+"team": "ORL",
+"x": 2.466666666666667,
+"y": 0.8,
+"att": 15
+},
+{
+"label": "George",
+"team": "BOS",
+"x": 2.411764705882353,
+"y": 0.35294117647058826,
+"att": 17
+},
+{
+"label": "Davis",
+"team": "WSH",
+"x": 2.388888888888889,
+"y": 1.2222222222222223,
+"att": 18
+},
+{
+"label": "Doncic",
+"team": "LAL",
+"x": 2.3684210526315788,
+"y": 0.5789473684210527,
+"att": 19
+},
+{
+"label": "Jokic",
+"team": "DEN",
+"x": 2.3684210526315788,
+"y": 0.7894736842105263,
+"att": 19
+},
+{
+"label": "Watson",
+"team": "CLE",
+"x": 2.3529411764705883,
+"y": 1.6470588235294117,
+"att": 17
+},
+{
+"label": "Braun",
+"team": "DEN",
+"x": 2.3333333333333335,
+"y": 0.3888888888888889,
+"att": 18
+},
+{
+"label": "Dunn",
+"team": "LAC",
+"x": 2.3,
+"y": 0.5,
+"att": 20
+},
+{
+"label": "Sharpe",
+"team": "BKN",
+"x": 2.3,
+"y": 1.25,
+"att": 20
+},
+{
+"label": "Anunoby",
+"team": "NY",
+"x": 2.2941176470588234,
+"y": 0.8823529411764706,
+"att": 17
+},
+{
+"label": "Gafford",
+"team": "DAL",
+"x": 2.25,
+"y": 1.55,
+"att": 20
+},
+{
+"label": "Vassell",
+"team": "SA",
+"x": 2.25,
+"y": 0.5,
+"att": 20
+},
+{
+"label": "McDaniels",
+"team": "MIN",
+"x": 2.227272727272727,
+"y": 0.9090909090909091,
+"att": 22
+},
+{
+"label": "Murray",
+"team": "DEN",
+"x": 2.2222222222222223,
+"y": 0.9444444444444444,
+"att": 18
+},
+{
+"label": "Williamson",
+"team": "NO",
+"x": 2.210526315789474,
+"y": 0.5263157894736842,
+"att": 19
+},
+{
+"label": "Cunningham",
+"team": "DET",
+"x": 2.2,
+"y": 0.8666666666666667,
+"att": 15
+},
+{
+"label": "Diabate",
+"team": "CHA",
+"x": 2.1875,
+"y": 0.9375,
+"att": 16
+},
+{
+"label": "Caruso",
+"team": "OKC",
+"x": 2.1333333333333333,
+"y": 0.7333333333333333,
+"att": 15
+},
+{
+"label": "Antetokounmpo",
+"team": "MIA",
+"x": 2.0526315789473686,
+"y": 1.105263157894737,
+"att": 19
+},
+{
+"label": "Reed",
+"team": "DET",
+"x": 2.0526315789473686,
+"y": 0.8421052631578947,
+"att": 19
+},
+{
+"label": "Mitchell",
+"team": "CLE",
+"x": 2.05,
+"y": 0.5,
+"att": 20
+},
+{
+"label": "Edgecombe",
+"team": "PHI",
+"x": 2.0476190476190474,
+"y": 0.42857142857142855,
+"att": 21
+},
+{
+"label": "Beringer",
+"team": "MIN",
+"x": 2.0454545454545454,
+"y": 1.5,
+"att": 22
+},
+{
+"label": "Melton",
+"team": "GS",
+"x": 2.0,
+"y": 0.5238095238095238,
+"att": 21
+},
+{
+"label": "Allen",
+"team": "CLE",
+"x": 2.0,
+"y": 1.1666666666666667,
+"att": 18
+},
+{
+"label": "Sarr",
+"team": "WSH",
+"x": 2.0,
+"y": 1.2,
+"att": 20
+},
+{
+"label": "Risacher",
+"team": "DAL",
+"x": 2.0,
+"y": 0.9,
+"att": 20
+}
+],
+"history": [
+{
+"label": "A. Kirilenko '05",
+"name": "Kirilenko",
+"season": 2005,
+"team": "UTAH",
+"value": 5.857142857142857,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Smith '08",
+"name": "Smith",
+"season": 2008,
+"team": "ATL",
+"value": 5.5,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "B. Wallace '04",
+"name": "Wallace",
+"season": 2004,
+"team": "DET",
+"value": 5.380952380952381,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "V. Wembanyama '27",
+"name": "Wembanyama",
+"season": 2027,
+"team": "SA",
+"value": 5.35,
+"rank": 4,
+"is_leader": true,
+"tied_with_leader": true
+},
+{
+"label": "A. Davis '14",
+"name": "Davis",
+"season": 2014,
+"team": "NO",
+"value": 5.25,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "M. Turner '21",
+"name": "Turner",
+"season": 2021,
+"team": "IND",
+"value": 5.157894736842105,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "H. Whiteside '16",
+"name": "Whiteside",
+"season": 2016,
+"team": "MIA",
+"value": 5.105263157894737,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "A. Davis '15",
+"name": "Davis",
+"season": 2015,
+"team": "NO",
+"value": 4.95,
+"rank": 8,
+"is_leader": false,
+"tied_with_leader": false
+}
+]
+},
+"nba-scoring": {
+"sport": "nba",
+"league": "NBA",
+"league_cap": "NBA",
+"game": "basketball",
+"credit": "ESPN box scores via sportsdataverse",
+"x_kind": "num",
+"y_kind": "pct",
+"tags": [
+"#NBA",
+"#NBAstats",
+"#Basketball"
+],
+"period_cap": "through Dec 1",
+"through": "through the first 42 days of the season",
+"hist_cap": "through its first 42 days",
+"hist_say": "through its first forty-two days",
+"week_based": false,
+"subject": "scorers",
+"unit": "scorer",
+"what": "games, 10+ shots a game",
+"qual": "taking 10+ shots a game",
+"qual_say": "taking ten-plus shots a game",
+"short": "SCORING",
+"phrase": "SCORING",
+"x_name": "points per game",
+"x_short": "PPG",
+"x_say": "points per game",
+"x_per": "points per game",
+"x_axis": "more points per game",
+"y_name": "true shooting",
+"lens": "scoring",
+"season": 2027,
+"week": 21,
+"season_label": "2026-27",
+"noun": "game",
+"count": "games",
+"nouns": "scoring",
+"min_att": 13,
+"first_season": 2002,
+"extra_numbers": [
+42,
+21
+],
+"id": "nba-2027-d42-scoring-3945274",
+"n_qual": 102,
+"n_hist": 2531,
+"years": 26,
+"hook": "x",
+"tied": false,
+"score": 50.0,
+"leader": {
+"name": "Doncic",
+"full": "L.Doncic",
+"team": "LAL",
+"att": 19,
+"first": "Luka",
+"x": 35.8421052631579,
+"y": 0.6055271020059751,
+"rank_x": 2,
+"rank_y": 339,
+"games_left": 61
+},
+"second": {
+"name": "Gilgeous-Alexander",
+"team": "OKC",
+"x": 31.95,
+"y": 0.5801074878349917
+},
+"gap": null,
+"middle": [
+"Castle",
+"McDaniels",
+"Fears"
+],
+"points": [
+{
+"label": "Doncic",
+"team": "LAL",
+"x": 35.8421052631579,
+"y": 0.6055271020059751,
+"att": 19
+},
+{
+"label": "Gilgeous-Alexander",
+"team": "OKC",
+"x": 31.95,
+"y": 0.5801074878349917,
+"att": 20
+},
+{
+"label": "Wembanyama",
+"team": "SA",
+"x": 30.85,
+"y": 0.6212743676494281,
+"att": 20
+},
+{
+"label": "Antetokounmpo",
+"team": "MIA",
+"x": 28.42105263157895,
+"y": 0.6379962192816635,
+"att": 19
+},
+{
+"label": "Barnes",
+"team": "TOR",
+"x": 27.466666666666665,
+"y": 0.5648168457995174,
+"att": 15
+},
+{
+"label": "Tatum",
+"team": "BOS",
+"x": 26.42105263157895,
+"y": 0.5611195564696414,
+"att": 19
+},
+{
+"label": "J. Murray",
+"team": "DEN",
+"x": 25.944444444444443,
+"y": 0.6477474478473146,
+"att": 18
+},
+{
+"label": "Brunson",
+"team": "NY",
+"x": 25.904761904761905,
+"y": 0.5428274926159495,
+"att": 21
+},
+{
+"label": "Davis",
+"team": "WSH",
+"x": 25.27777777777778,
+"y": 0.604089219330855,
+"att": 18
+},
+{
+"label": "D. Mitchell",
+"team": "CLE",
+"x": 25.2,
+"y": 0.5952380952380952,
+"att": 20
+},
+{
+"label": "Acuff",
+"team": "SAC",
+"x": 25.15,
+"y": 0.5135587682757494,
+"att": 20
+},
+{
+"label": "Maxey",
+"team": "PHI",
+"x": 25.095238095238095,
+"y": 0.6172116555794996,
+"att": 21
+},
+{
+"label": "Wagner",
+"team": "ORL",
+"x": 24.526315789473685,
+"y": 0.5530763387770604,
+"att": 19
+},
+{
+"label": "Flagg",
+"team": "DAL",
+"x": 24.42105263157895,
+"y": 0.5909322465613857,
+"att": 19
+},
+{
+"label": "Jokic",
+"team": "DEN",
+"x": 24.36842105263158,
+"y": 0.613082627118644,
+"att": 19
+},
+{
+"label": "Cunningham",
+"team": "DET",
+"x": 24.2,
+"y": 0.5755327245053272,
+"att": 15
+},
+{
+"label": "Booker",
+"team": "PHX",
+"x": 24.2,
+"y": 0.5857862122385747,
+"att": 20
+},
+{
+"label": "Reaves",
+"team": "LAL",
+"x": 24.133333333333333,
+"y": 0.6454143488803309,
+"att": 15
+},
+{
+"label": "Avdija",
+"team": "POR",
+"x": 23.736842105263158,
+"y": 0.6109786496152596,
+"att": 19
+},
+{
+"label": "Williamson",
+"team": "NO",
+"x": 22.68421052631579,
+"y": 0.6618550368550368,
+"att": 19
+},
+{
+"label": "Siakam",
+"team": "IND",
+"x": 22.65,
+"y": 0.5910751565762005,
+"att": 20
+},
+{
+"label": "Jerome",
+"team": "MEM",
+"x": 22.58823529411765,
+"y": 0.572929100023872,
+"att": 17
+},
+{
+"label": "Randle",
+"team": "BKN",
+"x": 22.1,
+"y": 0.6038911356432397,
+"att": 20
+},
+{
+"label": "Sengun",
+"team": "HOU",
+"x": 22.05,
+"y": 0.6248583087735208,
+"att": 20
+},
+{
+"label": "Herro",
+"team": "MIL",
+"x": 22.0,
+"y": 0.6014215418261345,
+"att": 20
+},
+{
+"label": "Towns",
+"team": "NY",
+"x": 21.5,
+"y": 0.6401095629391449,
+"att": 20
+},
+{
+"label": "J. Brown",
+"team": "PHI",
+"x": 21.375,
+"y": 0.5777807811866469,
+"att": 16
+},
+{
+"label": "K. George",
+"team": "UTAH",
+"x": 21.047619047619047,
+"y": 0.5862068965517241,
+"att": 21
+},
+{
+"label": "Durant",
+"team": "HOU",
+"x": 21.045454545454547,
+"y": 0.6628679418165159,
+"att": 22
+},
+{
+"label": "Alexander-Walker",
+"team": "ATL",
+"x": 20.9,
+"y": 0.5550833953043663,
+"att": 20
+},
+{
+"label": "Lillard",
+"team": "POR",
+"x": 20.88888888888889,
+"y": 0.5813953488372092,
+"att": 18
+},
+{
+"label": "Irving",
+"team": "DAL",
+"x": 20.875,
+"y": 0.5646470110900731,
+"att": 16
+},
+{
+"label": "Barrett",
+"team": "TOR",
+"x": 20.857142857142858,
+"y": 0.5376344086021505,
+"att": 14
+},
+{
+"label": "Powell",
+"team": "CHI",
+"x": 20.846153846153847,
+"y": 0.5825451418744626,
+"att": 13
+},
+{
+"label": "Garland",
+"team": "LAC",
+"x": 20.45,
+"y": 0.5958624708624709,
+"att": 20
+},
+{
+"label": "J. Johnson",
+"team": "ATL",
+"x": 20.41176470588235,
+"y": 0.5511435832274459,
+"att": 17
+},
+{
+"label": "LaVine",
+"team": "SAC",
+"x": 20.3125,
+"y": 0.6327881619937694,
+"att": 16
+},
+{
+"label": "Miller",
+"team": "CHA",
+"x": 20.058823529411764,
+"y": 0.47662976629766296,
+"att": 17
+},
+{
+"label": "Embiid",
+"team": "PHI",
+"x": 19.625,
+"y": 0.5168554121675006,
+"att": 16
+},
+{
+"label": "Porter",
+"team": "BKN",
+"x": 19.473684210526315,
+"y": 0.6053664921465968,
+"att": 19
+},
+{
+"label": "Lendeborg",
+"team": "GS",
+"x": 19.428571428571427,
+"y": 0.5713645529912614,
+"att": 21
+},
+{
+"label": "P. George",
+"team": "BOS",
+"x": 19.176470588235293,
+"y": 0.5766237441630112,
+"att": 17
+},
+{
+"label": "Harden",
+"team": "CLE",
+"x": 19.105263157894736,
+"y": 0.5935251798561151,
+"att": 19
+},
+{
+"label": "Adebayo",
+"team": "MIA",
+"x": 18.8,
+"y": 0.6098352147398469,
+"att": 20
+},
+{
+"label": "Dosunmu",
+"team": "MIN",
+"x": 18.636363636363637,
+"y": 0.6253813300793166,
+"att": 22
+},
+{
+"label": "Bane",
+"team": "ORL",
+"x": 18.5,
+"y": 0.6024750325662179,
+"att": 18
+},
+{
+"label": "Harper",
+"team": "SA",
+"x": 18.294117647058822,
+"y": 0.5940556234718827,
+"att": 17
+},
+{
+"label": "McDaniels",
+"team": "MIN",
+"x": 18.181818181818183,
+"y": 0.62672348959639,
+"att": 22
+},
+{
+"label": "Reid",
+"team": "CHA",
+"x": 18.105263157894736,
+"y": 0.48445245606128884,
+"att": 19
+},
+{
+"label": "Quickley",
+"team": "TOR",
+"x": 17.72222222222222,
+"y": 0.5571468492385078,
+"att": 18
+},
+{
+"label": "Castle",
+"team": "SA",
+"x": 17.636363636363637,
+"y": 0.5618628359592216,
+"att": 22
+},
+{
+"label": "K. George",
+"team": "WSH",
+"x": 17.61904761904762,
+"y": 0.5855171540701355,
+"att": 21
+},
+{
+"label": "Young",
+"team": "WSH",
+"x": 17.571428571428573,
+"y": 0.572696796622796,
+"att": 21
+},
+{
+"label": "James",
+"team": "PHI",
+"x": 17.529411764705884,
+"y": 0.5911760038089192,
+"att": 17
+},
+{
+"label": "A. Mitchell",
+"team": "OKC",
+"x": 17.473684210526315,
+"y": 0.5600539811066128,
+"att": 19
+},
+{
+"label": "Ball",
+"team": "MIN",
+"x": 17.31578947368421,
+"y": 0.5355515041020966,
+"att": 19
+},
+{
+"label": "Murphy",
+"team": "NO",
+"x": 17.0,
+"y": 0.6219045475011256,
+"att": 13
+},
+{
+"label": "A. Thompson",
+"team": "HOU",
+"x": 16.952380952380953,
+"y": 0.6284423104081345,
+"att": 21
+},
+{
+"label": "Dybantsa",
+"team": "WSH",
+"x": 16.705882352941178,
+"y": 0.49733818996917906,
+"att": 17
+},
+{
+"label": "D. Mitchell",
+"team": "MIA",
+"x": 16.7,
+"y": 0.6326716169116533,
+"att": 20
+},
+{
+"label": "Boozer",
+"team": "MEM",
+"x": 16.5625,
+"y": 0.550981370592149,
+"att": 16
+},
+{
+"label": "Robinson",
+"team": "DET",
+"x": 16.53846153846154,
+"y": 0.6440210879463215,
+"att": 13
+},
+{
+"label": "Podziemski",
+"team": "GS",
+"x": 16.473684210526315,
+"y": 0.5937025796661608,
+"att": 19
+},
+{
+"label": "Buzelis",
+"team": "CHI",
+"x": 16.45,
+"y": 0.6202865761689291,
+"att": 20
+},
+{
+"label": "Peterson",
+"team": "UTAH",
+"x": 16.40909090909091,
+"y": 0.5253201396973224,
+"att": 22
+},
+{
+"label": "Coward",
+"team": "MEM",
+"x": 16.047619047619047,
+"y": 0.5982814941059509,
+"att": 21
+},
+{
+"label": "Anunoby",
+"team": "NY",
+"x": 15.941176470588236,
+"y": 0.5702861952861953,
+"att": 17
+},
+{
+"label": "Fears",
+"team": "NO",
+"x": 15.909090909090908,
+"y": 0.4992582448933014,
+"att": 22
+},
+{
+"label": "J. Smith",
+"team": "HOU",
+"x": 15.5,
+"y": 0.6279463759575722,
+"att": 22
+},
+{
+"label": "Brooks",
+"team": "PHX",
+"x": 15.25,
+"y": 0.5581174059434929,
+"att": 20
+},
+{
+"label": "Bey",
+"team": "NO",
+"x": 15.181818181818182,
+"y": 0.5337509588340578,
+"att": 22
+},
+{
+"label": "Nembhard",
+"team": "IND",
+"x": 14.941176470588236,
+"y": 0.5485487214927436,
+"att": 17
+},
+{
+"label": "K. Thompson",
+"team": "MIA",
+"x": 14.736842105263158,
+"y": 0.6039689387402933,
+"att": 19
+},
+{
+"label": "Black",
+"team": "ORL",
+"x": 14.733333333333333,
+"y": 0.5560587761674718,
+"att": 15
+},
+{
+"label": "Hachimura",
+"team": "LAC",
+"x": 14.722222222222221,
+"y": 0.5616310613767378,
+"att": 18
+},
+{
+"label": "McCollum",
+"team": "ATL",
+"x": 14.5,
+"y": 0.5458163045816304,
+"att": 14
+},
+{
+"label": "J. Smith",
+"team": "CHI",
+"x": 14.470588235294118,
+"y": 0.668914509462693,
+"att": 17
+},
+{
+"label": "Jaquez",
+"team": "MIL",
+"x": 14.45,
+"y": 0.5722319024235704,
+"att": 20
+},
+{
+"label": "Silva",
+"team": "ORL",
+"x": 14.352941176470589,
+"y": 0.63488759367194,
+"att": 17
+},
+{
+"label": "Hunter",
+"team": "SAC",
+"x": 14.166666666666666,
+"y": 0.5574501573976915,
+"att": 18
+},
+{
+"label": "Bridges",
+"team": "PHX",
+"x": 14.15,
+"y": 0.5704725044347686,
+"att": 20
+},
+{
+"label": "Lopez",
+"team": "LAC",
+"x": 14.1,
+"y": 0.6363964614551363,
+"att": 20
+},
+{
+"label": "Braun",
+"team": "DEN",
+"x": 14.0,
+"y": 0.622160774244519,
+"att": 18
+},
+{
+"label": "McCain",
+"team": "OKC",
+"x": 14.0,
+"y": 0.5157170923379174,
+"att": 21
+},
+{
+"label": "Holiday",
+"team": "POR",
+"x": 13.904761904761905,
+"y": 0.5980665246600033,
+"att": 21
+},
+{
+"label": "Bailey",
+"team": "UTAH",
+"x": 13.863636363636363,
+"y": 0.5453440137319411,
+"att": 22
+},
+{
+"label": "Okongwu",
+"team": "ATL",
+"x": 13.85,
+"y": 0.5778538050734312,
+"att": 20
+},
+{
+"label": "Wiggins",
+"team": "ATL",
+"x": 13.7,
+"y": 0.5850700375811411,
+"att": 20
+},
+{
+"label": "Kuminga",
+"team": "MIN",
+"x": 13.666666666666666,
+"y": 0.5498084291187739,
+"att": 21
+},
+{
+"label": "Edgecombe",
+"team": "PHI",
+"x": 13.523809523809524,
+"y": 0.5521854098615647,
+"att": 21
+},
+{
+"label": "VanVleet",
+"team": "HOU",
+"x": 13.5,
+"y": 0.5764851015372936,
+"att": 18
+},
+{
+"label": "Washington",
+"team": "DAL",
+"x": 13.444444444444445,
+"y": 0.5542323195309637,
+"att": 18
+},
+{
+"label": "Jenkins",
+"team": "DET",
+"x": 13.3,
+"y": 0.5502233989740195,
+"att": 20
+},
+{
+"label": "Green",
+"team": "PHX",
+"x": 13.05,
+"y": 0.5024641922069921,
+"att": 20
+},
+{
+"label": "C. Johnson",
+"team": "DEN",
+"x": 13.0,
+"y": 0.5666957279860505,
+"att": 16
+},
+{
+"label": "Pritchard",
+"team": "BOS",
+"x": 12.857142857142858,
+"y": 0.5325863973489033,
+"att": 21
+},
+{
+"label": "Kuzma",
+"team": "MIL",
+"x": 12.8,
+"y": 0.535833891493637,
+"att": 20
+},
+{
+"label": "Thomas",
+"team": "CLE",
+"x": 12.666666666666666,
+"y": 0.6019007391763463,
+"att": 18
+},
+{
+"label": "White",
+"team": "BOS",
+"x": 12.45,
+"y": 0.5192692692692693,
+"att": 20
+},
+{
+"label": "M. Brown",
+"team": "BKN",
+"x": 12.125,
+"y": 0.5068979933110368,
+"att": 16
+},
+{
+"label": "Rollins",
+"team": "MIL",
+"x": 11.45,
+"y": 0.5020168361978253,
+"att": 20
+},
+{
+"label": "K. Murray",
+"team": "SAC",
+"x": 11.153846153846153,
+"y": 0.4876244283023944,
+"att": 13
+}
+],
+"history": [
+{
+"label": "J. Harden '20",
+"name": "Harden",
+"season": 2020,
+"team": "HOU",
+"value": 39.45,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "L. Doncic '27",
+"name": "Doncic",
+"season": 2027,
+"team": "LAL",
+"value": 35.8421052631579,
+"rank": 2,
+"is_leader": true,
+"tied_with_leader": true
+},
+{
+"label": "L. Doncic '26",
+"name": "Doncic",
+"season": 2026,
+"team": "LAL",
+"value": 35.25,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "B. Beal '21",
+"name": "Beal",
+"season": 2021,
+"team": "WSH",
+"value": 35.0,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "A. Iverson '06",
+"name": "Iverson",
+"season": 2006,
+"team": "PHI",
+"value": 33.95238095238095,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "L. Doncic '23",
+"name": "Doncic",
+"season": 2023,
+"team": "DAL",
+"value": 33.473684210526315,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "S. Gilgeous-Alexander '26",
+"name": "Gilgeous-Alexander",
+"season": 2026,
+"team": "OKC",
+"value": 32.77272727272727,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "G. Antetokounmpo '25",
+"name": "Antetokounmpo",
+"season": 2025,
+"team": "MIL",
+"value": 32.666666666666664,
+"rank": 8,
+"is_leader": false,
+"tied_with_leader": false
+}
+]
+},
+"nba-threes": {
+"sport": "nba",
+"league": "NBA",
+"league_cap": "NBA",
+"game": "basketball",
+"credit": "ESPN box scores via sportsdataverse",
+"x_kind": "num",
+"y_kind": "pct",
+"tags": [
+"#NBA",
+"#NBAstats",
+"#Basketball"
+],
+"period_cap": "through Dec 1",
+"through": "through the first 42 days of the season",
+"hist_cap": "through its first 42 days",
+"hist_say": "through its first forty-two days",
+"week_based": false,
+"subject": "shooters",
+"unit": "shooter",
+"what": "games, 4+ threes a game",
+"qual": "taking 4+ threes a game",
+"qual_say": "taking four-plus threes a game",
+"short": "THREE-POINT GAME",
+"phrase": "FROM DEEP",
+"x_name": "threes per game",
+"x_short": "3PM",
+"x_say": "made threes per game",
+"x_per": "made threes per game",
+"x_axis": "more made threes per game",
+"y_name": "three-point percentage",
+"y_stat": "from three",
+"lens": "threes",
+"season": 2027,
+"week": 21,
+"season_label": "2026-27",
+"noun": "game",
+"count": "games",
+"nouns": "threes",
+"min_att": 13,
+"first_season": 2002,
+"extra_numbers": [
+42,
+21
+],
+"id": "nba-2027-d42-threes-3945274",
+"n_qual": 136,
+"n_hist": 1852,
+"years": 26,
+"hook": "x",
+"tied": false,
+"score": 9.09,
+"leader": {
+"name": "Doncic",
+"full": "L.Doncic",
+"team": "LAL",
+"att": 19,
+"first": "Luka",
+"x": 4.526315789473684,
+"y": 0.3481781376518219,
+"rank_x": 11,
+"rank_y": 1214,
+"games_left": 61
+},
+"second": {
+"name": "Bane",
+"team": "ORL",
+"x": 4.0,
+"y": 0.42105263157894735
+},
+"gap": null,
+"middle": [
+"Dosunmu",
+"Simons",
+"Hyland"
+],
+"points": [
+{
+"label": "Doncic",
+"team": "LAL",
+"x": 4.526315789473684,
+"y": 0.3481781376518219,
+"att": 19
+},
+{
+"label": "Bane",
+"team": "ORL",
+"x": 4.0,
+"y": 0.42105263157894735,
+"att": 18
+},
+{
+"label": "Thompson",
+"team": "MIA",
+"x": 3.8421052631578947,
+"y": 0.4147727272727273,
+"att": 19
+},
+{
+"label": "Robinson",
+"team": "DET",
+"x": 3.769230769230769,
+"y": 0.4224137931034483,
+"att": 13
+},
+{
+"label": "Silva",
+"team": "ORL",
+"x": 3.411764705882353,
+"y": 0.4172661870503597,
+"att": 17
+},
+{
+"label": "Alexander-Walker",
+"team": "ATL",
+"x": 3.4,
+"y": 0.3434343434343434,
+"att": 20
+},
+{
+"label": "Ball",
+"team": "MIN",
+"x": 3.3157894736842106,
+"y": 0.36,
+"att": 19
+},
+{
+"label": "Allen",
+"team": "CHA",
+"x": 3.2666666666666666,
+"y": 0.46226415094339623,
+"att": 15
+},
+{
+"label": "P. George",
+"team": "BOS",
+"x": 3.235294117647059,
+"y": 0.41353383458646614,
+"att": 17
+},
+{
+"label": "Porter",
+"team": "BKN",
+"x": 3.1578947368421053,
+"y": 0.38461538461538464,
+"att": 19
+},
+{
+"label": "Lillard",
+"team": "POR",
+"x": 3.111111111111111,
+"y": 0.34146341463414637,
+"att": 18
+},
+{
+"label": "Irving",
+"team": "DAL",
+"x": 3.0625,
+"y": 0.35766423357664234,
+"att": 16
+},
+{
+"label": "J. Murray",
+"team": "DEN",
+"x": 3.0555555555555554,
+"y": 0.44,
+"att": 18
+},
+{
+"label": "Champagnie",
+"team": "SA",
+"x": 2.909090909090909,
+"y": 0.4155844155844156,
+"att": 22
+},
+{
+"label": "Acuff",
+"team": "SAC",
+"x": 2.85,
+"y": 0.3149171270718232,
+"att": 20
+},
+{
+"label": "Herro",
+"team": "MIL",
+"x": 2.85,
+"y": 0.3958333333333333,
+"att": 20
+},
+{
+"label": "Miller",
+"team": "CHA",
+"x": 2.823529411764706,
+"y": 0.28402366863905326,
+"att": 17
+},
+{
+"label": "VanVleet",
+"team": "HOU",
+"x": 2.7777777777777777,
+"y": 0.390625,
+"att": 18
+},
+{
+"label": "Wiggins",
+"team": "ATL",
+"x": 2.75,
+"y": 0.4074074074074074,
+"att": 20
+},
+{
+"label": "Harden",
+"team": "CLE",
+"x": 2.736842105263158,
+"y": 0.3795620437956204,
+"att": 19
+},
+{
+"label": "Podziemski",
+"team": "GS",
+"x": 2.736842105263158,
+"y": 0.38235294117647056,
+"att": 19
+},
+{
+"label": "Quickley",
+"team": "TOR",
+"x": 2.7222222222222223,
+"y": 0.35766423357664234,
+"att": 18
+},
+{
+"label": "Brunson",
+"team": "NY",
+"x": 2.7142857142857144,
+"y": 0.37254901960784315,
+"att": 21
+},
+{
+"label": "Tatum",
+"team": "BOS",
+"x": 2.6842105263157894,
+"y": 0.3227848101265823,
+"att": 19
+},
+{
+"label": "LaVine",
+"team": "SAC",
+"x": 2.625,
+"y": 0.3925233644859813,
+"att": 16
+},
+{
+"label": "Garland",
+"team": "LAC",
+"x": 2.6,
+"y": 0.37681159420289856,
+"att": 20
+},
+{
+"label": "Reaves",
+"team": "LAL",
+"x": 2.533333333333333,
+"y": 0.4175824175824176,
+"att": 15
+},
+{
+"label": "Camara",
+"team": "POR",
+"x": 2.5238095238095237,
+"y": 0.3706293706293706,
+"att": 21
+},
+{
+"label": "Castle",
+"team": "SA",
+"x": 2.5,
+"y": 0.39285714285714285,
+"att": 22
+},
+{
+"label": "K. George",
+"team": "UTAH",
+"x": 2.4761904761904763,
+"y": 0.3611111111111111,
+"att": 21
+},
+{
+"label": "Jerome",
+"team": "MEM",
+"x": 2.4705882352941178,
+"y": 0.3387096774193548,
+"att": 17
+},
+{
+"label": "Gilgeous-Alexander",
+"team": "OKC",
+"x": 2.45,
+"y": 0.3712121212121212,
+"att": 20
+},
+{
+"label": "Hield",
+"team": "CHI",
+"x": 2.4444444444444446,
+"y": 0.44,
+"att": 18
+},
+{
+"label": "K. George",
+"team": "WSH",
+"x": 2.4285714285714284,
+"y": 0.3923076923076923,
+"att": 21
+},
+{
+"label": "D. Mitchell",
+"team": "CLE",
+"x": 2.4,
+"y": 0.3380281690140845,
+"att": 20
+},
+{
+"label": "Thomas",
+"team": "CLE",
+"x": 2.388888888888889,
+"y": 0.4387755102040816,
+"att": 18
+},
+{
+"label": "Murphy",
+"team": "NO",
+"x": 2.3846153846153846,
+"y": 0.36904761904761907,
+"att": 13
+},
+{
+"label": "Pritchard",
+"team": "BOS",
+"x": 2.380952380952381,
+"y": 0.3546099290780142,
+"att": 21
+},
+{
+"label": "Holiday",
+"team": "POR",
+"x": 2.380952380952381,
+"y": 0.4032258064516129,
+"att": 21
+},
+{
+"label": "Shamet",
+"team": "NY",
+"x": 2.380952380952381,
+"y": 0.46296296296296297,
+"att": 21
+},
+{
+"label": "Maxey",
+"team": "PHI",
+"x": 2.380952380952381,
+"y": 0.352112676056338,
+"att": 21
+},
+{
+"label": "Reid",
+"team": "CHA",
+"x": 2.3684210526315788,
+"y": 0.3358208955223881,
+"att": 19
+},
+{
+"label": "J. Smith",
+"team": "HOU",
+"x": 2.3636363636363638,
+"y": 0.4126984126984127,
+"att": 22
+},
+{
+"label": "D. Mitchell",
+"team": "MIA",
+"x": 2.35,
+"y": 0.44339622641509435,
+"att": 20
+},
+{
+"label": "Hachimura",
+"team": "LAC",
+"x": 2.3333333333333335,
+"y": 0.42,
+"att": 18
+},
+{
+"label": "Coward",
+"team": "MEM",
+"x": 2.3333333333333335,
+"y": 0.4117647058823529,
+"att": 21
+},
+{
+"label": "Dosunmu",
+"team": "MIN",
+"x": 2.3181818181818183,
+"y": 0.45535714285714285,
+"att": 22
+},
+{
+"label": "Simons",
+"team": "PHI",
+"x": 2.3181818181818183,
+"y": 0.4015748031496063,
+"att": 22
+},
+{
+"label": "Powell",
+"team": "CHI",
+"x": 2.3076923076923075,
+"y": 0.3409090909090909,
+"att": 13
+},
+{
+"label": "Walter",
+"team": "TOR",
+"x": 2.3,
+"y": 0.34074074074074073,
+"att": 20
+},
+{
+"label": "J. Smith",
+"team": "CHI",
+"x": 2.2941176470588234,
+"y": 0.4148936170212766,
+"att": 17
+},
+{
+"label": "Young",
+"team": "WSH",
+"x": 2.2857142857142856,
+"y": 0.3582089552238806,
+"att": 21
+},
+{
+"label": "Hauser",
+"team": "BOS",
+"x": 2.2857142857142856,
+"y": 0.4247787610619469,
+"att": 21
+},
+{
+"label": "Melton",
+"team": "GS",
+"x": 2.238095238095238,
+"y": 0.3949579831932773,
+"att": 21
+},
+{
+"label": "Buzelis",
+"team": "CHI",
+"x": 2.15,
+"y": 0.36752136752136755,
+"att": 20
+},
+{
+"label": "McCain",
+"team": "OKC",
+"x": 2.142857142857143,
+"y": 0.30405405405405406,
+"att": 21
+},
+{
+"label": "Sheppard",
+"team": "HOU",
+"x": 2.1052631578947367,
+"y": 0.36363636363636365,
+"att": 19
+},
+{
+"label": "Gillespie",
+"team": "PHX",
+"x": 2.1,
+"y": 0.34146341463414637,
+"att": 20
+},
+{
+"label": "Strus",
+"team": "LAC",
+"x": 2.0714285714285716,
+"y": 0.3670886075949367,
+"att": 14
+},
+{
+"label": "Nembhard",
+"team": "IND",
+"x": 2.0588235294117645,
+"y": 0.3977272727272727,
+"att": 17
+},
+{
+"label": "Washington",
+"team": "DAL",
+"x": 2.0555555555555554,
+"y": 0.3394495412844037,
+"att": 18
+},
+{
+"label": "Avdija",
+"team": "POR",
+"x": 2.0526315789473686,
+"y": 0.375,
+"att": 19
+},
+{
+"label": "Booker",
+"team": "PHX",
+"x": 2.05,
+"y": 0.3416666666666667,
+"att": 20
+},
+{
+"label": "Wembanyama",
+"team": "SA",
+"x": 2.05,
+"y": 0.3153846153846154,
+"att": 20
+},
+{
+"label": "Bey",
+"team": "NO",
+"x": 2.0454545454545454,
+"y": 0.3284671532846715,
+"att": 22
+},
+{
+"label": "Wells",
+"team": "MEM",
+"x": 2.0,
+"y": 0.42718446601941745,
+"att": 22
+},
+{
+"label": "M. Brown",
+"team": "BKN",
+"x": 2.0,
+"y": 0.3368421052631579,
+"att": 16
+},
+{
+"label": "C. Johnson",
+"team": "DEN",
+"x": 2.0,
+"y": 0.34408602150537637,
+"att": 16
+},
+{
+"label": "Towns",
+"team": "NY",
+"x": 2.0,
+"y": 0.3883495145631068,
+"att": 20
+},
+{
+"label": "Hyland",
+"team": "MIN",
+"x": 2.0,
+"y": 0.4036697247706422,
+"att": 22
+},
+{
+"label": "Lendeborg",
+"team": "GS",
+"x": 1.9523809523809523,
+"y": 0.36283185840707965,
+"att": 21
+},
+{
+"label": "Brooks",
+"team": "PHX",
+"x": 1.95,
+"y": 0.41935483870967744,
+"att": 20
+},
+{
+"label": "Jenkins",
+"team": "DET",
+"x": 1.95,
+"y": 0.38235294117647056,
+"att": 20
+},
+{
+"label": "Hunter",
+"team": "SAC",
+"x": 1.9444444444444444,
+"y": 0.3763440860215054,
+"att": 18
+},
+{
+"label": "Poole",
+"team": "NO",
+"x": 1.9375,
+"y": 0.40789473684210525,
+"att": 16
+},
+{
+"label": "Cunningham",
+"team": "DET",
+"x": 1.9333333333333333,
+"y": 0.31521739130434784,
+"att": 15
+},
+{
+"label": "Sensabaugh",
+"team": "UTAH",
+"x": 1.9090909090909092,
+"y": 0.42,
+"att": 22
+},
+{
+"label": "Battle",
+"team": "TOR",
+"x": 1.9,
+"y": 0.40860215053763443,
+"att": 20
+},
+{
+"label": "Demin",
+"team": "BKN",
+"x": 1.8571428571428572,
+"y": 0.2988505747126437,
+"att": 14
+},
+{
+"label": "Stirtz",
+"team": "OKC",
+"x": 1.8571428571428572,
+"y": 0.4588235294117647,
+"att": 21
+},
+{
+"label": "Kuzma",
+"team": "MIL",
+"x": 1.85,
+"y": 0.3394495412844037,
+"att": 20
+},
+{
+"label": "McBride",
+"team": "NY",
+"x": 1.8333333333333333,
+"y": 0.4177215189873418,
+"att": 18
+},
+{
+"label": "Anunoby",
+"team": "NY",
+"x": 1.8235294117647058,
+"y": 0.31313131313131315,
+"att": 17
+},
+{
+"label": "Peterson",
+"team": "UTAH",
+"x": 1.8181818181818181,
+"y": 0.31746031746031744,
+"att": 22
+},
+{
+"label": "Boozer",
+"team": "MEM",
+"x": 1.8125,
+"y": 0.32222222222222224,
+"att": 16
+},
+{
+"label": "Goodwin",
+"team": "PHX",
+"x": 1.8125,
+"y": 0.3717948717948718,
+"att": 16
+},
+{
+"label": "Rollins",
+"team": "MIL",
+"x": 1.8,
+"y": 0.36,
+"att": 20
+},
+{
+"label": "White",
+"team": "BOS",
+"x": 1.8,
+"y": 0.3130434782608696,
+"att": 20
+},
+{
+"label": "Vassell",
+"team": "SA",
+"x": 1.8,
+"y": 0.3564356435643564,
+"att": 20
+},
+{
+"label": "Black",
+"team": "ORL",
+"x": 1.8,
+"y": 0.391304347826087,
+"att": 15
+},
+{
+"label": "Merrill",
+"team": "CLE",
+"x": 1.8,
+"y": 0.35526315789473684,
+"att": 15
+},
+{
+"label": "McCollum",
+"team": "ATL",
+"x": 1.7857142857142858,
+"y": 0.352112676056338,
+"att": 14
+},
+{
+"label": "Braun",
+"team": "DEN",
+"x": 1.7777777777777777,
+"y": 0.37209302325581395,
+"att": 18
+},
+{
+"label": "Kispert",
+"team": "ATL",
+"x": 1.7692307692307692,
+"y": 0.4107142857142857,
+"att": 13
+},
+{
+"label": "A. Green",
+"team": "MIL",
+"x": 1.75,
+"y": 0.42168674698795183,
+"att": 20
+},
+{
+"label": "J. Brown",
+"team": "PHI",
+"x": 1.75,
+"y": 0.3783783783783784,
+"att": 16
+},
+{
+"label": "Randle",
+"team": "BKN",
+"x": 1.75,
+"y": 0.35353535353535354,
+"att": 20
+},
+{
+"label": "Grimes",
+"team": "LAL",
+"x": 1.736842105263158,
+"y": 0.39759036144578314,
+"att": 19
+},
+{
+"label": "Lopez",
+"team": "LAC",
+"x": 1.7,
+"y": 0.41975308641975306,
+"att": 20
+},
+{
+"label": "Siakam",
+"team": "IND",
+"x": 1.7,
+"y": 0.3541666666666667,
+"att": 20
+},
+{
+"label": "Okongwu",
+"team": "ATL",
+"x": 1.7,
+"y": 0.3090909090909091,
+"att": 20
+},
+{
+"label": "Dort",
+"team": "ATL",
+"x": 1.7,
+"y": 0.35789473684210527,
+"att": 20
+},
+{
+"label": "Jaquez",
+"team": "MIL",
+"x": 1.7,
+"y": 0.39080459770114945,
+"att": 20
+},
+{
+"label": "Kennard",
+"team": "PHX",
+"x": 1.6842105263157894,
+"y": 0.41025641025641024,
+"att": 19
+},
+{
+"label": "Bailey",
+"team": "UTAH",
+"x": 1.6818181818181819,
+"y": 0.2890625,
+"att": 22
+},
+{
+"label": "McDaniels",
+"team": "MIN",
+"x": 1.6818181818181819,
+"y": 0.3854166666666667,
+"att": 22
+},
+{
+"label": "Thybulle",
+"team": "LAL",
+"x": 1.6666666666666667,
+"y": 0.39325842696629215,
+"att": 21
+},
+{
+"label": "Mykhailiuk",
+"team": "UTAH",
+"x": 1.65,
+"y": 0.375,
+"att": 20
+},
+{
+"label": "Bridges",
+"team": "PHX",
+"x": 1.6,
+"y": 0.3106796116504854,
+"att": 20
+},
+{
+"label": "Flagg",
+"team": "DAL",
+"x": 1.5789473684210527,
+"y": 0.3191489361702128,
+"att": 19
+},
+{
+"label": "Cryer",
+"team": "GS",
+"x": 1.5714285714285714,
+"y": 0.3793103448275862,
+"att": 14
+},
+{
+"label": "Edgecombe",
+"team": "PHI",
+"x": 1.5238095238095237,
+"y": 0.32989690721649484,
+"att": 21
+},
+{
+"label": "Kuminga",
+"team": "MIN",
+"x": 1.5238095238095237,
+"y": 0.3764705882352941,
+"att": 21
+},
+{
+"label": "Barrett",
+"team": "TOR",
+"x": 1.5,
+"y": 0.28378378378378377,
+"att": 14
+},
+{
+"label": "Conwell",
+"team": "MIA",
+"x": 1.4444444444444444,
+"y": 0.325,
+"att": 18
+},
+{
+"label": "Cissoko",
+"team": "POR",
+"x": 1.4285714285714286,
+"y": 0.3448275862068966,
+"att": 21
+},
+{
+"label": "Huerter",
+"team": "DET",
+"x": 1.4210526315789473,
+"y": 0.3103448275862069,
+"att": 19
+},
+{
+"label": "Turner",
+"team": "MIL",
+"x": 1.4210526315789473,
+"y": 0.32142857142857145,
+"att": 19
+},
+{
+"label": "O'Neale",
+"team": "CHA",
+"x": 1.3333333333333333,
+"y": 0.32432432432432434,
+"att": 18
+},
+{
+"label": "Toppin",
+"team": "IND",
+"x": 1.3333333333333333,
+"y": 0.3,
+"att": 18
+},
+{
+"label": "Nesmith",
+"team": "IND",
+"x": 1.3333333333333333,
+"y": 0.25806451612903225,
+"att": 18
+},
+{
+"label": "Jokic",
+"team": "DEN",
+"x": 1.3157894736842106,
+"y": 0.32051282051282054,
+"att": 19
+},
+{
+"label": "Oubre",
+"team": "IND",
+"x": 1.3157894736842106,
+"y": 0.3125,
+"att": 19
+},
+{
+"label": "J. Green",
+"team": "DET",
+"x": 1.3,
+"y": 0.32098765432098764,
+"att": 20
+},
+{
+"label": "Niang",
+"team": "GS",
+"x": 1.2857142857142858,
+"y": 0.3068181818181818,
+"att": 21
+},
+{
+"label": "Smart",
+"team": "HOU",
+"x": 1.25,
+"y": 0.3076923076923077,
+"att": 16
+},
+{
+"label": "Wagler",
+"team": "LAC",
+"x": 1.25,
+"y": 0.3048780487804878,
+"att": 20
+},
+{
+"label": "Watson",
+"team": "CLE",
+"x": 1.2352941176470589,
+"y": 0.3,
+"att": 17
+},
+{
+"label": "T. Johnson",
+"team": "WSH",
+"x": 1.2105263157894737,
+"y": 0.26744186046511625,
+"att": 19
+},
+{
+"label": "J. Green",
+"team": "PHX",
+"x": 1.2,
+"y": 0.3,
+"att": 20
+},
+{
+"label": "Henderson",
+"team": "POR",
+"x": 1.1904761904761905,
+"y": 0.24752475247524752,
+"att": 21
+},
+{
+"label": "Hart",
+"team": "NY",
+"x": 1.1875,
+"y": 0.2638888888888889,
+"att": 16
+},
+{
+"label": "Wagner",
+"team": "ORL",
+"x": 1.1578947368421053,
+"y": 0.24444444444444444,
+"att": 19
+},
+{
+"label": "Fears",
+"team": "NO",
+"x": 1.0909090909090908,
+"y": 0.25806451612903225,
+"att": 22
+},
+{
+"label": "K. Murray",
+"team": "SAC",
+"x": 1.0,
+"y": 0.24528301886792453,
+"att": 13
+},
+{
+"label": "J. Johnson",
+"team": "ATL",
+"x": 1.0,
+"y": 0.24285714285714285,
+"att": 17
+}
+],
+"history": [
+{
+"label": "S. Curry '22",
+"name": "Curry",
+"season": 2022,
+"team": "GS",
+"value": 5.4,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "S. Curry '16",
+"name": "Curry",
+"season": 2016,
+"team": "GS",
+"value": 5.173913043478261,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "S. Curry '19",
+"name": "Curry",
+"season": 2019,
+"team": "GS",
+"value": 5.166666666666667,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "S. Curry '23",
+"name": "Curry",
+"season": 2023,
+"team": "GS",
+"value": 5.15,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "S. Curry '24",
+"name": "Curry",
+"season": 2024,
+"team": "GS",
+"value": 5.055555555555555,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Harden '20",
+"name": "Harden",
+"season": 2020,
+"team": "HOU",
+"value": 4.9,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "C. McCollum '21",
+"name": "McCollum",
+"season": 2021,
+"team": "POR",
+"value": 4.846153846153846,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "L. Doncic '27",
+"name": "Doncic",
+"season": 2027,
+"team": "LAL",
+"value": 4.526315789473684,
+"rank": 11,
+"is_leader": true,
+"tied_with_leader": true
+}
+]
+},
+"nba-known": [
+"Acuff",
+"Adebayo",
+"Alexander-Walker",
+"Allen",
+"Antetokounmpo",
+"Anunoby",
+"Avdija",
+"Ayton",
+"Bailey",
+"Ball",
+"Bamba",
+"Bane",
+"Barnes",
+"Barrett",
+"Battle",
+"Beal",
+"Beringer",
+"Bey",
+"Black",
+"Bona",
+"Booker",
+"Boozer",
+"Braun",
+"Bridges",
+"Brooks",
+"Brown",
+"Brunson",
+"Buzelis",
+"Camara",
+"Caruso",
+"Castle",
+"Champagnie",
+"Cissoko",
+"Clingan",
+"Conwell",
+"Coward",
+"Cryer",
+"Cunningham",
+"Curry",
+"Daniels",
+"Davis",
+"Demin",
+"Diabate",
+"Doncic",
+"Dort",
+"Dosunmu",
+"Dunn",
+"Durant",
+"Dybantsa",
+"Edey",
+"Edgecombe",
+"Embiid",
+"Fears",
+"Flagg",
+"Gafford",
+"Garland",
+"George",
+"Giddey",
+"Gilgeous-Alexander",
+"Gillespie",
+"Gobert",
+"Goodwin",
+"Green",
+"Grimes",
+"Hachimura",
+"Harden",
+"Harper",
+"Hart",
+"Hauser",
+"Hayes",
+"Henderson",
+"Herro",
+"Hield",
+"Holiday",
+"Horford",
+"Howard",
+"Huerter",
+"Hunter",
+"Hyland",
+"Irving",
+"Iverson",
+"James",
+"Jaquez",
+"Jenkins",
+"Jerome",
+"Johnson",
+"Jokic",
+"Kalkbrenner",
+"Kennard",
+"Kessler",
+"Kirilenko",
+"Kispert",
+"Kuminga",
+"Kuzma",
+"LaVine",
+"Lendeborg",
+"Lillard",
+"Lopez",
+"Mara",
+"Maxey",
+"McBride",
+"McCain",
+"McCollum",
+"McDaniels",
+"Melton",
+"Merrill",
+"Miller",
+"Mitchell",
+"Mourning",
+"Murphy",
+"Murray",
+"Murray-Boyles",
+"Mykhailiuk",
+"Nembhard",
+"Nesmith",
+"Niang",
+"O'Neale",
+"Okongwu",
+"Oubre",
+"Peterson",
+"Podziemski",
+"Poole",
+"Porter",
+"Powell",
+"Pritchard",
+"Queta",
+"Quickley",
+"Randle",
+"Reaves",
+"Reed",
+"Reid",
+"Risacher",
+"Robinson",
+"Rollins",
+"Sabonis",
+"Sarr",
+"Sengun",
+"Sensabaugh",
+"Shamet",
+"Sharpe",
+"Sheppard",
+"Siakam",
+"Silva",
+"Simons",
+"Smart",
+"Smith",
+"Stirtz",
+"Strus",
+"Tatum",
+"Thomas",
+"Thompson",
+"Thybulle",
+"Toppin",
+"Towns",
+"Turner",
+"VanVleet",
+"Vassell",
+"Wagler",
+"Wagner",
+"Wallace",
+"Walter",
+"Ware",
+"Washington",
+"Watson",
+"Wells",
+"Wembanyama",
+"Westbrook",
+"White",
+"Whiteside",
+"Wiggins",
+"Williams",
+"Williamson",
+"Young"
+],
+"cfb-third": {
+"sport": "cfb",
+"league": "college football",
+"league_cap": "COLLEGE FOOTBALL",
+"game": "college football",
+"credit": "ESPN play-by-play via sportsdataverse",
+"x_kind": "epa",
+"y_kind": "pct",
+"tags": [
+"#CollegeFootball",
+"#CFB",
+"#CFBstats"
+],
+"period_cap": "Weeks 1\u201313",
+"through": "through Week 13",
+"hist_cap": "the first 13 weeks",
+"hist_say": null,
+"week_based": true,
+"x_short": "EPA",
+"x_per": "per third-down dropback",
+"x_axis": "more points added per dropback",
+"lens": "third",
+"season": 2026,
+"week": 13,
+"season_label": "2026",
+"unit": "passer",
+"subject": "QBs",
+"what": "3rd-down dropbacks",
+"noun": "third-down dropback",
+"nouns": "third-down dropbacks",
+"count": "dropbacks",
+"qual": "on 3rd down",
+"qual_say": "on third down",
+"short": "THIRD-DOWN GAME",
+"phrase": "ON THIRD DOWN",
+"x_name": "EPA per dropback",
+"y_name": "success rate",
+"min_att": 39,
+"first_season": 2004,
+"id": "cfb-2026-w13-third-4685574",
+"n_qual": 147,
+"n_hist": 3050,
+"years": 23,
+"hook": "y",
+"tied": false,
+"score": 12.5,
+"leader": {
+"name": "Weigman",
+"full": "C.Weigman",
+"team": "HOU",
+"att": 71,
+"first": "Conner",
+"x": 0.8175549274179298,
+"y": 0.5915492957746479,
+"rank_x": 10,
+"rank_y": 8,
+"games_left": 0
+},
+"second": {
+"name": "Mensah",
+"team": "MIA",
+"x": 0.7003408538346941,
+"y": 0.5909090909090909
+},
+"gap": null,
+"middle": [
+"Alejado",
+"Mateer",
+"Lindsey"
+],
+"points": [
+{
+"label": "Weigman",
+"team": "HOU",
+"x": 0.8175549274179298,
+"y": 0.5915492957746479,
+"att": 71
+},
+{
+"label": "Mensah",
+"team": "MIA",
+"x": 0.7003408538346941,
+"y": 0.5909090909090909,
+"att": 88
+},
+{
+"label": "Hedden",
+"team": "NMSU",
+"x": 0.6646779943519915,
+"y": 0.49295774647887325,
+"att": 71
+},
+{
+"label": "B. Jackson",
+"team": "TXST",
+"x": 0.6202118451828542,
+"y": 0.5217391304347826,
+"att": 92
+},
+{
+"label": "T. Jackson",
+"team": "UNT",
+"x": 0.5875915023562026,
+"y": 0.5205479452054794,
+"att": 73
+},
+{
+"label": "Glasser",
+"team": "CMU",
+"x": 0.5858111801196118,
+"y": 0.4489795918367347,
+"att": 49
+},
+{
+"label": "Wilson",
+"team": "COLO",
+"x": 0.529575668035015,
+"y": 0.43548387096774194,
+"att": 62
+},
+{
+"label": "Dampier",
+"team": "UTAH",
+"x": 0.517875611782074,
+"y": 0.5308641975308642,
+"att": 81
+},
+{
+"label": "Stockton",
+"team": "UGA",
+"x": 0.507356544767601,
+"y": 0.4927536231884058,
+"att": 69
+},
+{
+"label": "Leavitt",
+"team": "LSU",
+"x": 0.4961536664475677,
+"y": 0.5053763440860215,
+"att": 93
+},
+{
+"label": "Lopez",
+"team": "WAKE",
+"x": 0.4063102674895319,
+"y": 0.46551724137931033,
+"att": 58
+},
+{
+"label": "C. Bailey",
+"team": "NCSU",
+"x": 0.37996118934381573,
+"y": 0.44761904761904764,
+"att": 105
+},
+{
+"label": "Mandal",
+"team": "FRES",
+"x": 0.3660491668816769,
+"y": 0.4444444444444444,
+"att": 99
+},
+{
+"label": "Tisdale",
+"team": "WKU",
+"x": 0.3657002281397581,
+"y": 0.4583333333333333,
+"att": 48
+},
+{
+"label": "A. Johnson",
+"team": "KSU",
+"x": 0.3360381596721709,
+"y": 0.5,
+"att": 48
+},
+{
+"label": "Jennings",
+"team": "SMU",
+"x": 0.3307569195876027,
+"y": 0.45544554455445546,
+"att": 101
+},
+{
+"label": "Raiola",
+"team": "ORE",
+"x": 0.3245089886250434,
+"y": 0.42857142857142855,
+"att": 77
+},
+{
+"label": "C. Brown",
+"team": "GAST",
+"x": 0.30474454330073464,
+"y": 0.46296296296296297,
+"att": 54
+},
+{
+"label": "Dieffenbach",
+"team": "UCLA",
+"x": 0.29758341383125825,
+"y": 0.4406779661016949,
+"att": 59
+},
+{
+"label": "Fifita",
+"team": "ARIZ",
+"x": 0.2877141523620357,
+"y": 0.43478260869565216,
+"att": 115
+},
+{
+"label": "Colandrea",
+"team": "NEB",
+"x": 0.2800521537953732,
+"y": 0.46078431372549017,
+"att": 102
+},
+{
+"label": "Veltkamp",
+"team": "FAU",
+"x": 0.27232700013197386,
+"y": 0.4807692307692308,
+"att": 104
+},
+{
+"label": "Craig",
+"team": "TCU",
+"x": 0.251074510692346,
+"y": 0.4444444444444444,
+"att": 99
+},
+{
+"label": "Bachmeier",
+"team": "BYU",
+"x": 0.25084682103292444,
+"y": 0.43209876543209874,
+"att": 81
+},
+{
+"label": "Saunders",
+"team": "SDSU",
+"x": 0.2316008859210544,
+"y": 0.35555555555555557,
+"att": 45
+},
+{
+"label": "Eget",
+"team": "DUKE",
+"x": 0.20632053098895334,
+"y": 0.4431818181818182,
+"att": 88
+},
+{
+"label": "Richter",
+"team": "TOL",
+"x": 0.20077928593478253,
+"y": 0.44329896907216493,
+"att": 97
+},
+{
+"label": "Hammond",
+"team": "TTU",
+"x": 0.1978042864281198,
+"y": 0.391304347826087,
+"att": 46
+},
+{
+"label": "Maiava",
+"team": "USC",
+"x": 0.1961773344497571,
+"y": 0.4482758620689655,
+"att": 87
+},
+{
+"label": "Davenport",
+"team": "USA",
+"x": 0.1916050301356749,
+"y": 0.4090909090909091,
+"att": 44
+},
+{
+"label": "Sellers",
+"team": "SC",
+"x": 0.19039574901709397,
+"y": 0.3707865168539326,
+"att": 89
+},
+{
+"label": "Kohl",
+"team": "FIU",
+"x": 0.17475996011554604,
+"y": 0.44554455445544555,
+"att": 101
+},
+{
+"label": "Simmons",
+"team": "MIZ",
+"x": 0.17127761564084462,
+"y": 0.41964285714285715,
+"att": 112
+},
+{
+"label": "Madsen",
+"team": "BOIS",
+"x": 0.15789738761054145,
+"y": 0.37777777777777777,
+"att": 90
+},
+{
+"label": "Semonza",
+"team": "TULN",
+"x": 0.15299538795540973,
+"y": 0.34146341463414637,
+"att": 41
+},
+{
+"label": "Fahey",
+"team": "OSU",
+"x": 0.1476034042627915,
+"y": 0.41304347826086957,
+"att": 46
+},
+{
+"label": "Chambliss",
+"team": "MISS",
+"x": 0.14105875220861328,
+"y": 0.4606741573033708,
+"att": 89
+},
+{
+"label": "Sayin",
+"team": "OSU",
+"x": 0.1402696135143439,
+"y": 0.4375,
+"att": 48
+},
+{
+"label": "Barnett",
+"team": "UCF",
+"x": 0.13958528807217424,
+"y": 0.3409090909090909,
+"att": 44
+},
+{
+"label": "Varnes",
+"team": "KENN",
+"x": 0.1353953592479229,
+"y": 0.4375,
+"att": 48
+},
+{
+"label": "Glenn",
+"team": "WKU",
+"x": 0.13483314897695725,
+"y": 0.38636363636363635,
+"att": 88
+},
+{
+"label": "Hejny",
+"team": "CSU",
+"x": 0.1307577725612756,
+"y": 0.4090909090909091,
+"att": 66
+},
+{
+"label": "Weaver",
+"team": "SJSU",
+"x": 0.12238817211861412,
+"y": 0.4270833333333333,
+"att": 96
+},
+{
+"label": "Atkinson",
+"team": "ORST",
+"x": 0.11723221329654135,
+"y": 0.4146341463414634,
+"att": 82
+},
+{
+"label": "Osborne",
+"team": "CONN",
+"x": 0.11648878776559643,
+"y": 0.4411764705882353,
+"att": 102
+},
+{
+"label": "Hawkins",
+"team": "WVU",
+"x": 0.11159236826712177,
+"y": 0.3333333333333333,
+"att": 84
+},
+{
+"label": "H. Brown",
+"team": "IOWA",
+"x": 0.10847531851023844,
+"y": 0.4383561643835616,
+"att": 73
+},
+{
+"label": "Purdie",
+"team": "LIB",
+"x": 0.0943978802481694,
+"y": 0.40298507462686567,
+"att": 67
+},
+{
+"label": "Russell",
+"team": "ALA",
+"x": 0.08932232038005368,
+"y": 0.38461538461538464,
+"att": 91
+},
+{
+"label": "N. Hayes",
+"team": "NDSU",
+"x": 0.07775246411904521,
+"y": 0.4482758620689655,
+"att": 87
+},
+{
+"label": "Philo",
+"team": "FLA",
+"x": 0.07654233569545406,
+"y": 0.39285714285714285,
+"att": 56
+},
+{
+"label": "Creel",
+"team": "JVST",
+"x": 0.07305282844256049,
+"y": 0.410958904109589,
+"att": 73
+},
+{
+"label": "Kim",
+"team": "EMU",
+"x": 0.06912278501611006,
+"y": 0.4473684210526316,
+"att": 76
+},
+{
+"label": "Kienholz",
+"team": "LOU",
+"x": 0.0653294606992368,
+"y": 0.38202247191011235,
+"att": 89
+},
+{
+"label": "Arnold",
+"team": "UNLV",
+"x": 0.062177314898189236,
+"y": 0.4387755102040816,
+"att": 98
+},
+{
+"label": "Baker",
+"team": "LT",
+"x": 0.06056531611829996,
+"y": 0.390625,
+"att": 64
+},
+{
+"label": "Dickens",
+"team": "NIU",
+"x": 0.06032781881614796,
+"y": 0.4077669902912621,
+"att": 103
+},
+{
+"label": "Underwood",
+"team": "MICH",
+"x": 0.06013547932660138,
+"y": 0.35185185185185186,
+"att": 54
+},
+{
+"label": "Edwards",
+"team": "UNC",
+"x": 0.03534034792691061,
+"y": 0.4246575342465753,
+"att": 73
+},
+{
+"label": "T. Johnson",
+"team": "TULN",
+"x": 0.03272049341882978,
+"y": 0.3968253968253968,
+"att": 63
+},
+{
+"label": "E. Williams",
+"team": "ECU",
+"x": 0.023648574828140197,
+"y": 0.45161290322580644,
+"att": 62
+},
+{
+"label": "Belin",
+"team": "MOST",
+"x": 0.021316781856011654,
+"y": 0.37681159420289856,
+"att": 69
+},
+{
+"label": "B. Brown",
+"team": "AUB",
+"x": 0.019981188774108885,
+"y": 0.39,
+"att": 100
+},
+{
+"label": "French",
+"team": "CIN",
+"x": 0.01578528881072998,
+"y": 0.4117647058823529,
+"att": 85
+},
+{
+"label": "Pereira",
+"team": "GAST",
+"x": 0.010876412108793096,
+"y": 0.3559322033898305,
+"att": 59
+},
+{
+"label": "Alejado",
+"team": "HAW",
+"x": 0.007756548468023539,
+"y": 0.421875,
+"att": 128
+},
+{
+"label": "Chiles",
+"team": "NU",
+"x": 0.0059380991417065,
+"y": 0.42105263157894735,
+"att": 57
+},
+{
+"label": "B. Hayes",
+"team": "TLSA",
+"x": 0.0031694299899614775,
+"y": 0.32051282051282054,
+"att": 78
+},
+{
+"label": "Hoover",
+"team": "IU",
+"x": -0.006492910385131836,
+"y": 0.38666666666666666,
+"att": 75
+},
+{
+"label": "Bianco",
+"team": "NEV",
+"x": -0.007857875390486284,
+"y": 0.3090909090909091,
+"att": 55
+},
+{
+"label": "Coleman",
+"team": "JMU",
+"x": -0.010512059009992159,
+"y": 0.38461538461538464,
+"att": 65
+},
+{
+"label": "Joseph",
+"team": "WIS",
+"x": -0.014351749094203115,
+"y": 0.375,
+"att": 64
+},
+{
+"label": "Curtis",
+"team": "VAN",
+"x": -0.017695286311209202,
+"y": 0.40625,
+"att": 96
+},
+{
+"label": "M. Johnson",
+"team": "GASO",
+"x": -0.028875282877369932,
+"y": 0.37894736842105264,
+"att": 95
+},
+{
+"label": "Mateer",
+"team": "OU",
+"x": -0.03172556824293457,
+"y": 0.3949579831932773,
+"att": 119
+},
+{
+"label": "Lindsey",
+"team": "MINN",
+"x": -0.03273108702594951,
+"y": 0.3474576271186441,
+"att": 118
+},
+{
+"label": "Becht",
+"team": "PSU",
+"x": -0.033996463153097366,
+"y": 0.35555555555555557,
+"att": 90
+},
+{
+"label": "Jenkins",
+"team": "UCF",
+"x": -0.034502738288470676,
+"y": 0.40476190476190477,
+"att": 42
+},
+{
+"label": "Angeli",
+"team": "SYR",
+"x": -0.06343410714812901,
+"y": 0.36231884057971014,
+"att": 69
+},
+{
+"label": "Harrell",
+"team": "CLT",
+"x": -0.06363983053556631,
+"y": 0.352112676056338,
+"att": 71
+},
+{
+"label": "Hollins",
+"team": "USA",
+"x": -0.0638464841731759,
+"y": 0.37209302325581395,
+"att": 43
+},
+{
+"label": "Sagapolutele",
+"team": "CAL",
+"x": -0.06465581133961677,
+"y": 0.39,
+"att": 100
+},
+{
+"label": "Minicucci",
+"team": "DEL",
+"x": -0.07292086674886591,
+"y": 0.3382352941176471,
+"att": 68
+},
+{
+"label": "Potter",
+"team": "ODU",
+"x": -0.08166609406471252,
+"y": 0.34,
+"att": 50
+},
+{
+"label": "D. Bailey",
+"team": "CCU",
+"x": -0.08231405913829803,
+"y": 0.35714285714285715,
+"att": 84
+},
+{
+"label": "C. Carr",
+"team": "ND",
+"x": -0.08449531971446929,
+"y": 0.3548387096774194,
+"att": 62
+},
+{
+"label": "McCown",
+"team": "UTSA",
+"x": -0.08595163966047353,
+"y": 0.3448275862068966,
+"att": 87
+},
+{
+"label": "Singleton",
+"team": "APP",
+"x": -0.08647842394808929,
+"y": 0.34375,
+"att": 96
+},
+{
+"label": "Daniels",
+"team": "FSU",
+"x": -0.09697325359664712,
+"y": 0.3431372549019608,
+"att": 102
+},
+{
+"label": "Raynor",
+"team": "ISU",
+"x": -0.10321278798292918,
+"y": 0.30120481927710846,
+"att": 83
+},
+{
+"label": "Buren",
+"team": "USF",
+"x": -0.106589756551243,
+"y": 0.38095238095238093,
+"att": 42
+},
+{
+"label": "DeShields",
+"team": "KENT",
+"x": -0.11396989754090707,
+"y": 0.3541666666666667,
+"att": 96
+},
+{
+"label": "Hillstead",
+"team": "USU",
+"x": -0.11841882944107056,
+"y": 0.34,
+"att": 50
+},
+{
+"label": "Lagway",
+"team": "BAY",
+"x": -0.1195964841335489,
+"y": 0.3508771929824561,
+"att": 114
+},
+{
+"label": "Fette",
+"team": "ASU",
+"x": -0.12711891755461693,
+"y": 0.3,
+"att": 60
+},
+{
+"label": "Houser",
+"team": "ILL",
+"x": -0.13197085834843547,
+"y": 0.39473684210526316,
+"att": 76
+},
+{
+"label": "T. Carr",
+"team": "MICH",
+"x": -0.1328124340623617,
+"y": 0.4,
+"att": 40
+},
+{
+"label": "Browne",
+"team": "PUR",
+"x": -0.1517008083022159,
+"y": 0.33695652173913043,
+"att": 92
+},
+{
+"label": "Marshall",
+"team": "KU",
+"x": -0.15396940638037288,
+"y": 0.3411764705882353,
+"att": 85
+},
+{
+"label": "Kastantin",
+"team": "BGSU",
+"x": -0.1549140779595626,
+"y": 0.39473684210526316,
+"att": 76
+},
+{
+"label": "Sharman",
+"team": "SAC",
+"x": -0.16750397692833627,
+"y": 0.35714285714285715,
+"att": 84
+},
+{
+"label": "Castellanos",
+"team": "TTU",
+"x": -0.1719746124453661,
+"y": 0.34146341463414637,
+"att": 41
+},
+{
+"label": "Armenta",
+"team": "ULM",
+"x": -0.17433481067419052,
+"y": 0.32727272727272727,
+"att": 55
+},
+{
+"label": "Minchey",
+"team": "UK",
+"x": -0.17460107155468152,
+"y": 0.34782608695652173,
+"att": 92
+},
+{
+"label": "K. Jackson",
+"team": "ARK",
+"x": -0.17558313280190388,
+"y": 0.31958762886597936,
+"att": 97
+},
+{
+"label": "Milivojevic",
+"team": "MSU",
+"x": -0.19527420736309412,
+"y": 0.391304347826087,
+"att": 69
+},
+{
+"label": "Hughes",
+"team": "WYO",
+"x": -0.20690853328540407,
+"y": 0.3275862068965517,
+"att": 58
+},
+{
+"label": "Reed",
+"team": "TA&M",
+"x": -0.2071180236645234,
+"y": 0.38461538461538464,
+"att": 78
+},
+{
+"label": "Luster",
+"team": "BALL",
+"x": -0.22064278721809388,
+"y": 0.3157894736842105,
+"att": 95
+},
+{
+"label": "Washington",
+"team": "MD",
+"x": -0.22815292963856146,
+"y": 0.3368421052631579,
+"att": 95
+},
+{
+"label": "Owens",
+"team": "ARST",
+"x": -0.23288267335773985,
+"y": 0.32098765432098764,
+"att": 81
+},
+{
+"label": "Grunkemeyer",
+"team": "VT",
+"x": -0.23653257357964821,
+"y": 0.3486238532110092,
+"att": 109
+},
+{
+"label": "Sheppard",
+"team": "TEM",
+"x": -0.23724057363427203,
+"y": 0.2608695652173913,
+"att": 46
+},
+{
+"label": "Wright",
+"team": "BUFF",
+"x": -0.23742580312219533,
+"y": 0.36363636363636365,
+"att": 88
+},
+{
+"label": "Gagliano",
+"team": "MTSU",
+"x": -0.2381109096566025,
+"y": 0.3469387755102041,
+"att": 98
+},
+{
+"label": "White",
+"team": "USM",
+"x": -0.2412388429045677,
+"y": 0.3,
+"att": 40
+},
+{
+"label": "Lyddy",
+"team": "USM",
+"x": -0.24495274874201992,
+"y": 0.3157894736842105,
+"att": 57
+},
+{
+"label": "Lowry",
+"team": "WMU",
+"x": -0.24585447054017673,
+"y": 0.36363636363636365,
+"att": 66
+},
+{
+"label": "Denegal",
+"team": "SDSU",
+"x": -0.24778518880285869,
+"y": 0.24390243902439024,
+"att": 41
+},
+{
+"label": "Mestemaker",
+"team": "OKST",
+"x": -0.26414390447291924,
+"y": 0.35106382978723405,
+"att": 94
+},
+{
+"label": "McKenzie",
+"team": "BC",
+"x": -0.2643236661074208,
+"y": 0.29411764705882354,
+"att": 102
+},
+{
+"label": "Burton",
+"team": "UAB",
+"x": -0.2647843735558646,
+"y": 0.3238095238095238,
+"att": 105
+},
+{
+"label": "Manning",
+"team": "TEX",
+"x": -0.26688921242952346,
+"y": 0.36,
+"att": 100
+},
+{
+"label": "Kromenhoek",
+"team": "USF",
+"x": -0.2695390211466031,
+"y": 0.358974358974359,
+"att": 39
+},
+{
+"label": "Collins",
+"team": "KENN",
+"x": -0.2758079727108662,
+"y": 0.3269230769230769,
+"att": 52
+},
+{
+"label": "Surace",
+"team": "RUTG",
+"x": -0.2775952927812161,
+"y": 0.2830188679245283,
+"att": 53
+},
+{
+"label": "Warren",
+"team": "STAN",
+"x": -0.2779170099426718,
+"y": 0.3137254901960784,
+"att": 102
+},
+{
+"label": "Griffis",
+"team": "ECU",
+"x": -0.2784322358313061,
+"y": 0.30952380952380953,
+"att": 42
+},
+{
+"label": "Pribula",
+"team": "UVA",
+"x": -0.27965723595968106,
+"y": 0.3048780487804878,
+"att": 82
+},
+{
+"label": "D. Williams",
+"team": "WASH",
+"x": -0.28053106740117073,
+"y": 0.3020833333333333,
+"att": 96
+},
+{
+"label": "Mendoza",
+"team": "GT",
+"x": -0.29330392163476826,
+"y": 0.32098765432098764,
+"att": 81
+},
+{
+"label": "Watson",
+"team": "MASS",
+"x": -0.3009178896745046,
+"y": 0.3111111111111111,
+"att": 45
+},
+{
+"label": "Rio-Wilson",
+"team": "MRSH",
+"x": -0.3038143003359437,
+"y": 0.34375,
+"att": 64
+},
+{
+"label": "Roggow",
+"team": "AKR",
+"x": -0.3101314171305243,
+"y": 0.37735849056603776,
+"att": 53
+},
+{
+"label": "Stokes",
+"team": "MEM",
+"x": -0.31530838631666624,
+"y": 0.3333333333333333,
+"att": 78
+},
+{
+"label": "Brosterhous",
+"team": "USU",
+"x": -0.3193227506064354,
+"y": 0.2978723404255319,
+"att": 47
+},
+{
+"label": "Locke",
+"team": "SHSU",
+"x": -0.3206389457374424,
+"y": 0.2727272727272727,
+"att": 77
+},
+{
+"label": "Crowder",
+"team": "TROY",
+"x": -0.353423339692322,
+"y": 0.25675675675675674,
+"att": 74
+},
+{
+"label": "Winfield",
+"team": "UL",
+"x": -0.4037409557684048,
+"y": 0.28378378378378377,
+"att": 74
+},
+{
+"label": "Pinnick",
+"team": "WSU",
+"x": -0.4410804925629726,
+"y": 0.25,
+"att": 52
+},
+{
+"label": "Boley",
+"team": "ASU",
+"x": -0.44999330308702257,
+"y": 0.24444444444444444,
+"att": 45
+},
+{
+"label": "Reynolds",
+"team": "CLEM",
+"x": -0.46632382069548517,
+"y": 0.2465753424657534,
+"att": 73
+},
+{
+"label": "Poulos",
+"team": "OHIO",
+"x": -0.4746876358985901,
+"y": 0.32653061224489793,
+"att": 49
+},
+{
+"label": "Broughton",
+"team": "AKR",
+"x": -0.48689016699790955,
+"y": 0.28205128205128205,
+"att": 39
+},
+{
+"label": "Heavner",
+"team": "M-OH",
+"x": -0.5509213276629178,
+"y": 0.32075471698113206,
+"att": 53
+},
+{
+"label": "Moore",
+"team": "UTEP",
+"x": -0.6236873092474761,
+"y": 0.24074074074074073,
+"att": 54
+},
+{
+"label": "MacIntyre",
+"team": "TENN",
+"x": -0.7151298370896554,
+"y": 0.24489795918367346,
+"att": 49
+}
+],
+"history": [
+{
+"label": "J. Daniels '22",
+"name": "Daniels",
+"season": 2022,
+"team": "KU",
+"value": 0.6065573770491803,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Manziel '13",
+"name": "Manziel",
+"season": 2013,
+"team": "TA&M",
+"value": 0.6060606060606061,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Winston '13",
+"name": "Winston",
+"season": 2013,
+"team": "FSU",
+"value": 0.603448275862069,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "B. Mayfield '13",
+"name": "Mayfield",
+"season": 2013,
+"team": "TTU",
+"value": 0.6031746031746031,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "D. Wimprine '04",
+"name": "Wimprine",
+"season": 2004,
+"team": "MEM",
+"value": 0.6,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "T. Tagovailoa '19",
+"name": "Tagovailoa",
+"season": 2019,
+"team": "ALA",
+"value": 0.5925925925925926,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "M. Johnson '13",
+"name": "Johnson",
+"season": 2013,
+"team": "BGSU",
+"value": 0.5921052631578947,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "C. Weigman '26",
+"name": "Weigman",
+"season": 2026,
+"team": "HOU",
+"value": 0.5915492957746479,
+"rank": 8,
+"is_leader": true,
+"tied_with_leader": true
+}
+]
+},
+"cfb-rush": {
+"sport": "cfb",
+"league": "college football",
+"league_cap": "COLLEGE FOOTBALL",
+"game": "college football",
+"credit": "ESPN play-by-play via sportsdataverse",
+"x_kind": "epa",
+"y_kind": "pct",
+"tags": [
+"#CollegeFootball",
+"#CFB",
+"#CFBstats"
+],
+"period_cap": "Weeks 1\u201313",
+"through": "through Week 13",
+"hist_cap": "the first 13 weeks",
+"hist_say": null,
+"week_based": true,
+"x_short": "EPA",
+"x_per": "per carry",
+"x_axis": "more points added per carry",
+"lens": "rush",
+"season": 2026,
+"week": 13,
+"season_label": "2026",
+"unit": "rusher",
+"subject": "rushers",
+"what": "designed runs",
+"noun": "carry",
+"nouns": "carries",
+"count": "carries",
+"qual": "on designed runs",
+"qual_say": "on designed runs",
+"short": "RUN GAME",
+"phrase": "ON THE GROUND",
+"x_name": "EPA per carry",
+"y_name": "success rate",
+"min_att": 104,
+"first_season": 2004,
+"id": "cfb-2026-w13-rush-4875127",
+"n_qual": 177,
+"n_hist": 3544,
+"years": 23,
+"hook": "x",
+"tied": false,
+"score": 10.0,
+"leader": {
+"name": "Sellers",
+"full": "L.Sellers",
+"team": "SC",
+"att": 112,
+"first": "LaNorris",
+"x": 0.5255540433738913,
+"y": 0.5714285714285714,
+"rank_x": 10,
+"rank_y": 113,
+"games_left": 0
+},
+"second": {
+"name": "Bachmeier",
+"team": "BYU",
+"x": 0.41882567321423625,
+"y": 0.6065573770491803
+},
+"gap": null,
+"middle": [
+"Bishop",
+"Burch",
+"Ford"
+],
+"points": [
+{
+"label": "Sellers",
+"team": "SC",
+"x": 0.5255540433738913,
+"y": 0.5714285714285714,
+"att": 112
+},
+{
+"label": "Bachmeier",
+"team": "BYU",
+"x": 0.41882567321423625,
+"y": 0.6065573770491803,
+"att": 122
+},
+{
+"label": "Marshall",
+"team": "KU",
+"x": 0.4074014368747081,
+"y": 0.5524475524475524,
+"att": 143
+},
+{
+"label": "B. Jackson",
+"team": "TXST",
+"x": 0.37780087107214433,
+"y": 0.5948275862068966,
+"att": 116
+},
+{
+"label": "M. Hawkins",
+"team": "WVU",
+"x": 0.36856914391604867,
+"y": 0.5024390243902439,
+"att": 205
+},
+{
+"label": "Hellums",
+"team": "ARMY",
+"x": 0.3537205679862349,
+"y": 0.527027027027027,
+"att": 222
+},
+{
+"label": "Tabb",
+"team": "CIN",
+"x": 0.33447216071087765,
+"y": 0.5,
+"att": 148
+},
+{
+"label": "Gutierrez",
+"team": "NAVY",
+"x": 0.3321509566584616,
+"y": 0.5572519083969466,
+"att": 262
+},
+{
+"label": "Arnold",
+"team": "UNLV",
+"x": 0.31930343314122994,
+"y": 0.5197368421052632,
+"att": 152
+},
+{
+"label": "Osborne",
+"team": "CONN",
+"x": 0.3103274038523181,
+"y": 0.5470085470085471,
+"att": 117
+},
+{
+"label": "Davis",
+"team": "LIB",
+"x": 0.30378064649024356,
+"y": 0.5972222222222222,
+"att": 144
+},
+{
+"label": "Joseph",
+"team": "WIS",
+"x": 0.29171736998593106,
+"y": 0.5126050420168067,
+"att": 119
+},
+{
+"label": "Wilder",
+"team": "USM",
+"x": 0.28781320337416993,
+"y": 0.4339622641509434,
+"att": 106
+},
+{
+"label": "Hodges",
+"team": "AFA",
+"x": 0.2836877941075018,
+"y": 0.576271186440678,
+"att": 118
+},
+{
+"label": "Medders",
+"team": "AFA",
+"x": 0.2795600711595355,
+"y": 0.5590551181102362,
+"att": 127
+},
+{
+"label": "A. Daniels",
+"team": "FSU",
+"x": 0.2792850658297539,
+"y": 0.5726495726495726,
+"att": 117
+},
+{
+"label": "James",
+"team": "ND",
+"x": 0.2622136516522055,
+"y": 0.5684931506849316,
+"att": 146
+},
+{
+"label": "Thevenin",
+"team": "RUTG",
+"x": 0.2462721448229707,
+"y": 0.48695652173913045,
+"att": 115
+},
+{
+"label": "Kienholz",
+"team": "LOU",
+"x": 0.23782632130885792,
+"y": 0.5420560747663551,
+"att": 107
+},
+{
+"label": "Winfield",
+"team": "UL",
+"x": 0.23761674141758807,
+"y": 0.4755244755244755,
+"att": 143
+},
+{
+"label": "Glenn",
+"team": "WKU",
+"x": 0.23726551423503742,
+"y": 0.581081081081081,
+"att": 148
+},
+{
+"label": "Carter",
+"team": "MEM",
+"x": 0.23526187331177467,
+"y": 0.5255813953488372,
+"att": 215
+},
+{
+"label": "B. Brown",
+"team": "AUB",
+"x": 0.22681940413085666,
+"y": 0.5029585798816568,
+"att": 169
+},
+{
+"label": "Horton",
+"team": "BALL",
+"x": 0.2251287779403389,
+"y": 0.44954128440366975,
+"att": 109
+},
+{
+"label": "Flora",
+"team": "ISU",
+"x": 0.20025123514882895,
+"y": 0.4652173913043478,
+"att": 230
+},
+{
+"label": "Kinnard",
+"team": "SDSU",
+"x": 0.19899560310316425,
+"y": 0.5035460992907801,
+"att": 141
+},
+{
+"label": "Bowers",
+"team": "CONN",
+"x": 0.19578682461494132,
+"y": 0.47468354430379744,
+"att": 158
+},
+{
+"label": "McKenzie",
+"team": "BC",
+"x": 0.19521983914278648,
+"y": 0.49324324324324326,
+"att": 148
+},
+{
+"label": "Baxter",
+"team": "UK",
+"x": 0.18996890393637977,
+"y": 0.5221238938053098,
+"att": 113
+},
+{
+"label": "Flores",
+"team": "CMU",
+"x": 0.18801859058752782,
+"y": 0.4957983193277311,
+"att": 119
+},
+{
+"label": "Frazier",
+"team": "UGA",
+"x": 0.18320333011126003,
+"y": 0.5288461538461539,
+"att": 104
+},
+{
+"label": "Dampier",
+"team": "UTAH",
+"x": 0.18297861060544626,
+"y": 0.5298507462686567,
+"att": 134
+},
+{
+"label": "Woods",
+"team": "KENN",
+"x": 0.1781564029000646,
+"y": 0.48201438848920863,
+"att": 139
+},
+{
+"label": "Creel",
+"team": "JVST",
+"x": 0.1747947868453451,
+"y": 0.5060240963855421,
+"att": 166
+},
+{
+"label": "White",
+"team": "UNT",
+"x": 0.1705888290780251,
+"y": 0.47417840375586856,
+"att": 213
+},
+{
+"label": "Mack",
+"team": "ASU",
+"x": 0.16987409564496586,
+"y": 0.5031446540880503,
+"att": 159
+},
+{
+"label": "Engleman",
+"team": "ECU",
+"x": 0.1630469795159051,
+"y": 0.4295774647887324,
+"att": 142
+},
+{
+"label": "K. Brown",
+"team": "LOU",
+"x": 0.1623808075891477,
+"y": 0.5420560747663551,
+"att": 107
+},
+{
+"label": "Woodford",
+"team": "CMU",
+"x": 0.15881696263594286,
+"y": 0.4857142857142857,
+"att": 105
+},
+{
+"label": "Riley",
+"team": "BOIS",
+"x": 0.15227959440513092,
+"y": 0.4805194805194805,
+"att": 231
+},
+{
+"label": "Sheppard",
+"team": "DUKE",
+"x": 0.15197162384446333,
+"y": 0.42105263157894735,
+"att": 247
+},
+{
+"label": "Walton",
+"team": "ND",
+"x": 0.1481351048018025,
+"y": 0.4336283185840708,
+"att": 113
+},
+{
+"label": "Hughes",
+"team": "HOU",
+"x": 0.14764953823013102,
+"y": 0.5080213903743316,
+"att": 187
+},
+{
+"label": "Blue",
+"team": "EMU",
+"x": 0.14744799642970688,
+"y": 0.41353383458646614,
+"att": 133
+},
+{
+"label": "I. Brown",
+"team": "LOU",
+"x": 0.14579412272246947,
+"y": 0.4117647058823529,
+"att": 119
+},
+{
+"label": "Blanco",
+"team": "UL",
+"x": 0.14349294479115535,
+"y": 0.5508474576271186,
+"att": 118
+},
+{
+"label": "D. Robinson",
+"team": "CSU",
+"x": 0.14076118277651922,
+"y": 0.5,
+"att": 140
+},
+{
+"label": "Buckley",
+"team": "WMU",
+"x": 0.13975069711848004,
+"y": 0.4634146341463415,
+"att": 205
+},
+{
+"label": "Jordan",
+"team": "USC",
+"x": 0.13749072331143178,
+"y": 0.5118110236220472,
+"att": 127
+},
+{
+"label": "Pettaway",
+"team": "JMU",
+"x": 0.13666489744574073,
+"y": 0.45528455284552843,
+"att": 123
+},
+{
+"label": "J. Brown",
+"team": "RICE",
+"x": 0.13597821068856142,
+"y": 0.4883720930232558,
+"att": 129
+},
+{
+"label": "Parker",
+"team": "UTAH",
+"x": 0.12594955425996046,
+"y": 0.47692307692307695,
+"att": 130
+},
+{
+"label": "Hansen",
+"team": "PSU",
+"x": 0.12337358295917511,
+"y": 0.4298245614035088,
+"att": 114
+},
+{
+"label": "A. Miller",
+"team": "SYR",
+"x": 0.12326823749573403,
+"y": 0.46405228758169936,
+"att": 153
+},
+{
+"label": "French",
+"team": "CIN",
+"x": 0.12033221544313037,
+"y": 0.512396694214876,
+"att": 121
+},
+{
+"label": "Watson",
+"team": "UCF",
+"x": 0.12004484159165416,
+"y": 0.4396551724137931,
+"att": 116
+},
+{
+"label": "Nwawuihe",
+"team": "ARMY",
+"x": 0.11954709365963936,
+"y": 0.475,
+"att": 120
+},
+{
+"label": "C. Hawkins",
+"team": "OKST",
+"x": 0.11919925968999727,
+"y": 0.46835443037974683,
+"att": 237
+},
+{
+"label": "Harris",
+"team": "WYO",
+"x": 0.11462985213707995,
+"y": 0.4537037037037037,
+"att": 108
+},
+{
+"label": "Middlebrook",
+"team": "UVA",
+"x": 0.11426190215916861,
+"y": 0.48412698412698413,
+"att": 126
+},
+{
+"label": "Burgess",
+"team": "TXST",
+"x": 0.11348021040626224,
+"y": 0.44761904761904764,
+"att": 210
+},
+{
+"label": "Walendzak",
+"team": "TOL",
+"x": 0.11293140746522368,
+"y": 0.4824561403508772,
+"att": 114
+},
+{
+"label": "Bothwell",
+"team": "MSST",
+"x": 0.10900215419793599,
+"y": 0.48026315789473684,
+"att": 152
+},
+{
+"label": "Rule",
+"team": "NEB",
+"x": 0.10836154755377611,
+"y": 0.4966887417218543,
+"att": 151
+},
+{
+"label": "Turner",
+"team": "NEV",
+"x": 0.10026984295345903,
+"y": 0.44715447154471544,
+"att": 123
+},
+{
+"label": "Komolafe",
+"team": "NU",
+"x": 0.09951017676746543,
+"y": 0.4620253164556962,
+"att": 158
+},
+{
+"label": "Lowry",
+"team": "WMU",
+"x": 0.09871758773641766,
+"y": 0.4528301886792453,
+"att": 106
+},
+{
+"label": "J. Williams",
+"team": "TTU",
+"x": 0.09644729720823693,
+"y": 0.4121212121212121,
+"att": 165
+},
+{
+"label": "Bishop",
+"team": "TENN",
+"x": 0.09217996787159674,
+"y": 0.4637096774193548,
+"att": 248
+},
+{
+"label": "Burch",
+"team": "BUFF",
+"x": 0.08950705114405165,
+"y": 0.41700404858299595,
+"att": 247
+},
+{
+"label": "MacCormack",
+"team": "BC",
+"x": 0.08511589785021814,
+"y": 0.4393939393939394,
+"att": 132
+},
+{
+"label": "Humphrey",
+"team": "UNM",
+"x": 0.08386504910136229,
+"y": 0.4966442953020134,
+"att": 149
+},
+{
+"label": "Lyons",
+"team": "FIU",
+"x": 0.08340289712657589,
+"y": 0.47337278106508873,
+"att": 169
+},
+{
+"label": "S. Robinson",
+"team": "USM",
+"x": 0.08196872437372804,
+"y": 0.475,
+"att": 200
+},
+{
+"label": "Mateer",
+"team": "OU",
+"x": 0.08025751900672913,
+"y": 0.456,
+"att": 125
+},
+{
+"label": "Crowther",
+"team": "USF",
+"x": 0.07797096469911977,
+"y": 0.45652173913043476,
+"att": 138
+},
+{
+"label": "Knight",
+"team": "UCLA",
+"x": 0.07786088715116661,
+"y": 0.4578313253012048,
+"att": 166
+},
+{
+"label": "Laughery",
+"team": "ILL",
+"x": 0.07707351570328076,
+"y": 0.375,
+"att": 144
+},
+{
+"label": "Gant",
+"team": "AKR",
+"x": 0.07562643615528941,
+"y": 0.4895833333333333,
+"att": 192
+},
+{
+"label": "J. Daniels",
+"team": "TULN",
+"x": 0.07340921803067128,
+"y": 0.39814814814814814,
+"att": 108
+},
+{
+"label": "J. Jones",
+"team": "NMSU",
+"x": 0.07196457491869607,
+"y": 0.4682926829268293,
+"att": 205
+},
+{
+"label": "Richard",
+"team": "IU",
+"x": 0.07131639918820425,
+"y": 0.45454545454545453,
+"att": 121
+},
+{
+"label": "Gaines",
+"team": "BOIS",
+"x": 0.06897181487298226,
+"y": 0.5225225225225225,
+"att": 111
+},
+{
+"label": "D. Hill",
+"team": "ALA",
+"x": 0.0683484313498556,
+"y": 0.5309734513274337,
+"att": 113
+},
+{
+"label": "Clerveaux",
+"team": "CMU",
+"x": 0.06471629277150208,
+"y": 0.4672897196261682,
+"att": 107
+},
+{
+"label": "B. Jackson",
+"team": "OSU",
+"x": 0.06320883694808094,
+"y": 0.5,
+"att": 196
+},
+{
+"label": "Overton",
+"team": "VT",
+"x": 0.059480123824811396,
+"y": 0.42196531791907516,
+"att": 173
+},
+{
+"label": "Alston",
+"team": "TLSA",
+"x": 0.05493587899852444,
+"y": 0.40540540540540543,
+"att": 148
+},
+{
+"label": "Clark",
+"team": "WAKE",
+"x": 0.05364237237820583,
+"y": 0.46017699115044247,
+"att": 113
+},
+{
+"label": "Sibley",
+"team": "UNM",
+"x": 0.05256236614064967,
+"y": 0.36879432624113473,
+"att": 141
+},
+{
+"label": "Ford",
+"team": "STAN",
+"x": 0.051619898659729324,
+"y": 0.4247787610619469,
+"att": 226
+},
+{
+"label": "D. Hill",
+"team": "ORE",
+"x": 0.04871367444010342,
+"y": 0.42857142857142855,
+"att": 119
+},
+{
+"label": "Donelson",
+"team": "FRES",
+"x": 0.04738174085541973,
+"y": 0.3543307086614173,
+"att": 127
+},
+{
+"label": "Johnson",
+"team": "NIU",
+"x": 0.04672690381347719,
+"y": 0.4305555555555556,
+"att": 144
+},
+{
+"label": "Mason",
+"team": "TEM",
+"x": 0.04601073933352951,
+"y": 0.44274809160305345,
+"att": 131
+},
+{
+"label": "Davidson",
+"team": "CLEM",
+"x": 0.04548060704480138,
+"y": 0.42105263157894735,
+"att": 114
+},
+{
+"label": "Young",
+"team": "COLO",
+"x": 0.04527106157170152,
+"y": 0.4811320754716981,
+"att": 106
+},
+{
+"label": "Beebe",
+"team": "IU",
+"x": 0.04473977906363351,
+"y": 0.41714285714285715,
+"att": 175
+},
+{
+"label": "T. Hill",
+"team": "SYR",
+"x": 0.044508756399154664,
+"y": 0.464,
+"att": 125
+},
+{
+"label": "Raymond",
+"team": "RUTG",
+"x": 0.04302554408606795,
+"y": 0.3711340206185567,
+"att": 194
+},
+{
+"label": "McCrary",
+"team": "GAST",
+"x": 0.037706379236570046,
+"y": 0.41044776119402987,
+"att": 134
+},
+{
+"label": "Cobb",
+"team": "AUB",
+"x": 0.034648938189952745,
+"y": 0.4954128440366973,
+"att": 109
+},
+{
+"label": "Silver",
+"team": "DEL",
+"x": 0.032847492822578976,
+"y": 0.42857142857142855,
+"att": 112
+},
+{
+"label": "K. Miller",
+"team": "USC",
+"x": 0.032270839104073586,
+"y": 0.4682080924855491,
+"att": 173
+},
+{
+"label": "Barbie",
+"team": "MRSH",
+"x": 0.03195194900035858,
+"y": 0.4807692307692308,
+"att": 104
+},
+{
+"label": "C. Miller",
+"team": "TOL",
+"x": 0.0304605214132203,
+"y": 0.45555555555555555,
+"att": 180
+},
+{
+"label": "Mohammed",
+"team": "CAL",
+"x": 0.030229218244552613,
+"y": 0.424,
+"att": 125
+},
+{
+"label": "Barrow",
+"team": "NAVY",
+"x": 0.02801309598069037,
+"y": 0.5,
+"att": 124
+},
+{
+"label": "Fletcher",
+"team": "MIA",
+"x": 0.027672187029886587,
+"y": 0.4748201438848921,
+"att": 139
+},
+{
+"label": "Raphael",
+"team": "SMU",
+"x": 0.026018049536893764,
+"y": 0.49230769230769234,
+"att": 195
+},
+{
+"label": "A. Martin",
+"team": "MTSU",
+"x": 0.02494710977463161,
+"y": 0.4647058823529412,
+"att": 170
+},
+{
+"label": "Fields",
+"team": "KSU",
+"x": 0.023931223068790263,
+"y": 0.45180722891566266,
+"att": 166
+},
+{
+"label": "Patterson",
+"team": "MSU",
+"x": 0.021107397189265804,
+"y": 0.4824561403508772,
+"att": 114
+},
+{
+"label": "R. Robinson",
+"team": "UAB",
+"x": 0.02055842581896754,
+"y": 0.5029239766081871,
+"att": 171
+},
+{
+"label": "Lewis",
+"team": "APP",
+"x": 0.01831287087898859,
+"y": 0.4647887323943662,
+"att": 142
+},
+{
+"label": "Ervin",
+"team": "FAU",
+"x": 0.015143604587707946,
+"y": 0.3880597014925373,
+"att": 134
+},
+{
+"label": "K. Phillips",
+"team": "USA",
+"x": 0.014474442601203919,
+"y": 0.3925925925925926,
+"att": 135
+},
+{
+"label": "Ferguson",
+"team": "PITT",
+"x": 0.01254353779468605,
+"y": 0.460431654676259,
+"att": 139
+},
+{
+"label": "Lee-Knicely",
+"team": "CCU",
+"x": 0.012471719984970396,
+"y": 0.4126984126984127,
+"att": 126
+},
+{
+"label": "Lawrence",
+"team": "WAKE",
+"x": 0.010312784702406017,
+"y": 0.44954128440366975,
+"att": 109
+},
+{
+"label": "D. Jackson",
+"team": "TXST",
+"x": 0.00992654931840596,
+"y": 0.4864864864864865,
+"att": 111
+},
+{
+"label": "Vorhees",
+"team": "WSU",
+"x": 0.008198193718339795,
+"y": 0.4205607476635514,
+"att": 107
+},
+{
+"label": "Cook",
+"team": "WVU",
+"x": 0.004449638032068418,
+"y": 0.41732283464566927,
+"att": 254
+},
+{
+"label": "Haynes",
+"team": "GT",
+"x": -0.002816538493602704,
+"y": 0.44871794871794873,
+"att": 156
+},
+{
+"label": "D. Jones",
+"team": "M-OH",
+"x": -0.0036939492845159817,
+"y": 0.4251968503937008,
+"att": 127
+},
+{
+"label": "Sutton",
+"team": "SDSU",
+"x": -0.007632660014288766,
+"y": 0.38509316770186336,
+"att": 161
+},
+{
+"label": "Kromah",
+"team": "FSU",
+"x": -0.007793919297686794,
+"y": 0.4298245614035088,
+"att": 114
+},
+{
+"label": "Rice",
+"team": "HAW",
+"x": -0.007904558971121505,
+"y": 0.45045045045045046,
+"att": 111
+},
+{
+"label": "Brune",
+"team": "OHIO",
+"x": -0.008944435617116492,
+"y": 0.4409448818897638,
+"att": 127
+},
+{
+"label": "P. Martin",
+"team": "USA",
+"x": -0.011016567182891509,
+"y": 0.4176470588235294,
+"att": 170
+},
+{
+"label": "Baugh",
+"team": "FLA",
+"x": -0.011931763558481146,
+"y": 0.4423963133640553,
+"att": 217
+},
+{
+"label": "Holman",
+"team": "WYO",
+"x": -0.013646413902601889,
+"y": 0.46774193548387094,
+"att": 124
+},
+{
+"label": "Hardeman",
+"team": "RICE",
+"x": -0.01666343948454596,
+"y": 0.4609375,
+"att": 128
+},
+{
+"label": "D. Jones",
+"team": "LSU",
+"x": -0.02230192480333183,
+"y": 0.4125560538116592,
+"att": 223
+},
+{
+"label": "Sanford",
+"team": "HOU",
+"x": -0.023184388290558543,
+"y": 0.39285714285714285,
+"att": 140
+},
+{
+"label": "Kelley",
+"team": "NEV",
+"x": -0.025557570914561685,
+"y": 0.4189189189189189,
+"att": 148
+},
+{
+"label": "Farrow",
+"team": "FAU",
+"x": -0.02812495967771253,
+"y": 0.4017094017094017,
+"att": 117
+},
+{
+"label": "June",
+"team": "UNC",
+"x": -0.029481424856076546,
+"y": 0.46788990825688076,
+"att": 109
+},
+{
+"label": "D. Williams",
+"team": "MD",
+"x": -0.030323313803158024,
+"y": 0.32575757575757575,
+"att": 132
+},
+{
+"label": "Henderson",
+"team": "UTSA",
+"x": -0.031206230896745804,
+"y": 0.4624277456647399,
+"att": 173
+},
+{
+"label": "Jacobs",
+"team": "USU",
+"x": -0.03556163334846497,
+"y": 0.352,
+"att": 125
+},
+{
+"label": "Ijeboi",
+"team": "PUR",
+"x": -0.037724896417100834,
+"y": 0.41089108910891087,
+"att": 202
+},
+{
+"label": "Griffin",
+"team": "TROY",
+"x": -0.040650305365595746,
+"y": 0.4338235294117647,
+"att": 136
+},
+{
+"label": "O. Allen",
+"team": "AFA",
+"x": -0.04144971011052454,
+"y": 0.39849624060150374,
+"att": 133
+},
+{
+"label": "R. Brown",
+"team": "TEX",
+"x": -0.04197278983301396,
+"y": 0.381294964028777,
+"att": 139
+},
+{
+"label": "Haygood",
+"team": "UNT",
+"x": -0.04577067969810395,
+"y": 0.44761904761904764,
+"att": 105
+},
+{
+"label": "Smith",
+"team": "COLO",
+"x": -0.046933027593275674,
+"y": 0.3557692307692308,
+"att": 104
+},
+{
+"label": "Byars",
+"team": "RICE",
+"x": -0.04776922211182856,
+"y": 0.45132743362831856,
+"att": 113
+},
+{
+"label": "Burnette",
+"team": "LT",
+"x": -0.04952826709398683,
+"y": 0.3490566037735849,
+"att": 106
+},
+{
+"label": "Nelson",
+"team": "M-OH",
+"x": -0.053800570861837725,
+"y": 0.42276422764227645,
+"att": 123
+},
+{
+"label": "L. Phillips",
+"team": "IOWA",
+"x": -0.056808706562397844,
+"y": 0.4406779661016949,
+"att": 118
+},
+{
+"label": "Dupree",
+"team": "WIS",
+"x": -0.0619654080218023,
+"y": 0.3783783783783784,
+"att": 111
+},
+{
+"label": "A. Allen",
+"team": "WKU",
+"x": -0.06927355860366302,
+"y": 0.3877551020408163,
+"att": 147
+},
+{
+"label": "Wiggins",
+"team": "GAST",
+"x": -0.06988029826331783,
+"y": 0.3063063063063063,
+"att": 111
+},
+{
+"label": "Settles",
+"team": "ARK",
+"x": -0.06994304651612634,
+"y": 0.36036036036036034,
+"att": 111
+},
+{
+"label": "Reescano",
+"team": "ARIZ",
+"x": -0.07170204455032944,
+"y": 0.36666666666666664,
+"att": 120
+},
+{
+"label": "Alexander",
+"team": "VAN",
+"x": -0.07411241970424141,
+"y": 0.375,
+"att": 112
+},
+{
+"label": "Ene",
+"team": "SAC",
+"x": -0.0797065286016142,
+"y": 0.36936936936936937,
+"att": 111
+},
+{
+"label": "Roberts",
+"team": "MIZ",
+"x": -0.08547146395424159,
+"y": 0.3552123552123552,
+"att": 259
+},
+{
+"label": "McReynolds",
+"team": "UAB",
+"x": -0.0859079992458705,
+"y": 0.3870967741935484,
+"att": 124
+},
+{
+"label": "Thomas",
+"team": "UNLV",
+"x": -0.08906182278228063,
+"y": 0.3279569892473118,
+"att": 186
+},
+{
+"label": "Gray",
+"team": "ECU",
+"x": -0.08918544822231386,
+"y": 0.3787878787878788,
+"att": 132
+},
+{
+"label": "Avant",
+"team": "OU",
+"x": -0.09467425578691828,
+"y": 0.3858267716535433,
+"att": 127
+},
+{
+"label": "Scott",
+"team": "NDSU",
+"x": -0.10358170041964002,
+"y": 0.3722627737226277,
+"att": 137
+},
+{
+"label": "Bates",
+"team": "SJSU",
+"x": -0.11523569416960762,
+"y": 0.3655913978494624,
+"att": 186
+},
+{
+"label": "Owens",
+"team": "TA&M",
+"x": -0.11598312728485818,
+"y": 0.4152542372881356,
+"att": 118
+},
+{
+"label": "Faulkner",
+"team": "MASS",
+"x": -0.11867306699124418,
+"y": 0.37209302325581395,
+"att": 129
+},
+{
+"label": "Taylor",
+"team": "MINN",
+"x": -0.1206139090449311,
+"y": 0.37209302325581395,
+"att": 129
+},
+{
+"label": "J. Jackson",
+"team": "KSU",
+"x": -0.12556550551367843,
+"y": 0.3565217391304348,
+"att": 115
+},
+{
+"label": "Gause",
+"team": "NCSU",
+"x": -0.1256437336759908,
+"y": 0.32142857142857145,
+"att": 140
+},
+{
+"label": "Payne",
+"team": "TCU",
+"x": -0.1345241374373436,
+"y": 0.384,
+"att": 125
+},
+{
+"label": "Edwards",
+"team": "KU",
+"x": -0.1507681573498739,
+"y": 0.3561643835616438,
+"att": 146
+},
+{
+"label": "Lair",
+"team": "MOST",
+"x": -0.16056604755926976,
+"y": 0.39823008849557523,
+"att": 113
+},
+{
+"label": "Hiter",
+"team": "MICH",
+"x": -0.18929301740871252,
+"y": 0.3223684210526316,
+"att": 152
+},
+{
+"label": "Dendy",
+"team": "BGSU",
+"x": -0.1953755929492987,
+"y": 0.4326923076923077,
+"att": 104
+},
+{
+"label": "Amachree",
+"team": "BGSU",
+"x": -0.20589248184114695,
+"y": 0.328125,
+"att": 128
+},
+{
+"label": "Roche",
+"team": "ODU",
+"x": -0.33733206545865096,
+"y": 0.2962962962962963,
+"att": 135
+}
+],
+"history": [
+{
+"label": "J. Daniels '23",
+"name": "Daniels",
+"season": 2023,
+"team": "LSU",
+"value": 0.8007800907694868,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "N. Rourke '18",
+"name": "Rourke",
+"season": 2018,
+"team": "OHIO",
+"value": 0.6912064788782079,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "N. Rourke '17",
+"name": "Rourke",
+"season": 2017,
+"team": "OHIO",
+"value": 0.6494559439937625,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "T. Green '25",
+"name": "Green",
+"season": 2025,
+"team": "ARK",
+"value": 0.6387381099519276,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "M. Willis '21",
+"name": "Willis",
+"season": 2021,
+"team": "LIB",
+"value": 0.6224066214073425,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "P. Mahomes '15",
+"name": "Mahomes",
+"season": 2015,
+"team": "TTU",
+"value": 0.5984680927716769,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "Q. Flowers '16",
+"name": "Flowers",
+"season": 2016,
+"team": "USF",
+"value": 0.5684024428357621,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "L. Sellers '26",
+"name": "Sellers",
+"season": 2026,
+"team": "SC",
+"value": 0.5255540433738913,
+"rank": 10,
+"is_leader": true,
+"tied_with_leader": true
+}
+]
+},
+"cfb-dropbacks": {
+"sport": "cfb",
+"league": "college football",
+"league_cap": "COLLEGE FOOTBALL",
+"game": "college football",
+"credit": "ESPN play-by-play via sportsdataverse",
+"x_kind": "epa",
+"y_kind": "pct",
+"tags": [
+"#CollegeFootball",
+"#CFB",
+"#CFBstats"
+],
+"period_cap": "Weeks 1\u201313",
+"through": "through Week 13",
+"hist_cap": "the first 13 weeks",
+"hist_say": null,
+"week_based": true,
+"x_short": "EPA",
+"x_per": "per dropback",
+"x_axis": "more points added per dropback",
+"lens": "dropbacks",
+"season": 2026,
+"week": 13,
+"season_label": "2026",
+"unit": "passer",
+"subject": "QBs",
+"what": "dropbacks",
+"noun": "dropback",
+"nouns": "dropbacks",
+"count": "dropbacks",
+"qual": "",
+"qual_say": "",
+"short": "PASSING GAME",
+"phrase": "THROWING IT",
+"x_name": "EPA per dropback",
+"y_name": "success rate",
+"min_att": 195,
+"first_season": 2004,
+"id": "cfb-2026-w13-dropbacks-5121169",
+"n_qual": 117,
+"n_hist": 2456,
+"years": 23,
+"hook": "y",
+"tied": true,
+"score": 4.0,
+"leader": {
+"name": "Mensah",
+"full": "D.Mensah",
+"team": "MIA",
+"att": 409,
+"first": "Darian",
+"x": 0.47432530840772286,
+"y": 0.5819070904645477,
+"rank_x": 21,
+"rank_y": 15,
+"games_left": 0
+},
+"second": {
+"name": "Lopez",
+"team": "WAKE",
+"x": 0.40962957657256704,
+"y": 0.5159235668789809
+},
+"gap": null,
+"middle": [
+"Grunkemeyer",
+"Leavitt",
+"Warren"
+],
+"points": [
+{
+"label": "Mensah",
+"team": "MIA",
+"x": 0.47432530840772286,
+"y": 0.5819070904645477,
+"att": 409
+},
+{
+"label": "Lopez",
+"team": "WAKE",
+"x": 0.40962957657256704,
+"y": 0.5159235668789809,
+"att": 314
+},
+{
+"label": "T. Jackson",
+"team": "UNT",
+"x": 0.40004004143751587,
+"y": 0.5415384615384615,
+"att": 325
+},
+{
+"label": "Sayin",
+"team": "OSU",
+"x": 0.3648371134785194,
+"y": 0.558252427184466,
+"att": 206
+},
+{
+"label": "Hejny",
+"team": "CSU",
+"x": 0.3647012277992804,
+"y": 0.47761194029850745,
+"att": 268
+},
+{
+"label": "Stockton",
+"team": "UGA",
+"x": 0.3455043505095078,
+"y": 0.5409252669039146,
+"att": 281
+},
+{
+"label": "Madsen",
+"team": "BOIS",
+"x": 0.32371959307060894,
+"y": 0.5077399380804953,
+"att": 323
+},
+{
+"label": "Carr",
+"team": "ND",
+"x": 0.3215771555129824,
+"y": 0.5287356321839081,
+"att": 348
+},
+{
+"label": "B. Jackson",
+"team": "TXST",
+"x": 0.316683055386563,
+"y": 0.5068870523415978,
+"att": 363
+},
+{
+"label": "Weigman",
+"team": "HOU",
+"x": 0.31569378854286284,
+"y": 0.5483870967741935,
+"att": 310
+},
+{
+"label": "Veltkamp",
+"team": "FAU",
+"x": 0.29845309744957316,
+"y": 0.5217391304347826,
+"att": 483
+},
+{
+"label": "Mestemaker",
+"team": "OKST",
+"x": 0.29723559867565774,
+"y": 0.5278396436525612,
+"att": 449
+},
+{
+"label": "Maiava",
+"team": "USC",
+"x": 0.29672470304450077,
+"y": 0.5354523227383863,
+"att": 409
+},
+{
+"label": "Chiles",
+"team": "NU",
+"x": 0.29123444509533075,
+"y": 0.5,
+"att": 222
+},
+{
+"label": "Simmons",
+"team": "MIZ",
+"x": 0.2880944258691183,
+"y": 0.48360655737704916,
+"att": 366
+},
+{
+"label": "Jennings",
+"team": "SMU",
+"x": 0.2856588615725438,
+"y": 0.49523809523809526,
+"att": 420
+},
+{
+"label": "Hoover",
+"team": "IU",
+"x": 0.2697340375560475,
+"y": 0.484251968503937,
+"att": 254
+},
+{
+"label": "Purdie",
+"team": "LIB",
+"x": 0.26729782502313226,
+"y": 0.47509578544061304,
+"att": 261
+},
+{
+"label": "Atkinson",
+"team": "ORST",
+"x": 0.26162146477335113,
+"y": 0.4908616187989556,
+"att": 383
+},
+{
+"label": "Dampier",
+"team": "UTAH",
+"x": 0.2556744237196892,
+"y": 0.5129682997118156,
+"att": 347
+},
+{
+"label": "Fifita",
+"team": "ARIZ",
+"x": 0.25004903022664476,
+"y": 0.4875283446712018,
+"att": 441
+},
+{
+"label": "Minicucci",
+"team": "DEL",
+"x": 0.23580368287161568,
+"y": 0.505524861878453,
+"att": 362
+},
+{
+"label": "Hawkins",
+"team": "WVU",
+"x": 0.2331071734136226,
+"y": 0.39215686274509803,
+"att": 255
+},
+{
+"label": "B. Hayes",
+"team": "TLSA",
+"x": 0.23107213309935262,
+"y": 0.46846846846846846,
+"att": 333
+},
+{
+"label": "Philo",
+"team": "FLA",
+"x": 0.2225270557068127,
+"y": 0.5064935064935064,
+"att": 231
+},
+{
+"label": "Kienholz",
+"team": "LOU",
+"x": 0.21672542048540802,
+"y": 0.4709141274238227,
+"att": 361
+},
+{
+"label": "Mandal",
+"team": "FRES",
+"x": 0.20306140074023493,
+"y": 0.4586894586894587,
+"att": 351
+},
+{
+"label": "Stokes",
+"team": "MEM",
+"x": 0.19928583190789237,
+"y": 0.47107438016528924,
+"att": 363
+},
+{
+"label": "Wilson",
+"team": "COLO",
+"x": 0.19503700170059537,
+"y": 0.4689922480620155,
+"att": 258
+},
+{
+"label": "Baker",
+"team": "LT",
+"x": 0.19387195815917532,
+"y": 0.48221343873517786,
+"att": 253
+},
+{
+"label": "Fahey",
+"team": "OSU",
+"x": 0.19284362834075403,
+"y": 0.47783251231527096,
+"att": 203
+},
+{
+"label": "Creel",
+"team": "JVST",
+"x": 0.19113101348148256,
+"y": 0.4688427299703264,
+"att": 337
+},
+{
+"label": "Raiola",
+"team": "ORE",
+"x": 0.18632607223027395,
+"y": 0.45051194539249145,
+"att": 293
+},
+{
+"label": "Richter",
+"team": "TOL",
+"x": 0.17947950067545848,
+"y": 0.4609164420485175,
+"att": 371
+},
+{
+"label": "M. Johnson",
+"team": "GASO",
+"x": 0.17561264475807548,
+"y": 0.4661458333333333,
+"att": 384
+},
+{
+"label": "C. Bailey",
+"team": "NCSU",
+"x": 0.1699704677445592,
+"y": 0.4740932642487047,
+"att": 386
+},
+{
+"label": "Russell",
+"team": "ALA",
+"x": 0.16708662129830623,
+"y": 0.4811594202898551,
+"att": 345
+},
+{
+"label": "Becht",
+"team": "PSU",
+"x": 0.16273360266732764,
+"y": 0.45609065155807366,
+"att": 353
+},
+{
+"label": "Chambliss",
+"team": "MISS",
+"x": 0.1627234070153427,
+"y": 0.4918793503480278,
+"att": 431
+},
+{
+"label": "Bachmeier",
+"team": "BYU",
+"x": 0.15772396572948208,
+"y": 0.45857988165680474,
+"att": 338
+},
+{
+"label": "Houser",
+"team": "ILL",
+"x": 0.15171711456907147,
+"y": 0.47058823529411764,
+"att": 340
+},
+{
+"label": "Edwards",
+"team": "UNC",
+"x": 0.15063694234446315,
+"y": 0.5176848874598071,
+"att": 311
+},
+{
+"label": "Coleman",
+"team": "JMU",
+"x": 0.14330158388429834,
+"y": 0.47674418604651164,
+"att": 258
+},
+{
+"label": "H. Brown",
+"team": "IOWA",
+"x": 0.14086218752644278,
+"y": 0.4763636363636364,
+"att": 275
+},
+{
+"label": "Warren",
+"team": "STAN",
+"x": 0.12968962764627262,
+"y": 0.4231678486997636,
+"att": 423
+},
+{
+"label": "Dieffenbach",
+"team": "UCLA",
+"x": 0.1287560085100787,
+"y": 0.4142857142857143,
+"att": 210
+},
+{
+"label": "Eget",
+"team": "DUKE",
+"x": 0.11196064065105817,
+"y": 0.4378698224852071,
+"att": 338
+},
+{
+"label": "Osborne",
+"team": "CONN",
+"x": 0.11117886653405497,
+"y": 0.4511494252873563,
+"att": 348
+},
+{
+"label": "Leavitt",
+"team": "LSU",
+"x": 0.10848195915195075,
+"y": 0.5022727272727273,
+"att": 440
+},
+{
+"label": "Pribula",
+"team": "UVA",
+"x": 0.10802989429043185,
+"y": 0.44193548387096776,
+"att": 310
+},
+{
+"label": "Craig",
+"team": "TCU",
+"x": 0.10201777490182225,
+"y": 0.4474393530997305,
+"att": 371
+},
+{
+"label": "Colandrea",
+"team": "NEB",
+"x": 0.10163147853431749,
+"y": 0.46078431372549017,
+"att": 408
+},
+{
+"label": "Browne",
+"team": "PUR",
+"x": 0.10038168781022792,
+"y": 0.4704370179948586,
+"att": 389
+},
+{
+"label": "Armenta",
+"team": "ULM",
+"x": 0.08561837788064049,
+"y": 0.43171806167400884,
+"att": 227
+},
+{
+"label": "Weaver",
+"team": "SJSU",
+"x": 0.08470442366600037,
+"y": 0.44533333333333336,
+"att": 375
+},
+{
+"label": "Gagliano",
+"team": "MTSU",
+"x": 0.08409837504526727,
+"y": 0.44110275689223055,
+"att": 399
+},
+{
+"label": "Joseph",
+"team": "WIS",
+"x": 0.08008134820004764,
+"y": 0.43103448275862066,
+"att": 232
+},
+{
+"label": "Mateer",
+"team": "OU",
+"x": 0.07890378363678217,
+"y": 0.47058823529411764,
+"att": 391
+},
+{
+"label": "Singleton",
+"team": "APP",
+"x": 0.07793835407875954,
+"y": 0.4574468085106383,
+"att": 376
+},
+{
+"label": "Hammond",
+"team": "TTU",
+"x": 0.07675641271527167,
+"y": 0.4675925925925926,
+"att": 216
+},
+{
+"label": "McCown",
+"team": "UTSA",
+"x": 0.07581014618758232,
+"y": 0.4220430107526882,
+"att": 372
+},
+{
+"label": "French",
+"team": "CIN",
+"x": 0.07036174457318273,
+"y": 0.49096385542168675,
+"att": 332
+},
+{
+"label": "D. Williams",
+"team": "WASH",
+"x": 0.06891835969105199,
+"y": 0.43956043956043955,
+"att": 364
+},
+{
+"label": "Raynor",
+"team": "ISU",
+"x": 0.06653784169036835,
+"y": 0.4163934426229508,
+"att": 305
+},
+{
+"label": "Arnold",
+"team": "UNLV",
+"x": 0.0630533931118484,
+"y": 0.4350453172205438,
+"att": 331
+},
+{
+"label": "Angeli",
+"team": "SYR",
+"x": 0.0610835149067722,
+"y": 0.4178082191780822,
+"att": 292
+},
+{
+"label": "Hedden",
+"team": "NMSU",
+"x": 0.06039759442210198,
+"y": 0.4076923076923077,
+"att": 260
+},
+{
+"label": "N. Hayes",
+"team": "NDSU",
+"x": 0.05533906646309809,
+"y": 0.43109540636042404,
+"att": 283
+},
+{
+"label": "D. Bailey",
+"team": "CCU",
+"x": 0.04922022388418975,
+"y": 0.4277456647398844,
+"att": 346
+},
+{
+"label": "Kohl",
+"team": "FIU",
+"x": 0.04363113213649297,
+"y": 0.44254278728606355,
+"att": 409
+},
+{
+"label": "Winfield",
+"team": "UL",
+"x": 0.038378780973809104,
+"y": 0.45357142857142857,
+"att": 280
+},
+{
+"label": "Daniels",
+"team": "FSU",
+"x": 0.03633588283765511,
+"y": 0.4098360655737705,
+"att": 366
+},
+{
+"label": "T. Johnson",
+"team": "TULN",
+"x": 0.03488992744962038,
+"y": 0.4364406779661017,
+"att": 236
+},
+{
+"label": "Minchey",
+"team": "UK",
+"x": 0.034456277162937504,
+"y": 0.45910290237467016,
+"att": 379
+},
+{
+"label": "Collins",
+"team": "KENN",
+"x": 0.034351347350930594,
+"y": 0.46987951807228917,
+"att": 249
+},
+{
+"label": "Grunkemeyer",
+"team": "VT",
+"x": 0.03158553115889898,
+"y": 0.4327354260089686,
+"att": 446
+},
+{
+"label": "Belin",
+"team": "MOST",
+"x": 0.030367805462862763,
+"y": 0.42142857142857143,
+"att": 280
+},
+{
+"label": "Milivojevic",
+"team": "MSU",
+"x": 0.02837981117761087,
+"y": 0.46153846153846156,
+"att": 247
+},
+{
+"label": "Sellers",
+"team": "SC",
+"x": 0.02400550755901613,
+"y": 0.4318840579710145,
+"att": 345
+},
+{
+"label": "Marshall",
+"team": "KU",
+"x": 0.01602328041936182,
+"y": 0.40764331210191085,
+"att": 314
+},
+{
+"label": "Owens",
+"team": "ARST",
+"x": 0.01519693312469942,
+"y": 0.4709141274238227,
+"att": 361
+},
+{
+"label": "Glenn",
+"team": "WKU",
+"x": 0.004187108378117334,
+"y": 0.3872053872053872,
+"att": 297
+},
+{
+"label": "Dickens",
+"team": "NIU",
+"x": 0.0035203640330948084,
+"y": 0.42892156862745096,
+"att": 408
+},
+{
+"label": "Alejado",
+"team": "HAW",
+"x": 0.002978281420606737,
+"y": 0.4276729559748428,
+"att": 477
+},
+{
+"label": "Washington",
+"team": "MD",
+"x": -0.002779049406710424,
+"y": 0.41578947368421054,
+"att": 380
+},
+{
+"label": "Surace",
+"team": "RUTG",
+"x": -0.007967924897317201,
+"y": 0.40384615384615385,
+"att": 208
+},
+{
+"label": "B. Brown",
+"team": "AUB",
+"x": -0.010009650067955839,
+"y": 0.40896358543417366,
+"att": 357
+},
+{
+"label": "Rio-Wilson",
+"team": "MRSH",
+"x": -0.01444484812340566,
+"y": 0.42410714285714285,
+"att": 224
+},
+{
+"label": "Manning",
+"team": "TEX",
+"x": -0.015789403048288606,
+"y": 0.4289405684754522,
+"att": 387
+},
+{
+"label": "Kastantin",
+"team": "BGSU",
+"x": -0.020670224319804798,
+"y": 0.4297520661157025,
+"att": 242
+},
+{
+"label": "Mendoza",
+"team": "GT",
+"x": -0.027438878340105857,
+"y": 0.45483870967741935,
+"att": 310
+},
+{
+"label": "Lindsey",
+"team": "MINN",
+"x": -0.03221668581950841,
+"y": 0.3916256157635468,
+"att": 406
+},
+{
+"label": "Harrell",
+"team": "CLT",
+"x": -0.03412186812656195,
+"y": 0.36401673640167365,
+"att": 239
+},
+{
+"label": "Lagway",
+"team": "BAY",
+"x": -0.036941185127943754,
+"y": 0.3870192307692308,
+"att": 416
+},
+{
+"label": "K. Jackson",
+"team": "ARK",
+"x": -0.04118564980858155,
+"y": 0.44529262086513993,
+"att": 393
+},
+{
+"label": "Kim",
+"team": "EMU",
+"x": -0.044112347498688684,
+"y": 0.40955631399317405,
+"att": 293
+},
+{
+"label": "Lyddy",
+"team": "USM",
+"x": -0.04424827109242595,
+"y": 0.37209302325581395,
+"att": 215
+},
+{
+"label": "Curtis",
+"team": "VAN",
+"x": -0.05179184095727073,
+"y": 0.4131054131054131,
+"att": 351
+},
+{
+"label": "DeShields",
+"team": "KENT",
+"x": -0.05306594060184745,
+"y": 0.3495440729483283,
+"att": 329
+},
+{
+"label": "Wright",
+"team": "BUFF",
+"x": -0.05808727949958056,
+"y": 0.367003367003367,
+"att": 297
+},
+{
+"label": "Luster",
+"team": "BALL",
+"x": -0.06302381439108244,
+"y": 0.38591549295774646,
+"att": 355
+},
+{
+"label": "Lowry",
+"team": "WMU",
+"x": -0.06582405028948143,
+"y": 0.4253731343283582,
+"att": 268
+},
+{
+"label": "Fette",
+"team": "ASU",
+"x": -0.06604206425571206,
+"y": 0.38613861386138615,
+"att": 202
+},
+{
+"label": "Sagapolutele",
+"team": "CAL",
+"x": -0.08863912374582342,
+"y": 0.40591397849462363,
+"att": 372
+},
+{
+"label": "Brosterhous",
+"team": "USU",
+"x": -0.0952618346730275,
+"y": 0.35323383084577115,
+"att": 201
+},
+{
+"label": "Hughes",
+"team": "WYO",
+"x": -0.09695011876561314,
+"y": 0.43147208121827413,
+"att": 197
+},
+{
+"label": "Locke",
+"team": "SHSU",
+"x": -0.10260266080700062,
+"y": 0.375,
+"att": 296
+},
+{
+"label": "E. Williams",
+"team": "ECU",
+"x": -0.11122832322567044,
+"y": 0.41409691629955947,
+"att": 227
+},
+{
+"label": "Sharman",
+"team": "SAC",
+"x": -0.1114845819444987,
+"y": 0.39416058394160586,
+"att": 274
+},
+{
+"label": "Crowder",
+"team": "TROY",
+"x": -0.12880096473806613,
+"y": 0.35135135135135137,
+"att": 296
+},
+{
+"label": "Reed",
+"team": "TA&M",
+"x": -0.1403052391398032,
+"y": 0.423841059602649,
+"att": 302
+},
+{
+"label": "Roggow",
+"team": "AKR",
+"x": -0.14930678392742194,
+"y": 0.39705882352941174,
+"att": 204
+},
+{
+"label": "Burton",
+"team": "UAB",
+"x": -0.14942234731637516,
+"y": 0.38461538461538464,
+"att": 325
+},
+{
+"label": "Reynolds",
+"team": "CLEM",
+"x": -0.17210025138128202,
+"y": 0.4052044609665427,
+"att": 269
+},
+{
+"label": "McKenzie",
+"team": "BC",
+"x": -0.1910104357605748,
+"y": 0.3219814241486068,
+"att": 323
+},
+{
+"label": "Potter",
+"team": "ODU",
+"x": -0.19617994544761522,
+"y": 0.4238095238095238,
+"att": 210
+},
+{
+"label": "Pinnick",
+"team": "WSU",
+"x": -0.22354572585650853,
+"y": 0.37244897959183676,
+"att": 196
+}
+],
+"history": [
+{
+"label": "G. McCall '21",
+"name": "McCall",
+"season": 2021,
+"team": "CCU",
+"value": 0.6371308016877637,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Winston '13",
+"name": "Winston",
+"season": 2013,
+"team": "FSU",
+"value": 0.6105919003115264,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Sayin '25",
+"name": "Sayin",
+"season": 2025,
+"team": "OSU",
+"value": 0.6057971014492753,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Burrow '19",
+"name": "Burrow",
+"season": 2019,
+"team": "LSU",
+"value": 0.6020618556701031,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "C. Miller '24",
+"name": "Miller",
+"season": 2024,
+"team": "NDSU",
+"value": 0.598705501618123,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "R. Wilson '11",
+"name": "Wilson",
+"season": 2011,
+"team": "WIS",
+"value": 0.5980392156862745,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "B. Nix '23",
+"name": "Nix",
+"season": 2023,
+"team": "ORE",
+"value": 0.5977272727272728,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "D. Mensah '26",
+"name": "Mensah",
+"season": 2026,
+"team": "MIA",
+"value": 0.5819070904645477,
+"rank": 15,
+"is_leader": true,
+"tied_with_leader": true
+}
+]
+},
+"cfb-known": [
+"Acevedo",
+"Adamson",
+"Alejado",
+"Alexander",
+"Allen",
+"Alston",
+"Alves",
+"Amachree",
+"Amador",
+"Anderson",
+"Angeli",
+"Armenta",
+"Arnold",
+"Ashley",
+"Atkinson",
+"Avant",
+"Bachmeier",
+"Bailey",
+"Baker",
+"Barbie",
+"Barkate",
+"Barnes",
+"Barnett",
+"Barney",
+"Barrow",
+"Bates",
+"Baugh",
+"Baxter",
+"Becht",
+"Becker",
+"Beebe",
+"Beers",
+"Belin",
+"Bennett",
+"Bianco",
+"Bishop",
+"Blackburn",
+"Blanco",
+"Blood",
+"Blue",
+"Boggs",
+"Boley",
+"Bonelli",
+"Bothwell",
+"Bowers",
+"Bowick",
+"Bowman",
+"Brahmer",
+"Branch",
+"Brennan",
+"Brooks",
+"Brosterhous",
+"Broughton",
+"Brousseau",
+"Brown",
+"Brown-Stephens",
+"Browne",
+"Brune",
+"Bryant",
+"Buchanan",
+"Buckley",
+"Burch",
+"Buren",
+"Burgess",
+"Burnette",
+"Burns",
+"Burnside",
+"Burris",
+"Burrow",
+"Burton",
+"Byars",
+"Calloway",
+"Calwise",
+"Carney",
+"Carr",
+"Carter",
+"Carvalho",
+"Castellanos",
+"Chambliss",
+"Chase",
+"Chenault",
+"Chiles",
+"Clark",
+"Clement",
+"Clerveaux",
+"Cobb",
+"Colandrea",
+"Coleman",
+"Coleman-Williams",
+"Collins",
+"Cook",
+"Cooper",
+"Craig",
+"Craver",
+"Creel",
+"Crowder",
+"Crowther",
+"Curtis",
+"Dabbs",
+"Dailey",
+"Dallas",
+"Dampier",
+"Daniels",
+"Danzy",
+"Darby",
+"Davenport",
+"Davidson",
+"Davis",
+"Dawn",
+"DeShields",
+"Dendy",
+"Denegal",
+"Derry",
+"Diaz",
+"Dickens",
+"Dieffenbach",
+"Dixon",
+"Dixon-Wyatt",
+"Donelson",
+"Dorsey",
+"Dorwart",
+"Duff",
+"Dupree",
+"Durr",
+"Dwyer",
+"Eager",
+"Edwards",
+"Eget",
+"Eley",
+"Ene",
+"Engleman",
+"English",
+"Epps",
+"Ervin",
+"Eshelman",
+"Evans",
+"Fahey",
+"Faison",
+"Farrar",
+"Farrow",
+"Faulkner",
+"Ferguson",
+"Fette",
+"Fields",
+"Fifita",
+"Finley",
+"Fletcher",
+"Flora",
+"Flores",
+"Flowers",
+"Foley",
+"Ford",
+"Frazier",
+"Freeman",
+"French",
+"Gagliano",
+"Gaines",
+"Ganashamoorthy",
+"Gant",
+"Garcia",
+"Gardner",
+"Gary",
+"Gause",
+"George",
+"Geriner",
+"Gibson",
+"Gilbert",
+"Gilmer",
+"Givens",
+"Gladding",
+"Glasker",
+"Glasser",
+"Glenn",
+"Graves",
+"Gray",
+"Green",
+"Greene",
+"Griffin",
+"Griffis",
+"Grunkemeyer",
+"Gutierrez",
+"Hamilton",
+"Hammond",
+"Hampton",
+"Hansen",
+"Harbor",
+"Hardeman",
+"Harper",
+"Harrell",
+"Harris",
+"Hasley",
+"Hass",
+"Hatcher",
+"Haughton",
+"Hawkins",
+"Hayes",
+"Haygood",
+"Haynes",
+"Heavner",
+"Hedden",
+"Hejny",
+"Hellums",
+"Helms",
+"Henderson",
+"Hendricks",
+"Henry",
+"Hernandez",
+"Hicks",
+"High",
+"Hill",
+"Hillstead",
+"Hiter",
+"Hodges",
+"Hollins",
+"Holman",
+"Hoover",
+"Hornes",
+"Horton",
+"Horvath",
+"Houser",
+"Huggins",
+"Hughes",
+"Humphrey",
+"Hurry",
+"Ijeboi",
+"Inagawa",
+"Jackson",
+"Jacobs",
+"James",
+"Jenkins",
+"Jennings",
+"Johnson",
+"Jones",
+"Jordan",
+"Joseph",
+"June",
+"Kasper",
+"Kastantin",
+"Kelley",
+"Kent",
+"Kienholz",
+"Kim",
+"Kinnard",
+"Knight",
+"Kohl",
+"Komolafe",
+"Kromah",
+"Kromenhoek",
+"Kukuk",
+"Lacaden",
+"Lacy",
+"Lagway",
+"Lair",
+"Laughery",
+"Lawrence",
+"Lawson",
+"Leavitt",
+"Lee",
+"Lee-Knicely",
+"Legree",
+"Lewis",
+"Lindenmeyer",
+"Lindsey",
+"Locke",
+"Lofton",
+"Long",
+"Lopez",
+"Lowry",
+"Luster",
+"Lyddy",
+"Lyons",
+"MacCormack",
+"MacIntyre",
+"Mack",
+"Madsen",
+"Mahomes",
+"Maiava",
+"Mandal",
+"Manning",
+"Manziel",
+"Marsh",
+"Marshall",
+"Martin",
+"Mason",
+"Mateer",
+"Matthews",
+"Mayfield",
+"McCall",
+"McCaughey",
+"McClure",
+"McCown",
+"McCoy",
+"McCrary",
+"McCray",
+"McCuin",
+"McDougle",
+"McKenzie",
+"McMillan",
+"McReynolds",
+"Medders",
+"Mendoza",
+"Mensah",
+"Messer",
+"Mestemaker",
+"Mickens",
+"Middlebrook",
+"Milivojevic",
+"Miller",
+"Mims",
+"Minchey",
+"Minicucci",
+"Mizell",
+"Mohammed",
+"Moore",
+"Morgan",
+"Morrow",
+"Mosley",
+"Munroe",
+"Myers",
+"Neer",
+"Nelson",
+"Nimrod",
+"Nix",
+"Nwawuihe",
+"O'Neill",
+"Odom",
+"Olsen",
+"Olugbode",
+"Osborne",
+"Overmyer",
+"Overton",
+"Owens",
+"Parker",
+"Patterson",
+"Payne",
+"Pegan",
+"Penson",
+"Pereira",
+"Pettaway",
+"Phillips",
+"Philo",
+"Pickett",
+"Pinnick",
+"Porter",
+"Potter",
+"Poulos",
+"Pribula",
+"Prosper",
+"Puckett",
+"Purdie",
+"Raiola",
+"Raphael",
+"Rappleyea",
+"Raymond",
+"Raynor",
+"Reed",
+"Reescano",
+"Reid",
+"Reynolds",
+"Rice",
+"Richard",
+"Richardson",
+"Richter",
+"Riles",
+"Riley",
+"Rio-Wilson",
+"Rivers",
+"Roberts",
+"Robinson",
+"Roby",
+"Roche",
+"Rodgers",
+"Rodriguez",
+"Roebuck",
+"Rogers",
+"Roggow",
+"Ross",
+"Rourke",
+"Rule",
+"Russell",
+"Sagapolutele",
+"Salazar",
+"Salley",
+"Sanders",
+"Sanford",
+"Sategna",
+"Saunders",
+"Sayin",
+"Scoby",
+"Scott",
+"Sellers",
+"Semonza",
+"Settles",
+"Sharman",
+"Sheppard",
+"Sherrill",
+"Shipp",
+"Sibley",
+"Sides",
+"Silver",
+"Simmons",
+"Singleton",
+"Small",
+"Smith",
+"Sowell",
+"Sparks",
+"Stafford",
+"Staley",
+"Stevenson",
+"Stewart",
+"Stockton",
+"Stokes",
+"Strong",
+"Summers",
+"Surace",
+"Sutton",
+"Szarka",
+"Tabb",
+"Tagovailoa",
+"Taylor",
+"Thevenin",
+"Thomas",
+"Thrash",
+"Thurman",
+"Tibbs",
+"Tipton",
+"Tisdale",
+"Toney",
+"Townsend",
+"Tracy",
+"Trujillo",
+"Turner",
+"Turner-Bradshaw",
+"Uiliata",
+"Underwood",
+"Upshaw",
+"Valsin",
+"Varnes",
+"Veltkamp",
+"Vick",
+"Vonnahme",
+"Vorhees",
+"Wagner",
+"Walendzak",
+"Walker",
+"Walton",
+"Warren",
+"Waseem",
+"Washington",
+"Watkins",
+"Watson",
+"Weaver",
+"Webb",
+"Weigman",
+"Wesco",
+"White",
+"Wiggins",
+"Wilde",
+"Wilder",
+"Williams",
+"Willis",
+"Wilson",
+"Wimprine",
+"Winfield",
+"Wingo",
+"Winston",
+"Wisloski",
+"Wood",
+"Woodford",
+"Woods",
+"Worth",
+"Wright",
+"Young",
+"Zee"
+],
+"nba-rim": {
+"sport": "nba",
+"league": "NBA",
+"league_cap": "NBA",
+"game": "basketball",
+"credit": "ESPN box scores via sportsdataverse",
+"x_kind": "num",
+"y_kind": "num",
+"tags": [
+"#NBA",
+"#NBAstats",
+"#Basketball"
+],
+"period_cap": "through Dec 1",
+"through": "through the first 42 days of the season",
+"hist_cap": "through its first 42 days",
+"hist_say": "through its first forty-two days",
+"week_based": false,
+"subject": "rim protectors",
+"unit": "defender",
+"what": "games, 1+ blocks a game",
+"qual": "averaging 1+ blocks",
+"qual_say": "averaging one-plus blocks",
+"short": "RIM PROTECTION",
+"phrase": "AT THE RIM",
+"x_name": "blocks per game",
+"x_short": "BPG",
+"x_say": "blocks per game",
+"x_per": "blocks per game",
+"x_axis": "more blocked shots",
+"y_name": "rebounds per game",
+"lens": "rim",
+"season": 2027,
+"week": 21,
+"season_label": "2026-27",
+"noun": "game",
+"count": "games",
+"nouns": "rim protection",
+"min_att": 13,
+"first_season": 2002,
+"extra_numbers": [
+42,
+21
+],
+"id": "nba-2027-d42-rim-5104157",
+"n_qual": 28,
+"n_hist": 1087,
+"years": 26,
+"hook": "x",
+"tied": false,
+"score": 76.0,
+"leader": {
+"name": "Wembanyama",
+"full": "V.Wembanyama",
+"team": "SA",
+"att": 20,
+"first": "Victor",
+"x": 3.9,
+"y": 12.55,
+"rank_x": 5,
+"rank_y": 51,
+"games_left": 60
+},
+"second": {
+"name": "Clingan",
+"team": "POR",
+"x": 2.2857142857142856,
+"y": 11.333333333333334
+},
+"gap": {
+"value": 1.6142857142857143,
+"k": 28,
+"kth_name": "Bona",
+"kth_x": 1.0,
+"spread": 1.2857142857142856
+},
+"middle": [
+"Ware",
+"George",
+"Sharpe"
+],
+"points": [
+{
+"label": "Wembanyama",
+"team": "SA",
+"x": 3.9,
+"y": 12.55,
+"att": 20
+},
+{
+"label": "Clingan",
+"team": "POR",
+"x": 2.2857142857142856,
+"y": 11.333333333333334,
+"att": 21
+},
+{
+"label": "Turner",
+"team": "MIL",
+"x": 2.263157894736842,
+"y": 6.421052631578948,
+"att": 19
+},
+{
+"label": "Kessler",
+"team": "LAL",
+"x": 2.0,
+"y": 11.2,
+"att": 20
+},
+{
+"label": "Mara",
+"team": "OKC",
+"x": 1.6875,
+"y": 7.0625,
+"att": 16
+},
+{
+"label": "Watson",
+"team": "CLE",
+"x": 1.6470588235294117,
+"y": 4.529411764705882,
+"att": 17
+},
+{
+"label": "Bamba",
+"team": "UTAH",
+"x": 1.625,
+"y": 6.5625,
+"att": 16
+},
+{
+"label": "Gafford",
+"team": "DAL",
+"x": 1.55,
+"y": 5.3,
+"att": 20
+},
+{
+"label": "Beringer",
+"team": "MIN",
+"x": 1.5,
+"y": 6.0,
+"att": 22
+},
+{
+"label": "Ware",
+"team": "MIL",
+"x": 1.2727272727272727,
+"y": 7.2272727272727275,
+"att": 22
+},
+{
+"label": "Sharpe",
+"team": "BKN",
+"x": 1.25,
+"y": 7.6,
+"att": 20
+},
+{
+"label": "Davis",
+"team": "WSH",
+"x": 1.2222222222222223,
+"y": 10.11111111111111,
+"att": 18
+},
+{
+"label": "Barnes",
+"team": "TOR",
+"x": 1.2,
+"y": 6.6,
+"att": 15
+},
+{
+"label": "Sarr",
+"team": "WSH",
+"x": 1.2,
+"y": 6.35,
+"att": 20
+},
+{
+"label": "Allen",
+"team": "CLE",
+"x": 1.1666666666666667,
+"y": 8.555555555555555,
+"att": 18
+},
+{
+"label": "Queta",
+"team": "BOS",
+"x": 1.15,
+"y": 7.5,
+"att": 20
+},
+{
+"label": "George",
+"team": "WSH",
+"x": 1.1428571428571428,
+"y": 4.571428571428571,
+"att": 21
+},
+{
+"label": "Antetokounmpo",
+"team": "MIA",
+"x": 1.105263157894737,
+"y": 12.842105263157896,
+"att": 19
+},
+{
+"label": "Embiid",
+"team": "PHI",
+"x": 1.0625,
+"y": 9.1875,
+"att": 16
+},
+{
+"label": "Williams",
+"team": "POR",
+"x": 1.0625,
+"y": 6.1875,
+"att": 16
+},
+{
+"label": "Edey",
+"team": "MEM",
+"x": 1.0625,
+"y": 7.0,
+"att": 16
+},
+{
+"label": "Kalkbrenner",
+"team": "CHA",
+"x": 1.0555555555555556,
+"y": 5.111111111111111,
+"att": 18
+},
+{
+"label": "Hayes",
+"team": "UTAH",
+"x": 1.0555555555555556,
+"y": 6.5,
+"att": 18
+},
+{
+"label": "Murray-Boyles",
+"team": "TOR",
+"x": 1.0555555555555556,
+"y": 5.111111111111111,
+"att": 18
+},
+{
+"label": "Thompson",
+"team": "DET",
+"x": 1.0526315789473684,
+"y": 8.157894736842104,
+"att": 19
+},
+{
+"label": "Gobert",
+"team": "MIN",
+"x": 1.0,
+"y": 10.238095238095237,
+"att": 21
+},
+{
+"label": "Horford",
+"team": "GS",
+"x": 1.0,
+"y": 4.055555555555555,
+"att": 18
+},
+{
+"label": "Bona",
+"team": "PHI",
+"x": 1.0,
+"y": 4.071428571428571,
+"att": 14
+}
+],
+"history": [
+{
+"label": "H. Whiteside '16",
+"name": "Whiteside",
+"season": 2016,
+"team": "MIA",
+"value": 4.473684210526316,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "A. Kirilenko '05",
+"name": "Kirilenko",
+"season": 2005,
+"team": "UTAH",
+"value": 4.428571428571429,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "D. Howard '09",
+"name": "Howard",
+"season": 2009,
+"team": "ORL",
+"value": 4.0,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "M. Turner '21",
+"name": "Turner",
+"season": 2021,
+"team": "IND",
+"value": 3.9473684210526314,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "V. Wembanyama '27",
+"name": "Wembanyama",
+"season": 2027,
+"team": "SA",
+"value": 3.9,
+"rank": 5,
+"is_leader": true,
+"tied_with_leader": true
+},
+{
+"label": "A. Mourning '06",
+"name": "Mourning",
+"season": 2006,
+"team": "MIA",
+"value": 3.6363636363636362,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "A. Davis '14",
+"name": "Davis",
+"season": 2014,
+"team": "NO",
+"value": 3.625,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Smith '08",
+"name": "Smith",
+"season": 2008,
+"team": "ATL",
+"value": 3.5,
+"rank": 8,
+"is_leader": false,
+"tied_with_leader": false
+}
+]
+},
+"nba-shooting": {
+"sport": "nba",
+"league": "NBA",
+"league_cap": "NBA",
+"game": "basketball",
+"credit": "ESPN box scores via sportsdataverse",
+"x_kind": "pct",
+"y_kind": "num",
+"tags": [
+"#NBA",
+"#NBAstats",
+"#Basketball"
+],
+"period_cap": "through Dec 1",
+"through": "through the first 42 days of the season",
+"hist_cap": "through its first 42 days",
+"hist_say": "through its first forty-two days",
+"week_based": false,
+"subject": "scorers",
+"unit": "scorer",
+"what": "games, 12+ shots a game",
+"qual": "taking 12+ shots a game",
+"qual_say": "taking twelve-plus shots a game",
+"short": "SHOOTING",
+"phrase": "SHOOTING THE BALL",
+"x_name": "field goal percentage",
+"x_short": "FG%",
+"x_say": "from the field",
+"x_per": "from the field",
+"x_axis": "more accurate shooting",
+"y_name": "points per game",
+"lens": "shooting",
+"season": 2027,
+"week": 21,
+"season_label": "2026-27",
+"noun": "game",
+"count": "games",
+"nouns": "shooting",
+"min_att": 13,
+"first_season": 2002,
+"extra_numbers": [
+42,
+21
+],
+"id": "nba-2027-d42-shooting-4395628",
+"n_qual": 70,
+"n_hist": 1722,
+"years": 26,
+"hook": "x",
+"tied": false,
+"score": 11.11,
+"leader": {
+"name": "Williamson",
+"full": "Z.Williamson",
+"team": "NO",
+"att": 19,
+"first": "Zion",
+"x": 0.6022727272727273,
+"y": 22.68421052631579,
+"rank_x": 9,
+"rank_y": 373,
+"games_left": 60
+},
+"second": {
+"name": "Antetokounmpo",
+"team": "MIA",
+"x": 0.6017441860465116,
+"y": 28.42105263157895
+},
+"gap": null,
+"middle": [
+"Bailey",
+"Coward",
+"Maxey"
+],
+"points": [
+{
+"label": "Williamson",
+"team": "NO",
+"x": 0.6022727272727273,
+"y": 22.68421052631579,
+"att": 19
+},
+{
+"label": "Antetokounmpo",
+"team": "MIA",
+"x": 0.6017441860465116,
+"y": 28.42105263157895,
+"att": 19
+},
+{
+"label": "Sengun",
+"team": "HOU",
+"x": 0.5555555555555556,
+"y": 22.05,
+"att": 20
+},
+{
+"label": "McDaniels",
+"team": "MIN",
+"x": 0.540268456375839,
+"y": 18.181818181818183,
+"att": 22
+},
+{
+"label": "Towns",
+"team": "NY",
+"x": 0.5395189003436426,
+"y": 21.5,
+"att": 20
+},
+{
+"label": "Wembanyama",
+"team": "SA",
+"x": 0.5359628770301624,
+"y": 30.85,
+"att": 20
+},
+{
+"label": "Davis",
+"team": "WSH",
+"x": 0.5306748466257669,
+"y": 25.27777777777778,
+"att": 18
+},
+{
+"label": "Jokic",
+"team": "DEN",
+"x": 0.5295857988165681,
+"y": 24.36842105263158,
+"att": 19
+},
+{
+"label": "Durant",
+"team": "HOU",
+"x": 0.5228070175438596,
+"y": 21.045454545454547,
+"att": 22
+},
+{
+"label": "Adebayo",
+"team": "MIA",
+"x": 0.5201612903225806,
+"y": 18.8,
+"att": 20
+},
+{
+"label": "Dosunmu",
+"team": "MIN",
+"x": 0.5194805194805194,
+"y": 18.636363636363637,
+"att": 22
+},
+{
+"label": "Harper",
+"team": "SA",
+"x": 0.5126050420168067,
+"y": 18.294117647058822,
+"att": 17
+},
+{
+"label": "Siakam",
+"team": "IND",
+"x": 0.5074183976261127,
+"y": 22.65,
+"att": 20
+},
+{
+"label": "James",
+"team": "PHI",
+"x": 0.5067264573991032,
+"y": 17.529411764705884,
+"att": 17
+},
+{
+"label": "Barnes",
+"team": "TOR",
+"x": 0.5061349693251533,
+"y": 27.466666666666665,
+"att": 15
+},
+{
+"label": "Avdija",
+"team": "POR",
+"x": 0.5,
+"y": 23.736842105263158,
+"att": 19
+},
+{
+"label": "Murray",
+"team": "DEN",
+"x": 0.49838187702265374,
+"y": 25.944444444444443,
+"att": 18
+},
+{
+"label": "LaVine",
+"team": "SAC",
+"x": 0.49557522123893805,
+"y": 20.3125,
+"att": 16
+},
+{
+"label": "Reaves",
+"team": "LAL",
+"x": 0.4915254237288136,
+"y": 24.133333333333333,
+"att": 15
+},
+{
+"label": "Brown",
+"team": "PHI",
+"x": 0.49034749034749037,
+"y": 21.375,
+"att": 16
+},
+{
+"label": "A. Mitchell",
+"team": "OKC",
+"x": 0.4888888888888889,
+"y": 17.473684210526315,
+"att": 19
+},
+{
+"label": "Randle",
+"team": "BKN",
+"x": 0.48859934853420195,
+"y": 22.1,
+"att": 20
+},
+{
+"label": "D. Mitchell",
+"team": "CLE",
+"x": 0.48787061994609165,
+"y": 25.2,
+"att": 20
+},
+{
+"label": "Maxey",
+"team": "PHI",
+"x": 0.4807692307692308,
+"y": 25.095238095238095,
+"att": 21
+},
+{
+"label": "Gilgeous-Alexander",
+"team": "OKC",
+"x": 0.4803312629399586,
+"y": 31.95,
+"att": 20
+},
+{
+"label": "Flagg",
+"team": "DAL",
+"x": 0.4743202416918429,
+"y": 24.42105263157895,
+"att": 19
+},
+{
+"label": "Barrett",
+"team": "TOR",
+"x": 0.47280334728033474,
+"y": 20.857142857142858,
+"att": 14
+},
+{
+"label": "Murphy",
+"team": "NO",
+"x": 0.4713375796178344,
+"y": 17.0,
+"att": 13
+},
+{
+"label": "Coward",
+"team": "MEM",
+"x": 0.4708171206225681,
+"y": 16.047619047619047,
+"att": 21
+},
+{
+"label": "Wagner",
+"team": "ORL",
+"x": 0.47043010752688175,
+"y": 24.526315789473685,
+"att": 19
+},
+{
+"label": "K. George",
+"team": "WSH",
+"x": 0.4689655172413793,
+"y": 17.61904761904762,
+"att": 21
+},
+{
+"label": "Garland",
+"team": "LAC",
+"x": 0.4675324675324675,
+"y": 20.45,
+"att": 20
+},
+{
+"label": "Cunningham",
+"team": "DET",
+"x": 0.46715328467153283,
+"y": 24.2,
+"att": 15
+},
+{
+"label": "Herro",
+"team": "MIL",
+"x": 0.4660493827160494,
+"y": 22.0,
+"att": 20
+},
+{
+"label": "Johnson",
+"team": "ATL",
+"x": 0.4652014652014652,
+"y": 20.41176470588235,
+"att": 17
+},
+{
+"label": "Brooks",
+"team": "PHX",
+"x": 0.4624505928853755,
+"y": 15.25,
+"att": 20
+},
+{
+"label": "Booker",
+"team": "PHX",
+"x": 0.4596100278551532,
+"y": 24.2,
+"att": 20
+},
+{
+"label": "Podziemski",
+"team": "GS",
+"x": 0.4595744680851064,
+"y": 16.473684210526315,
+"att": 19
+},
+{
+"label": "Bailey",
+"team": "UTAH",
+"x": 0.45864661654135336,
+"y": 13.863636363636363,
+"att": 22
+},
+{
+"label": "Lendeborg",
+"team": "GS",
+"x": 0.45751633986928103,
+"y": 19.428571428571427,
+"att": 21
+},
+{
+"label": "Jerome",
+"team": "MEM",
+"x": 0.45544554455445546,
+"y": 22.58823529411765,
+"att": 17
+},
+{
+"label": "Porter",
+"team": "BKN",
+"x": 0.4548872180451128,
+"y": 19.473684210526315,
+"att": 19
+},
+{
+"label": "Doncic",
+"team": "LAL",
+"x": 0.45454545454545453,
+"y": 35.8421052631579,
+"att": 19
+},
+{
+"label": "K. George",
+"team": "UTAH",
+"x": 0.4472049689440994,
+"y": 21.047619047619047,
+"att": 21
+},
+{
+"label": "Hachimura",
+"team": "LAC",
+"x": 0.4470046082949309,
+"y": 14.722222222222221,
+"att": 18
+},
+{
+"label": "P. George",
+"team": "BOS",
+"x": 0.44656488549618323,
+"y": 19.176470588235293,
+"att": 17
+},
+{
+"label": "Powell",
+"team": "CHI",
+"x": 0.44559585492227977,
+"y": 20.846153846153847,
+"att": 13
+},
+{
+"label": "Castle",
+"team": "SA",
+"x": 0.44339622641509435,
+"y": 17.636363636363637,
+"att": 22
+},
+{
+"label": "Irving",
+"team": "DAL",
+"x": 0.4375,
+"y": 20.875,
+"att": 16
+},
+{
+"label": "Bane",
+"team": "ORL",
+"x": 0.4357976653696498,
+"y": 18.5,
+"att": 18
+},
+{
+"label": "McCollum",
+"team": "ATL",
+"x": 0.4327485380116959,
+"y": 14.5,
+"att": 14
+},
+{
+"label": "Brunson",
+"team": "NY",
+"x": 0.4288939051918736,
+"y": 25.904761904761905,
+"att": 21
+},
+{
+"label": "Tatum",
+"team": "BOS",
+"x": 0.4263157894736842,
+"y": 26.42105263157895,
+"att": 19
+},
+{
+"label": "Quickley",
+"team": "TOR",
+"x": 0.4247104247104247,
+"y": 17.72222222222222,
+"att": 18
+},
+{
+"label": "Nembhard",
+"team": "IND",
+"x": 0.4174757281553398,
+"y": 14.941176470588236,
+"att": 17
+},
+{
+"label": "Boozer",
+"team": "MEM",
+"x": 0.41706161137440756,
+"y": 16.5625,
+"att": 16
+},
+{
+"label": "Fears",
+"team": "NO",
+"x": 0.4140127388535032,
+"y": 15.909090909090908,
+"att": 22
+},
+{
+"label": "Dybantsa",
+"team": "WSH",
+"x": 0.41365461847389556,
+"y": 16.705882352941178,
+"att": 17
+},
+{
+"label": "Acuff",
+"team": "SAC",
+"x": 0.4124168514412417,
+"y": 25.15,
+"att": 20
+},
+{
+"label": "Peterson",
+"team": "UTAH",
+"x": 0.41118421052631576,
+"y": 16.40909090909091,
+"att": 22
+},
+{
+"label": "McCain",
+"team": "OKC",
+"x": 0.40823970037453183,
+"y": 14.0,
+"att": 21
+},
+{
+"label": "Ball",
+"team": "MIN",
+"x": 0.4068965517241379,
+"y": 17.31578947368421,
+"att": 19
+},
+{
+"label": "Alexander-Walker",
+"team": "ATL",
+"x": 0.40588235294117647,
+"y": 20.9,
+"att": 20
+},
+{
+"label": "Harden",
+"team": "CLE",
+"x": 0.4031620553359684,
+"y": 19.105263157894736,
+"att": 19
+},
+{
+"label": "Bey",
+"team": "NO",
+"x": 0.4014336917562724,
+"y": 15.181818181818182,
+"att": 22
+},
+{
+"label": "Embiid",
+"team": "PHI",
+"x": 0.39271255060728744,
+"y": 19.625,
+"att": 16
+},
+{
+"label": "Lillard",
+"team": "POR",
+"x": 0.39114391143911437,
+"y": 20.88888888888889,
+"att": 18
+},
+{
+"label": "Young",
+"team": "WSH",
+"x": 0.38697318007662834,
+"y": 17.571428571428573,
+"att": 21
+},
+{
+"label": "Reid",
+"team": "CHA",
+"x": 0.38650306748466257,
+"y": 18.105263157894736,
+"att": 19
+},
+{
+"label": "Miller",
+"team": "CHA",
+"x": 0.3606060606060606,
+"y": 20.058823529411764,
+"att": 17
+}
+],
+"history": [
+{
+"label": "G. Antetokounmpo '26",
+"name": "Antetokounmpo",
+"season": 2026,
+"team": "MIL",
+"value": 0.6394557823129252,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "D. Sabonis '25",
+"name": "Sabonis",
+"season": 2025,
+"team": "SAC",
+"value": 0.624031007751938,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "N. Jokic '23",
+"name": "Jokic",
+"season": 2023,
+"team": "DEN",
+"value": 0.6233766233766234,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "N. Jokic '26",
+"name": "Jokic",
+"season": 2026,
+"team": "DEN",
+"value": 0.6208955223880597,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "D. Ayton '19",
+"name": "Ayton",
+"season": 2019,
+"team": "PHX",
+"value": 0.6208333333333333,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "G. Antetokounmpo '25",
+"name": "Antetokounmpo",
+"season": 2025,
+"team": "MIL",
+"value": 0.6174142480211082,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "D. Howard '08",
+"name": "Howard",
+"season": 2008,
+"team": "ORL",
+"value": 0.6132404181184669,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "Z. Williamson '27",
+"name": "Williamson",
+"season": 2027,
+"team": "NO",
+"value": 0.6022727272727273,
+"rank": 9,
+"is_leader": true,
+"tied_with_leader": true
+}
+]
+},
+"nba-allaround": {
+"sport": "nba",
+"league": "NBA",
+"league_cap": "NBA",
+"game": "basketball",
+"credit": "ESPN box scores via sportsdataverse",
+"x_kind": "num",
+"y_kind": "num",
+"tags": [
+"#NBA",
+"#NBAstats",
+"#Basketball"
+],
+"period_cap": "through Dec 1",
+"through": "through the first 42 days of the season",
+"hist_cap": "through its first 42 days",
+"hist_say": "through its first forty-two days",
+"week_based": false,
+"subject": "players",
+"unit": "allaround",
+"what": "games, 25+ points + rebounds + assists a game",
+"qual": "with 25+ combined pts/reb/ast",
+"qual_say": "with twenty-five-plus combined points, rebounds and assists",
+"short": "ALL-AROUND GAME",
+"phrase": "DOING IT ALL",
+"x_name": "points, rebounds and assists per game",
+"x_short": "PRA",
+"x_say": "points, rebounds and assists per game",
+"x_per": "pts + reb + ast",
+"x_axis": "more total production",
+"y_name": "assists per game",
+"lens": "allaround",
+"season": 2027,
+"week": 21,
+"season_label": "2026-27",
+"noun": "game",
+"count": "games",
+"nouns": "all-around production",
+"min_att": 13,
+"first_season": 2002,
+"extra_numbers": [
+42,
+21
+],
+"id": "nba-2027-d42-allaround-3945274",
+"n_qual": 65,
+"n_hist": 1490,
+"years": 26,
+"hook": "x",
+"tied": false,
+"score": 8.33,
+"leader": {
+"name": "Doncic",
+"full": "L.Doncic",
+"team": "LAL",
+"att": 19,
+"first": "Luka",
+"x": 49.8421052631579,
+"y": 7.684210526315789,
+"rank_x": 12,
+"rank_y": 155,
+"games_left": 61
+},
+"second": {
+"name": "Wembanyama",
+"team": "SA",
+"x": 46.5,
+"y": 3.1
+},
+"gap": null,
+"middle": [
+"Durant",
+"Castle",
+"Lendeborg"
+],
+"points": [
+{
+"label": "Doncic",
+"team": "LAL",
+"x": 49.8421052631579,
+"y": 7.684210526315789,
+"att": 19
+},
+{
+"label": "Wembanyama",
+"team": "SA",
+"x": 46.5,
+"y": 3.1,
+"att": 20
+},
+{
+"label": "Antetokounmpo",
+"team": "MIA",
+"x": 46.421052631578945,
+"y": 5.157894736842105,
+"att": 19
+},
+{
+"label": "Jokic",
+"team": "DEN",
+"x": 44.21052631578947,
+"y": 8.789473684210526,
+"att": 19
+},
+{
+"label": "Gilgeous-Alexander",
+"team": "OKC",
+"x": 40.8,
+"y": 4.9,
+"att": 20
+},
+{
+"label": "Tatum",
+"team": "BOS",
+"x": 40.26315789473684,
+"y": 6.894736842105263,
+"att": 19
+},
+{
+"label": "Barnes",
+"team": "TOR",
+"x": 39.266666666666666,
+"y": 5.2,
+"att": 15
+},
+{
+"label": "Wagner",
+"team": "ORL",
+"x": 39.26315789473684,
+"y": 7.947368421052632,
+"att": 19
+},
+{
+"label": "Towns",
+"team": "NY",
+"x": 39.1,
+"y": 4.3,
+"att": 20
+},
+{
+"label": "Sengun",
+"team": "HOU",
+"x": 38.1,
+"y": 7.15,
+"att": 20
+},
+{
+"label": "Davis",
+"team": "WSH",
+"x": 37.666666666666664,
+"y": 2.2777777777777777,
+"att": 18
+},
+{
+"label": "Cunningham",
+"team": "DET",
+"x": 37.6,
+"y": 8.333333333333334,
+"att": 15
+},
+{
+"label": "Flagg",
+"team": "DAL",
+"x": 37.473684210526315,
+"y": 6.684210526315789,
+"att": 19
+},
+{
+"label": "Avdija",
+"team": "POR",
+"x": 36.68421052631579,
+"y": 5.894736842105263,
+"att": 19
+},
+{
+"label": "Johnson",
+"team": "ATL",
+"x": 36.588235294117645,
+"y": 6.705882352941177,
+"att": 17
+},
+{
+"label": "Murray",
+"team": "DEN",
+"x": 36.0,
+"y": 5.333333333333333,
+"att": 18
+},
+{
+"label": "Acuff",
+"team": "SAC",
+"x": 35.8,
+"y": 7.15,
+"att": 20
+},
+{
+"label": "Brunson",
+"team": "NY",
+"x": 34.857142857142854,
+"y": 5.857142857142857,
+"att": 21
+},
+{
+"label": "D. Mitchell",
+"team": "CLE",
+"x": 34.75,
+"y": 5.2,
+"att": 20
+},
+{
+"label": "Maxey",
+"team": "PHI",
+"x": 33.80952380952381,
+"y": 5.666666666666667,
+"att": 21
+},
+{
+"label": "Embiid",
+"team": "PHI",
+"x": 33.1875,
+"y": 4.375,
+"att": 16
+},
+{
+"label": "Sabonis",
+"team": "SAC",
+"x": 33.1578947368421,
+"y": 5.2105263157894735,
+"att": 19
+},
+{
+"label": "Randle",
+"team": "BKN",
+"x": 32.55,
+"y": 4.5,
+"att": 20
+},
+{
+"label": "Reaves",
+"team": "LAL",
+"x": 32.333333333333336,
+"y": 4.466666666666667,
+"att": 15
+},
+{
+"label": "Booker",
+"team": "PHX",
+"x": 32.25,
+"y": 5.25,
+"att": 20
+},
+{
+"label": "Siakam",
+"team": "IND",
+"x": 32.05,
+"y": 3.65,
+"att": 20
+},
+{
+"label": "Barrett",
+"team": "TOR",
+"x": 31.571428571428573,
+"y": 4.285714285714286,
+"att": 14
+},
+{
+"label": "K. George",
+"team": "UTAH",
+"x": 31.476190476190474,
+"y": 6.476190476190476,
+"att": 21
+},
+{
+"label": "Williamson",
+"team": "NO",
+"x": 31.36842105263158,
+"y": 2.8947368421052633,
+"att": 19
+},
+{
+"label": "James",
+"team": "PHI",
+"x": 31.294117647058822,
+"y": 6.823529411764706,
+"att": 17
+},
+{
+"label": "Boozer",
+"team": "MEM",
+"x": 31.0625,
+"y": 5.3125,
+"att": 16
+},
+{
+"label": "Jerome",
+"team": "MEM",
+"x": 31.0,
+"y": 5.0,
+"att": 17
+},
+{
+"label": "Herro",
+"team": "MIL",
+"x": 30.9,
+"y": 4.6,
+"att": 20
+},
+{
+"label": "Brown",
+"team": "PHI",
+"x": 30.8125,
+"y": 3.4375,
+"att": 16
+},
+{
+"label": "Adebayo",
+"team": "MIA",
+"x": 30.7,
+"y": 3.5,
+"att": 20
+},
+{
+"label": "Lendeborg",
+"team": "GS",
+"x": 30.428571428571427,
+"y": 3.5714285714285716,
+"att": 21
+},
+{
+"label": "Durant",
+"team": "HOU",
+"x": 30.227272727272727,
+"y": 3.772727272727273,
+"att": 22
+},
+{
+"label": "Harden",
+"team": "CLE",
+"x": 30.0,
+"y": 6.2631578947368425,
+"att": 19
+},
+{
+"label": "Castle",
+"team": "SA",
+"x": 29.727272727272727,
+"y": 6.636363636363637,
+"att": 22
+},
+{
+"label": "Garland",
+"team": "LAC",
+"x": 29.2,
+"y": 6.65,
+"att": 20
+},
+{
+"label": "Irving",
+"team": "DAL",
+"x": 29.1875,
+"y": 4.6875,
+"att": 16
+},
+{
+"label": "Young",
+"team": "WSH",
+"x": 28.952380952380953,
+"y": 8.761904761904763,
+"att": 21
+},
+{
+"label": "Reid",
+"team": "CHA",
+"x": 28.736842105263158,
+"y": 2.473684210526316,
+"att": 19
+},
+{
+"label": "Quickley",
+"team": "TOR",
+"x": 28.444444444444443,
+"y": 7.055555555555555,
+"att": 18
+},
+{
+"label": "P. George",
+"team": "BOS",
+"x": 28.352941176470587,
+"y": 3.9411764705882355,
+"att": 17
+},
+{
+"label": "Lillard",
+"team": "POR",
+"x": 28.27777777777778,
+"y": 4.222222222222222,
+"att": 18
+},
+{
+"label": "Porter",
+"team": "BKN",
+"x": 28.210526315789473,
+"y": 1.894736842105263,
+"att": 19
+},
+{
+"label": "Harper",
+"team": "SA",
+"x": 28.11764705882353,
+"y": 4.529411764705882,
+"att": 17
+},
+{
+"label": "McDaniels",
+"team": "MIN",
+"x": 28.045454545454547,
+"y": 3.5454545454545454,
+"att": 22
+},
+{
+"label": "D. Mitchell",
+"team": "MIA",
+"x": 27.85,
+"y": 8.75,
+"att": 20
+},
+{
+"label": "Ball",
+"team": "MIN",
+"x": 27.42105263157895,
+"y": 5.7368421052631575,
+"att": 19
+},
+{
+"label": "Coward",
+"team": "MEM",
+"x": 27.238095238095237,
+"y": 3.2857142857142856,
+"att": 21
+},
+{
+"label": "Alexander-Walker",
+"team": "ATL",
+"x": 27.15,
+"y": 2.85,
+"att": 20
+},
+{
+"label": "Miller",
+"team": "CHA",
+"x": 27.11764705882353,
+"y": 2.823529411764706,
+"att": 17
+},
+{
+"label": "Dybantsa",
+"team": "WSH",
+"x": 26.88235294117647,
+"y": 3.1176470588235294,
+"att": 17
+},
+{
+"label": "Thompson",
+"team": "HOU",
+"x": 26.80952380952381,
+"y": 3.1904761904761907,
+"att": 21
+},
+{
+"label": "LaVine",
+"team": "SAC",
+"x": 26.6875,
+"y": 2.625,
+"att": 16
+},
+{
+"label": "Dosunmu",
+"team": "MIN",
+"x": 26.636363636363637,
+"y": 3.6818181818181817,
+"att": 22
+},
+{
+"label": "K. George",
+"team": "WSH",
+"x": 26.571428571428573,
+"y": 4.380952380952381,
+"att": 21
+},
+{
+"label": "Kessler",
+"team": "LAL",
+"x": 26.45,
+"y": 1.8,
+"att": 20
+},
+{
+"label": "Fears",
+"team": "NO",
+"x": 26.09090909090909,
+"y": 5.545454545454546,
+"att": 22
+},
+{
+"label": "Powell",
+"team": "CHI",
+"x": 26.076923076923077,
+"y": 2.3846153846153846,
+"att": 13
+},
+{
+"label": "Giddey",
+"team": "CHI",
+"x": 25.842105263157894,
+"y": 9.368421052631579,
+"att": 19
+},
+{
+"label": "Bane",
+"team": "ORL",
+"x": 25.38888888888889,
+"y": 3.0555555555555554,
+"att": 18
+},
+{
+"label": "A. Mitchell",
+"team": "OKC",
+"x": 25.05263157894737,
+"y": 3.8421052631578947,
+"att": 19
+}
+],
+"history": [
+{
+"label": "N. Jokic '25",
+"name": "Jokic",
+"season": 2025,
+"team": "DEN",
+"value": 53.5,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Harden '20",
+"name": "Harden",
+"season": 2020,
+"team": "HOU",
+"value": 53.3,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "R. Westbrook '17",
+"name": "Westbrook",
+"season": 2017,
+"team": "OKC",
+"value": 53.22727272727273,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "L. Doncic '26",
+"name": "Doncic",
+"season": 2026,
+"team": "LAL",
+"value": 53.0625,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "N. Jokic '26",
+"name": "Jokic",
+"season": 2026,
+"team": "DEN",
+"value": 52.8,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "N. Jokic '24",
+"name": "Jokic",
+"season": 2024,
+"team": "DEN",
+"value": 51.5,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "G. Antetokounmpo '25",
+"name": "Antetokounmpo",
+"season": 2025,
+"team": "MIL",
+"value": 51.05555555555556,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "L. Doncic '27",
+"name": "Doncic",
+"season": 2027,
+"team": "LAL",
+"value": 49.8421052631579,
+"rank": 12,
+"is_leader": true,
+"tied_with_leader": true
+}
+]
+},
+"cfb-fourth_q": {
+"sport": "cfb",
+"league": "college football",
+"league_cap": "COLLEGE FOOTBALL",
+"game": "college football",
+"credit": "ESPN play-by-play via sportsdataverse",
+"x_kind": "epa",
+"y_kind": "pct",
+"tags": [
+"#CollegeFootball",
+"#CFB",
+"#CFBstats"
+],
+"period_cap": "Weeks 1\u201313",
+"through": "through Week 13",
+"hist_cap": "the first 13 weeks",
+"hist_say": null,
+"week_based": true,
+"x_short": "EPA",
+"x_per": "per fourth-quarter dropback",
+"x_axis": "more points added per dropback",
+"lens": "fourth_q",
+"season": 2026,
+"week": 13,
+"season_label": "2026",
+"unit": "passer",
+"subject": "QBs",
+"what": "4th-quarter dropbacks",
+"noun": "fourth-quarter dropback",
+"nouns": "fourth-quarter dropbacks",
+"count": "dropbacks",
+"qual": "in the 4th quarter",
+"qual_say": "in the fourth quarter",
+"short": "CRUNCH-TIME GAME",
+"phrase": "IN CRUNCH TIME",
+"x_name": "EPA per dropback",
+"y_name": "success rate",
+"min_att": 39,
+"first_season": 2004,
+"id": "cfb-2026-w13-fourth_q-5079443",
+"n_qual": 140,
+"n_hist": 2808,
+"years": 23,
+"hook": "x",
+"tied": false,
+"score": 2.63,
+"leader": {
+"name": "Hejny",
+"full": "H.Hejny",
+"team": "CSU",
+"att": 61,
+"first": "Hauss",
+"x": 0.5825079738116655,
+"y": 0.4918032786885246,
+"rank_x": 38,
+"rank_y": 457,
+"games_left": 0
+},
+"second": {
+"name": "Dieffenbach",
+"team": "UCLA",
+"x": 0.5128440532995306,
+"y": 0.45652173913043476
+},
+"gap": null,
+"middle": [
+"Alejado",
+"Weaver",
+"Kohl"
+],
+"points": [
+{
+"label": "Hejny",
+"team": "CSU",
+"x": 0.5825079738116655,
+"y": 0.4918032786885246,
+"att": 61
+},
+{
+"label": "Dieffenbach",
+"team": "UCLA",
+"x": 0.5128440532995306,
+"y": 0.45652173913043476,
+"att": 46
+},
+{
+"label": "Dampier",
+"team": "UTAH",
+"x": 0.49983040879412394,
+"y": 0.5365853658536586,
+"att": 41
+},
+{
+"label": "Raiola",
+"team": "ORE",
+"x": 0.45979001288172566,
+"y": 0.4810126582278481,
+"att": 79
+},
+{
+"label": "Mensah",
+"team": "MIA",
+"x": 0.44018714896896305,
+"y": 0.5294117647058824,
+"att": 68
+},
+{
+"label": "Hoover",
+"team": "IU",
+"x": 0.43857096611185276,
+"y": 0.425531914893617,
+"att": 47
+},
+{
+"label": "Stockton",
+"team": "UGA",
+"x": 0.4301182323313774,
+"y": 0.574468085106383,
+"att": 47
+},
+{
+"label": "Angeli",
+"team": "SYR",
+"x": 0.37762517809867857,
+"y": 0.5466666666666666,
+"att": 75
+},
+{
+"label": "White",
+"team": "USM",
+"x": 0.3596902852031318,
+"y": 0.4772727272727273,
+"att": 44
+},
+{
+"label": "Jennings",
+"team": "SMU",
+"x": 0.3490481882058468,
+"y": 0.4948453608247423,
+"att": 97
+},
+{
+"label": "Fahey",
+"team": "OSU",
+"x": 0.3471247333210784,
+"y": 0.4805194805194805,
+"att": 77
+},
+{
+"label": "Mandal",
+"team": "FRES",
+"x": 0.3306031595258152,
+"y": 0.49411764705882355,
+"att": 85
+},
+{
+"label": "T. Jackson",
+"team": "UNT",
+"x": 0.3052215885032307,
+"y": 0.5454545454545454,
+"att": 55
+},
+{
+"label": "Madsen",
+"team": "BOIS",
+"x": 0.3047596488082618,
+"y": 0.5087719298245614,
+"att": 57
+},
+{
+"label": "Turner",
+"team": "MRSH",
+"x": 0.30411766596297,
+"y": 0.5319148936170213,
+"att": 47
+},
+{
+"label": "Milivojevic",
+"team": "MSU",
+"x": 0.29226442411237835,
+"y": 0.5102040816326531,
+"att": 49
+},
+{
+"label": "Brousseau",
+"team": "CAL",
+"x": 0.2902415165534386,
+"y": 0.46153846153846156,
+"att": 52
+},
+{
+"label": "H. Brown",
+"team": "IOWA",
+"x": 0.2752062292659984,
+"y": 0.49019607843137253,
+"att": 51
+},
+{
+"label": "Minicucci",
+"team": "DEL",
+"x": 0.2650860163820795,
+"y": 0.42168674698795183,
+"att": 83
+},
+{
+"label": "Buren",
+"team": "USF",
+"x": 0.26140665122326096,
+"y": 0.5490196078431373,
+"att": 51
+},
+{
+"label": "D. Williams",
+"team": "WASH",
+"x": 0.2591717855676132,
+"y": 0.4411764705882353,
+"att": 102
+},
+{
+"label": "Carr",
+"team": "ND",
+"x": 0.25493944329874857,
+"y": 0.5,
+"att": 56
+},
+{
+"label": "Weigman",
+"team": "HOU",
+"x": 0.2383553629948033,
+"y": 0.5,
+"att": 72
+},
+{
+"label": "Richter",
+"team": "TOL",
+"x": 0.2286788765071095,
+"y": 0.4782608695652174,
+"att": 69
+},
+{
+"label": "Creel",
+"team": "JVST",
+"x": 0.22411573335931106,
+"y": 0.4594594594594595,
+"att": 74
+},
+{
+"label": "Barnett",
+"team": "UCF",
+"x": 0.2227059331536293,
+"y": 0.46,
+"att": 50
+},
+{
+"label": "K. Jackson",
+"team": "ARK",
+"x": 0.21432222439735024,
+"y": 0.5061728395061729,
+"att": 81
+},
+{
+"label": "B. Hayes",
+"team": "TLSA",
+"x": 0.20948062726744898,
+"y": 0.42592592592592593,
+"att": 54
+},
+{
+"label": "B. Jackson",
+"team": "TXST",
+"x": 0.19994180421618854,
+"y": 0.4470588235294118,
+"att": 85
+},
+{
+"label": "Chambliss",
+"team": "MISS",
+"x": 0.19582966324126366,
+"y": 0.46534653465346537,
+"att": 101
+},
+{
+"label": "Pereira",
+"team": "GAST",
+"x": 0.1878934744745493,
+"y": 0.4125,
+"att": 80
+},
+{
+"label": "Kienholz",
+"team": "LOU",
+"x": 0.18771094392085896,
+"y": 0.43103448275862066,
+"att": 58
+},
+{
+"label": "Chiles",
+"team": "NU",
+"x": 0.1843958140588274,
+"y": 0.45098039215686275,
+"att": 51
+},
+{
+"label": "Joseph",
+"team": "WIS",
+"x": 0.17627189986039107,
+"y": 0.5208333333333334,
+"att": 48
+},
+{
+"label": "McCown",
+"team": "UTSA",
+"x": 0.17324106684371607,
+"y": 0.44776119402985076,
+"att": 67
+},
+{
+"label": "Saunders",
+"team": "SDSU",
+"x": 0.1712782504381957,
+"y": 0.4074074074074074,
+"att": 54
+},
+{
+"label": "Craig",
+"team": "TCU",
+"x": 0.15480611413451179,
+"y": 0.4642857142857143,
+"att": 84
+},
+{
+"label": "Kastantin",
+"team": "BGSU",
+"x": 0.14780798140499327,
+"y": 0.5277777777777778,
+"att": 72
+},
+{
+"label": "Varnes",
+"team": "KENN",
+"x": 0.14274916383955213,
+"y": 0.4444444444444444,
+"att": 54
+},
+{
+"label": "Coleman",
+"team": "JMU",
+"x": 0.13755830109119416,
+"y": 0.56,
+"att": 50
+},
+{
+"label": "Hawkins",
+"team": "WVU",
+"x": 0.13642616271972657,
+"y": 0.36,
+"att": 75
+},
+{
+"label": "Winfield",
+"team": "UL",
+"x": 0.13115030877730427,
+"y": 0.5098039215686274,
+"att": 51
+},
+{
+"label": "Surace",
+"team": "RUTG",
+"x": 0.12657597086259298,
+"y": 0.42857142857142855,
+"att": 70
+},
+{
+"label": "Fifita",
+"team": "ARIZ",
+"x": 0.12572059050506476,
+"y": 0.3673469387755102,
+"att": 98
+},
+{
+"label": "Russell",
+"team": "ALA",
+"x": 0.12502772701998888,
+"y": 0.5932203389830508,
+"att": 59
+},
+{
+"label": "Grunkemeyer",
+"team": "VT",
+"x": 0.12230604749266841,
+"y": 0.44537815126050423,
+"att": 119
+},
+{
+"label": "Armenta",
+"team": "ULM",
+"x": 0.11385458690482517,
+"y": 0.43023255813953487,
+"att": 86
+},
+{
+"label": "Manning",
+"team": "TEX",
+"x": 0.1134642906285621,
+"y": 0.44594594594594594,
+"att": 74
+},
+{
+"label": "Collins",
+"team": "KENN",
+"x": 0.11276515085121681,
+"y": 0.4482758620689655,
+"att": 58
+},
+{
+"label": "Atkinson",
+"team": "ORST",
+"x": 0.10776521618428983,
+"y": 0.4868421052631579,
+"att": 76
+},
+{
+"label": "Veltkamp",
+"team": "FAU",
+"x": 0.10337817949407241,
+"y": 0.49411764705882355,
+"att": 85
+},
+{
+"label": "Geriner",
+"team": "PITT",
+"x": 0.10249636384348075,
+"y": 0.375,
+"att": 48
+},
+{
+"label": "Farrar",
+"team": "CSU",
+"x": 0.09999300433056695,
+"y": 0.35714285714285715,
+"att": 56
+},
+{
+"label": "Bachmeier",
+"team": "BYU",
+"x": 0.09749172916335444,
+"y": 0.43548387096774194,
+"att": 62
+},
+{
+"label": "Mestemaker",
+"team": "OKST",
+"x": 0.09531884580850601,
+"y": 0.49,
+"att": 100
+},
+{
+"label": "Inagawa",
+"team": "MASS",
+"x": 0.0899898594334012,
+"y": 0.40476190476190477,
+"att": 42
+},
+{
+"label": "Weaver",
+"team": "SJSU",
+"x": 0.08836729386273552,
+"y": 0.40336134453781514,
+"att": 119
+},
+{
+"label": "Warren",
+"team": "STAN",
+"x": 0.08438557427223414,
+"y": 0.3972602739726027,
+"att": 73
+},
+{
+"label": "Jenkins",
+"team": "UCF",
+"x": 0.08333328794291679,
+"y": 0.3829787234042553,
+"att": 47
+},
+{
+"label": "M. Johnson",
+"team": "GASO",
+"x": 0.08275859542191029,
+"y": 0.4125,
+"att": 80
+},
+{
+"label": "Sellers",
+"team": "SC",
+"x": 0.07608182355761528,
+"y": 0.35714285714285715,
+"att": 70
+},
+{
+"label": "Belin",
+"team": "MOST",
+"x": 0.0701674641834365,
+"y": 0.37777777777777777,
+"att": 90
+},
+{
+"label": "Brosterhous",
+"team": "USU",
+"x": 0.06486823053463646,
+"y": 0.391304347826087,
+"att": 69
+},
+{
+"label": "Simmons",
+"team": "MIZ",
+"x": 0.060567950048754295,
+"y": 0.41935483870967744,
+"att": 62
+},
+{
+"label": "Mateer",
+"team": "OU",
+"x": 0.050848032365430076,
+"y": 0.4528301886792453,
+"att": 106
+},
+{
+"label": "Washington",
+"team": "MD",
+"x": 0.050278056637350334,
+"y": 0.37349397590361444,
+"att": 83
+},
+{
+"label": "Jones",
+"team": "FLA",
+"x": 0.04470758216588625,
+"y": 0.44642857142857145,
+"att": 56
+},
+{
+"label": "Hedden",
+"team": "NMSU",
+"x": 0.04411774079004924,
+"y": 0.41333333333333333,
+"att": 75
+},
+{
+"label": "Edwards",
+"team": "UNC",
+"x": 0.04215536582959841,
+"y": 0.4246575342465753,
+"att": 73
+},
+{
+"label": "Gagliano",
+"team": "MTSU",
+"x": 0.0361471576522095,
+"y": 0.37373737373737376,
+"att": 99
+},
+{
+"label": "Wilson",
+"team": "COLO",
+"x": 0.036004536985596525,
+"y": 0.4430379746835443,
+"att": 79
+},
+{
+"label": "Hughes",
+"team": "WYO",
+"x": 0.03529914220174154,
+"y": 0.5,
+"att": 48
+},
+{
+"label": "Harrell",
+"team": "CLT",
+"x": 0.02394545655096731,
+"y": 0.3870967741935484,
+"att": 62
+},
+{
+"label": "Marshall",
+"team": "KU",
+"x": 0.020247605515689385,
+"y": 0.3780487804878049,
+"att": 82
+},
+{
+"label": "Wright",
+"team": "BUFF",
+"x": 0.017949206706805106,
+"y": 0.3717948717948718,
+"att": 78
+},
+{
+"label": "T. Johnson",
+"team": "TULN",
+"x": 0.011517572200904458,
+"y": 0.3898305084745763,
+"att": 59
+},
+{
+"label": "Burton",
+"team": "UAB",
+"x": 0.006338348442857916,
+"y": 0.42424242424242425,
+"att": 99
+},
+{
+"label": "Browne",
+"team": "PUR",
+"x": 0.005104311070469923,
+"y": 0.4418604651162791,
+"att": 86
+},
+{
+"label": "B. Brown",
+"team": "AUB",
+"x": -0.006835610112723182,
+"y": 0.39705882352941174,
+"att": 68
+},
+{
+"label": "Colandrea",
+"team": "NEB",
+"x": -0.0074804950873930375,
+"y": 0.46153846153846156,
+"att": 91
+},
+{
+"label": "Eget",
+"team": "DUKE",
+"x": -0.009086617717036494,
+"y": 0.41975308641975306,
+"att": 81
+},
+{
+"label": "Lyddy",
+"team": "USM",
+"x": -0.009650987544746109,
+"y": 0.4090909090909091,
+"att": 66
+},
+{
+"label": "Alejado",
+"team": "HAW",
+"x": -0.013475854508578777,
+"y": 0.45,
+"att": 120
+},
+{
+"label": "Arnold",
+"team": "UNLV",
+"x": -0.02234889566898346,
+"y": 0.37254901960784315,
+"att": 51
+},
+{
+"label": "Raynor",
+"team": "ISU",
+"x": -0.031433727443218235,
+"y": 0.37333333333333335,
+"att": 75
+},
+{
+"label": "Griffis",
+"team": "ECU",
+"x": -0.038865788280963896,
+"y": 0.35,
+"att": 40
+},
+{
+"label": "Maiava",
+"team": "USC",
+"x": -0.04867763941486677,
+"y": 0.44047619047619047,
+"att": 84
+},
+{
+"label": "McKenzie",
+"team": "BC",
+"x": -0.051930193271901876,
+"y": 0.375,
+"att": 72
+},
+{
+"label": "Singleton",
+"team": "APP",
+"x": -0.05269306177621359,
+"y": 0.46153846153846156,
+"att": 91
+},
+{
+"label": "C. Bailey",
+"team": "NCSU",
+"x": -0.052944195678546316,
+"y": 0.40476190476190477,
+"att": 84
+},
+{
+"label": "McCaughey",
+"team": "EMU",
+"x": -0.0594158643283523,
+"y": 0.358974358974359,
+"att": 39
+},
+{
+"label": "Kohl",
+"team": "FIU",
+"x": -0.06170609114913765,
+"y": 0.45871559633027525,
+"att": 109
+},
+{
+"label": "Sharman",
+"team": "SAC",
+"x": -0.06852652599998549,
+"y": 0.43137254901960786,
+"att": 51
+},
+{
+"label": "Mendoza",
+"team": "GT",
+"x": -0.0798311328722371,
+"y": 0.4305555555555556,
+"att": 72
+},
+{
+"label": "Glasser",
+"team": "CMU",
+"x": -0.08725956996733492,
+"y": 0.3181818181818182,
+"att": 44
+},
+{
+"label": "Rio-Wilson",
+"team": "MRSH",
+"x": -0.09036385416984558,
+"y": 0.35,
+"att": 40
+},
+{
+"label": "Kim",
+"team": "EMU",
+"x": -0.10070949256420135,
+"y": 0.34,
+"att": 50
+},
+{
+"label": "Becht",
+"team": "PSU",
+"x": -0.10118840576002472,
+"y": 0.3815789473684211,
+"att": 76
+},
+{
+"label": "Hillstead",
+"team": "USU",
+"x": -0.10862670721961003,
+"y": 0.4117647058823529,
+"att": 51
+},
+{
+"label": "Lagway",
+"team": "BAY",
+"x": -0.11252360241334947,
+"y": 0.36065573770491804,
+"att": 122
+},
+{
+"label": "Dickens",
+"team": "NIU",
+"x": -0.11572587164118886,
+"y": 0.45535714285714285,
+"att": 112
+},
+{
+"label": "Daniels",
+"team": "FSU",
+"x": -0.11594261074403547,
+"y": 0.37735849056603776,
+"att": 106
+},
+{
+"label": "Owens",
+"team": "ARST",
+"x": -0.11883839656199728,
+"y": 0.45714285714285713,
+"att": 70
+},
+{
+"label": "Eshelman",
+"team": "WSU",
+"x": -0.12107051931210418,
+"y": 0.3880597014925373,
+"att": 67
+},
+{
+"label": "Sheppard",
+"team": "TEM",
+"x": -0.12309124583707136,
+"y": 0.38235294117647056,
+"att": 68
+},
+{
+"label": "Minchey",
+"team": "UK",
+"x": -0.12458175296584766,
+"y": 0.4019607843137255,
+"att": 102
+},
+{
+"label": "Pribula",
+"team": "UVA",
+"x": -0.1259462862245498,
+"y": 0.3870967741935484,
+"att": 62
+},
+{
+"label": "Glenn",
+"team": "WKU",
+"x": -0.1283318334392139,
+"y": 0.3,
+"att": 70
+},
+{
+"label": "Salazar",
+"team": "SAC",
+"x": -0.13040621365170654,
+"y": 0.36585365853658536,
+"att": 41
+},
+{
+"label": "Moore",
+"team": "UTEP",
+"x": -0.146103413729572,
+"y": 0.37037037037037035,
+"att": 81
+},
+{
+"label": "Curtis",
+"team": "VAN",
+"x": -0.14688002645412337,
+"y": 0.40186915887850466,
+"att": 107
+},
+{
+"label": "Luster",
+"team": "BALL",
+"x": -0.1534017976373434,
+"y": 0.3854166666666667,
+"att": 96
+},
+{
+"label": "Adamson",
+"team": "GT",
+"x": -0.15438288911467507,
+"y": 0.35714285714285715,
+"att": 42
+},
+{
+"label": "DeShields",
+"team": "KENT",
+"x": -0.1557834611998664,
+"y": 0.32098765432098764,
+"att": 81
+},
+{
+"label": "Houser",
+"team": "ILL",
+"x": -0.15950942727235648,
+"y": 0.3974358974358974,
+"att": 78
+},
+{
+"label": "D. Bailey",
+"team": "CCU",
+"x": -0.16571580171585082,
+"y": 0.35714285714285715,
+"att": 70
+},
+{
+"label": "French",
+"team": "CIN",
+"x": -0.17646437081006858,
+"y": 0.5076923076923077,
+"att": 65
+},
+{
+"label": "Kromenhoek",
+"team": "USF",
+"x": -0.17941798120737076,
+"y": 0.4166666666666667,
+"att": 60
+},
+{
+"label": "Fette",
+"team": "ASU",
+"x": -0.18862501922107877,
+"y": 0.40476190476190477,
+"att": 42
+},
+{
+"label": "Crowder",
+"team": "TROY",
+"x": -0.19499596785753964,
+"y": 0.3375,
+"att": 80
+},
+{
+"label": "Stokes",
+"team": "MEM",
+"x": -0.20920952480949767,
+"y": 0.3835616438356164,
+"att": 73
+},
+{
+"label": "Roggow",
+"team": "AKR",
+"x": -0.21910942792892457,
+"y": 0.4142857142857143,
+"att": 70
+},
+{
+"label": "E. Williams",
+"team": "ECU",
+"x": -0.24837755094817343,
+"y": 0.425531914893617,
+"att": 47
+},
+{
+"label": "Kukuk",
+"team": "LT",
+"x": -0.25505786261907437,
+"y": 0.5121951219512195,
+"att": 41
+},
+{
+"label": "Lindsey",
+"team": "MINN",
+"x": -0.26230790779778834,
+"y": 0.27631578947368424,
+"att": 76
+},
+{
+"label": "Potter",
+"team": "ODU",
+"x": -0.2692037961748709,
+"y": 0.4457831325301205,
+"att": 83
+},
+{
+"label": "Leavitt",
+"team": "LSU",
+"x": -0.27160911075770855,
+"y": 0.421875,
+"att": 64
+},
+{
+"label": "Bianco",
+"team": "NEV",
+"x": -0.28501488633875577,
+"y": 0.32075471698113206,
+"att": 53
+},
+{
+"label": "Locke",
+"team": "SHSU",
+"x": -0.2894557858667066,
+"y": 0.3387096774193548,
+"att": 62
+},
+{
+"label": "Sagapolutele",
+"team": "CAL",
+"x": -0.2936763531714678,
+"y": 0.39,
+"att": 100
+},
+{
+"label": "N. Hayes",
+"team": "NDSU",
+"x": -0.30704044869967867,
+"y": 0.35714285714285715,
+"att": 42
+},
+{
+"label": "Reed",
+"team": "TA&M",
+"x": -0.3231157576769925,
+"y": 0.3707865168539326,
+"att": 89
+},
+{
+"label": "Reynolds",
+"team": "CLEM",
+"x": -0.32479458839394326,
+"y": 0.3488372093023256,
+"att": 43
+},
+{
+"label": "Lowry",
+"team": "WMU",
+"x": -0.3400506192445755,
+"y": 0.38,
+"att": 50
+},
+{
+"label": "Osborne",
+"team": "CONN",
+"x": -0.3493794116281694,
+"y": 0.24193548387096775,
+"att": 62
+},
+{
+"label": "Hollins",
+"team": "USA",
+"x": -0.3619420499336429,
+"y": 0.3170731707317073,
+"att": 41
+},
+{
+"label": "Pinnick",
+"team": "WSU",
+"x": -0.42466137583913477,
+"y": 0.2413793103448276,
+"att": 58
+},
+{
+"label": "Gutierrez",
+"team": "NAVY",
+"x": -0.4253855876158923,
+"y": 0.225,
+"att": 40
+},
+{
+"label": "Dailey",
+"team": "PITT",
+"x": -0.44711822429870035,
+"y": 0.3404255319148936,
+"att": 47
+},
+{
+"label": "Puckett",
+"team": "MSST",
+"x": -0.5513188929430076,
+"y": 0.32142857142857145,
+"att": 56
+}
+],
+"history": [
+{
+"label": "L. Szarka '25",
+"name": "Szarka",
+"season": 2025,
+"team": "AFA",
+"value": 0.8746261070756352,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "P. Horvath '05",
+"name": "Horvath",
+"season": 2005,
+"team": "NIU",
+"value": 0.8066883457257695,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "S. Carney '06",
+"name": "Carney",
+"season": 2006,
+"team": "AFA",
+"value": 0.8001282918147552,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "C. Brennan '06",
+"name": "Brennan",
+"season": 2006,
+"team": "HAW",
+"value": 0.7835839156244622,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "S. Bennett '22",
+"name": "Bennett",
+"season": 2022,
+"team": "UGA",
+"value": 0.7818276780716916,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "M. Johnson '13",
+"name": "Johnson",
+"season": 2013,
+"team": "CLT",
+"value": 0.7553628951311111,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "W. Worth '16",
+"name": "Worth",
+"season": 2016,
+"team": "NAVY",
+"value": 0.7547844786196947,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "H. Hejny '26",
+"name": "Hejny",
+"season": 2026,
+"team": "CSU",
+"value": 0.5825079738116655,
+"rank": 38,
+"is_leader": true,
+"tied_with_leader": true
+}
+]
+},
+"cfb-targets": {
+"sport": "cfb",
+"league": "college football",
+"league_cap": "COLLEGE FOOTBALL",
+"game": "college football",
+"credit": "ESPN play-by-play via sportsdataverse",
+"x_kind": "epa",
+"y_kind": "pct",
+"tags": [
+"#CollegeFootball",
+"#CFB",
+"#CFBstats"
+],
+"period_cap": "Weeks 1\u201313",
+"through": "through Week 13",
+"hist_cap": "the first 13 weeks",
+"hist_say": null,
+"week_based": true,
+"x_short": "EPA",
+"x_per": "per target",
+"x_axis": "more points added per target",
+"lens": "targets",
+"season": 2026,
+"week": 13,
+"season_label": "2026",
+"unit": "receiver",
+"subject": "pass catchers",
+"what": "targets",
+"noun": "target",
+"nouns": "targets",
+"count": "targets",
+"qual": "",
+"qual_say": "",
+"short": "RECEIVING",
+"phrase": "AS A TARGET",
+"x_name": "EPA per target",
+"y_name": "catch rate",
+"min_att": 52,
+"first_season": 2004,
+"id": "cfb-2026-w13-targets-5088336",
+"n_qual": 268,
+"n_hist": 4630,
+"years": 23,
+"hook": "x",
+"tied": false,
+"score": 1.16,
+"leader": {
+"name": "Jackson",
+"full": "M.Jackson",
+"team": "LIB",
+"att": 55,
+"first": "Makai",
+"x": 1.1127003008669072,
+"y": 0.7636363636363637,
+"rank_x": 86,
+"rank_y": 965,
+"games_left": 0
+},
+"second": {
+"name": "Mizell",
+"team": "ARIZ",
+"x": 0.9533583233250847,
+"y": 0.7215189873417721
+},
+"gap": null,
+"middle": [
+"Freeman",
+"Clark",
+"Hatcher"
+],
+"points": [
+{
+"label": "M. Jackson",
+"team": "LIB",
+"x": 1.1127003008669072,
+"y": 0.7636363636363637,
+"att": 55
+},
+{
+"label": "Mizell",
+"team": "ARIZ",
+"x": 0.9533583233250847,
+"y": 0.7215189873417721,
+"att": 79
+},
+{
+"label": "Myers",
+"team": "MOST",
+"x": 0.9106320638496143,
+"y": 0.6634615384615384,
+"att": 104
+},
+{
+"label": "Toney",
+"team": "MIA",
+"x": 0.8623617515844457,
+"y": 0.8588235294117647,
+"att": 85
+},
+{
+"label": "J. Smith",
+"team": "OSU",
+"x": 0.8342449395533871,
+"y": 0.6911764705882353,
+"att": 136
+},
+{
+"label": "Barkate",
+"team": "MIA",
+"x": 0.8317274379730225,
+"y": 0.8133333333333334,
+"att": 75
+},
+{
+"label": "Hernandez",
+"team": "WAKE",
+"x": 0.82183595425358,
+"y": 0.7843137254901961,
+"att": 102
+},
+{
+"label": "Duff",
+"team": "RUTG",
+"x": 0.81437455325187,
+"y": 0.569620253164557,
+"att": 79
+},
+{
+"label": "Derry",
+"team": "UCF",
+"x": 0.8118202882654527,
+"y": 0.7058823529411765,
+"att": 85
+},
+{
+"label": "Brooks",
+"team": "ALA",
+"x": 0.8073378840559408,
+"y": 0.7543859649122807,
+"att": 57
+},
+{
+"label": "Legree",
+"team": "ORST",
+"x": 0.7907350073015786,
+"y": 0.7154471544715447,
+"att": 123
+},
+{
+"label": "Dorwart",
+"team": "OHIO",
+"x": 0.7822041241107164,
+"y": 0.5925925925925926,
+"att": 54
+},
+{
+"label": "Sowell",
+"team": "PSU",
+"x": 0.7687600512762327,
+"y": 0.6486486486486487,
+"att": 74
+},
+{
+"label": "K. Jackson",
+"team": "NCSU",
+"x": 0.7653637813790789,
+"y": 0.6415094339622641,
+"att": 53
+},
+{
+"label": "Wilde",
+"team": "NU",
+"x": 0.76355002976862,
+"y": 0.7283950617283951,
+"att": 81
+},
+{
+"label": "Bowick",
+"team": "OKST",
+"x": 0.7619494637276264,
+"y": 0.6276595744680851,
+"att": 94
+},
+{
+"label": "R. Jones",
+"team": "BOIS",
+"x": 0.7611058265313335,
+"y": 0.7471264367816092,
+"att": 87
+},
+{
+"label": "Becker",
+"team": "IU",
+"x": 0.7586033424856712,
+"y": 0.6530612244897959,
+"att": 98
+},
+{
+"label": "Thomas",
+"team": "HOU",
+"x": 0.7468616856682685,
+"y": 0.6989247311827957,
+"att": 93
+},
+{
+"label": "Dorsey",
+"team": "GAST",
+"x": 0.7423055370648702,
+"y": 0.5454545454545454,
+"att": 66
+},
+{
+"label": "Foley",
+"team": "WAKE",
+"x": 0.7400398730085447,
+"y": 0.6346153846153846,
+"att": 52
+},
+{
+"label": "Stevenson",
+"team": "UNT",
+"x": 0.7327202303068978,
+"y": 0.6703296703296703,
+"att": 91
+},
+{
+"label": "J. Harris",
+"team": "LSU",
+"x": 0.7258358816890156,
+"y": 0.7176470588235294,
+"att": 85
+},
+{
+"label": "Gilbert",
+"team": "ND",
+"x": 0.7113391747698188,
+"y": 0.65625,
+"att": 64
+},
+{
+"label": "Ross",
+"team": "TLSA",
+"x": 0.7022232138921344,
+"y": 0.6984126984126984,
+"att": 63
+},
+{
+"label": "Dixon-Wyatt",
+"team": "USC",
+"x": 0.7019084426574409,
+"y": 0.609375,
+"att": 64
+},
+{
+"label": "Beers",
+"team": "OU",
+"x": 0.6950448494936738,
+"y": 0.8142857142857143,
+"att": 70
+},
+{
+"label": "Epps",
+"team": "WVU",
+"x": 0.6949903783388436,
+"y": 0.5625,
+"att": 64
+},
+{
+"label": "S. Morgan",
+"team": "UCLA",
+"x": 0.6845387971322787,
+"y": 0.7105263157894737,
+"att": 76
+},
+{
+"label": "K. Johnson",
+"team": "TTU",
+"x": 0.679458520242146,
+"y": 0.6233766233766234,
+"att": 77
+},
+{
+"label": "Burnside",
+"team": "MEM",
+"x": 0.6778318012754122,
+"y": 0.65,
+"att": 60
+},
+{
+"label": "Messer",
+"team": "FAU",
+"x": 0.6770000288198734,
+"y": 0.7844827586206896,
+"att": 116
+},
+{
+"label": "Knight",
+"team": "SMU",
+"x": 0.6764976979129844,
+"y": 0.8333333333333334,
+"att": 90
+},
+{
+"label": "D. Johnson",
+"team": "JVST",
+"x": 0.6763100973491011,
+"y": 0.5517241379310345,
+"att": 58
+},
+{
+"label": "Shipp",
+"team": "UNC",
+"x": 0.6708654389523043,
+"y": 0.7326732673267327,
+"att": 101
+},
+{
+"label": "Huggins",
+"team": "M-OH",
+"x": 0.6575463121220216,
+"y": 0.5932203389830508,
+"att": 59
+},
+{
+"label": "Hayes",
+"team": "MEM",
+"x": 0.657115540758241,
+"y": 0.734375,
+"att": 64
+},
+{
+"label": "Eley",
+"team": "CLT",
+"x": 0.6487986063436856,
+"y": 0.6349206349206349,
+"att": 63
+},
+{
+"label": "Olugbode",
+"team": "MIZ",
+"x": 0.6399411871665861,
+"y": 0.6463414634146342,
+"att": 82
+},
+{
+"label": "M. Anderson",
+"team": "FIU",
+"x": 0.6377499266325132,
+"y": 0.6847826086956522,
+"att": 92
+},
+{
+"label": "Summers",
+"team": "ARST",
+"x": 0.6163488694450312,
+"y": 0.631578947368421,
+"att": 57
+},
+{
+"label": "R. Harris",
+"team": "ASU",
+"x": 0.6162282804096186,
+"y": 0.6074074074074074,
+"att": 135
+},
+{
+"label": "Lawson",
+"team": "WASH",
+"x": 0.6158602267876268,
+"y": 0.68,
+"att": 100
+},
+{
+"label": "C. Scott",
+"team": "JMU",
+"x": 0.6109711852536273,
+"y": 0.6417910447761194,
+"att": 67
+},
+{
+"label": "Calwise",
+"team": "LT",
+"x": 0.6089015339429562,
+"y": 0.6923076923076923,
+"att": 52
+},
+{
+"label": "Dixon",
+"team": "ILL",
+"x": 0.6010462210155451,
+"y": 0.6615384615384615,
+"att": 130
+},
+{
+"label": "W. Harris",
+"team": "KENT",
+"x": 0.5868739259870429,
+"y": 0.5894736842105263,
+"att": 95
+},
+{
+"label": "Upshaw",
+"team": "MIA",
+"x": 0.5850989902561361,
+"y": 0.7454545454545455,
+"att": 55
+},
+{
+"label": "J. Williams",
+"team": "COLO",
+"x": 0.5816969265816389,
+"y": 0.6481481481481481,
+"att": 108
+},
+{
+"label": "Burns",
+"team": "SHSU",
+"x": 0.5792544837351199,
+"y": 0.5555555555555556,
+"att": 54
+},
+{
+"label": "Danzy",
+"team": "FSU",
+"x": 0.5790770886732,
+"y": 0.6607142857142857,
+"att": 56
+},
+{
+"label": "Sparks",
+"team": "TXST",
+"x": 0.5751917503170065,
+"y": 0.7027027027027027,
+"att": 74
+},
+{
+"label": "Helms",
+"team": "GASO",
+"x": 0.5749830070596474,
+"y": 0.7692307692307693,
+"att": 52
+},
+{
+"label": "McMillan",
+"team": "KU",
+"x": 0.5685213613705556,
+"y": 0.6229508196721312,
+"att": 61
+},
+{
+"label": "M. Anderson",
+"team": "UTSA",
+"x": 0.5676747468801645,
+"y": 0.7692307692307693,
+"att": 52
+},
+{
+"label": "Young",
+"team": "OKST",
+"x": 0.5641391667279791,
+"y": 0.6702127659574468,
+"att": 94
+},
+{
+"label": "Clement",
+"team": "ILL",
+"x": 0.5625419455670542,
+"y": 0.6129032258064516,
+"att": 62
+},
+{
+"label": "Boggs",
+"team": "FSU",
+"x": 0.5575043158950629,
+"y": 0.5925925925925926,
+"att": 54
+},
+{
+"label": "J. Hawkins",
+"team": "SDSU",
+"x": 0.5571651773632698,
+"y": 0.5849056603773585,
+"att": 53
+},
+{
+"label": "Zee",
+"team": "IOWA",
+"x": 0.5545398316213063,
+"y": 0.625,
+"att": 56
+},
+{
+"label": "Finley",
+"team": "LT",
+"x": 0.5504659280180931,
+"y": 0.7875,
+"att": 80
+},
+{
+"label": "Vick",
+"team": "CSU",
+"x": 0.5468318227391976,
+"y": 0.6538461538461539,
+"att": 52
+},
+{
+"label": "Gary",
+"team": "KENN",
+"x": 0.5447902605958181,
+"y": 0.6712328767123288,
+"att": 73
+},
+{
+"label": "Coleman-Williams",
+"team": "ALA",
+"x": 0.5402670920940867,
+"y": 0.6666666666666666,
+"att": 57
+},
+{
+"label": "Buchanan",
+"team": "MICH",
+"x": 0.5380132217238198,
+"y": 0.5970149253731343,
+"att": 67
+},
+{
+"label": "Haughton",
+"team": "ODU",
+"x": 0.535881673420469,
+"y": 0.7166666666666667,
+"att": 60
+},
+{
+"label": "Eager",
+"team": "USA",
+"x": 0.5352839999126665,
+"y": 0.5303030303030303,
+"att": 66
+},
+{
+"label": "Rogers",
+"team": "NIU",
+"x": 0.5335807538533632,
+"y": 0.8141592920353983,
+"att": 113
+},
+{
+"label": "Valsin",
+"team": "FAU",
+"x": 0.5309070401331958,
+"y": 0.7132352941176471,
+"att": 136
+},
+{
+"label": "Fields",
+"team": "MISS",
+"x": 0.5278850287672073,
+"y": 0.7142857142857143,
+"att": 63
+},
+{
+"label": "Glasker",
+"team": "BYU",
+"x": 0.5272161784306378,
+"y": 0.7746478873239436,
+"att": 71
+},
+{
+"label": "Bennett",
+"team": "SC",
+"x": 0.5265025854110718,
+"y": 0.7230769230769231,
+"att": 65
+},
+{
+"label": "Lacaden",
+"team": "HAW",
+"x": 0.5255251857969496,
+"y": 0.8888888888888888,
+"att": 63
+},
+{
+"label": "Sanders",
+"team": "USM",
+"x": 0.5243894226916201,
+"y": 0.6486486486486487,
+"att": 111
+},
+{
+"label": "Hamilton",
+"team": "BALL",
+"x": 0.5176862773836636,
+"y": 0.7049180327868853,
+"att": 61
+},
+{
+"label": "T. Mosley",
+"team": "USC",
+"x": 0.5152692978198712,
+"y": 0.6666666666666666,
+"att": 78
+},
+{
+"label": "N. Marsh",
+"team": "IU",
+"x": 0.5149966987167917,
+"y": 0.5853658536585366,
+"att": 82
+},
+{
+"label": "Olsen",
+"team": "ORST",
+"x": 0.5148910902921231,
+"y": 0.8064516129032258,
+"att": 62
+},
+{
+"label": "Watkins",
+"team": "LSU",
+"x": 0.512008864371503,
+"y": 0.6721311475409836,
+"att": 61
+},
+{
+"label": "Ashley",
+"team": "TCU",
+"x": 0.5106297731399536,
+"y": 0.7792207792207793,
+"att": 77
+},
+{
+"label": "McCoy",
+"team": "LOU",
+"x": 0.5094330058970922,
+"y": 0.5915492957746479,
+"att": 71
+},
+{
+"label": "T. Richardson",
+"team": "LOU",
+"x": 0.5078604558864271,
+"y": 0.7349397590361446,
+"att": 83
+},
+{
+"label": "Gibson",
+"team": "CIN",
+"x": 0.5076575276907533,
+"y": 0.65625,
+"att": 64
+},
+{
+"label": "Allen",
+"team": "GT",
+"x": 0.5037854731910758,
+"y": 0.7361111111111112,
+"att": 72
+},
+{
+"label": "T. Smith",
+"team": "CSU",
+"x": 0.49990264930815065,
+"y": 0.6792452830188679,
+"att": 53
+},
+{
+"label": "Wood",
+"team": "USU",
+"x": 0.49771953863091767,
+"y": 0.578125,
+"att": 64
+},
+{
+"label": "Pegan",
+"team": "UTAH",
+"x": 0.4962666678232151,
+"y": 0.5934065934065934,
+"att": 91
+},
+{
+"label": "Faison",
+"team": "ND",
+"x": 0.4957895964041524,
+"y": 0.7126436781609196,
+"att": 87
+},
+{
+"label": "M. Wagner",
+"team": "BOIS",
+"x": 0.4952249583499185,
+"y": 0.6896551724137931,
+"att": 58
+},
+{
+"label": "N. Brown",
+"team": "STAN",
+"x": 0.49420757035710916,
+"y": 0.6268656716417911,
+"att": 67
+},
+{
+"label": "Neer",
+"team": "OHIO",
+"x": 0.4927595525979996,
+"y": 0.6352941176470588,
+"att": 85
+},
+{
+"label": "Jenkins",
+"team": "USA",
+"x": 0.4894937498540413,
+"y": 0.5121951219512195,
+"att": 82
+},
+{
+"label": "S. Pickett",
+"team": "APP",
+"x": 0.48631088417253376,
+"y": 0.6172839506172839,
+"att": 81
+},
+{
+"label": "A. Williams",
+"team": "NMSU",
+"x": 0.4862967362142589,
+"y": 0.5068493150684932,
+"att": 73
+},
+{
+"label": "Cooper",
+"team": "SMU",
+"x": 0.4825787906322563,
+"y": 0.7017543859649122,
+"att": 57
+},
+{
+"label": "Y. Smith",
+"team": "SMU",
+"x": 0.4805026084689771,
+"y": 0.6101694915254238,
+"att": 59
+},
+{
+"label": "T. Green",
+"team": "LSU",
+"x": 0.47835719297009127,
+"y": 0.7580645161290323,
+"att": 62
+},
+{
+"label": "Lacy",
+"team": "MTSU",
+"x": 0.47767754860013445,
+"y": 0.719626168224299,
+"att": 107
+},
+{
+"label": "Hornes",
+"team": "UCF",
+"x": 0.4751922103031626,
+"y": 0.7169811320754716,
+"att": 53
+},
+{
+"label": "J. Freeman",
+"team": "FRES",
+"x": 0.47166445570172005,
+"y": 0.5754716981132075,
+"att": 106
+},
+{
+"label": "Taylor",
+"team": "GASO",
+"x": 0.46934871498276204,
+"y": 0.6588235294117647,
+"att": 85
+},
+{
+"label": "Gladding",
+"team": "MD",
+"x": 0.46242677846125196,
+"y": 0.6607142857142857,
+"att": 56
+},
+{
+"label": "T. Lyons",
+"team": "UNLV",
+"x": 0.4571854680776596,
+"y": 0.6363636363636364,
+"att": 55
+},
+{
+"label": "Sides",
+"team": "ECU",
+"x": 0.4570664525895879,
+"y": 0.6666666666666666,
+"att": 69
+},
+{
+"label": "J. Williams",
+"team": "NDSU",
+"x": 0.45600194974643427,
+"y": 0.6951219512195121,
+"att": 82
+},
+{
+"label": "O. Singleton",
+"team": "TLSA",
+"x": 0.45132841492215026,
+"y": 0.75,
+"att": 104
+},
+{
+"label": "Kasper",
+"team": "BYU",
+"x": 0.44898036592885066,
+"y": 0.5526315789473685,
+"att": 76
+},
+{
+"label": "Burton",
+"team": "DUKE",
+"x": 0.44672665168654246,
+"y": 0.6226415094339622,
+"att": 53
+},
+{
+"label": "E. Mosley",
+"team": "TEX",
+"x": 0.4463128078442353,
+"y": 0.676923076923077,
+"att": 65
+},
+{
+"label": "Lindenmeyer",
+"team": "NEB",
+"x": 0.4402447123870705,
+"y": 0.696969696969697,
+"att": 66
+},
+{
+"label": "Alexander",
+"team": "MISS",
+"x": 0.43762068434765466,
+"y": 0.6526315789473685,
+"att": 95
+},
+{
+"label": "Hatcher",
+"team": "SYR",
+"x": 0.4343148833140731,
+"y": 0.625,
+"att": 128
+},
+{
+"label": "K. Singleton",
+"team": "AUB",
+"x": 0.43273957522416656,
+"y": 0.6704545454545454,
+"att": 88
+},
+{
+"label": "Dabbs",
+"team": "TOL",
+"x": 0.4292243129395424,
+"y": 0.5638297872340425,
+"att": 94
+},
+{
+"label": "Riles",
+"team": "GAST",
+"x": 0.4273676154977184,
+"y": 0.6949152542372882,
+"att": 59
+},
+{
+"label": "Burris",
+"team": "AKR",
+"x": 0.4269061226111192,
+"y": 0.6346153846153846,
+"att": 52
+},
+{
+"label": "G. Richardson",
+"team": "ARIZ",
+"x": 0.4206672319224183,
+"y": 0.7746478873239436,
+"att": 71
+},
+{
+"label": "Russell",
+"team": "SYR",
+"x": 0.4186140883572494,
+"y": 0.6962025316455697,
+"att": 79
+},
+{
+"label": "D. Moore",
+"team": "COLO",
+"x": 0.4136349573558153,
+"y": 0.6046511627906976,
+"att": 86
+},
+{
+"label": "Walker",
+"team": "HOU",
+"x": 0.41246695334420486,
+"y": 0.6029411764705882,
+"att": 68
+},
+{
+"label": "Hill",
+"team": "TULN",
+"x": 0.4099181980096005,
+"y": 0.6216216216216216,
+"att": 74
+},
+{
+"label": "Harper",
+"team": "CSU",
+"x": 0.4087281645305695,
+"y": 0.6129032258064516,
+"att": 62
+},
+{
+"label": "Morrow",
+"team": "BUFF",
+"x": 0.40627099226774843,
+"y": 0.5086206896551724,
+"att": 116
+},
+{
+"label": "Waseem",
+"team": "PUR",
+"x": 0.4062462803200785,
+"y": 0.6867469879518072,
+"att": 83
+},
+{
+"label": "Reynolds",
+"team": "VT",
+"x": 0.40541272076091384,
+"y": 0.7575757575757576,
+"att": 99
+},
+{
+"label": "W. Rodriguez",
+"team": "UK",
+"x": 0.4053283545626215,
+"y": 0.7349397590361446,
+"att": 83
+},
+{
+"label": "Turner-Bradshaw",
+"team": "MRSH",
+"x": 0.402147729288448,
+"y": 0.6545454545454545,
+"att": 55
+},
+{
+"label": "Q. Brown",
+"team": "VT",
+"x": 0.4018643477348366,
+"y": 0.7878787878787878,
+"att": 99
+},
+{
+"label": "Hicks",
+"team": "PITT",
+"x": 0.4007941103643841,
+"y": 0.5416666666666666,
+"att": 72
+},
+{
+"label": "M. Coleman",
+"team": "OKST",
+"x": 0.3987802296344723,
+"y": 0.7142857142857143,
+"att": 56
+},
+{
+"label": "Penson",
+"team": "GT",
+"x": 0.39743883092448395,
+"y": 0.660377358490566,
+"att": 53
+},
+{
+"label": "Small",
+"team": "TCU",
+"x": 0.39733909097750014,
+"y": 0.6707317073170732,
+"att": 82
+},
+{
+"label": "Lee",
+"team": "MIZ",
+"x": 0.39352260370339665,
+"y": 0.7053571428571429,
+"att": 112
+},
+{
+"label": "J. Freeman",
+"team": "TEM",
+"x": 0.393333331323587,
+"y": 0.5576923076923077,
+"att": 52
+},
+{
+"label": "Odom",
+"team": "MISS",
+"x": 0.39331982578292035,
+"y": 0.6060606060606061,
+"att": 66
+},
+{
+"label": "F. Moore",
+"team": "MSU",
+"x": 0.3925258019758809,
+"y": 0.5806451612903226,
+"att": 62
+},
+{
+"label": "Sherrill",
+"team": "VAN",
+"x": 0.39209935826988057,
+"y": 0.6551724137931034,
+"att": 116
+},
+{
+"label": "R. Scott",
+"team": "ALA",
+"x": 0.3913251446450458,
+"y": 0.5882352941176471,
+"att": 68
+},
+{
+"label": "Harbor",
+"team": "SC",
+"x": 0.3902991532154803,
+"y": 0.4716981132075472,
+"att": 53
+},
+{
+"label": "Chenault",
+"team": "WMU",
+"x": 0.38810486630959945,
+"y": 0.6909090909090909,
+"att": 55
+},
+{
+"label": "Thurman",
+"team": "UNC",
+"x": 0.3870076289424649,
+"y": 0.6623376623376623,
+"att": 77
+},
+{
+"label": "C. Hawkins",
+"team": "OKST",
+"x": 0.3867684279169355,
+"y": 0.7571428571428571,
+"att": 70
+},
+{
+"label": "Evans",
+"team": "MSST",
+"x": 0.38566091155337395,
+"y": 0.7289719626168224,
+"att": 107
+},
+{
+"label": "Bonelli",
+"team": "ARST",
+"x": 0.3854380440020907,
+"y": 0.6956521739130435,
+"att": 69
+},
+{
+"label": "Vonnahme",
+"team": "IOWA",
+"x": 0.38378910248478254,
+"y": 0.6833333333333333,
+"att": 60
+},
+{
+"label": "M. Johnson",
+"team": "MSST",
+"x": 0.3830114920608333,
+"y": 0.6721311475409836,
+"att": 61
+},
+{
+"label": "Barney",
+"team": "NEB",
+"x": 0.37906611730923523,
+"y": 0.6486486486486487,
+"att": 74
+},
+{
+"label": "W. Lyons",
+"team": "BYU",
+"x": 0.37174101861623615,
+"y": 0.6615384615384615,
+"att": 65
+},
+{
+"label": "Durr",
+"team": "MD",
+"x": 0.371075890732534,
+"y": 0.7272727272727273,
+"att": 99
+},
+{
+"label": "Cobb",
+"team": "ARST",
+"x": 0.37075599084297817,
+"y": 0.8,
+"att": 60
+},
+{
+"label": "Lewis",
+"team": "DEL",
+"x": 0.3699231588027694,
+"y": 0.7121212121212122,
+"att": 66
+},
+{
+"label": "Sheppard",
+"team": "DUKE",
+"x": 0.36911561990541125,
+"y": 0.8571428571428571,
+"att": 63
+},
+{
+"label": "Nimrod",
+"team": "AUB",
+"x": 0.36571962634722394,
+"y": 0.6190476190476191,
+"att": 84
+},
+{
+"label": "C. Lofton",
+"team": "APP",
+"x": 0.36522824100909695,
+"y": 0.6612903225806451,
+"att": 62
+},
+{
+"label": "George",
+"team": "UNM",
+"x": 0.3618113100528717,
+"y": 0.5689655172413793,
+"att": 58
+},
+{
+"label": "Mickens",
+"team": "LT",
+"x": 0.3616734440015121,
+"y": 0.7272727272727273,
+"att": 88
+},
+{
+"label": "Matthews",
+"team": "TENN",
+"x": 0.357686190851151,
+"y": 0.6190476190476191,
+"att": 63
+},
+{
+"label": "Marshall",
+"team": "ARK",
+"x": 0.3558192860095873,
+"y": 0.6055045871559633,
+"att": 109
+},
+{
+"label": "Martin",
+"team": "UVA",
+"x": 0.3478724267639098,
+"y": 0.5901639344262295,
+"att": 61
+},
+{
+"label": "C. Clark",
+"team": "SJSU",
+"x": 0.3477366766856827,
+"y": 0.6641221374045801,
+"att": 131
+},
+{
+"label": "S. Wilson",
+"team": "DEL",
+"x": 0.3475851303449384,
+"y": 0.6481481481481481,
+"att": 108
+},
+{
+"label": "Tracy",
+"team": "MINN",
+"x": 0.345601453851251,
+"y": 0.7176470588235294,
+"att": 85
+},
+{
+"label": "Hurry",
+"team": "LOU",
+"x": 0.34322274068991343,
+"y": 0.6533333333333333,
+"att": 75
+},
+{
+"label": "Mason",
+"team": "AKR",
+"x": 0.34259888896907587,
+"y": 0.5797101449275363,
+"att": 69
+},
+{
+"label": "D. Henry",
+"team": "FAU",
+"x": 0.33894480939035293,
+"y": 0.7142857142857143,
+"att": 77
+},
+{
+"label": "Stewart",
+"team": "ORE",
+"x": 0.3330745880181591,
+"y": 0.6666666666666666,
+"att": 60
+},
+{
+"label": "Wingo",
+"team": "TEX",
+"x": 0.3295458343832992,
+"y": 0.686046511627907,
+"att": 86
+},
+{
+"label": "Dallas",
+"team": "GASO",
+"x": 0.32946620861144915,
+"y": 0.863013698630137,
+"att": 73
+},
+{
+"label": "Dwyer",
+"team": "TCU",
+"x": 0.32702577041416636,
+"y": 0.573170731707317,
+"att": 82
+},
+{
+"label": "G. Freeman",
+"team": "BAY",
+"x": 0.32451756582915325,
+"y": 0.6870229007633588,
+"att": 131
+},
+{
+"label": "Tibbs",
+"team": "KSU",
+"x": 0.31650534045437106,
+"y": 0.6630434782608695,
+"att": 92
+},
+{
+"label": "Munroe",
+"team": "KENN",
+"x": 0.3155227266252041,
+"y": 0.578125,
+"att": 64
+},
+{
+"label": "Gilmer",
+"team": "NEB",
+"x": 0.3153723399055765,
+"y": 0.574468085106383,
+"att": 94
+},
+{
+"label": "Mims",
+"team": "UAB",
+"x": 0.31260567605495454,
+"y": 0.5272727272727272,
+"att": 55
+},
+{
+"label": "McCray",
+"team": "MSU",
+"x": 0.29944539559073746,
+"y": 0.71875,
+"att": 64
+},
+{
+"label": "Tipton",
+"team": "MEM",
+"x": 0.29849179640964224,
+"y": 0.7037037037037037,
+"att": 54
+},
+{
+"label": "D. Moore",
+"team": "ORE",
+"x": 0.29689990690688495,
+"y": 0.6804123711340206,
+"att": 97
+},
+{
+"label": "Blood",
+"team": "WSU",
+"x": 0.2967781690151795,
+"y": 0.6666666666666666,
+"att": 69
+},
+{
+"label": "Webb",
+"team": "MD",
+"x": 0.2962745227037914,
+"y": 0.5714285714285714,
+"att": 63
+},
+{
+"label": "D. Wilson",
+"team": "FLA",
+"x": 0.2930657076271805,
+"y": 0.5945945945945946,
+"att": 74
+},
+{
+"label": "Ganashamoorthy",
+"team": "WSU",
+"x": 0.28862025527393115,
+"y": 0.5294117647058824,
+"att": 85
+},
+{
+"label": "D. Clark",
+"team": "KENT",
+"x": 0.2884737135104413,
+"y": 0.6226415094339622,
+"att": 53
+},
+{
+"label": "Stafford",
+"team": "WKU",
+"x": 0.28828841601450417,
+"y": 0.7010309278350515,
+"att": 97
+},
+{
+"label": "Hendricks",
+"team": "CAL",
+"x": 0.28166073374450207,
+"y": 0.7410714285714286,
+"att": 112
+},
+{
+"label": "J. Johnson",
+"team": "ORE",
+"x": 0.2784084317775873,
+"y": 0.6,
+"att": 65
+},
+{
+"label": "Barnes",
+"team": "CLT",
+"x": 0.27425208791057665,
+"y": 0.7227722772277227,
+"att": 101
+},
+{
+"label": "Overmyer",
+"team": "HOU",
+"x": 0.2706829868657615,
+"y": 0.6774193548387096,
+"att": 93
+},
+{
+"label": "Bryant",
+"team": "NIU",
+"x": 0.26940149907022715,
+"y": 0.609375,
+"att": 64
+},
+{
+"label": "Wisloski",
+"team": "JMU",
+"x": 0.2649224302985451,
+"y": 0.6545454545454545,
+"att": 55
+},
+{
+"label": "Roebuck",
+"team": "WASH",
+"x": 0.26401058148663,
+"y": 0.7547169811320755,
+"att": 106
+},
+{
+"label": "J. Smith",
+"team": "MINN",
+"x": 0.26124746799468995,
+"y": 0.55,
+"att": 60
+},
+{
+"label": "Darby",
+"team": "UK",
+"x": 0.2548861272725058,
+"y": 0.7530864197530864,
+"att": 81
+},
+{
+"label": "Diaz",
+"team": "IOWA",
+"x": 0.25425511789627564,
+"y": 0.5897435897435898,
+"att": 78
+},
+{
+"label": "Calloway",
+"team": "TLSA",
+"x": 0.2522099360090787,
+"y": 0.639344262295082,
+"att": 61
+},
+{
+"label": "C. Smith",
+"team": "UAB",
+"x": 0.25104078171508654,
+"y": 0.42857142857142855,
+"att": 56
+},
+{
+"label": "Dawn",
+"team": "TXST",
+"x": 0.2508479572914459,
+"y": 0.6483516483516484,
+"att": 91
+},
+{
+"label": "Porter",
+"team": "USF",
+"x": 0.2505250715396621,
+"y": 0.5636363636363636,
+"att": 55
+},
+{
+"label": "K. Harris",
+"team": "ODU",
+"x": 0.2478332703312238,
+"y": 0.5333333333333333,
+"att": 60
+},
+{
+"label": "Reed",
+"team": "SHSU",
+"x": 0.24690578161896048,
+"y": 0.4935064935064935,
+"att": 77
+},
+{
+"label": "L. Brown",
+"team": "BAY",
+"x": 0.24448223412036896,
+"y": 0.48214285714285715,
+"att": 56
+},
+{
+"label": "Chase",
+"team": "TEM",
+"x": 0.2393312514838526,
+"y": 0.5423728813559322,
+"att": 59
+},
+{
+"label": "Alves",
+"team": "HAW",
+"x": 0.2392987271672801,
+"y": 0.47368421052631576,
+"att": 57
+},
+{
+"label": "Graves",
+"team": "DEL",
+"x": 0.23531165071155713,
+"y": 0.6956521739130435,
+"att": 69
+},
+{
+"label": "M. Williams",
+"team": "AKR",
+"x": 0.23103649046883654,
+"y": 0.582089552238806,
+"att": 67
+},
+{
+"label": "Brahmer",
+"team": "PSU",
+"x": 0.22951639504706273,
+"y": 0.6065573770491803,
+"att": 61
+},
+{
+"label": "Mack",
+"team": "EMU",
+"x": 0.22491709741068558,
+"y": 0.5633802816901409,
+"att": 71
+},
+{
+"label": "Acevedo",
+"team": "SDSU",
+"x": 0.2246663201796381,
+"y": 0.631578947368421,
+"att": 57
+},
+{
+"label": "English",
+"team": "CCU",
+"x": 0.22321604761210354,
+"y": 0.5636363636363636,
+"att": 55
+},
+{
+"label": "High",
+"team": "STAN",
+"x": 0.22288179319155843,
+"y": 0.5657894736842105,
+"att": 76
+},
+{
+"label": "McClure",
+"team": "SJSU",
+"x": 0.2196803836027781,
+"y": 0.6266666666666667,
+"att": 75
+},
+{
+"label": "E. Wilson",
+"team": "LSU",
+"x": 0.21879007894059885,
+"y": 0.7101449275362319,
+"att": 69
+},
+{
+"label": "Rappleyea",
+"team": "PSU",
+"x": 0.21877945959568024,
+"y": 0.6964285714285714,
+"att": 56
+},
+{
+"label": "Sategna",
+"team": "OU",
+"x": 0.21078558343773088,
+"y": 0.6354166666666666,
+"att": 96
+},
+{
+"label": "Salley",
+"team": "KSU",
+"x": 0.20951292167107263,
+"y": 0.5,
+"att": 54
+},
+{
+"label": "Bowman",
+"team": "OHIO",
+"x": 0.20890052152461694,
+"y": 0.5409836065573771,
+"att": 61
+},
+{
+"label": "Long",
+"team": "EMU",
+"x": 0.19973669523623452,
+"y": 0.746268656716418,
+"att": 67
+},
+{
+"label": "D. Lofton",
+"team": "DEL",
+"x": 0.1983918227531292,
+"y": 0.5185185185185185,
+"att": 54
+},
+{
+"label": "Kent",
+"team": "PITT",
+"x": 0.19777103182342318,
+"y": 0.6666666666666666,
+"att": 54
+},
+{
+"label": "T. Henry",
+"team": "WIS",
+"x": 0.19618997104087119,
+"y": 0.6271186440677966,
+"att": 59
+},
+{
+"label": "Blackburn",
+"team": "STAN",
+"x": 0.1892182915958006,
+"y": 0.6716417910447762,
+"att": 67
+},
+{
+"label": "Amador",
+"team": "UTSA",
+"x": 0.1766752655859347,
+"y": 0.7037037037037037,
+"att": 81
+},
+{
+"label": "Rodgers",
+"team": "USF",
+"x": 0.174899767698454,
+"y": 0.6571428571428571,
+"att": 70
+},
+{
+"label": "Strong",
+"team": "CAL",
+"x": 0.17348519412439262,
+"y": 0.6119402985074627,
+"att": 67
+},
+{
+"label": "Branch",
+"team": "APP",
+"x": 0.17047883631431893,
+"y": 0.726027397260274,
+"att": 73
+},
+{
+"label": "Townsend",
+"team": "PUR",
+"x": 0.16135164339923197,
+"y": 0.6527777777777778,
+"att": 72
+},
+{
+"label": "R. Williams",
+"team": "WASH",
+"x": 0.15546956365225745,
+"y": 0.5573770491803278,
+"att": 61
+},
+{
+"label": "C. Pickett",
+"team": "KU",
+"x": 0.14934617493833816,
+"y": 0.6857142857142857,
+"att": 70
+},
+{
+"label": "McCuin",
+"team": "OSU",
+"x": 0.14915808033326577,
+"y": 0.603448275862069,
+"att": 58
+},
+{
+"label": "Carvalho",
+"team": "HAW",
+"x": 0.14680155653219956,
+"y": 0.6410256410256411,
+"att": 78
+},
+{
+"label": "Hampton",
+"team": "CLT",
+"x": 0.1461773245380475,
+"y": 0.5384615384615384,
+"att": 52
+},
+{
+"label": "Roche",
+"team": "GT",
+"x": 0.14537414801972254,
+"y": 0.6607142857142857,
+"att": 56
+},
+{
+"label": "Gardner",
+"team": "CCU",
+"x": 0.1400346886027943,
+"y": 0.45454545454545453,
+"att": 55
+},
+{
+"label": "Uiliata",
+"team": "HAW",
+"x": 0.1398867598988793,
+"y": 0.6060606060606061,
+"att": 66
+},
+{
+"label": "O. Miller",
+"team": "ASU",
+"x": 0.13961269881254362,
+"y": 0.6049382716049383,
+"att": 81
+},
+{
+"label": "J. Robinson",
+"team": "USU",
+"x": 0.13597894845337705,
+"y": 0.5172413793103449,
+"att": 58
+},
+{
+"label": "McDougle",
+"team": "BALL",
+"x": 0.13004625505871242,
+"y": 0.5238095238095238,
+"att": 63
+},
+{
+"label": "Reid",
+"team": "UAB",
+"x": 0.12074138142845847,
+"y": 0.6363636363636364,
+"att": 55
+},
+{
+"label": "Hasley",
+"team": "DUKE",
+"x": 0.1179616641998291,
+"y": 0.5733333333333334,
+"att": 75
+},
+{
+"label": "Manning",
+"team": "KSU",
+"x": 0.11645053513348103,
+"y": 0.6029411764705882,
+"att": 68
+},
+{
+"label": "J. Smith",
+"team": "UTEP",
+"x": 0.1137139226420451,
+"y": 0.7457627118644068,
+"att": 59
+},
+{
+"label": "Craver",
+"team": "TA&M",
+"x": 0.10746522891668626,
+"y": 0.5925925925925926,
+"att": 81
+},
+{
+"label": "M. Coleman",
+"team": "SAC",
+"x": 0.09455686923530367,
+"y": 0.5444444444444444,
+"att": 90
+},
+{
+"label": "Scoby",
+"team": "BGSU",
+"x": 0.09377771615982056,
+"y": 0.6363636363636364,
+"att": 55
+},
+{
+"label": "Trujillo",
+"team": "ULM",
+"x": 0.08035761948961478,
+"y": 0.40384615384615385,
+"att": 52
+},
+{
+"label": "J. Robinson",
+"team": "MOST",
+"x": 0.06996078378605572,
+"y": 0.6931818181818182,
+"att": 88
+},
+{
+"label": "O'Neill",
+"team": "SHSU",
+"x": 0.06903741517698908,
+"y": 0.6265060240963856,
+"att": 83
+},
+{
+"label": "Brown-Stephens",
+"team": "TULN",
+"x": 0.0641734587439036,
+"y": 0.5423728813559322,
+"att": 59
+},
+{
+"label": "D. Wagner",
+"team": "NU",
+"x": 0.0604531239379536,
+"y": 0.7090909090909091,
+"att": 55
+},
+{
+"label": "Garcia",
+"team": "USU",
+"x": 0.055348389489310125,
+"y": 0.5857142857142857,
+"att": 70
+},
+{
+"label": "J. Rodriguez",
+"team": "ODU",
+"x": 0.043713107166520083,
+"y": 0.6024096385542169,
+"att": 83
+},
+{
+"label": "R. Brown",
+"team": "SAC",
+"x": 0.039936814524910665,
+"y": 0.6,
+"att": 55
+},
+{
+"label": "D. Miller",
+"team": "UK",
+"x": 0.03788937543923,
+"y": 0.5471698113207547,
+"att": 53
+},
+{
+"label": "Horton",
+"team": "TA&M",
+"x": 0.034453418307207724,
+"y": 0.4594594594594595,
+"att": 74
+},
+{
+"label": "Wesco",
+"team": "CLEM",
+"x": 0.030611406886175776,
+"y": 0.5842696629213483,
+"att": 89
+},
+{
+"label": "White",
+"team": "TROY",
+"x": 0.02521826091565584,
+"y": 0.5087719298245614,
+"att": 57
+},
+{
+"label": "Greene",
+"team": "GASO",
+"x": 0.022314961178828092,
+"y": 0.559322033898305,
+"att": 59
+},
+{
+"label": "Staley",
+"team": "TENN",
+"x": 0.020194831329423027,
+"y": 0.6756756756756757,
+"att": 74
+},
+{
+"label": "O. Smith",
+"team": "SAC",
+"x": 0.01881849731522045,
+"y": 0.4942528735632184,
+"att": 87
+},
+{
+"label": "A. Marsh",
+"team": "MICH",
+"x": 0.008450670627986684,
+"y": 0.5882352941176471,
+"att": 85
+},
+{
+"label": "Prosper",
+"team": "EMU",
+"x": 0.008391894838389228,
+"y": 0.6029411764705882,
+"att": 68
+},
+{
+"label": "J. Green",
+"team": "BC",
+"x": 0.002517732481161753,
+"y": 0.5606060606060606,
+"att": 66
+},
+{
+"label": "Jennings",
+"team": "MINN",
+"x": -0.004279747789288744,
+"y": 0.49382716049382713,
+"att": 81
+},
+{
+"label": "T. Moore",
+"team": "CLEM",
+"x": -0.017800392309824626,
+"y": 0.5733333333333334,
+"att": 75
+},
+{
+"label": "D. Jones",
+"team": "LSU",
+"x": -0.033320851899959425,
+"y": 0.8518518518518519,
+"att": 54
+},
+{
+"label": "Payne",
+"team": "MRSH",
+"x": -0.03958935556667192,
+"y": 0.625,
+"att": 56
+},
+{
+"label": "Joseph",
+"team": "ECU",
+"x": -0.040781378021670714,
+"y": 0.6944444444444444,
+"att": 72
+},
+{
+"label": "Givens",
+"team": "NEV",
+"x": -0.08128856928622136,
+"y": 0.3770491803278688,
+"att": 61
+},
+{
+"label": "D. Morgan",
+"team": "NEV",
+"x": -0.2258818035775965,
+"y": 0.6363636363636364,
+"att": 55
+}
+],
+"history": [
+{
+"label": "B. Rice '23",
+"name": "Rice",
+"season": 2023,
+"team": "USC",
+"value": 1.6567891813241518,
+"rank": 1,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "C. Roby '04",
+"name": "Roby",
+"season": 2004,
+"team": "IU",
+"value": 1.6028353726634612,
+"rank": 2,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "E. Rivers '24",
+"name": "Rivers",
+"season": 2024,
+"team": "FIU",
+"value": 1.5591614923693917,
+"rank": 3,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "J. Thrash '22",
+"name": "Thrash",
+"season": 2022,
+"team": "GAST",
+"value": 1.519766339690735,
+"rank": 4,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "M. Hass '04",
+"name": "Hass",
+"season": 2004,
+"team": "ORST",
+"value": 1.5098682196660973,
+"rank": 5,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "A. Jennings '22",
+"name": "Jennings",
+"season": 2022,
+"team": "ODU",
+"value": 1.5075048249343346,
+"rank": 6,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "R. Brown '23",
+"name": "Brown",
+"season": 2023,
+"team": "JMU",
+"value": 1.4732999569278653,
+"rank": 7,
+"is_leader": false,
+"tied_with_leader": false
+},
+{
+"label": "M. Jackson '26",
+"name": "Jackson",
+"season": 2026,
+"team": "LIB",
+"value": 1.1127003008669072,
+"rank": 86,
+"is_leader": true,
+"tied_with_leader": true
+}
+]
+}
+}

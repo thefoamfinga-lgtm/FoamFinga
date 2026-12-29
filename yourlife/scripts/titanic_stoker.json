@@ -1,0 +1,833 @@
+{
+ "series": "YOUR LIFE AS",
+ "title": "A TITANIC STOKER",
+ "sources": {
+  "Crew of the Titanic (Wikipedia)": "163 firemen + 13 leading firemen; 73 trimmers; 25 engineers, all lost; four hours on, eight off; boiler rooms usually over 120 F; most firemen worked in undershirts and shorts; bunker fire in No 5 boiler room, trimmers fought it for days; Hesketh and Barrett in No 6 at 11:40 pm; only 3 leading firemen and about 45 other firemen survived; survivors reached lifeboats in undershirts and shorts in 28 F weather",
+  "Titanic (Wikipedia)": "29 boilers, 159 furnaces; over 600 tonnes of coal a day shovelled by hand; maiden voyage from Southampton 10 April 1912; iceberg 11:40 pm 14 April; sank 2:20 am; about 1,500 died; the largest ship afloat when she entered service",
+  "Titanic Belfast": "a fireman's monthly salary was 6 pounds in 1912",
+  "British Wreck Commissioner's Inquiry (Barrett)": "red light in No 6; water came through the ship's side",
+  "National Geographic / Royal Museums Greenwich": "engineering crew stayed at their posts to work the pumps",
+  "WHOI": "wreck found 1 September 1985 about 12,500 ft down; identifying one of Titanic's boilers confirmed it"
+ },
+ "cast": {
+  "you": {
+   "skin": "fair",
+   "top": "singlet",
+   "top_color": "#D8D2C4",
+   "pants_color": "#3A3A40",
+   "hat": "flatcap",
+   "hat_color": "#5B5048",
+   "hair": "#3B2A20",
+   "beard": "stubble",
+   "soot": true
+  },
+  "rich": {
+   "skin": "light",
+   "top": "coat",
+   "top_color": "#22232B",
+   "shirt": "#F6F3EC",
+   "tie": "#16161C",
+   "pants_color": "#22232B",
+   "hat": "tophat",
+   "hair": "#5A4636",
+   "beard": "mustache"
+  },
+  "lady": {
+   "skin": "light",
+   "top": "dress",
+   "top_color": "#7A4E8C",
+   "hair": "#2A1E18",
+   "hair_style": "bun",
+   "shoes": "#3A2A30"
+  },
+  "stoker2": {
+   "skin": "tan",
+   "top": "singlet",
+   "top_color": "#CFC8B8",
+   "pants_color": "#2E3038",
+   "hair": "#1A1412",
+   "hair_style": "short",
+   "beard": "mustache",
+   "soot": true
+  },
+  "stoker3": {
+   "skin": "light",
+   "top": "singlet",
+   "top_color": "#DAD3C3",
+   "pants_color": "#44403C",
+   "hat": "flatcap",
+   "hat_color": "#3F3A36",
+   "hair": "#8A5A2B",
+   "soot": true
+  },
+  "engineer": {
+   "skin": "light",
+   "top": "uniform",
+   "top_color": "#1F2A44",
+   "pants_color": "#1F2A44",
+   "hat": "officer",
+   "hair": "#6A4A30",
+   "beard": "mustache"
+  },
+  "engineer2": {
+   "skin": "fair",
+   "top": "uniform",
+   "top_color": "#1F2A44",
+   "pants_color": "#1F2A44",
+   "hat": "officer",
+   "hair": "#2A1E18"
+  }
+ },
+ "beats": [
+  {
+   "line": "Spin the wheel. What life do you get?",
+   "key": "life",
+   "min_dur": 3.9,
+   "bg": {
+    "type": "stage"
+   },
+   "camera": "still",
+   "props": [
+    {
+     "type": "wheel",
+     "labels": [
+      "TITANIC STOKER",
+      "ROMAN SOLDIER",
+      "VIKING RAIDER",
+      "PLAGUE DOCTOR",
+      "COAL MINER",
+      "PIRATE",
+      "SAMURAI",
+      "DUST BOWL KID"
+     ],
+     "target": 0,
+     "spin": 3.6,
+     "turns": 4.4,
+     "title": "YOUR LIFE AS...",
+     "y": 960,
+     "r": 420
+    }
+   ]
+  },
+  {
+   "line": "You're a stoker on the Titanic.",
+   "key": "stoker",
+   "drop": true,
+   "title_stamp": true,
+   "sfx": [
+    "stamp"
+   ],
+   "bg": {
+    "type": "stage"
+   },
+   "camera": "push",
+   "props": [
+    {
+     "type": "wheel",
+     "labels": [
+      "TITANIC STOKER",
+      "ROMAN SOLDIER",
+      "VIKING RAIDER",
+      "PLAGUE DOCTOR",
+      "COAL MINER",
+      "PIRATE",
+      "SAMURAI",
+      "DUST BOWL KID"
+     ],
+     "target": 0,
+     "spin": 3.6,
+     "turns": 4.4,
+     "title": "YOUR LIFE AS...",
+     "landed": true,
+     "y": 960,
+     "r": 420
+    }
+   ]
+  },
+  {
+   "line": "It's 1912, and she's the biggest ship in the world.",
+   "key": "biggest",
+   "tag": [
+    "APRIL 1912",
+    "SOUTHAMPTON, ENGLAND"
+   ],
+   "bg": {
+    "type": "dock"
+   },
+   "camera": "push",
+   "chars": [
+    {
+     "id": "you",
+     "x": 260,
+     "y": 1500,
+     "scale": 0.95,
+     "expr": "happy",
+     "pose": "wave",
+     "soot": false,
+     "enter": "none"
+    }
+   ],
+   "say": "It's nineteen twelve, and she's the biggest ship in the world."
+  },
+  {
+   "line": "The rich passengers get the decks.",
+   "key": "rich",
+   "bg": {
+    "type": "dock"
+   },
+   "camera": "pan_left",
+   "chars": [
+    {
+     "id": "rich",
+     "x": 330,
+     "y": 1500,
+     "scale": 1.0,
+     "expr": "smug",
+     "pose": "hips"
+    },
+    {
+     "id": "lady",
+     "x": 720,
+     "y": 1500,
+     "scale": 0.95,
+     "face": -1,
+     "expr": "happy",
+     "pose": "down",
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "line": "You get the very bottom of the ship,",
+   "key": "bottom",
+   "bg": {
+    "type": "stairs"
+   },
+   "camera": "pan_right",
+   "chars": [
+    {
+     "id": "you",
+     "x": 560,
+     "y": 1500,
+     "scale": 1.0,
+     "expr": "worried",
+     "pose": "climb",
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "line": "where 29 boilers burn day and night.",
+   "say": "where twenty-nine boilers burn day and night.",
+   "key": "29 boilers",
+   "bg": {
+    "type": "boiler_room"
+   },
+   "camera": "pull",
+   "props": [
+    {
+     "type": "steam",
+     "x": 540,
+     "y": 1400
+    }
+   ],
+   "chars": [
+    {
+     "id": "you",
+     "x": 200,
+     "y": 1520,
+     "scale": 0.7,
+     "expr": "neutral",
+     "pose": "shovel",
+     "enter": "none"
+    },
+    {
+     "id": "stoker2",
+     "x": 880,
+     "y": 1520,
+     "scale": 0.7,
+     "face": -1,
+     "expr": "tired",
+     "pose": "shovel",
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "line": "The pay? About six pounds a month.",
+   "cap": "The pay? About £6 a month.",
+   "key": "£6",
+   "bg": {
+    "type": "plain",
+    "color": "#2F4858"
+   },
+   "camera": "push",
+   "sfx": [
+    "pop"
+   ],
+   "props": [
+    {
+     "type": "paper",
+     "x": 540,
+     "y": 820,
+     "title": "WAGES",
+     "big": "£6",
+     "sub": "PER MONTH",
+     "lines": 3
+    }
+   ]
+  },
+  {
+   "line": "It's over 120 degrees down here,",
+   "say": "It's over a hundred and twenty degrees down here,",
+   "key": "120 degrees",
+   "bg": {
+    "type": "boiler_room",
+    "glow": 1.4
+   },
+   "camera": "push",
+   "props": [
+    {
+     "type": "thermometer",
+     "x": 790,
+     "y": 1040,
+     "value": 0.88,
+     "label": "120°F"
+    }
+   ],
+   "chars": [
+    {
+     "id": "you",
+     "x": 330,
+     "y": 1500,
+     "scale": 1.0,
+     "expr": "tired",
+     "pose": "face",
+     "sweat": true
+    }
+   ]
+  },
+  {
+   "line": "so you work in your undershirt.",
+   "key": "undershirt",
+   "bg": {
+    "type": "boiler_room"
+   },
+   "camera": "push",
+   "chars": [
+    {
+     "id": "you",
+     "x": 540,
+     "y": 1560,
+     "scale": 1.35,
+     "expr": "smug",
+     "pose": "hips",
+     "sweat": true
+    }
+   ]
+  },
+  {
+   "line": "You're one of 163 firemen.",
+   "say": "You're one of a hundred and sixty-three firemen.",
+   "key": "163",
+   "bg": {
+    "type": "plain",
+    "color": "#3A2420"
+   },
+   "camera": "still",
+   "props": [
+    {
+     "type": "icons",
+     "total": 163,
+     "highlight": 163,
+     "cols": 17,
+     "x": 540,
+     "y": 900,
+     "on": "#F4ECD8",
+     "off": "#F4ECD8"
+    }
+   ]
+  },
+  {
+   "line": "By hand, you all shovel over 600 tonnes of coal a day.",
+   "say": "By hand, you all shovel over six hundred tonnes of coal a day.",
+   "key": "600 tonnes",
+   "bg": {
+    "type": "boiler_room"
+   },
+   "camera": "pan_right",
+   "props": [
+    {
+     "type": "coal",
+     "x": 860,
+     "y": 1500,
+     "scale": 1.1,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "stoker3",
+     "x": 130,
+     "y": 1470,
+     "scale": 0.75,
+     "expr": "tired",
+     "pose": "shovel"
+    },
+    {
+     "id": "you",
+     "x": 400,
+     "y": 1520,
+     "scale": 0.9,
+     "expr": "determined",
+     "pose": "shovel",
+     "at": 0.1
+    },
+    {
+     "id": "stoker2",
+     "x": 690,
+     "y": 1470,
+     "scale": 0.75,
+     "expr": "tired",
+     "pose": "shovel",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "line": "Four hours on. Eight hours off.",
+   "key": "Four hours",
+   "bg": {
+    "type": "plain",
+    "color": "#24324A"
+   },
+   "camera": "still",
+   "sfx": [
+    "tick"
+   ],
+   "props": [
+    {
+     "type": "clock",
+     "x": 540,
+     "y": 820,
+     "r": 260,
+     "hour": 4,
+     "minute": 0,
+     "spin": true
+    }
+   ]
+  },
+  {
+   "line": "Oh, and one of the coal bunkers is on fire.",
+   "key": "fire",
+   "bg": {
+    "type": "boiler_room",
+    "glow": 1.6
+   },
+   "camera": "push",
+   "props": [
+    {
+     "type": "coal",
+     "x": 700,
+     "y": 1460,
+     "scale": 1.4,
+     "fire": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "you",
+     "x": 250,
+     "y": 1500,
+     "scale": 0.95,
+     "expr": "shocked",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "line": "It burns for days.",
+   "key": "days",
+   "bg": {
+    "type": "boiler_room",
+    "glow": 1.3
+   },
+   "camera": "still",
+   "props": [
+    {
+     "type": "coal",
+     "x": 760,
+     "y": 1470,
+     "scale": 1.2,
+     "fire": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "you",
+     "x": 330,
+     "y": 1500,
+     "scale": 1.0,
+     "expr": "tired",
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "line": "Then comes Sunday night. 11:40 pm.",
+   "say": "Then comes Sunday night. Eleven forty P M.",
+   "key": "11:40",
+   "tag": [
+    "APRIL 14, 1912 · 11:40 PM",
+    "BOILER ROOM 6"
+   ],
+   "bg": {
+    "type": "plain",
+    "color": "#141B2B"
+   },
+   "camera": "push",
+   "sfx": [
+    "tick"
+   ],
+   "props": [
+    {
+     "type": "clock",
+     "x": 540,
+     "y": 860,
+     "r": 280,
+     "hour": 11,
+     "minute": 40
+    }
+   ]
+  },
+  {
+   "line": "A red warning light flashes.",
+   "key": "red",
+   "bg": {
+    "type": "boiler_room"
+   },
+   "camera": "still",
+   "sfx": [
+    "alarm"
+   ],
+   "props": [
+    {
+     "type": "warning_light",
+     "x": 800,
+     "y": 560
+    }
+   ],
+   "chars": [
+    {
+     "id": "you",
+     "x": 380,
+     "y": 1500,
+     "scale": 1.05,
+     "expr": "worried",
+     "pose": "down"
+    }
+   ]
+  },
+  {
+   "line": "Then the sea bursts through the wall.",
+   "key": "sea",
+   "bg": {
+    "type": "boiler_room",
+    "glow": 0.7
+   },
+   "camera": "shake",
+   "sfx": [
+    "boom",
+    "water"
+   ],
+   "props": [
+    {
+     "type": "water",
+     "side": "left",
+     "y": 980,
+     "level": 1.0,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "you",
+     "x": 760,
+     "y": 1500,
+     "scale": 1.0,
+     "face": -1,
+     "expr": "scared",
+     "pose": "arms_up"
+    }
+   ]
+  },
+  {
+   "line": "You climb for your life, still in your undershirt.",
+   "key": "climb",
+   "bg": {
+    "type": "stairs"
+   },
+   "camera": "pan_left",
+   "chars": [
+    {
+     "id": "you",
+     "x": 520,
+     "y": 1500,
+     "scale": 1.0,
+     "expr": "scared",
+     "pose": "run"
+    }
+   ]
+  },
+  {
+   "line": "Up on deck, it's 28 degrees.",
+   "say": "Up on deck, it's twenty-eight degrees.",
+   "key": "28 degrees",
+   "tag": [
+    "APRIL 15, 1912",
+    "THE BOAT DECK"
+   ],
+   "bg": {
+    "type": "deck_night"
+   },
+   "camera": "push",
+   "props": [
+    {
+     "type": "thermometer",
+     "x": 830,
+     "y": 1040,
+     "value": 0.12,
+     "label": "28°F"
+    }
+   ],
+   "chars": [
+    {
+     "id": "you",
+     "x": 380,
+     "y": 1520,
+     "scale": 1.0,
+     "expr": "scared",
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "line": "The engineers stay below to keep the pumps running.",
+   "key": "pumps",
+   "bg": {
+    "type": "boiler_room",
+    "glow": 0.6
+   },
+   "camera": "push",
+   "props": [
+    {
+     "type": "steam",
+     "x": 540,
+     "y": 1500
+    }
+   ],
+   "chars": [
+    {
+     "id": "engineer",
+     "x": 300,
+     "y": 1500,
+     "scale": 0.95,
+     "expr": "determined",
+     "pose": "salute"
+    },
+    {
+     "id": "engineer2",
+     "x": 760,
+     "y": 1500,
+     "scale": 0.95,
+     "face": -1,
+     "expr": "determined",
+     "pose": "hips",
+     "at": 0.15
+    }
+   ],
+   "tag": [
+    "APRIL 15, 1912",
+    "THE ENGINE ROOMS"
+   ]
+  },
+  {
+   "line": "None of the 25 survive.",
+   "say": "None of the twenty-five survive.",
+   "key": "25",
+   "bg": {
+    "type": "plain",
+    "color": "#1A1F2B"
+   },
+   "camera": "still",
+   "props": [
+    {
+     "type": "icons",
+     "total": 25,
+     "highlight": 0,
+     "cols": 5,
+     "x": 540,
+     "y": 860,
+     "on": "#F4ECD8",
+     "off": "#5A6175",
+     "size": 2.0
+    }
+   ]
+  },
+  {
+   "line": "At 2:20 am, the Titanic sinks.",
+   "say": "At two twenty A M, the Titanic sinks.",
+   "key": "sinks",
+   "tag": [
+    "APRIL 15, 1912 · 2:20 AM",
+    "NORTH ATLANTIC"
+   ],
+   "bg": {
+    "type": "sea_night"
+   },
+   "camera": "still",
+   "sfx": [
+    "boom"
+   ],
+   "props": [
+    {
+     "type": "liner",
+     "x": 540,
+     "y": 1000,
+     "scale": 0.9,
+     "tilt": -0.45,
+     "sink": 1,
+     "lights": true
+    }
+   ]
+  },
+  {
+   "line": "About 1,500 people die.",
+   "say": "About fifteen hundred people die.",
+   "key": "1,500",
+   "bg": {
+    "type": "plain",
+    "color": "#141B2B"
+   },
+   "camera": "push",
+   "sfx": [
+    "pop"
+   ],
+   "props": [
+    {
+     "type": "stat",
+     "x": 540,
+     "y": 860,
+     "big": "1,500",
+     "small": "people died"
+    }
+   ]
+  },
+  {
+   "line": "Of 163 firemen, only about 45 survive.",
+   "say": "Of a hundred and sixty-three firemen, only about forty-five survive.",
+   "key": "45",
+   "bg": {
+    "type": "plain",
+    "color": "#3A2420"
+   },
+   "camera": "still",
+   "props": [
+    {
+     "type": "icons",
+     "total": 163,
+     "highlight": 45,
+     "cols": 17,
+     "x": 540,
+     "y": 900,
+     "on": "#FFD23F",
+     "off": "#6A5550"
+    }
+   ]
+  },
+  {
+   "line": "Some reach the lifeboats in just their undershirts.",
+   "key": "undershirts",
+   "bg": {
+    "type": "sea_night"
+   },
+   "camera": "push",
+   "props": [
+    {
+     "type": "lifeboat",
+     "x": 540,
+     "y": 1180,
+     "scale": 1.2,
+     "people": 6
+    }
+   ]
+  },
+  {
+   "line": "73 years later, explorers finally find the wreck.",
+   "say": "Seventy-three years later, explorers finally find the wreck.",
+   "key": "73 years",
+   "tag": [
+    "SEPTEMBER 1, 1985",
+    "12,500 FT DOWN"
+   ],
+   "bg": {
+    "type": "seabed"
+   },
+   "camera": "push",
+   "sfx": [
+    "ping"
+   ],
+   "props": [
+    {
+     "type": "sled",
+     "x": 540,
+     "y": 700,
+     "scale": 1.0
+    }
+   ]
+  },
+  {
+   "line": "The piece that confirms it? One of the boilers.",
+   "key": "boilers",
+   "bg": {
+    "type": "seabed"
+   },
+   "camera": "push",
+   "sfx": [
+    "ping"
+   ],
+   "props": [
+    {
+     "type": "wreck_boiler",
+     "x": 540,
+     "y": 1400,
+     "scale": 1.3
+    }
+   ]
+  },
+  {
+   "line": "One of the 29 you used to feed.",
+   "say": "One of the twenty-nine you used to feed.",
+   "key": "29",
+   "pause": 1.2,
+   "bg": {
+    "type": "seabed"
+   },
+   "camera": "pull",
+   "props": [
+    {
+     "type": "wreck_boiler",
+     "x": 540,
+     "y": 1400,
+     "scale": 1.0
+    }
+   ]
+  }
+ ],
+ "music": {
+  "file": "yourlife/music/district-99.mp3",
+  "drop": 13.6,
+  "gain_db": -11,
+  "credit": "District 99 by Grand_Project "
+ }
+}

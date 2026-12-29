@@ -1,0 +1,118 @@
+{
+ "place": "JACK THE RIPPER",
+ "year": "1888",
+ "search": "whitechapel murders",
+ "hunt": {
+  "id": "ripper",
+  "first": "JACK THE",
+  "last": "RIPPER",
+  "where": "LONDON, 1888",
+  "color": [
+   0.95,
+   0.1,
+   0.06
+  ]
+ },
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Jack the Ripper. London, 1888.",
+   "say": "Jack the Ripper. London. Eighteen eighty-eight."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "But nobody knows his name yet.",
+   "key": "his name"
+  },
+  {
+   "line": "It's 1888. You live in the poorest part of London.",
+   "key": "poorest part",
+   "say": "It's eighteen eighty-eight. You live in the poorest part of London."
+  },
+  {
+   "line": "A bed for the night costs four pennies. Tonight you don't have it.",
+   "key": "four pennies"
+  },
+  {
+   "line": "So you do what a lot of women here do. You go out and find a stranger who'll pay you.",
+   "key": "a stranger"
+  },
+  {
+   "line": "You know it's dangerous. Two women were just killed near here.",
+   "key": "Two women"
+  },
+  {
+   "line": "But this man seems normal. So you walk with him.",
+   "key": "seems normal"
+  },
+  {
+   "line": "At 1:30 a policeman checks a small square. It's empty.",
+   "key": "It's empty",
+   "say": "At one thirty a policeman checks a small square. It's empty."
+  },
+  {
+   "line": "Five minutes later some men walk by. They see you there with the stranger.",
+   "key": "with the stranger"
+  },
+  {
+   "line": "They don't think anything of it. They go home.",
+   "key": "They go home"
+  },
+  {
+   "line": "At 1:44 the policeman comes back. You're on the ground. You're dead.",
+   "key": "You're dead",
+   "say": "At one forty-four the policeman comes back. You're on the ground. You're dead."
+  },
+  {
+   "line": "It took the man less than ten minutes. A watchman next door didn't hear a thing.",
+   "key": "less than ten minutes"
+  },
+  {
+   "line": "So how did he get you alone? He didn't need a trick.",
+   "key": "get you alone"
+  },
+  {
+   "line": "People think he just acted like a customer. The women took him somewhere quiet.",
+   "key": "somewhere quiet"
+  },
+  {
+   "line": "Police believe he killed five women this way in only ten weeks.",
+   "key": "five women"
+  },
+  {
+   "line": "In the middle of it a box comes in the mail. It's for a man who's helping the search.",
+   "key": "a box"
+  },
+  {
+   "line": "Inside is half a human kidney. There's a letter too. It starts with \"From hell.\"",
+   "key": "From hell"
+  },
+  {
+   "line": "Maybe the killer sent it. Maybe it was a sick joke. Nobody could prove it.",
+   "key": "Nobody could prove it"
+  },
+  {
+   "line": "Police questioned 2,000 people. They locked up eighty. They never found him.",
+   "key": "never found him",
+   "say": "Police questioned two thousand people. They locked up eighty. They never found him."
+  },
+  {
+   "line": "Then after November the killings just stopped.",
+   "key": "just stopped"
+  },
+  {
+   "line": "He was never caught. All we have is a nickname from a letter. Jack the Ripper.",
+   "key": "Jack the Ripper"
+  },
+  {
+   "line": "Look up the Whitechapel murders.",
+   "key": "Whitechapel murders",
+   "end": true
+  }
+ ],
+ "pace": 1.3
+}

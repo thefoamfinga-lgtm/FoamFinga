@@ -1,0 +1,20 @@
+name: Check TikTok setup
+
+# Run by hand after adding the BUFFER_API_KEY and PAGES_TOKEN secrets. Posts nothing.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Buffer, the TikTok channel and the website token
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
+        run: python -m pipeline.tiktok --check

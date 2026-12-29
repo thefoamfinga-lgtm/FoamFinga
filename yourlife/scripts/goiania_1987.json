@@ -1,0 +1,856 @@
+{
+ "series": "THIS REALLY HAPPENED",
+ "title": "GOIÂNIA, 1987",
+ "mood": "dark",
+ "accent": "#6EE7FF",
+ "title_color": "#14707F",
+ "sources": {
+  "Wikipedia: Goiânia accident": "clinic (Instituto Goiano de Radioterapia) moved out in 1985 leaving the caesium unit; two men took it on 13 Sep 1987 and sold the scrap on 18 Sep to junkyard owner Devair Alves Ferreira, who saw the blue glow that night, brought it into his house and invited friends and family to see it over three days, and gave grains away; his brother spread dust on his floor on 24 Sep; the brother's daughter, six, ate an egg on that floor and put powder on her body; the junkyard owner's wife took the pieces to a hospital on 28 Sep; a medical physicist confirmed radiation on 29 Sep; 249 contaminated, 4 died (the girl and the wife among them, 23 Oct 1987); the girl was buried in a lead-lined coffin and more than 2,000 people rioted at the cemetery with stones and bricks; several houses demolished; about 93 g of caesium chloride",
+  "OSTI (REAC/TS report on Goiânia)": "the physicist's monitor went off scale; triage at the Olympic Stadium, a soccer stadium",
+  "IAEA Bulletin 30-4 (1988)": "a station set up in a stadium screened more than 112,000 people",
+  "IAEA Bulletin 49-2 (2008) / iaea.org": "the legacy of a handful of caesium is 3,000 cubic metres of contaminated waste, buried in two green hills on the outskirts of the city; it will take 300 years before the land can be used again"
+ },
+ "cast": {
+  "you": {
+   "skin": "tan",
+   "top": "shirt",
+   "top_color": "#7D6A52",
+   "pants_color": "#3C3A36",
+   "hair": "#1C1410",
+   "beard": "mustache",
+   "bags": true
+  },
+  "wife": {
+   "skin": "tan",
+   "top": "dress",
+   "top_color": "#7A3E4A",
+   "hair": "#1A1210",
+   "hair_style": "long",
+   "bags": true
+  },
+  "man1": {
+   "skin": "brown",
+   "top": "singlet",
+   "top_color": "#C9C1AE",
+   "pants_color": "#3A3A40",
+   "hat": "flatcap",
+   "hair": "#151010",
+   "bags": true
+  },
+  "man2": {
+   "skin": "tan",
+   "top": "shirt",
+   "top_color": "#5E6E5A",
+   "pants_color": "#2E3038",
+   "hair": "#1A1412",
+   "beard": "stubble",
+   "bags": true
+  },
+  "brother": {
+   "skin": "tan",
+   "top": "shirt",
+   "top_color": "#4E6A7A",
+   "pants_color": "#34322E",
+   "hair": "#1A1210",
+   "beard": "stubble",
+   "bags": true
+  },
+  "girl": {
+   "skin": "tan",
+   "top": "dress",
+   "top_color": "#E2A63F",
+   "hair": "#1A1210",
+   "hair_style": "long"
+  },
+  "doc": {
+   "skin": "light",
+   "top": "coat",
+   "top_color": "#EDEBE4",
+   "shirt": "#DCE6EE",
+   "tie": "#2B4A6E",
+   "pants_color": "#3A3F4B",
+   "hair": "#5A4636",
+   "bags": true
+  },
+  "friend": {
+   "skin": "brown",
+   "top": "shirt",
+   "top_color": "#8A5A7A",
+   "hair": "#151010",
+   "hair_style": "curly"
+  }
+ },
+ "beats": [
+  {
+   "line": "Spin the wheel. Pray it's not this one.",
+   "key": "pray",
+   "bg": {
+    "type": "stage",
+    "color": "#0E1220"
+   },
+   "min_dur": 3.9,
+   "camera": "still",
+   "props": [
+    {
+     "type": "wheel",
+     "labels": [
+      "GOIÂNIA 1987",
+      "KYSHTYM 1957",
+      "CENTRALIA 1962",
+      "LAKE NYOS 1986",
+      "MINAMATA 1956",
+      "DONORA 1948",
+      "BHOPAL 1984",
+      "HALIFAX 1917"
+     ],
+     "target": 0,
+     "spin": 3.6,
+     "turns": 4.4,
+     "title": "PRAY IT'S NOT YOU",
+     "y": 960,
+     "r": 420
+    }
+   ],
+   "no_grade": true
+  },
+  {
+   "line": "Goiânia, Brazil. 1987.",
+   "key": "1987",
+   "bg": {
+    "type": "stage",
+    "color": "#0E1220"
+   },
+   "say": "Goy-ahnia, Brazil. Nineteen eighty-seven.",
+   "drop": true,
+   "title_stamp": true,
+   "sfx": [
+    "stamp"
+   ],
+   "camera": "push",
+   "props": [
+    {
+     "type": "wheel",
+     "labels": [
+      "GOIÂNIA 1987",
+      "KYSHTYM 1957",
+      "CENTRALIA 1962",
+      "LAKE NYOS 1986",
+      "MINAMATA 1956",
+      "DONORA 1948",
+      "BHOPAL 1984",
+      "HALIFAX 1917"
+     ],
+     "target": 0,
+     "spin": 3.6,
+     "turns": 4.4,
+     "title": "PRAY IT'S NOT YOU",
+     "y": 960,
+     "r": 420,
+     "landed": true
+    }
+   ],
+   "no_grade": true
+  },
+  {
+   "line": "You own a junkyard.",
+   "key": "junkyard",
+   "bg": {
+    "type": "junkyard"
+   },
+   "tag": [
+    "SEPTEMBER 1987",
+    "GOIÂNIA, BRAZIL"
+   ],
+   "camera": "push",
+   "chars": [
+    {
+     "id": "you",
+     "x": 540,
+     "y": 1500,
+     "scale": 1.0,
+     "expr": "neutral",
+     "pose": "hips",
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "line": "Two men sell you scrap they took from an abandoned clinic.",
+   "key": "abandoned clinic",
+   "bg": {
+    "type": "junkyard"
+   },
+   "camera": "pan_left",
+   "props": [
+    {
+     "type": "source",
+     "x": 540,
+     "y": 1330,
+     "scale": 0.8,
+     "glowing": false
+    }
+   ],
+   "chars": [
+    {
+     "id": "man1",
+     "x": 230,
+     "y": 1500,
+     "scale": 0.9,
+     "expr": "smug",
+     "pose": "point"
+    },
+    {
+     "id": "man2",
+     "x": 400,
+     "y": 1500,
+     "scale": 0.9,
+     "expr": "neutral",
+     "pose": "down",
+     "at": 0.2
+    },
+    {
+     "id": "you",
+     "x": 850,
+     "y": 1500,
+     "scale": 1.0,
+     "face": -1,
+     "expr": "neutral",
+     "pose": "hips",
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "line": "That night, you notice something inside is glowing.",
+   "key": "glowing",
+   "bg": {
+    "type": "junkyard",
+    "night": true,
+    "glow_at": [
+     540,
+     1250
+    ]
+   },
+   "camera": "push",
+   "sfx": [
+    "ping"
+   ],
+   "props": [
+    {
+     "type": "source",
+     "x": 540,
+     "y": 1330,
+     "scale": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "id": "you",
+     "x": 840,
+     "y": 1500,
+     "scale": 1.0,
+     "face": -1,
+     "expr": "shocked",
+     "pose": "point",
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "line": "A bright, beautiful blue.",
+   "key": "blue",
+   "bg": {
+    "type": "plain",
+    "color": "#05080F"
+   },
+   "camera": "push",
+   "props": [
+    {
+     "type": "powder",
+     "x": 540,
+     "y": 900,
+     "scale": 1.3
+    }
+   ],
+   "min_dur": 2.2
+  },
+  {
+   "line": "You bring it into your house.",
+   "key": "house",
+   "bg": {
+    "type": "room",
+    "glow_amt": 0.8,
+    "glow_x": 540,
+    "glow_y": 1000
+   },
+   "camera": "push",
+   "chars": [
+    {
+     "id": "you",
+     "x": 540,
+     "y": 1500,
+     "scale": 1.0,
+     "expr": "happy",
+     "pose": "hold",
+     "enter": "none"
+    }
+   ],
+   "props": [
+    {
+     "type": "glow",
+     "x": 600,
+     "y": 1010,
+     "r": 200,
+     "a": 0.9,
+     "front": true
+    }
+   ]
+  },
+  {
+   "line": "For three days, your friends and family come over to see it.",
+   "key": "three days",
+   "bg": {
+    "type": "room",
+    "glow_amt": 1.0,
+    "glow_x": 540,
+    "glow_y": 1180
+   },
+   "camera": "pan_right",
+   "props": [
+    {
+     "type": "glow",
+     "x": 540,
+     "y": 1180,
+     "r": 170,
+     "a": 0.95,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "id": "friend",
+     "x": 200,
+     "y": 1500,
+     "scale": 0.85,
+     "expr": "happy",
+     "pose": "point"
+    },
+    {
+     "id": "wife",
+     "x": 380,
+     "y": 1500,
+     "scale": 0.85,
+     "expr": "happy",
+     "pose": "down",
+     "at": 0.25
+    },
+    {
+     "id": "you",
+     "x": 720,
+     "y": 1500,
+     "scale": 0.9,
+     "face": -1,
+     "expr": "grin",
+     "pose": "hips",
+     "enter": "none"
+    },
+    {
+     "id": "man2",
+     "x": 900,
+     "y": 1500,
+     "scale": 0.85,
+     "face": -1,
+     "expr": "shocked",
+     "pose": "arms_up",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "line": "You give some of the glowing grains away, like little gifts.",
+   "key": "gifts",
+   "bg": {
+    "type": "room",
+    "glow_amt": 0.7,
+    "glow_x": 540,
+    "glow_y": 1050
+   },
+   "camera": "push",
+   "chars": [
+    {
+     "id": "you",
+     "x": 380,
+     "y": 1500,
+     "scale": 1.0,
+     "expr": "happy",
+     "pose": "hold",
+     "enter": "none"
+    },
+    {
+     "id": "brother",
+     "x": 760,
+     "y": 1500,
+     "scale": 1.0,
+     "face": -1,
+     "expr": "happy",
+     "pose": "hold"
+    }
+   ],
+   "props": [
+    {
+     "type": "glow",
+     "x": 450,
+     "y": 1010,
+     "r": 130,
+     "a": 0.9,
+     "front": true
+    },
+    {
+     "type": "glow",
+     "x": 700,
+     "y": 1010,
+     "r": 110,
+     "a": 0.9,
+     "front": true,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "line": "Your brother spreads the dust on his floor.",
+   "key": "floor",
+   "bg": {
+    "type": "floor"
+   },
+   "camera": "push"
+  },
+  {
+   "line": "His daughter is six.",
+   "key": "six",
+   "bg": {
+    "type": "room",
+    "glow_amt": 0.6,
+    "glow_x": 540,
+    "glow_y": 1450
+   },
+   "camera": "push",
+   "chars": [
+    {
+     "id": "girl",
+     "x": 540,
+     "y": 1500,
+     "scale": 0.62,
+     "expr": "happy",
+     "pose": "wave"
+    }
+   ]
+  },
+  {
+   "line": "She sits on that floor and eats an egg.",
+   "key": "egg",
+   "bg": {
+    "type": "room",
+    "glow_amt": 0.8,
+    "glow_x": 540,
+    "glow_y": 1450
+   },
+   "camera": "push",
+   "chars": [
+    {
+     "id": "girl",
+     "x": 540,
+     "y": 1500,
+     "scale": 0.62,
+     "expr": "happy",
+     "pose": "hold",
+     "enter": "none"
+    }
+   ],
+   "props": [
+    {
+     "type": "egg",
+     "x": 575,
+     "y": 1185,
+     "scale": 0.7,
+     "front": true
+    }
+   ]
+  },
+  {
+   "line": "She rubs the glowing powder on her skin.",
+   "key": "skin",
+   "bg": {
+    "type": "room",
+    "glow_amt": 1.0,
+    "glow_x": 540,
+    "glow_y": 1300
+   },
+   "camera": "push",
+   "chars": [
+    {
+     "id": "girl",
+     "x": 540,
+     "y": 1500,
+     "scale": 0.62,
+     "expr": "grin",
+     "pose": "arms_up",
+     "enter": "none"
+    }
+   ],
+   "props": [
+    {
+     "type": "aura",
+     "x": 540,
+     "y": 1250,
+     "front": true
+    }
+   ]
+  },
+  {
+   "line": "Days later, so many people around you are sick.",
+   "key": "sick",
+   "bg": {
+    "type": "room",
+    "glow_amt": 0.3
+   },
+   "camera": "pan_left",
+   "chars": [
+    {
+     "id": "you",
+     "x": 250,
+     "y": 1500,
+     "scale": 0.9,
+     "expr": "tired",
+     "pose": "face",
+     "enter": "none"
+    },
+    {
+     "id": "wife",
+     "x": 540,
+     "y": 1500,
+     "scale": 0.9,
+     "expr": "worried",
+     "pose": "down",
+     "enter": "none"
+    },
+    {
+     "id": "brother",
+     "x": 820,
+     "y": 1500,
+     "scale": 0.9,
+     "face": -1,
+     "expr": "tired",
+     "pose": "down",
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "line": "Your wife takes the pieces to a hospital.",
+   "key": "hospital",
+   "bg": {
+    "type": "hospital"
+   },
+   "camera": "push",
+   "chars": [
+    {
+     "id": "wife",
+     "x": 330,
+     "y": 1500,
+     "scale": 1.0,
+     "expr": "worried",
+     "pose": "hold",
+     "enter": "slide_l"
+    },
+    {
+     "id": "doc",
+     "x": 800,
+     "y": 1500,
+     "scale": 1.0,
+     "face": -1,
+     "expr": "neutral",
+     "pose": "down",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "line": "The next day, a physicist's meter goes off the scale.",
+   "key": "off the scale",
+   "bg": {
+    "type": "plain",
+    "color": "#1A1E2A"
+   },
+   "camera": "shake",
+   "sfx": [
+    "alarm"
+   ],
+   "props": [
+    {
+     "type": "geiger",
+     "x": 540,
+     "y": 880,
+     "scale": 1.3,
+     "peg_at": 1.0
+    }
+   ]
+  },
+  {
+   "line": "It's caesium-137. Radioactive.",
+   "key": "radioactive",
+   "bg": {
+    "type": "plain",
+    "color": "#120F0A"
+   },
+   "say": "It's cesium one thirty-seven. Radioactive.",
+   "camera": "push",
+   "sfx": [
+    "boom"
+   ],
+   "props": [
+    {
+     "type": "trefoil",
+     "x": 540,
+     "y": 860,
+     "r": 220
+    }
+   ]
+  },
+  {
+   "line": "More than 112,000 people line up at a soccer stadium to get scanned.",
+   "key": "112,000",
+   "bg": {
+    "type": "stadium"
+   },
+   "say": "More than a hundred and twelve thousand people line up at a soccer stadium to get scanned.",
+   "camera": "pan_right",
+   "tag": [
+    "OCTOBER 1987",
+    "OLYMPIC STADIUM"
+   ]
+  },
+  {
+   "line": "249 are contaminated.",
+   "key": "249",
+   "bg": {
+    "type": "plain",
+    "color": "#0A1018"
+   },
+   "say": "Two hundred forty-nine are contaminated.",
+   "camera": "push",
+   "props": [
+    {
+     "type": "bigtext",
+     "big": "249",
+     "small": "CONTAMINATED"
+    }
+   ]
+  },
+  {
+   "line": "Four people die. Your wife is one of them.",
+   "key": "Four",
+   "bg": {
+    "type": "plain",
+    "color": "#0A0D14"
+   },
+   "camera": "push",
+   "props": [
+    {
+     "type": "bigtext",
+     "big": "4",
+     "small": "DEAD",
+     "color": "#FF6B6B"
+    }
+   ],
+   "tag": [
+    "OCTOBER 1987",
+    "GOIÂNIA"
+   ]
+  },
+  {
+   "line": "So is the little girl.",
+   "key": "girl",
+   "bg": {
+    "type": "floor",
+    "dust": true,
+    "child_gone": true
+   },
+   "camera": "pull",
+   "pause": 0.7
+  },
+  {
+   "line": "She's buried in a coffin lined with lead.",
+   "key": "lead",
+   "bg": {
+    "type": "cemetery"
+   },
+   "camera": "push",
+   "props": [
+    {
+     "type": "coffin",
+     "x": 540,
+     "y": 1150,
+     "scale": 0.9
+    }
+   ],
+   "tag": [
+    "OCTOBER 1987",
+    "GOIÂNIA"
+   ]
+  },
+  {
+   "line": "More than 2,000 people riot at the cemetery, blocking the road with stones and bricks.",
+   "key": "2,000",
+   "bg": {
+    "type": "cemetery"
+   },
+   "say": "More than two thousand people riot at the cemetery, blocking the road with stones and bricks.",
+   "camera": "shake",
+   "props": [],
+   "chars": [
+    {
+     "id": "man1",
+     "x": 180,
+     "y": 1520,
+     "scale": 0.8,
+     "expr": "angry",
+     "pose": "arms_up"
+    },
+    {
+     "id": "friend",
+     "x": 380,
+     "y": 1520,
+     "scale": 0.8,
+     "expr": "angry",
+     "pose": "point",
+     "at": 0.15
+    },
+    {
+     "id": "brother",
+     "x": 900,
+     "y": 1520,
+     "scale": 0.8,
+     "face": -1,
+     "expr": "sad",
+     "pose": "down",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "line": "Several houses are torn down.",
+   "key": "torn down",
+   "bg": {
+    "type": "street",
+    "demolished": [
+     1,
+     2
+    ]
+   },
+   "camera": "pull",
+   "sfx": [
+    "boom"
+   ],
+   "tag": [
+    "LATE 1987",
+    "GOIÂNIA"
+   ]
+  },
+  {
+   "line": "All of it came from a handful of powder. About 93 grams.",
+   "key": "93 grams",
+   "bg": {
+    "type": "plain",
+    "color": "#05080F"
+   },
+   "say": "All of it came from a handful of powder. About ninety-three grams.",
+   "camera": "push",
+   "props": [
+    {
+     "type": "powder",
+     "x": 540,
+     "y": 950,
+     "scale": 1.0
+    }
+   ],
+   "tag": []
+  },
+  {
+   "line": "It turned into 3,000 cubic metres of radioactive waste.",
+   "key": "3,000",
+   "bg": {
+    "type": "plain",
+    "color": "#111317"
+   },
+   "say": "It turned into three thousand cubic metres of radioactive waste.",
+   "camera": "pull",
+   "props": [
+    {
+     "type": "barrels",
+     "x": 540,
+     "y": 800,
+     "cols": 6,
+     "rows": 5,
+     "size": 1.15,
+     "label": ""
+    }
+   ]
+  },
+  {
+   "line": "It's buried under two green hills outside the city.",
+   "key": "two green hills",
+   "bg": {
+    "type": "hills"
+   },
+   "camera": "push",
+   "tag": [
+    "TODAY",
+    "OUTSIDE GOIÂNIA"
+   ]
+  },
+  {
+   "line": "And that land can't be used again for 300 years.",
+   "key": "300 years",
+   "bg": {
+    "type": "hills"
+   },
+   "say": "And that land can't be used again for three hundred years.",
+   "camera": "push",
+   "pause": 0.6,
+   "props": [
+    {
+     "type": "bigtext",
+     "big": "300",
+     "small": "YEARS",
+     "y": 560,
+     "color": "#F2C230"
+    }
+   ]
+  },
+  {
+   "line": "This really happened. Look up the Goiânia accident.",
+   "key": "Goiânia accident",
+   "bg": {
+    "type": "plain",
+    "color": "#0B0E16"
+   },
+   "say": "This really happened. Look up the Goy-ahnia accident.",
+   "camera": "still",
+   "min_dur": 3.6,
+   "no_grade": true,
+   "props": [
+    {
+     "type": "searchbar",
+     "query": "goiânia accident",
+     "y": 900
+    }
+   ],
+   "tag": []
+  }
+ ],
+ "music": {
+  "synth": "dark",
+  "gain_db": 0,
+  "credit": "original synthesized underscore"
+ }
+}

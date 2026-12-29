@@ -1,0 +1,23 @@
+# Automated video channels
+
+Faceless short-video channels that run on their own on GitHub Actions. Working notes (history, decisions, preferences) are not in this repo:
+they are in the owner's private claude.ai project, `claude/foamfinga-repo-private-notes.md` and `claude/scary-history-channel.md`. Read those first.
+**This repo is public. Never commit private notes, names, emails, chat quotes, unlicensed music or keys. Job logs are public too: never print anything private.**
+
+## the.floor.below (live)
+- `yourlife/`: `ink.py` characters, `plate.py` engraving, `places.py`, `stock.py`, `murder.py` sets and props, `cuts.py` scene changes (never the same one twice in an episode),
+  `noir.py` renderer, `dread.py` / `score.py` sound, `hunt.py` and `globe.py` openings, `episodes/` one file per video with its sources, `episodes/scripts/` the words.
+- Render: `python -m yourlife.noir NAME OUT.mp4` (`--stills DIR` = one frame per scene). Finished scenes are cached in `.cache/scenes/`.
+- New lines: `python tools/export_lines.py NAME`, then `narrate.yml` with `episodes=NAME`; recordings land in the branch `voices` as wav; convert to `yourlife/voice/NAME/whisper/KEY.ogg`.
+- Finished mp4s wait in the branch `floor-queue`, captions in `floor/queue.json`. `floor.yml` schedules the day's posts at 8:17 am Eastern. `history/floor.json` = what went out.
+  `floor/post.py`: `plan | today | list | swap EP... | replace EP... | youtube EP`.
+- On-screen text stays between y 275 and 1540 of 1080x1920 (`noir.SAFE_*`).
+
+## Others
+- `pipeline/`, `run.py`, `weekly.py`: sports-stats Shorts, stopped. `loops/`: physics loops. `blender/`: low-poly test.
+- Tests: `python -m pytest -q tests`.
+
+## Rules
+- Secrets live only in GitHub Secrets. Never print, log or commit one.
+- Original work only: no copyrighted characters, songs or clips, no real people's faces.
+- Every fact in a video needs a source, listed in the episode's file.

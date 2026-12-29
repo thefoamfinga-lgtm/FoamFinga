@@ -1,0 +1,7 @@
+pandas>=2.2
+pyarrow>=15
+matplotlib>=3.8
+numpy>=1.26
+kokoro-onnx==0.6.1
+soundfile>=0.12
+num2words>=0.5.13

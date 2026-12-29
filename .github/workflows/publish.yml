@@ -1,0 +1,125 @@
+name: Make and post a video
+
+on:
+  schedule:
+    # Which sport is decided in run.py: Mon NBA, Tue NFL, Wed college football, Thu NBA, Fri NFL,
+    # Sat off-field story, Sun college football. YouTube gets the video as soon as it's made; TikTok is
+    # scheduled for 6:45 pm Eastern on weekdays and 12:30 pm on weekends (pipeline/tiktok.py POST_TIME).
+    - cron: "17 21 * * 1-5"   # weekdays 21:17 UTC = 4:17 pm Eastern in winter (5:17 in summer)
+    - cron: "17 15 * * 0,6"   # weekends 15:17 UTC = 10:17 am Eastern in winter, ready well before 12:30
+  workflow_dispatch:
+    inputs:
+      sport:
+        description: "Sport (auto = today's slot in the rotation)"
+        type: choice
+        options: [auto, nfl, nba, cfb, offfield]
+        default: auto
+      lens:
+        description: "Story type (blank = best available). NFL/CFB: deep, short, third, redzone, fourth_q, rush, targets, dropbacks. NBA: scoring, threes, playmaking, efficiency, stocks, freethrows, boards"
+        required: false
+        default: ""
+      dry_run:
+        description: "Make the video but don't upload it"
+        type: boolean
+        default: false
+      tiktok_only:
+        description: "Post to TikTok only (skip YouTube)"
+        type: boolean
+        default: false
+      count:
+        description: "How many videos to make"
+        required: false
+        default: "1"
+      story:
+        description: "Re-make these story ids (comma-separated), even if posted before"
+        required: false
+        default: ""
+      post_now:
+        description: "Post to TikTok right away instead of at the usual time"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # save history/posted.json back to the repo
+  issues: write     # open an issue (= email to you) for each new video
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and Python packages
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Cache past seasons' data
+        uses: actions/cache@v4
+        with:
+          path: .cache/hist
+          key: fff-hist-v1
+
+      - name: Cache past NBA and college football seasons
+        uses: actions/cache@v4
+        with:
+          path: .cache/sdv/hist
+          key: fff-sdv-hist-v1-${{ hashFiles('pipeline/sports.py') }}
+          restore-keys: fff-sdv-hist-v1-
+
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: .cache/kokoro
+          key: fff-kokoro-v1.0
+
+      - name: Make the video
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
+          REVIEW_MODE: ${{ vars.REVIEW_MODE || 'false' }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          TIKTOK_POST_NOW: ${{ inputs.post_now && '1' || '0' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python run.py --sport ${{ inputs.sport || 'auto' }} ${{ inputs.lens && format('--lens {0}', inputs.lens) || '' }} ${{ inputs.tiktok_only && '--tiktok-only' || '' }} --count ${{ inputs.count || '1' }} ${{ inputs.story && format('--story {0}', inputs.story) || '' }}
+
+      - name: Keep the video file for 14 days (download from the run page)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            out/*/video.mp4
+            out/*/thumbnail.jpg
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Save posting history
+        if: always()          # keep the record of anything that did post, even if a later video failed
+        run: |
+          git config user.name "foam-finger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add history/
+          git diff --cached --quiet || (git commit -m "Posted video $(date -u +%F)" && git pull --rebase -q && git push)
+
+      - name: Open an issue if something broke
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -c "from pipeline import publish; publish.alert('Video run failed', 'See the log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')"

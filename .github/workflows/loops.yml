@@ -1,0 +1,74 @@
+name: Physics loop for cheddar.chips
+
+on:
+  schedule:
+    - cron: "13 23 * * *"     # 23:13 UTC (6:13 pm Eastern in winter); TikTok post goes live at 8:30 pm Eastern
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "grow, multiply, rings, polygons, lines, chaos, split, shrink, pendulums, orbit, galton (blank = random)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Make the video but don't post it"
+        type: boolean
+        default: false
+      post_now:
+        description: "Post right away instead of at 8:30 pm"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: loops
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages (ffmpeg comes as a static binary, much faster than apt)
+        run: |
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1 || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1)
+          pip install skia-python numpy soundfile imageio-ffmpeg
+          sudo ln -sf "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Make the loop and schedule it on TikTok
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY_CHEDDAR }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
+          TIKTOK_ACCOUNT: cheddar.chips
+          TIKTOK_MIN_SECONDS: "0"       # no padding to a minute: short loops keep people watching
+          TIKTOK_AI_LABEL: "0"          # drawn by code, no AI voice or images
+          TIKTOK_POST_TIME: "20:30"
+          TIKTOK_POST_NOW: ${{ inputs.post_now && '1' || '0' }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          REVIEW_MODE: "false"
+        run: python loops/run_loops.py ${{ inputs.mode && format('--mode {0}', inputs.mode) || '' }}
+
+      - name: Keep the video for 14 days (download from the run page)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: loop
+          path: out/*/video.mp4
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Save history
+        if: always()
+        run: |
+          git config user.name "foam-finger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add history/loops.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Posted loop $(date -u +%F)" && git pull --rebase -q && git push)

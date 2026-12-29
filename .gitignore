@@ -1,0 +1,12 @@
+.cache/
+out/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# private
+*.local.md
+.env
+*.mp3
+assets/music/*.m4a
+history/analytics.csv

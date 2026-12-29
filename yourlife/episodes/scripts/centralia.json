@@ -1,0 +1,118 @@
+{
+ "place": "CENTRALIA",
+ "year": "1962",
+ "search": "centralia pennsylvania",
+ "head": [
+  "THIS TOWN HAS BEEN",
+  "ON FIRE SINCE 1962"
+ ],
+ "globe": {
+  "country": "Pennsylvania",
+  "lat": 40.8,
+  "lon": -76.34,
+  "say": "Centralia, Pennsylvania. Nineteen sixty-two.",
+  "key": "Centralia",
+  "pause": 0.715333
+ },
+ "tease": "This floor is still on fire.",
+ "hot": "still on fire",
+ "lines": [
+  {
+   "line": "You must get off here. This floor is still on fire."
+  },
+  {
+   "line": "Pennsylvania.",
+   "key": "Pennsylvania"
+  },
+  {
+   "line": "The town burns its trash in an old mine pit.",
+   "key": "trash"
+  },
+  {
+   "line": "The fire finds the coal.",
+   "key": "finds the coal"
+  },
+  {
+   "line": "It goes underground. And it doesn't go out.",
+   "key": "doesn't go out"
+  },
+  {
+   "line": "Years pass. You live on top of it.",
+   "key": "on top of it"
+  },
+  {
+   "line": "In some yards, the snow won't stay.",
+   "key": "won't stay"
+  },
+  {
+   "line": "The mayor checks the tank under the gas station.",
+   "key": "under"
+  },
+  {
+   "line": "The gasoline is 172 degrees.",
+   "key": "172 degrees",
+   "say": "The gasoline is a hundred and seventy-two degrees."
+  },
+  {
+   "line": "Then a boy sees smoke in his grandmother's yard.",
+   "key": "smoke"
+  },
+  {
+   "line": "He walks over to look.",
+   "key": "look"
+  },
+  {
+   "line": "The ground opens under him.",
+   "key": "opens"
+  },
+  {
+   "line": "He grabs a tree root. The hole goes down 150 feet.",
+   "key": "150 feet",
+   "say": "He grabs a tree root. The hole goes down a hundred and fifty feet."
+  },
+  {
+   "line": "His cousin pulls him out.",
+   "key": "pulls him out"
+  },
+  {
+   "line": "The air coming out of that hole could have killed him.",
+   "key": "killed him"
+  },
+  {
+   "line": "So the government pays everyone to leave.",
+   "key": "leave"
+  },
+  {
+   "line": "They knock down the houses. One by one.",
+   "key": "One by one"
+  },
+  {
+   "line": "They even take away the ZIP code.",
+   "key": "ZIP code"
+  },
+  {
+   "line": "A few people won't go.",
+   "key": "won't go"
+  },
+  {
+   "line": "In 2024, there was one.",
+   "key": "one",
+   "say": "In twenty twenty-four, there was one."
+  },
+  {
+   "line": "It's burning right now.",
+   "key": "right now"
+  },
+  {
+   "line": "It could burn for 250 more years.",
+   "key": "250 more years",
+   "say": "It could burn for two hundred and fifty more years."
+  },
+  {
+   "line": "Look up Centralia, Pennsylvania. Going down.",
+   "key": "Going down",
+   "end": true
+  }
+ ],
+ "pace": 1.25
+}

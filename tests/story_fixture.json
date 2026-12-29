@@ -1,0 +1,349 @@
+{
+ "id": "2026-w12-deep-00-0036442",
+ "lens": "deep",
+ "season": 2026,
+ "week": 12,
+ "unit": "passer",
+ "subject": "QBs",
+ "what": "throws of 10+ air yards",
+ "noun": "deep throw",
+ "nouns": "deep throws",
+ "count": "throws",
+ "qual": "of 10+ air yards",
+ "qual_say": "of ten-plus air yards",
+ "short": "DEEP BALL",
+ "phrase": "ON DEEP BALLS",
+ "x_name": "EPA per throw",
+ "y_name": "success rate",
+ "min_att": 60,
+ "n_qual": 30,
+ "n_hist": 659,
+ "first_season": 1999,
+ "years": 28,
+ "hook": "y",
+ "tied": false,
+ "score": 126.0,
+ "leader": {
+  "name": "Burrow",
+  "full": "J.Burrow",
+  "team": "CIN",
+  "att": 123,
+  "x": 0.8737435397987936,
+  "y": 0.6747967479674797,
+  "rank_x": 9,
+  "rank_y": 1,
+  "games_left": 6
+ },
+ "second": {
+  "name": "Smith",
+  "team": "NYJ",
+  "x": 0.6291681377740003,
+  "y": 0.5833333333333334
+ },
+ "gap": {
+  "value": 0.24457540202479333,
+  "k": 13,
+  "kth_name": "Prescott",
+  "kth_x": 0.41312016489680786,
+  "spread": 0.2160479728771924
+ },
+ "middle": [
+  "Prescott",
+  "Cousins",
+  "Shough"
+ ],
+ "points": [
+  {
+   "label": "Burrow",
+   "team": "CIN",
+   "x": 0.8737435397987936,
+   "y": 0.6747967479674797,
+   "att": 123
+  },
+  {
+   "label": "Smith",
+   "team": "NYJ",
+   "x": 0.6291681377740003,
+   "y": 0.5833333333333334,
+   "att": 96
+  },
+  {
+   "label": "Goff",
+   "team": "DET",
+   "x": 0.6207927053384134,
+   "y": 0.5772357723577236,
+   "att": 123
+  },
+  {
+   "label": "Lawrence",
+   "team": "JAX",
+   "x": 0.557744697007016,
+   "y": 0.5815602836879432,
+   "att": 141
+  },
+  {
+   "label": "Purdy",
+   "team": "SF",
+   "x": 0.5378790280761224,
+   "y": 0.5740740740740741,
+   "att": 108
+  },
+  {
+   "label": "Young",
+   "team": "CAR",
+   "x": 0.5376578515760798,
+   "y": 0.515625,
+   "att": 128
+  },
+  {
+   "label": "Darnold",
+   "team": "SEA",
+   "x": 0.4859174170367743,
+   "y": 0.547945205479452,
+   "att": 73
+  },
+  {
+   "label": "Stroud",
+   "team": "HOU",
+   "x": 0.47490324088019586,
+   "y": 0.5033112582781457,
+   "att": 151
+  },
+  {
+   "label": "McCarthy",
+   "team": "NYG",
+   "x": 0.4448902144890942,
+   "y": 0.4492753623188406,
+   "att": 69
+  },
+  {
+   "label": "Love",
+   "team": "GB",
+   "x": 0.4428160860598111,
+   "y": 0.4755244755244755,
+   "att": 143
+  },
+  {
+   "label": "Maye",
+   "team": "NE",
+   "x": 0.42166568516312414,
+   "y": 0.5480769230769231,
+   "att": 104
+  },
+  {
+   "label": "Mahomes",
+   "team": "KC",
+   "x": 0.419143726368834,
+   "y": 0.5048543689320388,
+   "att": 103
+  },
+  {
+   "label": "Prescott",
+   "team": "DAL",
+   "x": 0.41312016489680786,
+   "y": 0.5064102564102564,
+   "att": 156
+  },
+  {
+   "label": "Daniels",
+   "team": "WAS",
+   "x": 0.38094464364378317,
+   "y": 0.5232558139534884,
+   "att": 86
+  },
+  {
+   "label": "Watson",
+   "team": "CLE",
+   "x": 0.3711697029212301,
+   "y": 0.44565217391304346,
+   "att": 92
+  },
+  {
+   "label": "Allen",
+   "team": "BUF",
+   "x": 0.366769337862946,
+   "y": 0.4827586206896552,
+   "att": 116
+  },
+  {
+   "label": "Cousins",
+   "team": "MIN",
+   "x": 0.35550048490979086,
+   "y": 0.5069444444444444,
+   "att": 144
+  },
+  {
+   "label": "Williams",
+   "team": "CHI",
+   "x": 0.27351018468248073,
+   "y": 0.4673913043478261,
+   "att": 92
+  },
+  {
+   "label": "Shough",
+   "team": "NO",
+   "x": 0.24256038462359003,
+   "y": 0.46616541353383456,
+   "att": 133
+  },
+  {
+   "label": "Stafford",
+   "team": "LA",
+   "x": 0.2250355853667326,
+   "y": 0.5038759689922481,
+   "att": 129
+  },
+  {
+   "label": "Brissett",
+   "team": "BAL",
+   "x": 0.21765630081133325,
+   "y": 0.44715447154471544,
+   "att": 123
+  },
+  {
+   "label": "Ward",
+   "team": "TEN",
+   "x": 0.17975197286463945,
+   "y": 0.43119266055045874,
+   "att": 109
+  },
+  {
+   "label": "Mayfield",
+   "team": "TB",
+   "x": 0.15488430534727002,
+   "y": 0.41333333333333333,
+   "att": 75
+  },
+  {
+   "label": "Winston",
+   "team": "NYG",
+   "x": 0.1431574578688412,
+   "y": 0.4461538461538462,
+   "att": 65
+  },
+  {
+   "label": "Penix",
+   "team": "ATL",
+   "x": 0.14201429465904467,
+   "y": 0.41304347826086957,
+   "att": 92
+  },
+  {
+   "label": "Rodgers",
+   "team": "PIT",
+   "x": 0.12275544944888471,
+   "y": 0.3490566037735849,
+   "att": 106
+  },
+  {
+   "label": "Willis",
+   "team": "MIA",
+   "x": 0.08287492001472872,
+   "y": 0.35526315789473684,
+   "att": 76
+  },
+  {
+   "label": "Nix",
+   "team": "DEN",
+   "x": 0.06120152083876826,
+   "y": 0.3854166666666667,
+   "att": 96
+  },
+  {
+   "label": "Herbert",
+   "team": "LAC",
+   "x": 0.02769201955551711,
+   "y": 0.41304347826086957,
+   "att": 92
+  },
+  {
+   "label": "Jones",
+   "team": "IND",
+   "x": -0.1422340792210978,
+   "y": 0.3490566037735849,
+   "att": 106
+  }
+ ],
+ "history": [
+  {
+   "label": "J. Burrow '26",
+   "name": "Burrow",
+   "season": 2026,
+   "team": "CIN",
+   "value": 0.6747967479674797,
+   "rank": 1,
+   "is_leader": true,
+   "tied_with_leader": true
+  },
+  {
+   "label": "T. Tagovailoa '22",
+   "name": "Tagovailoa",
+   "season": 2022,
+   "team": "MIA",
+   "value": 0.6585365853658537,
+   "rank": 2,
+   "is_leader": false,
+   "tied_with_leader": false
+  },
+  {
+   "label": "T. Brady '07",
+   "name": "Brady",
+   "season": 2007,
+   "team": "NE",
+   "value": 0.6574074074074074,
+   "rank": 3,
+   "is_leader": false,
+   "tied_with_leader": false
+  },
+  {
+   "label": "D. Brees '20",
+   "name": "Brees",
+   "season": 2020,
+   "team": "NO",
+   "value": 0.6486486486486487,
+   "rank": 4,
+   "is_leader": false,
+   "tied_with_leader": false
+  },
+  {
+   "label": "J. Garcia '08",
+   "name": "Garcia",
+   "season": 2008,
+   "team": "TB",
+   "value": 0.639344262295082,
+   "rank": 5,
+   "is_leader": false,
+   "tied_with_leader": false
+  },
+  {
+   "label": "D. Brees '06",
+   "name": "Brees",
+   "season": 2006,
+   "team": "NO",
+   "value": 0.639344262295082,
+   "rank": 5,
+   "is_leader": false,
+   "tied_with_leader": false
+  },
+  {
+   "label": "D. Brees '18",
+   "name": "Brees",
+   "season": 2018,
+   "team": "NO",
+   "value": 0.6363636363636364,
+   "rank": 7,
+   "is_leader": false,
+   "tied_with_leader": false
+  },
+  {
+   "label": "D. Maye '25",
+   "name": "Maye",
+   "season": 2025,
+   "team": "NE",
+   "value": 0.6299212598425197,
+   "rank": 8,
+   "is_leader": false,
+   "tied_with_leader": false
+  }
+ ]
+}

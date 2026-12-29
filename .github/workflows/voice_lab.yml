@@ -1,0 +1,54 @@
+name: voice lab
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get install -y sox libsox-dev >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts psutil soundfile
+      - run: python tools/voice_lab.py design goiania /tmp/voices
+      - uses: actions/upload-artifact@v4
+        with: {name: refs, path: /tmp/voices}
+  read:
+    needs: design
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["soft:0/3", "soft:1/3", "soft:2/3", "whisper:0/3", "whisper:1/3", "whisper:2/3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get install -y sox libsox-dev >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts psutil soundfile
+      - uses: actions/download-artifact@v4
+        with: {name: refs, path: /tmp/voices}
+      - run: python tools/voice_lab.py ${{ matrix.part }} goiania /tmp/voices
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "read-${{ strategy.job-index }}", path: /tmp/voices}
+  save:
+    needs: read
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/voices, merge-multiple: true}
+      - run: |
+          git config user.name "voice lab"; git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan voice-lab && git rm -rfq . && cp -r /tmp/voices/* . && git add -A
+          git commit -qm "Designed voices" && git push -f origin voice-lab

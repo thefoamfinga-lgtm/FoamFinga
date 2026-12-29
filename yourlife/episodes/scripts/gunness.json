@@ -1,0 +1,120 @@
+{
+ "place": "BELLE GUNNESS",
+ "year": "1908",
+ "search": "belle gunness",
+ "hunt": {
+  "id": "gunness",
+  "first": "BELLE",
+  "last": "GUNNESS",
+  "where": "INDIANA, 1908",
+  "color": [
+   1.0,
+   0.16,
+   0.36
+  ]
+ },
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Belle Gunness. Indiana, 1908.",
+   "say": "Belle Gunn-ess. Indiana. Nineteen oh eight."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "But you don't know that. You think you're in love.",
+   "key": "in love"
+  },
+  {
+   "line": "It's 1906. You're a farmer. You live alone and you're lonely.",
+   "key": "lonely",
+   "say": "It's nineteen oh six. You're a farmer. You live alone and you're lonely."
+  },
+  {
+   "line": "One day you see an ad in the newspaper. A widow with a big farm wants a husband.",
+   "key": "wants a husband"
+  },
+  {
+   "line": "So you write to her. She writes back. Over the next year she sends you eighty letters.",
+   "key": "eighty letters"
+  },
+  {
+   "line": "She says she loves you. She wants you to come and live with her.",
+   "key": "live with her"
+  },
+  {
+   "line": "She only asks for two things. Bring all your money. And don't tell anyone.",
+   "key": "don't tell anyone"
+  },
+  {
+   "line": "In her last letter she says \"Come prepared to stay forever.\" So you go.",
+   "key": "stay forever"
+  },
+  {
+   "line": "When you get there she takes you to the bank. You take out everything you saved.",
+   "key": "everything you saved"
+  },
+  {
+   "line": "After that nobody hears from you again.",
+   "key": "nobody hears from you"
+  },
+  {
+   "line": "Back home your brother gets worried. Then he finds her letters.",
+   "key": "her letters"
+  },
+  {
+   "line": "He writes to her and asks where you are. She says you left.",
+   "key": "you left"
+  },
+  {
+   "line": "Then one night her farmhouse burns down.",
+   "key": "burns down"
+  },
+  {
+   "line": "In the ashes they find her three children. And a woman with no head.",
+   "key": "no head"
+  },
+  {
+   "line": "Everybody thinks it's her. But your brother still wants to find you.",
+   "key": "find you"
+  },
+  {
+   "line": "So he goes to the farm. A worker shows him some soft spots in the dirt.",
+   "key": "soft spots"
+  },
+  {
+   "line": "They start to dig. They find you.",
+   "key": "They find you"
+  },
+  {
+   "line": "Then they find another man. And another. After eleven bodies the police stop counting.",
+   "key": "eleven bodies"
+  },
+  {
+   "line": "That ad ran for years. Men kept coming with their savings. They never went home.",
+   "key": "never went home"
+  },
+  {
+   "line": "So was that really her in the fire? The neighbors said the body was too small.",
+   "key": "too small"
+  },
+  {
+   "line": "In 2008 scientists tested it. The DNA was too old to tell.",
+   "key": "too old to tell",
+   "say": "In two thousand eight scientists tested it. The DNA was too old to tell."
+  },
+  {
+   "line": "So she was never caught. Maybe she died that night. Or maybe she got away with your money.",
+   "key": "got away"
+  },
+  {
+   "line": "Look up Belle Gunness.",
+   "key": "Belle Gunness",
+   "end": true
+  }
+ ],
+ "pace": 1.3
+}

@@ -1,0 +1,114 @@
+{
+ "place": "HALIFAX",
+ "year": "1917",
+ "search": "halifax explosion",
+ "head": [
+  "TWO SHIPS TOUCHED.",
+  "1,782 PEOPLE DIED."
+ ],
+ "globe": {
+  "country": "Canada",
+  "lat": 44.65,
+  "lon": -63.57,
+  "say": "Halifax, Canada. Nineteen seventeen.",
+  "key": "Halifax Explosion",
+  "pause": 0.734
+ },
+ "tease": "This floor was gone in seconds.",
+ "hot": "gone in seconds",
+ "lines": [
+  {
+   "line": "You must get off here. This floor was gone in seconds."
+  },
+  {
+   "line": "Canada.",
+   "key": "Canada"
+  },
+  {
+   "line": "Two ships touch in the harbor. Barely.",
+   "key": "Barely"
+  },
+  {
+   "line": "One of them catches fire.",
+   "key": "fire"
+  },
+  {
+   "line": "It burns for twenty minutes. Everybody comes to look.",
+   "key": "comes to look"
+  },
+  {
+   "line": "Children stop on their way to school.",
+   "key": "Children"
+  },
+  {
+   "line": "You watch from your window.",
+   "key": "your window"
+  },
+  {
+   "line": "The ship is full of explosives. Almost nobody knows.",
+   "key": "Almost nobody knows"
+  },
+  {
+   "line": "A man at the railway knows. He could run.",
+   "key": "could run"
+  },
+  {
+   "line": "He goes back to his desk.",
+   "key": "goes back"
+  },
+  {
+   "line": "\"Guess this will be my last message. Goodbye, boys.\"",
+   "key": "last message"
+  },
+  {
+   "line": "It's 9:04 in the morning.",
+   "key": "9:04",
+   "say": "It's nine oh four in the morning."
+  },
+  {
+   "line": "The windows blow in.",
+   "key": "blow in"
+  },
+  {
+   "line": "You were standing behind one.",
+   "key": "behind one"
+  },
+  {
+   "line": "The harbor stands up. The wave is almost 60 feet tall.",
+   "key": "60 feet tall",
+   "say": "The harbor stands up. The wave is almost sixty feet tall."
+  },
+  {
+   "line": "The ship's anchor lands two miles away.",
+   "key": "two miles away"
+  },
+  {
+   "line": "Doctors take out 249 eyes.",
+   "key": "249 eyes",
+   "say": "Doctors take out two hundred and forty-nine eyes."
+  },
+  {
+   "line": "Almost 1,800 people are dead.",
+   "key": "1,800",
+   "say": "Almost eighteen hundred people are dead."
+  },
+  {
+   "line": "The next day, it snows. Sixteen inches.",
+   "key": "Sixteen inches"
+  },
+  {
+   "line": "People are still under it.",
+   "key": "still under it"
+  },
+  {
+   "line": "They find the last body two summers later.",
+   "key": "two summers later"
+  },
+  {
+   "line": "Look up the Halifax Explosion. Going down.",
+   "key": "Going down",
+   "end": true
+  }
+ ],
+ "pace": 1.25
+}

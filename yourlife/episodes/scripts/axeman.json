@@ -1,0 +1,121 @@
+{
+ "place": "THE AXEMAN",
+ "year": "1918",
+ "search": "axeman of new orleans",
+ "hunt": {
+  "id": "axeman",
+  "first": "THE",
+  "last": "AXEMAN",
+  "where": "NEW ORLEANS, 1918",
+  "color": [
+   1.0,
+   0.62,
+   0.1
+  ]
+ },
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "The Axeman. New Orleans, 1918.",
+   "say": "The Axe man. New Orleans. Nineteen eighteen."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "But you've never seen him. You don't even know he exists.",
+   "key": "never seen him"
+  },
+  {
+   "line": "It's 1918 in New Orleans. You own a small grocery store.",
+   "key": "grocery store",
+   "say": "It's nineteen eighteen in New Orleans. You own a small grocery store."
+  },
+  {
+   "line": "You live in the rooms behind it. So every night you sleep right next to the back door.",
+   "key": "the back door"
+  },
+  {
+   "line": "One morning a man comes to deliver your bread. He knocks. Nobody answers.",
+   "key": "Nobody answers"
+  },
+  {
+   "line": "That's strange. So he goes inside to check on you.",
+   "key": "check on you"
+  },
+  {
+   "line": "You're in the back. Somebody hit you with an axe while you were asleep.",
+   "key": "an axe"
+  },
+  {
+   "line": "It looks like a robbery. But all your money is still there.",
+   "key": "still there"
+  },
+  {
+   "line": "Then the police see the back door. Somebody cut a piece out of it and climbed in.",
+   "key": "climbed in"
+  },
+  {
+   "line": "And the axe was yours. He used it and he left it there.",
+   "key": "was yours"
+  },
+  {
+   "line": "A few weeks later it happens to another family. Then another one.",
+   "key": "another family"
+  },
+  {
+   "line": "It's almost always a grocer. It's always at night. And nothing is ever stolen.",
+   "key": "nothing is ever stolen"
+  },
+  {
+   "line": "So he's not a thief. He's hunting people.",
+   "key": "hunting people"
+  },
+  {
+   "line": "Then a newspaper gets a letter. It's signed the Axeman.",
+   "key": "the Axeman",
+   "say": "Then a newspaper gets a letter. It's signed the Axe man."
+  },
+  {
+   "line": "He says he'll kill again on Tuesday night. But he loves jazz.",
+   "key": "he loves jazz"
+  },
+  {
+   "line": "If a band is playing in your house he'll leave you alone.",
+   "key": "leave you alone"
+  },
+  {
+   "line": "People are terrified. So on Tuesday the whole city plays jazz all night.",
+   "key": "the whole city"
+  },
+  {
+   "line": "And nobody gets hurt.",
+   "key": "nobody gets hurt"
+  },
+  {
+   "line": "But a few months later the music is over. And he comes back.",
+   "key": "he comes back"
+  },
+  {
+   "line": "In October a woman wakes up. A big man with an axe is running away from her husband.",
+   "key": "A big man"
+  },
+  {
+   "line": "That was the last one. At least twelve people were attacked. At least six of them died.",
+   "key": "six of them died"
+  },
+  {
+   "line": "He was never caught. To this day nobody knows who he was.",
+   "key": "never caught"
+  },
+  {
+   "line": "Look up the Axeman of New Orleans.",
+   "key": "Axeman of New Orleans",
+   "say": "Look up the Axe man of New Orleans.",
+   "end": true
+  }
+ ],
+ "pace": 1.3
+}

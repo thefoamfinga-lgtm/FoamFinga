@@ -1,0 +1,40 @@
+[
+ {
+  "id": "2026-w13-episode",
+  "video_id": "-E1cM3W079Q",
+  "title": "NFL Week 13 by the Numbers: the stats nobody is talking about",
+  "date": "20261208-1813",
+  "words": 1650,
+  "minutes": 11.4,
+  "writers": {
+   "open": "gemini:gemini-3.6-flash",
+   "headlines": "gemini:gemini-3.6-flash",
+   "story": "gemini:gemini-3.5-flash",
+   "standouts": "gemini:gemini-3.5-flash",
+   "trends": "gemini:gemini-3.5-flash",
+   "fantasy": "gemini:gemini-3.5-flash",
+   "matchups": "gemini:gemini-3.5-flash",
+   "outro": "gemini:gemini-3.5-flash"
+  },
+  "review": false
+ },
+ {
+  "id": "2026-w14-episode",
+  "video_id": "IRQNzhACtaM",
+  "title": "NFL Week 14 by the Numbers: 42.1 points?!",
+  "date": "20261215-1847",
+  "words": 1330,
+  "minutes": 9.3,
+  "writers": {
+   "open": "gemini:gemini-3.6-flash",
+   "headlines": "gemini:gemini-3.8-flash",
+   "story": "template",
+   "standouts": "template",
+   "trends": "template",
+   "fantasy": "template",
+   "matchups": "template",
+   "outro": "template"
+  },
+  "review": false
+ }
+]

@@ -1,0 +1,58 @@
+{
+ "account": "foam.finga",
+ "note": "TikTok username as Buffer shows it (the account was renamed to the.floor.below on 12/28/2026; Buffer still says foam.finga: change it here if Buffer updates). Empty = post nothing. Times are Eastern, inside 10 am - 9 pm window.",
+ "youtube": true,
+  "per_day": 5,
+ "slots": {
+  "mon": [
+   "11:00",
+   "13:00",
+   "15:30",
+   "18:30",
+   "20:45"
+  ],
+  "tue": [
+   "10:30",
+   "14:00",
+   "16:30",
+   "18:45",
+   "20:45"
+  ],
+  "wed": [
+   "10:30",
+   "13:30",
+   "16:00",
+   "18:30",
+   "20:45"
+  ],
+  "thu": [
+   "11:00",
+   "13:00",
+   "15:30",
+   "18:30",
+   "20:45"
+  ],
+  "fri": [
+   "11:00",
+   "13:30",
+   "15:45",
+   "18:00",
+   "20:00"
+  ],
+  "sat": [
+   "11:00",
+   "13:00",
+   "15:00",
+   "17:00",
+   "20:00"
+  ],
+  "sun": [
+   "10:15",
+   "13:00",
+   "15:30",
+   "18:30",
+   "20:30"
+  ]
+ },
+ "slots_from": "Buffer (7.1M posts, 2026) and Sprout Social (2026), kept inside 10:00-21:00 and at least 2 h apart. Replace with our own TikTok Studio data once there is some."
+}

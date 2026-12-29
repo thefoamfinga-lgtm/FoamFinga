@@ -1,0 +1,37 @@
+name: Clipper - test fetching campaign footage
+
+# Run by hand. Checks that GitHub's machines can read the campaign's source video. Posts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Source video URL"
+        required: true
+        default: "https://www.youtube.com/watch?v=Kyv61l2vF6M"
+      start:
+        description: "Start time of the allowed footage (h:mm:ss)"
+        required: true
+        default: "2:46:29"
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install yt-dlp and ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -U "yt-dlp[default]"
+      - name: Read the video's info
+        run: |
+          yt-dlp --no-warnings --print "%(title)s | %(duration_string)s | live_status=%(live_status)s" "${{ inputs.url }}"
+          yt-dlp --no-warnings -F "${{ inputs.url }}" | tail -15
+      - name: Download 60 seconds from the allowed start
+        run: |
+          S="${{ inputs.start }}"
+          yt-dlp --no-warnings -f "bv*[height<=1080]+ba/b[height<=1080]" --download-sections "*${S}-inf" --force-keyframes-at-cuts \
+                 --postprocessor-args "ffmpeg:-t 60" -o "sample.%(ext)s" "${{ inputs.url }}" || true
+          ls -la sample.* 2>/dev/null && ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact sample.* || echo "DOWNLOAD FAILED"

@@ -1,0 +1,117 @@
+{
+ "place": "MINAMATA",
+ "year": "1956",
+ "search": "minamata disease",
+ "head": [
+  "FIRST THE CATS SHOOK.",
+  "THEN THE CHILDREN."
+ ],
+ "globe": {
+  "country": "Japan",
+  "lat": 32.21,
+  "lon": 130.4,
+  "say": "Mina-mahta, Japan. Nineteen fifty-six.",
+  "key": "Minamata disease",
+  "pause": 0.708667
+ },
+ "tease": "This floor can't stop shaking.",
+ "hot": "can't stop shaking",
+ "lines": [
+  {
+   "line": "You must get off here. This floor can't stop shaking."
+  },
+  {
+   "line": "Japan.",
+   "key": "Japan"
+  },
+  {
+   "line": "The cats go first.",
+   "key": "cats"
+  },
+  {
+   "line": "They dance in the street. Then they die.",
+   "key": "dance"
+  },
+  {
+   "line": "Crows fall out of the sky.",
+   "key": "fall"
+  },
+  {
+   "line": "Fish float to the top.",
+   "key": "float"
+  },
+  {
+   "line": "You eat fish every day. Everyone here does.",
+   "key": "every day"
+  },
+  {
+   "line": "Then a five-year-old girl can't walk.",
+   "key": "can't walk"
+  },
+  {
+   "line": "Two days later, it's her sister.",
+   "key": "her sister"
+  },
+  {
+   "line": "Your hands go numb.",
+   "key": "numb"
+  },
+  {
+   "line": "Your words come out wrong.",
+   "key": "wrong"
+  },
+  {
+   "line": "The neighbors think they can catch it.",
+   "key": "catch it"
+  },
+  {
+   "line": "There's a factory on the bay. Its waste goes in the water.",
+   "key": "in the water"
+  },
+  {
+   "line": "The factory's own doctor feeds it to a cat.",
+   "key": "feeds it to a cat"
+  },
+  {
+   "line": "It's cat number 400. On day 78, it starts to shake.",
+   "key": "starts to shake",
+   "say": "It's cat number four hundred. On day seventy-eight, it starts to shake."
+  },
+  {
+   "line": "He tells the company.",
+   "key": "tells the company"
+  },
+  {
+   "line": "The company tells him to stop.",
+   "key": "stop"
+  },
+  {
+   "line": "They don't tell you.",
+   "key": "don't tell you"
+  },
+  {
+   "line": "The poison keeps flowing for almost nine more years.",
+   "key": "nine more years"
+  },
+  {
+   "line": "Babies are born with it.",
+   "key": "Babies"
+  },
+  {
+   "line": "It was mercury. It was in the fish.",
+   "key": "mercury"
+  },
+  {
+   "line": "More than 17,000 people said they were sick.",
+   "key": "17,000",
+   "say": "More than seventeen thousand people said they were sick."
+  },
+  {
+   "line": "Look up Minamata disease. Going down.",
+   "key": "Going down",
+   "end": true,
+   "say": "Look up Mina-mahta disease. Going down."
+  }
+ ],
+ "pace": 1.25
+}
