@@ -25,8 +25,12 @@
    "line": "You are absolutely cooked."
   },
   {
-   "line": "But to you he's the man who can save your life.",
-   "key": "save your life"
+   "line": "The doctor who's helping you has a room full of suitcases.",
+   "key": "suitcases"
+  },
+  {
+   "line": "None of them are his. You don't ask.",
+   "key": "None of them"
   },
   {
    "line": "It's 1943 in Paris. The Nazis are in control and they're arresting Jews. You're Jewish.",

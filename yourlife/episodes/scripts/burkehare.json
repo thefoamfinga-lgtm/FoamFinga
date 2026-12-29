@@ -25,8 +25,12 @@
    "line": "You are absolutely cooked."
   },
   {
-   "line": "But right now they're just two friendly men.",
-   "key": "two friendly men"
+   "line": "In your city people lock their dead in iron cages.",
+   "key": "iron cages"
+  },
+  {
+   "line": "Not to keep them in. To keep somebody else out.",
+   "key": "somebody else"
   },
   {
    "line": "It's 1828 in Edinburgh. You're poor and you're new in town. You have nowhere to sleep.",
@@ -72,6 +76,10 @@
   {
    "line": "Back then doctors needed bodies to teach their students. The law gave them almost none.",
    "key": "needed bodies"
+  },
+  {
+   "line": "So people started stealing the dead. That's what the cages were for.",
+   "key": "the cages"
   },
   {
    "line": "So one doctor paid cash. He didn't ask where they came from.",

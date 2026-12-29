@@ -25,8 +25,16 @@
    "line": "You are absolutely cooked."
   },
   {
-   "line": "But you've never seen him. You don't even know he exists.",
-   "key": "never seen him"
+   "line": "Tonight nobody in your city will turn the music off.",
+   "key": "turn the music off"
+  },
+  {
+   "line": "They think if your house goes quiet you'll be dead by morning.",
+   "key": "goes quiet"
+  },
+  {
+   "line": "To see why you have to go back ten months.",
+   "key": "ten months"
   },
   {
    "line": "It's 1918 in New Orleans. You own a small grocery store.",

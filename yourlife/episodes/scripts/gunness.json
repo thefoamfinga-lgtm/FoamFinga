@@ -25,8 +25,12 @@
    "line": "You are absolutely cooked."
   },
   {
-   "line": "But you don't know that. You think you're in love.",
-   "key": "in love"
+   "line": "The woman you're about to marry digs in the pig pen at night.",
+   "key": "at night"
+  },
+  {
+   "line": "When somebody asks she says it's only garbage. Nobody warns you.",
+   "key": "only garbage"
   },
   {
    "line": "It's 1906. You're a farmer. You live alone and you're lonely.",
@@ -82,7 +86,7 @@
    "key": "find you"
   },
   {
-   "line": "So he goes to the farm. A worker shows him some soft spots in the dirt.",
+   "line": "So he goes to the farm. A worker shows him some soft spots in the pig pen.",
    "key": "soft spots"
   },
   {
