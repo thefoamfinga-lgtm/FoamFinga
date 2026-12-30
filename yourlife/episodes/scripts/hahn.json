@@ -1,0 +1,97 @@
+{
+ "place": "ANNA MARIE HAHN",
+ "year": "1937",
+ "search": "anna marie hahn",
+ "caption": "Two flies drank from his beer. Both dropped dead. Cincinnati, 1937.\n\nA true story. Look up Anna Marie Hahn.\n\n#annamariehahn #cincinnati #ohio #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "hahn",
+  "first": "ANNA MARIE",
+  "last": "HAHN",
+  "where": "CINCINNATI, 1937",
+  "color": [
+   0.74,
+   0.98,
+   0.12
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Anna Marie Hahn. Cincinnati, 1937.",
+   "say": "Anna Marie Hahn. Cincinnati. Nineteen thirty-seven."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "The woman who cooks for you brings you a beer. Two flies drink from it.",
+   "key": "Two flies"
+  },
+  {
+   "line": "Both of them drop dead.",
+   "key": "drop dead"
+  },
+  {
+   "line": "It's 1937 in Cincinnati. You sell coal. You're over sixty and in love.",
+   "key": "in love",
+   "say": "It's nineteen thirty-seven in Cincinnati. You sell coal. You're over sixty and in love."
+  },
+  {
+   "line": "Anna is half your age. She makes you pancakes late at night.",
+   "key": "half your age"
+  },
+  {
+   "line": "She needs money. You take two thousand dollars from work and lend it to her.",
+   "key": "two thousand dollars"
+  },
+  {
+   "line": "Then you start to feel weak. And now there are two dead flies on the table.",
+   "key": "two dead flies"
+  },
+  {
+   "line": "So you ask her to drink some too. She says no. You throw her out.",
+   "key": "She says no"
+  },
+  {
+   "line": "There are other old men. One leaves her his house. One leaves her his savings.",
+   "key": "other old men"
+  },
+  {
+   "line": "And one after the other they die.",
+   "key": "they die"
+  },
+  {
+   "line": "The last one dies on a trip with her. Two diamond rings are missing from the hotel.",
+   "key": "Two diamond rings"
+  },
+  {
+   "line": "That's how they catch her. They open a grave. They find arsenic.",
+   "key": "arsenic"
+  },
+  {
+   "line": "Five old men were dead. She'd bet their money on horses.",
+   "key": "on horses"
+  },
+  {
+   "line": "In court they wheel you in. You're half paralyzed.",
+   "key": "half paralyzed"
+  },
+  {
+   "line": "You point at her. You say she did this to you.",
+   "key": "she did this to you"
+  },
+  {
+   "line": "She was executed in 1938. She was the first woman in Ohio's electric chair.",
+   "key": "the first woman",
+   "say": "She was executed in nineteen thirty-eight. She was the first woman in Ohio's electric chair."
+  },
+  {
+   "line": "Look up Anna Marie Hahn.",
+   "key": "Anna Marie Hahn",
+   "end": true
+  }
+ ]
+}

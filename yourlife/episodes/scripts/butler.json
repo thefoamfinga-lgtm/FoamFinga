@@ -1,0 +1,93 @@
+{
+ "place": "FRANK BUTLER",
+ "year": "1896",
+ "search": "frank butler 1896 murders",
+ "caption": "They were digging for gold. The hole was exactly as long as he was. Australia, 1896.\n\nA true story. Look up Frank Butler.\n\n#frankbutler #australia #bluemountains #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "butler",
+  "first": "FRANK",
+  "last": "BUTLER",
+  "where": "AUSTRALIA, 1896",
+  "color": [
+   1.0,
+   0.86,
+   0.2
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Frank Butler. Australia, 1896.",
+   "say": "Frank Butler. Australia. Eighteen ninety-six."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "You're digging for gold with your new partner. He wants a long hole.",
+   "key": "a long hole"
+  },
+  {
+   "line": "It's exactly as long as you are.",
+   "key": "as long as you are"
+  },
+  {
+   "line": "It's 1896 in Australia. You're a ship's captain. But now you want to find gold.",
+   "key": "a ship's captain",
+   "say": "It's eighteen ninety-six in Australia. You're a ship's captain. But now you want to find gold."
+  },
+  {
+   "line": "There's an ad in the newspaper. A friendly man wants a partner. You'll share everything you find.",
+   "key": "wants a partner"
+  },
+  {
+   "line": "You pack your money and your jewelry. Then you go into the mountains with him.",
+   "key": "into the mountains"
+  },
+  {
+   "line": "Your landlady waits for you. You don't come back.",
+   "key": "don't come back"
+  },
+  {
+   "line": "The police search the mountains. They find you in the hole.",
+   "key": "in the hole"
+  },
+  {
+   "line": "There was never any gold. He made you dig your own grave.",
+   "key": "your own grave"
+  },
+  {
+   "line": "Two other men had answered his ads. He did the same thing to them.",
+   "key": "Two other men"
+  },
+  {
+   "line": "Now he has your captain's papers. So he takes your name and gets on a ship.",
+   "key": "takes your name"
+  },
+  {
+   "line": "He shows the sailors a photo of your wife. He tells them she's his.",
+   "key": "your wife"
+  },
+  {
+   "line": "It's a long way to San Francisco. The police get there first.",
+   "key": "get there first"
+  },
+  {
+   "line": "They ask for his name. He gives them yours.",
+   "key": "gives them yours"
+  },
+  {
+   "line": "He was hanged in 1897. The police thought there were up to fifteen more victims.",
+   "key": "fifteen more",
+   "say": "He was hanged in eighteen ninety-seven. The police thought there were up to fifteen more victims."
+  },
+  {
+   "line": "Look up Frank Butler.",
+   "key": "Frank Butler",
+   "end": true
+  }
+ ]
+}

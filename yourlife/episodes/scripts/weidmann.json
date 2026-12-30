@@ -1,0 +1,98 @@
+{
+ "place": "EUGEN WEIDMANN",
+ "year": "1937",
+ "search": "eugen weidmann 1937",
+ "caption": "She took photos with her new camera. There was a killer in them. Paris, 1937.\n\nA true story. Look up Eugen Weidmann.\n\n#eugenweidmann #paris #jeandekoven #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "weidmann",
+  "first": "EUGEN",
+  "last": "WEIDMANN",
+  "where": "PARIS, 1937",
+  "color": [
+   0.16,
+   0.8,
+   1.0
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Eugen Weidmann. Paris, 1937.",
+   "say": "Oygen Vyde-mann. Paris. Nineteen thirty-seven."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "You take some photos with your new camera. There's a killer in them.",
+   "key": "a killer in them"
+  },
+  {
+   "line": "You don't know it yet.",
+   "key": "don't know"
+  },
+  {
+   "line": "It's 1937 in Paris. You're a dancer from New York. You're here with your aunt.",
+   "key": "a dancer",
+   "say": "It's nineteen thirty-seven in Paris. You're a dancer from New York. You're here with your aunt."
+  },
+  {
+   "line": "You write to a friend about a charming German. Tomorrow you'll visit him at his villa.",
+   "key": "a charming German"
+  },
+  {
+   "line": "You take your camera with you. You never come back.",
+   "key": "never come back"
+  },
+  {
+   "line": "Your aunt gets a letter. Somebody wants five hundred dollars for you.",
+   "key": "five hundred dollars"
+  },
+  {
+   "line": "Then more people go missing. A driver. A nurse. A man who sells houses.",
+   "key": "go missing"
+  },
+  {
+   "line": "He promised the nurse a job. He asked the driver for a long trip.",
+   "key": "a job"
+  },
+  {
+   "line": "But his business card is still in the office of the last one.",
+   "key": "business card"
+  },
+  {
+   "line": "Two policemen wait at his house. They don't have guns. They catch him anyway.",
+   "key": "catch him anyway"
+  },
+  {
+   "line": "Then they dig under the front steps. That's where you are.",
+   "key": "under the front steps"
+  },
+  {
+   "line": "Your camera is lying next to you. The film is still inside.",
+   "key": "The film"
+  },
+  {
+   "line": "And there he is.",
+   "key": "there he is"
+  },
+  {
+   "line": "He killed six people in five months. He said he was only sorry about you.",
+   "key": "six people"
+  },
+  {
+   "line": "In 1939 he was executed in front of a crowd. France never did that again.",
+   "key": "in front of a crowd",
+   "say": "In nineteen thirty-nine he was executed in front of a crowd. France never did that again."
+  },
+  {
+   "line": "Look up Eugen Weidmann.",
+   "key": "Eugen Weidmann",
+   "say": "Look up Oygen Vyde-mann.",
+   "end": true
+  }
+ ]
+}

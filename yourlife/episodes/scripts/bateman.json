@@ -1,0 +1,93 @@
+{
+ "place": "MARY BATEMAN",
+ "year": "1806",
+ "search": "mary bateman yorkshire witch",
+ "caption": "There was a hen that laid eggs with writing on them. England, 1806.\n\nA true story. Look up the Yorkshire Witch.\n\n#marybateman #yorkshirewitch #leeds #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "bateman",
+  "first": "MARY",
+  "last": "BATEMAN",
+  "where": "ENGLAND, 1806",
+  "color": [
+   0.78,
+   0.36,
+   1.0
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Mary Bateman. England, 1806.",
+   "say": "Mary Bateman. England. Eighteen oh six."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "There's a hen in this town that lays eggs with writing on them.",
+   "key": "eggs with writing"
+  },
+  {
+   "line": "The writing says Christ is coming.",
+   "key": "Christ is coming"
+  },
+  {
+   "line": "It's 1806 in England. The hen belongs to Mary. People pay a penny to see it.",
+   "key": "a penny",
+   "say": "It's eighteen oh six in England. The hen belongs to Mary. People pay a penny to see it."
+  },
+  {
+   "line": "You have a pain in your chest. Mary says it's a curse.",
+   "key": "a curse"
+  },
+  {
+   "line": "She knows a woman who can lift it. Miss Blythe. You never meet her. She only writes letters.",
+   "key": "Miss Blythe"
+  },
+  {
+   "line": "Miss Blythe wants money sewn into your bed. Don't look at it for eighteen months.",
+   "key": "sewn into your bed"
+  },
+  {
+   "line": "Then she sends a powder for your pudding. And you must not call a doctor.",
+   "key": "a powder"
+  },
+  {
+   "line": "A week later you're dead.",
+   "key": "you're dead"
+  },
+  {
+   "line": "Your husband only had one spoonful. He lives. And he still sends her your dresses.",
+   "key": "one spoonful"
+  },
+  {
+   "line": "When all his money is gone he opens the bed. There's only scrap paper and pennies.",
+   "key": "scrap paper and pennies"
+  },
+  {
+   "line": "There never was a Miss Blythe. It was always Mary.",
+   "key": "always Mary"
+  },
+  {
+   "line": "And the eggs? She wrote on them with vinegar. Then she pushed them back into the hen.",
+   "key": "back into the hen"
+  },
+  {
+   "line": "Three women had died in her care before you. She said it was the plague.",
+   "key": "Three women"
+  },
+  {
+   "line": "She was hanged in 1809. People paid three pence to see her body.",
+   "key": "three pence",
+   "say": "She was hanged in eighteen oh nine. People paid three pence to see her body."
+  },
+  {
+   "line": "Look up the Yorkshire Witch.",
+   "key": "the Yorkshire Witch",
+   "end": true
+  }
+ ]
+}
