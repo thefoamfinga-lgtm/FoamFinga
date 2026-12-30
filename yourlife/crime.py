@@ -162,7 +162,7 @@ def signs(who_hand=0.86, x=540, y=930, title="", sum_="", col=None):
         if title:
             z = min(76, 76 * 580 / max(1.0, K.text_width(c, title, 76, "Courier Prime", True))); K.text(c, title, 0, -300, z, g(0.06), "Courier Prime", bold=True)
         if sum_:
-            K.text(c, sum_, 0, -90, 170, tuple(0.62 * v for v in col) if col else g(0.03), "Anton", bold=False)
+            K.text(c, sum_, 0, -90, min(170, 170 * 590 / max(1.0, K.text_width(c, sum_, 170, "Anton", False))), tuple(0.62 * v for v in col) if col else g(0.03), "Anton", bold=False)
         for k in range(4):
             brush(c, [(-270, -20 + k * 46), (0, -18 + k * 46), (270 - 90 * (k == 3), -20 + k * 46)], 7, g(0.55), taper=0.02)
         brush(c, [(-250, 330), (0, 332), (250, 330)], 5, g(0.2), taper=0.02)
@@ -1029,3 +1029,617 @@ def open_coffin(c, who, x=540, y=900, s=1.0, col=None, u=1.0, m="sleep"):
         I.limb(c, [(q * 170, 200), (q * 150, 330), (q * 40, 350)], 74, 50, g(who.get("top", 0.3)), 60 + q, 6)
     c.save(); c.translate(30, 340); c.rotate(1.35); I.hand(c, 0, -30, 0, who.get("tone", 0.85), 0.9, 1, 0.1, 70); c.restore(); c.save(); c.translate(-30, 352); c.rotate(-1.35); I.hand(c, 0, -30, 0, who.get("tone", 0.85), 0.9, -1, 0.1, 80); c.restore()
     c.restore()
+
+
+# ------------------------------------------------------------------ 12/30, second batch: Paris, Cincinnati, Leeds, the Blue Mountains, Los Angeles
+def paris(c):
+    """Roofs at night and the tower."""
+    M.roofs(c, on=0.45, seed=21)
+    c.save(); c.translate(830, 900)
+    for sx in (-1, 1):                                        # legs, waist, needle
+        shape(c, [(sx * 190, 0), (sx * 150, -160), (sx * 96, -300), (sx * 50, -470), (sx * 14, -720), (sx * 4, -760), (0, -760), (0, -700), (sx * 26, -460), (sx * 60, -290), (sx * 96, -150), (sx * 118, 0)], g(0.34), 6, smooth=False, salt=sx + 2)
+        for k in range(9):
+            y = -30 - k * 70; w0, w1 = 178 * (1 + y / 760) ** 1.6 + 6, 178 * (1 + (y - 70) / 760) ** 1.6 + 6 if y > -690 else 5
+            brush(c, [(sx * w0, y), (sx * (w0 + w1) * 0.42, y - 35), (sx * w1 * 0.6, y - 70)], 5, g(0.62), taper=0.05, salt=k)
+    for y, w in ((-170, 160), (-310, 104), (-700, 24)):
+        shape(c, [(-w, y), (w, y), (w, y + 22), (-w, y + 22)], g(0.5), 5, smooth=False)
+    c.arc(0, -768, 9, 0, 7); c.set_source_rgb(*WHITE); c.fill(); blob(c, 0, -768, 120, 0.95, 0.5); c.restore()
+    r = random.Random(3)
+    for k in range(5):                                        # roofs in front of its feet
+        x = 430 + k * 130; h = r.uniform(60, 130)
+        shape(c, [(x, 1130), (x, 930 - h * 0.4), (x + 26, 880 - h * 0.4), (x + 120, 880 - h * 0.4), (x + 146, 930 - h * 0.4), (x + 146, 1130)], g(0.16), 7, smooth=False, salt=k)
+        shape(c, [(x + 52, 960), (x + 90, 960), (x + 90, 1030), (x + 52, 1030)], g(0.94 if k % 2 else 0.03), 5, smooth=False)
+
+
+def villa(c, near=False):
+    """A pale house with front steps, in a dark garden. near = we stand in front of the steps."""
+    PL.sky(c, 0.03, 0.30, 900, moon=(200, 240, 50), seed=31, clouds=20)
+    PL.tree(c, 40, 1200, 260, -1.4, 44, random.Random(3)); PL.tree(c, 1050, 1190, 250, -1.75, 42, random.Random(9))
+    c.save()
+    if near:
+        c.translate(540, 1200); c.scale(1.5, 1.5); c.translate(-540, -1130)
+    shape(c, [(220, 1140), (220, 560), (860, 560), (860, 1140)], g(0.62), 10, smooth=False)
+    shape(c, [(180, 574), (320, 390), (760, 390), (900, 574)], g(0.13), 10, smooth=False)
+    for x in (380, 640):
+        shape(c, [(x, 520), (x, 440), (x + 40, 410), (x + 80, 440), (x + 80, 520)], g(0.55), 6, smooth=False); shape(c, [(x + 18, 510), (x + 18, 456), (x + 62, 456), (x + 62, 510)], g(0.03), 5, smooth=False)
+    for x, y, on in ((270, 640, 0), (490, 640, 0), (710, 640, 1), (270, 880, 0), (710, 880, 0)):
+        for q in (-1, 1):
+            shape(c, [(x + 50 + q * 58, y - 6), (x + 50 + q * 92, y - 6), (x + 50 + q * 92, y + 146), (x + 50 + q * 58, y + 146)], g(0.24), 5, smooth=False, salt=x + q)
+            for m in range(5):
+                brush(c, [(x + 50 + q * 62, y + 14 + m * 26), (x + 50 + q * 75, y + 15 + m * 26), (x + 50 + q * 88, y + 14 + m * 26)], 4, g(0.08), taper=0.05)
+        shape(c, [(x, y), (x + 100, y), (x + 100, y + 140), (x, y + 140)], g(0.95 if on else 0.03), 6, smooth=False); brush(c, [(x + 50, y), (x + 51, y + 70), (x + 50, y + 140)], 7, g(0.5), taper=0.02)
+    shape(c, [(440, 840), (640, 840), (640, 870), (440, 870)], g(0.30), 7, smooth=False); shape(c, [(472, 1040), (472, 872), (608, 872), (608, 1040)], g(0.05), 8, smooth=False); c.arc(588, 960, 8, 0, 7); c.set_source_rgb(*g(0.9)); c.fill()
+    for k in range(5):                                        # the steps
+        w = 96 + k * 22; shape(c, [(540 - w, 1040 + k * 26), (540 + w, 1040 + k * 26), (540 + w, 1066 + k * 26), (540 - w, 1066 + k * 26)], g(0.80 - 0.07 * k), 6, smooth=False, salt=k)
+    c.restore()
+    if not near:
+        shape(c, [(-80, 1160), (440, 1140), (1160, 1160), (1160, H + 60), (-80, H + 60)], g(0.15), 8); shape(c, [(400, 1172), (690, 1172), (860, H + 60), (200, H + 60)], g(0.38), 7, smooth=False)
+        for q, x in enumerate((60, 250, 830, 1010)):          # hedges
+            shape(c, [(x - 110, 1300), (x - 90, 1190), (x - 20, 1160), (x + 60, 1180), (x + 110, 1290)], g(0.10), 7, salt=q)
+
+
+def steps(c):
+    """Close to the front steps: stone on top, black earth below."""
+    PL.plaster(c, 0.40, 6)
+    shape(c, [(360, 560), (360, -40), (720, -40), (720, 560)], g(0.05), 11, smooth=False); c.arc(676, 300, 18, 0, 7); c.set_source_rgb(*g(0.9)); c.fill()
+    for k in range(4):
+        w, y = 300 + k * 70, 560 + k * 92
+        shape(c, [(540 - w, y), (540 + w, y), (540 + w + 24, y + 30), (540 - w - 24, y + 30)], g(0.86 - 0.08 * k), 8, smooth=False, salt=k); shape(c, [(540 - w - 24, y + 30), (540 + w + 24, y + 30), (540 + w + 24, y + 92), (540 - w - 24, y + 92)], g(0.40 - 0.04 * k), 8, smooth=False, salt=k + 5)
+    earth(c, 925)
+
+
+def earth(c, y0=-60):
+    """Nothing but soil."""
+    shape(c, [(-60, y0), (300, y0 - 14), (700, y0 + 10), (1140, y0 - 8), (1140, H + 60), (-60, H + 60)], g(0.12), 8 if y0 > 0 else 0)
+    r = random.Random(int(y0) + 3)
+    for k in range(230):
+        x, y = r.uniform(-20, W + 20), r.uniform(max(0, y0 + 20), H); q = r.uniform(8, 34)
+        shape(c, [(x + math.cos(a) * q * r.uniform(0.7, 1.2), y + math.sin(a) * q * 0.7) for a in (0, 1.2, 2.4, 3.7, 5.0)], g(r.uniform(0.04, 0.30)), 4, smooth=False, salt=k)
+    for k in range(9):                                        # roots
+        x, y = r.uniform(0, W), r.uniform(max(0, y0 + 60), H); brush(c, [(x, y), (x + r.uniform(-60, 60), y + 60), (x + r.uniform(-120, 120), y + 150)], r.uniform(5, 11), g(0.30), salt=k)
+
+
+def woods(c):
+    """A road through a forest at night."""
+    PL.sky(c, 0.03, 0.36, 900, seed=33, clouds=16)
+    shape(c, [(-80, 980), (1160, 960), (1160, H + 60), (-80, H + 60)], g(0.13), 8); shape(c, [(480, 990), (600, 985), (1000, H + 60), (60, H + 60)], g(0.32), 8, smooth=False)
+    for z in (0.35, 0.5, 0.72, 1.0):
+        r = random.Random(int(z * 100))
+        for sx in (-1, 1):
+            for k in range(3):
+                x = 540 + sx * (150 + 330 * z + k * 210 * z + r.uniform(-20, 20)); y = 975 + 330 * (z - 0.3); w = 62 * z
+                shape(c, [(x - w, y), (x - w * 0.6, y - 1500 * z), (x + w * 0.6, y - 1500 * z), (x + w, y)], g(0.05 + 0.10 * (1 - z)), 7, smooth=False, salt=k)
+                for m in range(4):
+                    yy = y - (330 + m * 210) * z; d_ = r.choice((-1, 1)); brush(c, [(x, yy), (x + d_ * 90 * z, yy - 70 * z), (x + d_ * 210 * z, yy - 96 * z)], 16 * z, g(0.06), salt=m)
+
+
+def camera(c, x, y, s, flash=0.0, col=None, tilt=0.0):
+    """A folding camera of the 1930s, seen from the front."""
+    if col:
+        light(c, x, y, 640 * s, col, 0.8)
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s)
+    shape(c, [(-250, -160), (-220, -190), (220, -190), (250, -160), (250, 160), (220, 190), (-220, 190), (-250, 160)], g(0.14), 12, smooth=False)
+    shape(c, [(-250, -120), (250, -120), (250, -96), (-250, -96)], g(0.62), 5, smooth=False)
+    shape(c, [(-190, -250), (-60, -250), (-60, -190), (-190, -190)], g(0.30), 7, smooth=False); shape(c, [(-160, -236), (-90, -236), (-90, -204), (-160, -204)], g(0.9), 4, smooth=False)
+    for q in (150, 210):
+        shape(c, [(q - 24, -226), (q + 24, -226), (q + 24, -190), (q - 24, -190)], g(0.7), 5, smooth=False)
+    for k in range(5):                                        # the bellows
+        w = 170 - k * 14; shape(c, [(-w, -w * 0.92 + 20), (w, -w * 0.92 + 20), (w, w * 0.92 + 20), (-w, w * 0.92 + 20)], g(0.34 if k % 2 else 0.06), 5, smooth=False, salt=k)
+    c.arc(0, 20, 96, 0, 7); c.set_source_rgb(*g(0.78)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(8); c.stroke(); c.arc(0, 20, 66, 0, 7); c.set_source_rgb(*g(0.02)); c.fill()
+    c.arc(0, 20, 48, 0, 7); c.set_source_rgb(*(tuple(0.5 * v for v in col) if col else g(0.22))); c.fill(); c.arc(-18, 2, 14, 0, 7); c.set_source_rgb(*WHITE); c.fill()
+    for k in range(10):
+        a = k * 0.628; c.arc(math.cos(a) * 81, 20 + math.sin(a) * 81, 4, 0, 7); c.set_source_rgb(*g(0.1)); c.fill()
+    c.restore()
+    if flash > 0:
+        light(c, x, y, 1500 * s, (1, 1, 1), flash)
+
+
+def viewfinder(c, t, d, shot_at=0.62):
+    """over the picture: what the camera sees; a white flash when it takes the photo."""
+    u = max(0.0, 1 - abs(t - d * shot_at) / 0.10)
+    c.set_source_rgb(*g(0.93))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = 540 + sx * 330, 830 + sy * 450
+            c.rectangle(min(x, x - sx * 130), y - 6, 130, 12); c.rectangle(x - 6, min(y, y - sy * 130), 12, 130); c.fill()
+    c.rectangle(500, 826, 80, 8); c.rectangle(536, 790, 8, 80); c.fill()
+    if u > 0:
+        c.set_source_rgba(1, 1, 1, 0.9 * u); c.rectangle(-400, -400, 1900, 2800); c.fill()
+
+
+def photo(c, x, y, s, draw, tilt=0.0, v=0.30, w=300, h=360, col=None):
+    """A print with a white border; draw(c) paints inside, origin = the middle."""
+    if col:
+        light(c, x, y, 760 * s, col, 0.8)
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s)
+    shape(c, [(-w - 34, -h - 34), (w + 34, -h - 34), (w + 34, h + 74), (-w - 34, h + 74)], g(0.97), 9, smooth=False)
+    c.save(); c.rectangle(-w, -h, 2 * w, 2 * h); c.set_source_rgb(*g(v)); c.fill_preserve(); c.clip()
+    hide, I.HIDE[0] = I.HIDE[0], False                        # the people in it belong to the paper
+    draw(c); I.HIDE[0] = hide; c.restore()
+    shape(c, [(-w, -h), (w, -h), (w, h), (-w, h)], None, 7, smooth=False); c.restore()
+
+
+def card(c, x, y, s, lines, tilt=0.0, col=None):
+    """A visiting card."""
+    if col:
+        light(c, x, y, 560 * s, col, 0.8)
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s)
+    shape(c, [(-300, -170), (300, -170), (300, 170), (-300, 170)], g(0.95), 9, smooth=False)
+    for k, l in enumerate(lines):
+        z = (72, 44, 40)[min(k, 2)]; K.text(c, l, 0, -30 + k * 74, min(z, z * 500 / max(1.0, K.text_width(c, l, z, "Courier Prime", True))), g(0.05), "Courier Prime", bold=True)
+    c.restore()
+
+
+def pancakes(c, x, y, s, t=0.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.save(); c.scale(1, 0.30); c.arc(0, 60, 250, 0, 7); c.restore(); c.set_source_rgb(*g(0.95)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(9); c.stroke()
+    for k in range(5):
+        c.save(); c.translate(9 * math.sin(k * 2.1), -k * 30); c.scale(1, 0.30); c.arc(0, 0, 178 - 5 * k, 0, 7); c.restore(); c.set_source_rgb(*g(0.42 + 0.09 * (k % 2))); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(8); c.stroke()
+    shape(c, [(-34, -140), (0, -154), (38, -140), (34, -116), (-30, -114)], g(0.98), 5, smooth=False); c.restore()
+    for k in range(6):
+        q = (k * 0.37 + t * 0.2) % 1; blob(c, x + (k - 3) * 36 * s, y - (170 + 330 * q) * s, (40 + 70 * q) * s, 0.8, 0.26 * (1 - q))
+
+
+def coal(c, x, y, s, n=60, seed=3):
+    r = random.Random(seed)
+    for k in range(n):
+        u = r.random(); a = r.uniform(-1, 1); xx, yy = x + a * 330 * s * (1 - 0.75 * u), y - 300 * s * u; q = r.uniform(30, 62) * s
+        shape(c, [(xx + math.cos(b) * q * r.uniform(0.8, 1.15), yy + math.sin(b) * q * 0.8) for b in (0, 1.1, 2.2, 3.3, 4.6)], g(r.choice((0.05, 0.10, 0.17))), 5, smooth=False, salt=k); brush(c, [(xx - q * 0.4, yy - q * 0.3), (xx, yy - q * 0.45), (xx + q * 0.4, yy - q * 0.2)], 5 * s, g(0.6), salt=k)
+
+
+def ringbox(c, x, y, s, u=1.0, col=None):
+    """A jeweller's box with two diamond rings; u -> 0: they are gone."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    shape(c, [(-290, -60), (-250, -330), (250, -330), (290, -60)], g(0.30), 11, smooth=False); shape(c, [(-240, -80), (-210, -296), (210, -296), (240, -80)], g(0.10), 7, smooth=False)
+    shape(c, [(-300, -60), (300, -60), (290, 160), (-290, 160)], g(0.18), 11, smooth=False); shape(c, [(-270, -56), (270, -56), (250, 40), (-250, 40)], g(0.08), 7, smooth=False)
+    for sx in (-1, 1):
+        shape(c, [(sx * 110 - 54, -20), (sx * 110 + 54, -20), (sx * 110 + 50, 4), (sx * 110 - 50, 4)], g(0.0), 5, smooth=False)
+        if u > 0:
+            c.push_group(); yy = -90 - 260 * (1 - u)
+            if col or u > 0.5:
+                light(c, sx * 110, yy - 70, 210, col or (1, 1, 1), 0.8 * u)
+            c.arc(sx * 110, yy, 56, 0, 7); c.set_source_rgb(*g(0.86)); c.set_line_width(17); c.stroke(); c.arc(sx * 110, yy, 66, 0, 7); c.set_source_rgb(*I.INK); c.set_line_width(5); c.stroke()
+            shape(c, [(sx * 110 - 46, yy - 92), (sx * 110 - 26, yy - 118), (sx * 110 + 26, yy - 118), (sx * 110 + 46, yy - 92), (sx * 110, yy - 46)], WHITE, 6, smooth=False)
+            for q in (-20, 20):
+                brush(c, [(sx * 110 + q, yy - 114), (sx * 110 + q * 0.6, yy - 92), (sx * 110, yy - 50)], 4, g(0.4))
+            c.pop_group_to_source(); c.paint_with_alpha(min(1, 1.6 * u))
+    c.restore()
+
+
+def horse(c, x, y, s, t=0.0, n=1, col=None):
+    """A race horse at full speed, with its rider."""
+    a = t * 13 + n; c.save(); c.translate(x, y + 9 * math.sin(a) * s); c.scale(s, s); v = 0.14 + 0.13 * (n % 3)
+    for k, (hx, ph) in enumerate(((-130, 0.0), (-104, 0.7), (112, 2.6), (138, 3.3))):      # legs
+        f = math.sin(a + ph); kx, ky = hx + 74 * f, 92 + 14 * math.cos(a + ph); fx, fy = kx + 78 * f - 26 * (1 - f), ky + 78 - 38 * max(0, math.cos(a + ph))
+        I.limb(c, [(hx, 26), (kx, ky), (fx, fy)], 44, 18, g(v * (0.6 if k % 2 else 1)), k, 6); shape(c, [(fx - 14, fy - 6), (fx + 18, fy - 4), (fx + 24, fy + 18), (fx - 12, fy + 18)], g(0.03), 4, smooth=False)
+    brush(c, [(-176, -40), (-250, -64 + 12 * math.sin(a)), (-320, -30 + 20 * math.sin(a + 1))], 40, g(0.05), taper=0.5)
+    shape(c, [(-190, -30), (-160, -78), (-60, -80), (60, -76), (140, -92), (182, -40), (160, 34), (60, 46), (-60, 34), (-150, 48), (-196, 16)], g(v), 8)
+    shape(c, [(112, -80), (190, -168), (246, -206), (306, -168), (352, -126), (340, -100), (290, -112), (246, -118), (206, -60), (170, 0)], g(v), 8)
+    shape(c, [(238, -204), (246, -244), (264, -204)], g(v), 5, smooth=False); c.arc(268, -168, 8, 0, 7); c.set_source_rgb(*WHITE); c.fill()
+    for k in range(6):                                        # mane
+        brush(c, [(120 + k * 22, -92 - k * 20), (90 + k * 22, -112 - k * 20), (60 + k * 24, -104 - k * 18)], 10, g(0.04), salt=k)
+    shape(c, [(-40, -80), (50, -80), (44, -52), (-34, -52)], g(0.95), 5, smooth=False); K.text(c, str(n), 6, -56, 30, g(0.05), "Anton", bold=False)
+    I.limb(c, [(-6, -100), (44, -70), (20, -24)], 40, 26, g(0.93), 7, 6)                      # the rider
+    shape(c, [(-44, -104), (-30, -176), (40, -214), (76, -190), (50, -130), (10, -92)], col or g(0.62), 7); I.limb(c, [(54, -186), (104, -150), (140, -132)], 30, 20, col or g(0.62), 8, 5)
+    c.arc(88, -226, 32, 0, 7); c.set_source_rgb(*g(0.84)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(6); c.stroke(); shape(c, [(54, -232), (66, -264), (106, -266), (124, -234), (152, -226), (56, -220)], g(0.10), 5); c.restore()
+
+
+def racetrack(c):
+    PL.sky(c, 0.05, 0.44, 800, seed=36, clouds=24)
+    shape(c, [(-60, 520), (700, 430), (1140, 460), (1140, 900), (-60, 900)], g(0.16), 9, smooth=False); shape(c, [(-80, 470), (700, 360), (1160, 390), (1160, 440), (700, 420), (-80, 530)], g(0.42), 8, smooth=False)
+    r = random.Random(5)
+    for row in range(6):                                      # the stand, full of people
+        for k in range(30):
+            x, y = -40 + k * 40 + 18 * (row % 2), 590 + row * 48 - 0.05 * k * 40; c.arc(x, y, 14, 0, 7); c.set_source_rgb(*g(r.uniform(0.3, 0.8))); c.fill(); c.arc(x, y + 30, 19, 3.14, 0); c.set_source_rgb(*g(r.uniform(0.05, 0.35))); c.fill()
+    for y, v in ((880, 0.9), (1560, 0.95)):
+        shape(c, [(-60, y), (1140, y), (1140, y + 18), (-60, y + 18)], g(v), 6, smooth=False)
+        for k in range(8):
+            shape(c, [(k * 160 - 20, y), (k * 160 - 4, y), (k * 160 - 4, y + 90), (k * 160 - 20, y + 90)], g(v), 5, smooth=False, salt=k)
+    grad(c, 0, 960, 0, 1560, 0.24, 0.36, [(-60, 966), (W + 60, 966), (W + 60, 1556), (-60, 1556)])
+    for k in range(60):
+        x, y = r.uniform(-60, W), r.uniform(990, 1540); brush(c, [(x, y), (x + 50, y + 3), (x + 120, y)], 5, g(r.choice((0.14, 0.52))), salt=k)
+    shape(c, [(-60, 1650), (1140, 1650), (1140, H + 60), (-60, H + 60)], g(0.12), 7, smooth=False)
+
+
+def wheelchair(c, x, y, s, who, m="sick", look=(0, 0), roll=0.0, u=1.0):
+    """Somebody in an old wicker wheelchair, a blanket over the knees. y = the pit of his neck."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    shape(c, [(-190, -70), (-150, -130), (150, -130), (190, -70), (200, 520), (-200, 520)], g(0.44), 11)
+    for k in range(9):
+        brush(c, [(-184, -60 + k * 62), (0, -70 + k * 62), (184, -60 + k * 62)], 5, g(0.14), taper=0.02, salt=k)
+    c.restore()
+    person(c, who, x, y, s, legs=False, look=look, **S.mood(m, u))
+    c.save(); c.translate(x, y); c.scale(s, s)
+    shape(c, [(-190, 380), (-60, 340), (60, 340), (190, 380), (216, 640), (170, 820), (-170, 820), (-216, 640)], g(0.30), 10)
+    for k in range(5):
+        brush(c, [(-150 + k * 74, 370), (-160 + k * 80, 580), (-140 + k * 70, 810)], 7, g(0.62), salt=k); brush(c, [(-196, 440 + k * 80), (0, 424 + k * 80), (196, 440 + k * 80)], 7, g(0.62), taper=0.1, salt=k + 9)
+    for sx in (-1, 1):
+        shape(c, [(sx * 170, 300), (sx * 250, 300), (sx * 250, 340), (sx * 170, 340)], g(0.6), 7, smooth=False)
+        c.save(); c.translate(sx * 262, 620); c.scale(0.34, 1); c.arc(0, 0, 270, 0, 7); c.set_source_rgb(*g(0.8)); c.set_line_width(26); c.stroke(); c.set_line_width(7)
+        for k in range(8):
+            a = k * math.pi / 8 + roll; c.move_to(-math.cos(a) * 256, -math.sin(a) * 256); c.line_to(math.cos(a) * 256, math.sin(a) * 256)
+        c.stroke(); c.arc(0, 0, 36, 0, 7); c.set_source_rgb(*g(0.2)); c.fill(); c.restore()
+    c.restore()
+
+
+def pointing(c, x, y, a, s=1.0, tone=0.84, sleeve=0.2):
+    """Our own arm, coming in from below, one finger out. a = angle."""
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s)
+    I.limb(c, [(0, 900), (8, 480), (0, 130)], 250, 150, g(sleeve), 3, 10); shape(c, [(-84, 150), (84, 150), (90, 90), (-90, 90)], g(0.93), 8, smooth=False)
+    shape(c, [(-74, 100), (-84, -40), (-60, -104), (40, -112), (84, -60), (78, 100)], g(tone), 9)
+    I.limb(c, [(-34, -80), (-36, -200), (-40, -316)], 52, 34, g(tone), 5, 8); shape(c, [(-54, -290), (-28, -290), (-28, -322), (-52, -322)], g(min(1, tone + 0.12)), 4)
+    for k in range(3):
+        shape(c, [(-2 + k * 30, -104 + 14 * k), (26 + k * 30, -100 + 16 * k), (26 + k * 28, -14), (-2 + k * 28, -20)], g(tone * 0.92), 6, salt=k)
+    I.limb(c, [(-70, 40), (-30, -6), (30, -14)], 46, 36, g(tone), 6, 7); c.restore()
+
+
+def straps_chair(c, x, y, s, col=None):
+    """An empty wooden chair with straps, nobody in it."""
+    if col:
+        light(c, x, y - 100 * s, 620 * s, col, 0.7)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for sx in (-1, 1):
+        shape(c, [(sx * 130, -560), (sx * 168, -560), (sx * 172, 60), (sx * 134, 60)], g(0.36), 9, smooth=False, salt=sx)
+    for k in range(4):
+        shape(c, [(-134, -520 + k * 130), (134, -520 + k * 130), (134, -444 + k * 130), (-134, -444 + k * 130)], g(0.46), 8, smooth=False, salt=k)
+    shape(c, [(-180, 40), (180, 40), (236, 150), (-236, 150)], g(0.60), 10, smooth=False); shape(c, [(-236, 150), (236, 150), (236, 196), (-236, 196)], g(0.32), 9, smooth=False)
+    for sx in (-1, 1):
+        shape(c, [(sx * 150, -120), (sx * 240, -110), (sx * 262, -74), (sx * 150, -80)], g(0.55), 8, smooth=False); shape(c, [(sx * 214, -90), (sx * 246, -90), (sx * 240, 150), (sx * 208, 150)], g(0.30), 8, smooth=False); shape(c, [(sx * 196, 196), (sx * 236, 196), (sx * 240, 520), (sx * 200, 520)], g(0.30), 9, smooth=False)
+        brush(c, [(sx * 236, -96), (sx * 262, 0), (sx * 230, 74)], 18, g(0.06), taper=0.1); shape(c, [(sx * 216, 64), (sx * 246, 64), (sx * 246, 100), (sx * 216, 100)], g(0.9), 5, smooth=False)
+    brush(c, [(-134, -290), (0, -262), (134, -290)], 24, g(0.07), taper=0.05); shape(c, [(-22, -296), (22, -296), (22, -244), (-22, -244)], g(0.9), 5, smooth=False); c.restore()
+
+
+def cottage(c):
+    """A low room around 1800: beams, a hearth, a small window."""
+    b = PL.Box(540, 790, 800, 720, 1120, 1.9)
+    b.shell(c, 0.34, 0.24, 0.20, 0.10, 0.38, 0.6); b.boards(c, 7)
+    for k in range(5):
+        shape(c, b.flat(-1, -0.95 + k * 0.42, -0.80 + k * 0.42, 0.86, 1.9), g(0.05), 7, smooth=False, salt=k)
+    b.edges(c, 6); PL.window(c, 180, 560, 130, 150, bars=(2, 2))
+    shape(c, [(560, 1360), (560, 640), (900, 640), (900, 1360)], g(0.30), 10, smooth=False)
+    r = random.Random(6)
+    for q in range(10):
+        for k in range(4):
+            x, y = 566 + k * 84 + 30 * (q % 2), 650 + q * 70
+            if x < 850 and not (x > 590 and y > 860):
+                fill(c, [(x, y), (x + 74, y), (x + 74, y + 60), (x, y + 60)], 0.34 + r.uniform(-0.08, 0.1))
+    shape(c, [(600, 1360), (600, 930), (640, 870), (820, 870), (860, 930), (860, 1360)], g(0.02), 10, smooth=False); shape(c, [(530, 800), (930, 800), (930, 836), (530, 836)], g(0.16), 8, smooth=False)
+    for k in range(3):
+        shape(c, [(580 + k * 110, 800), (576 + k * 110, 750), (624 + k * 110, 750), (620 + k * 110, 800)], g(0.5 + 0.2 * (k % 2)), 5, smooth=False, salt=k)
+    blob(c, 730, 1260, 260, 0.95, 0.55); brush(c, [(730, 880), (732, 960), (730, 1040)], 7, g(0.4)); shape(c, [(660, 1050), (800, 1050), (786, 1170), (674, 1170)], g(0.09), 8)
+    for k in range(5):
+        x = 660 + k * 34; shape(c, [(x - 18, 1330), (x - 4, 1240 - 20 * (k % 2)), (x + 18, 1330)], g(0.97), 3, salt=k)
+
+
+def coop(c):
+    """A wooden shed full of straw."""
+    b = PL.Box(540, 780, 760, 820, 1100, 1.8)
+    b.shell(c, 0.26, 0.18, 0.30, 0.12, 0.30, 0.6)
+    (x0, y0), (x1, y1) = b.p(-1, -1, b.Z), b.p(1, 1, b.Z)
+    for k in range(11):
+        x = x0 + (x1 - x0) * k / 11; shape(c, [(x + 3, y0), (x + (x1 - x0) / 11 - 3, y0), (x + (x1 - x0) / 11 - 3, y1), (x + 3, y1)], g(0.24 + 0.09 * (k % 3)), 5, smooth=False, salt=k)
+    b.edges(c, 6)
+    for q, y in enumerate((560, 760)):
+        shape(c, [(x0 + 10, y), (x1 - 10, y), (x1 - 10, y + 20), (x0 + 10, y + 20)], g(0.5), 6, smooth=False, salt=q)
+    PL.window(c, 690, 380, 110, 120, bars=(1, 1)); M.straw(c, 1520, 170, 7, 240)
+
+
+def hen(c, x, y, s, t=0.0, flip=1, fright=0.0, col=None):
+    """A speckled hen on her nest, seen from the side."""
+    j = 7 * fright * math.sin(t * 40)
+    c.save(); c.translate(x + j, y + 3 * math.sin(t * 2)); c.scale(s * flip, s)
+    for k in range(5):                                        # tail
+        shape(c, [(-190 + k * 8, -60 - k * 8), (-330 + k * 22, -190 - k * 26), (-296 + k * 26, -220 - k * 26), (-150 + k * 10, -110)], g(0.10 + 0.05 * (k % 2)), 6, salt=k)
+    shape(c, [(-230, -40), (-190, -140), (-60, -150), (40, -190), (110, -330), (190, -340), (214, -250), (210, -120), (170, 20), (60, 100), (-90, 100), (-200, 50)], g(0.78), 10)
+    r = random.Random(4)
+    for k in range(46):
+        px, py = r.uniform(-190, 170), r.uniform(-120, 80); c.save(); c.translate(px, py); c.rotate(0.5); brush(c, [(-13, -5), (0, 5), (13, -5)], 7, g(0.12), salt=k); c.restore()
+    shape(c, [(-150, -70), (-40, -100), (70, -60), (50, 20), (-50, 40), (-170, 0)], g(0.52), 8)
+    for k in range(4):
+        brush(c, [(-130 + k * 16, -20 + k * 14), (-50 + k * 16, 0 + k * 12), (40, -20 + k * 14)], 5, g(0.14), salt=k)
+    shape(c, [(110, -330), (106, -384), (132, -364), (146, -402), (166, -370), (190, -392), (196, -336)], col or g(0.36), 6); shape(c, [(206, -300), (266, -282), (206, -262)], g(0.6), 6, smooth=False); shape(c, [(196, -262), (222, -250), (214, -206), (192, -216)], col or g(0.36), 5)
+    q = 16 + 12 * fright; c.arc(164, -298, q, 0, 7); c.set_source_rgb(*WHITE); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(5); c.stroke(); c.arc(168, -298, 7, 0, 7); c.set_source_rgb(0, 0, 0); c.fill(); c.restore()
+
+
+def egg(c, x, y, s, lines=(), col=None, tilt=0.0, u=1.0, ink=None):
+    """An egg, with words on it."""
+    if col:
+        light(c, x, y, 560 * s, col, 0.85)
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s)
+    shape(c, [(0, -330), (130, -270), (226, -80), (232, 90), (150, 240), (0, 292), (-150, 240), (-232, 90), (-226, -80), (-130, -270)], g(0.95), 13)
+    brush(c, [(-150, -170), (-190, -60), (-196, 60)], 13, WHITE); r = random.Random(3)
+    for k in range(20):
+        c.arc(r.uniform(-170, 170), r.uniform(-220, 230), r.uniform(2, 6), 0, 7); c.set_source_rgb(*g(0.6)); c.fill()
+    n = int(sum(map(len, lines)) * u + 0.5)
+    for k, l in enumerate(lines):
+        if n > 0:
+            z = min(104, 104 * 370 / max(1.0, K.text_width(c, l, 104, "Courier Prime", True))); c.save(); c.translate(0, (k - (len(lines) - 1) / 2) * 104 + 26); c.rotate(0.03 * (-1) ** k); K.text(c, l[:n], 0, 0, z, ink or g(0.12), "Courier Prime", bold=True); c.restore()
+        n -= len(l)
+    c.restore()
+
+
+def mattress(c, x, y, s, u=0.0, col=None, seam=1.0):
+    """A striped mattress; seam = how far it is sewn shut, u = how far it is torn open again."""
+    c.save(); c.translate(x, y); c.scale(s, s); body = [(-470, -300), (-200, -326), (200, -326), (470, -300), (500, 0), (470, 300), (200, 326), (-200, 326), (-470, 300), (-500, 0)]
+    shape(c, body, g(0.86), 13); c.save(); I.trace(c, I.curve(body)); c.clip()
+    for k in range(15):
+        brush(c, [(-480 + k * 68, -340), (-486 + k * 69, 0), (-480 + k * 68, 340)], 17 if k % 2 else 7, g(0.42), taper=0.02, salt=k)
+    c.restore(); shape(c, body, None, 13); w = 16 + 110 * u
+    if col and u > 0:
+        light(c, 0, 0, 480, col, 0.9 * u)
+    shape(c, [(-330, 0), (-160, -w), (120, -w * 0.9), (330, 0), (150, w), (-120, w * 0.95)], g(0.02), 9)
+    for k in range(12):                                       # the stitches
+        if k / 12 < seam and u <= 0.02:
+            q = -300 + k * 54; brush(c, [(q - 13, -34), (q, 0), (q + 13, 34)], 11, WHITE, taper=0.1, salt=k)
+    c.restore()
+
+
+def coin(c, x, y, s, v=0.8, k=0, a=0.0):
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s * 0.8); c.arc(0, 0, 46, 0, 7); c.set_source_rgb(*g(v)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(8); c.stroke(); c.arc(0, 0, 31, 0, 7); c.set_source_rgb(*g(v * 0.5)); c.set_line_width(5); c.stroke(); K.text(c, "1", 0, 15, 40, g(v * 0.35), "Anton", bold=False); c.restore()
+
+
+def scraps(c, x, y, w, h, n=26, seed=4, coins=9, u=1.0):
+    """Torn paper and a few pennies."""
+    r = random.Random(seed)
+    for k in range(n):
+        px, py, q, a = x + r.uniform(-w, w), y + r.uniform(-h, h), r.uniform(26, 62), r.uniform(0, 6.3); v = r.uniform(0.55, 0.95)
+        if k < n * u:
+            shape(c, [(px + math.cos(a + b) * q * r.uniform(0.6, 1.2), py + math.sin(a + b) * q * 0.8) for b in (0, 1.3, 2.4, 3.6, 5.0)], g(v), 6, smooth=False, salt=k); brush(c, [(px - q * 0.4, py), (px, py + 3), (px + q * 0.4, py)], 4, g(0.3), salt=k)
+    for k in range(coins):
+        px, py = x + r.uniform(-w, w) * 0.9, y + r.uniform(-h, h)
+        if k < coins * u:
+            coin(c, px, py, 0.9, r.uniform(0.45, 0.75), k, r.uniform(-0.5, 0.5))
+
+
+def pudding(c, x, y, s, t=0.0, d=1.0, powder=True, col=None):
+    """A steamed pudding on a plate; powder falls on it out of a folded paper."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.save(); c.scale(1, 0.28); c.arc(0, 150, 330, 0, 7); c.restore(); c.set_source_rgb(*g(0.94)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(10); c.stroke()
+    shape(c, [(-230, 40), (-216, -130), (-130, -250), (0, -280), (130, -250), (216, -130), (230, 40), (120, 82), (-120, 82)], g(0.34), 11); r = random.Random(5)
+    for k in range(34):
+        a, q = r.uniform(3.4, 6.0), r.uniform(0.3, 0.95); c.arc(math.cos(a) * 210 * q, 30 + math.sin(a) * 290 * q, r.uniform(7, 15), 0, 7); c.set_source_rgb(*g(r.choice((0.08, 0.62)))); c.fill()
+    if powder:
+        u = min(1, t / (d * 0.8))
+        shape(c, [(-150 * u - 10, -236 + 34 * (1 - u)), (0, -284), (150 * u + 10, -236 + 34 * (1 - u)), (90 * u, -196), (30 * u, -228), (-40 * u, -190), (-96 * u, -214)], col or WHITE, 6)
+        shape(c, [(120, -620), (330, -690), (300, -560), (90, -520)], g(0.93), 8, smooth=False); brush(c, [(120, -616), (200, -590), (296, -566)], 7, g(0.4))
+        for k in range(34):
+            q = (r.random() + t * 1.5) % 1; px = 100 - 70 * q + r.uniform(-34, 34) * (0.4 + q); c.arc(px, -530 + 260 * q, r.uniform(4, 9), 0, 7); c.set_source_rgb(*(col or WHITE)); c.fill()
+    c.restore()
+
+
+def dress(c, x, y, s, v=0.7):
+    """A long dress on a hook."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    brush(c, [(0, -330), (34, -366), (4, -396), (-20, -366)], 11, g(0.8), taper=0.1); brush(c, [(-120, -258), (0, -326), (120, -258)], 15, g(0.6), taper=0.05)
+    for sx in (-1, 1):
+        shape(c, [(sx * 96, -262), (sx * 170, -200), (sx * 206, 60), (sx * 150, 70), (sx * 110, -120)], g(v * 0.8), 8, salt=sx)
+    shape(c, [(-60, -280), (0, -236), (60, -280), (126, -250), (104, -40), (120, 10), (270, 620), (0, 660), (-270, 620), (-120, 10), (-104, -40), (-126, -250)], g(v), 10)
+    shape(c, [(-108, -40), (108, -40), (116, 6), (-116, 6)], g(0.16), 6, smooth=False)
+    for k in range(8):
+        brush(c, [(-90 + k * 26, 20), (-140 + k * 40, 320), (-220 + k * 63, 622)], 7, g(v * 0.4), salt=k)
+    c.restore()
+
+
+def mountains(c, night=True):
+    """Blue Mountains: cliffs one behind the other, gum trees, bare ground in front."""
+    PL.sky(c, 0.03 if night else 0.25, 0.42 if night else 0.75, 900, moon=(820, 250, 54) if night else None, seed=41, clouds=20)
+    for k, (y, v) in enumerate(((760, 0.30), (850, 0.20), (950, 0.12))):
+        r = random.Random(k + 5); pts, x = [(-80, y + 260)], -80
+        while x < 1160:
+            h = r.uniform(40, 230) * (1.1 - 0.25 * k); w = r.uniform(120, 260); pts += [(x, y - h), (x + w * 0.8, y - h - r.uniform(-20, 26)), (x + w * 0.9, y - h * 0.4)]; x += w
+        shape(c, pts + [(1160, y + 260)], g(v), 7, smooth=False, salt=k)
+        for q in range(26):
+            x = r.uniform(-40, W); brush(c, [(x, y - 60), (x + 6, y), (x - 4, y + 90)], 4, g(v * 0.4), salt=q)
+        S.mist(c, 0.0, y + 40, y + 110, 0.7, 8, seed=k, a=0.16)
+    shape(c, [(-80, 1080), (240, 1050), (640, 1070), (1160, 1040), (1160, H + 60), (-80, H + 60)], g(0.26), 9)
+    for x, y, L, a in ((70, 1120, 250, -1.42), (1010, 1110, 270, -1.7), (930, 1060, 130, -1.5)):
+        PL.tree(c, x, y, L, a, 36 if L > 200 else 18, random.Random(int(x)), v=0.05)
+        r = random.Random(int(x) + 1)
+        for k in range(15):                                   # thin crowns
+            px, py = x + r.uniform(-0.9, 0.9) * L, y - L * r.uniform(1.6, 2.6); shape(c, [(px + math.cos(b) * 60 * L / 250, py + math.sin(b) * 30 * L / 250) for b in (0, 1, 2, 3.1, 4.2, 5.2)], g(r.uniform(0.07, 0.2)), 4, salt=k)
+    r = random.Random(12)
+    for k in range(90):
+        x, y = r.uniform(-20, W), r.uniform(1110, 1890); q = (y - 900) / 800
+        if k % 3:
+            brush(c, [(x, y), (x + 6, y - 30 * q), (x + 20 * q, y - 54 * q)], 5 * q + 1, g(r.choice((0.07, 0.52))), salt=k)
+        else:
+            shape(c, [(x + math.cos(b) * 26 * q, y + math.sin(b) * 14 * q) for b in (0, 1.3, 2.5, 3.8, 5.1)], g(r.uniform(0.12, 0.5)), 4, smooth=False, salt=k)
+
+
+def trench(c, x, y, w, h, col=None, u=1.0, heap=True):
+    """A long narrow hole in the ground and the earth that came out of it."""
+    if heap:
+        r = random.Random(7)
+        for k in range(70):
+            a, q = r.uniform(-1, 1), r.random(); px, py = x - w * 0.78 + a * w * 0.42 * (1 - 0.6 * q), y + 20 - q * h * 0.8; z = r.uniform(18, 44)
+            shape(c, [(px + math.cos(b) * z, py + math.sin(b) * z * 0.7) for b in (0, 1.2, 2.4, 3.6, 5.0)], g(r.uniform(0.10, 0.36)), 4, smooth=False, salt=k)
+    if col:
+        light(c, x, y, w, col, 0.9 * u)
+    shape(c, [(x - w * 0.42, y - h * 0.4), (x + w * 0.40, y - h * 0.44), (x + w * 0.54, y + h * 0.44), (x - w * 0.52, y + h * 0.46)], g(0.01), 12, smooth=False)
+    shape(c, [(x - w * 0.42, y - h * 0.4), (x + w * 0.40, y - h * 0.44), (x + w * 0.41, y - h * 0.20), (x - w * 0.43, y - h * 0.16)], g(0.20), 7, smooth=False)
+
+
+def in_hole(c, who, x, y, s, m="calm", u=0.5, look=(0, 0), dig=None, t=0.0, w=430, h=120, **k):
+    """Somebody standing in a hole up to the waist. y = the front edge of the hole."""
+    shape(c, [(x - w * 0.45, y - h), (x + w * 0.45, y - h), (x + w * 0.56, y), (x - w * 0.56, y)], g(0.01), 11, smooth=False)
+    c.save(); c.rectangle(-900, -900, 3000, 900 + y - 8); c.clip()
+    if dig is not None and not I.HIDE[0]:
+        shovel(c, x + 165 * s, y - 250 * s, 1.0 * s, 0.30 + dig * math.sin(t * 2.6))
+    person(c, who, x, y - 420 * s, s, look=look, legs=False, **{**S.mood(m, u), **k}); c.restore()
+    shape(c, [(x - w * 0.62, y - 8), (x + w * 0.62, y - 8), (x + w * 0.70, y + 46), (x - w * 0.70, y + 46)], g(0.30), 9, smooth=False)
+
+
+def tall_ship(c, x, y, s, t=0.0, flip=1, v=0.75):
+    """A three-master under sail. y = the waterline."""
+    c.save(); c.translate(x, y); c.rotate(0.025 * math.sin(t * 1.1)); c.scale(s * flip, s)
+    for k, m in enumerate((-250, 0, 240)):
+        H0 = (560, 660, 600)[k]; shape(c, [(m - 9, -60), (m + 9, -60), (m + 5, -H0), (m - 5, -H0)], g(0.24), 5, smooth=False, salt=k)
+        for q in range(4):
+            w, y0, y1 = 112 - q * 19, -110 - q * H0 * 0.205, -110 - (q + 0.90) * H0 * 0.205
+            shape(c, [(m - w, y0), (m, y0 + 22), (m + w + 14, y0), (m + w * 0.84 + 6, y1), (m, y1 + 6), (m - w * 0.84, y1)], g(v - 0.09 * (q % 2)), 6, salt=q + 5 * k)
+            brush(c, [(m - w * 0.4, y0 + 4), (m - w * 0.36, (y0 + y1) / 2), (m - w * 0.3, y1 + 8)], 5, g(v * 0.5), salt=q)
+    for q in range(3):
+        shape(c, [(290 + q * 50, -90 - q * 6), (250, -470 + q * 90), (300 + q * 30, -200)], g(v * 0.9), 5, smooth=False, salt=q)
+    brush(c, [(370, -78), (460, -120), (560, -170)], 15, g(0.3), taper=0.2)
+    shape(c, [(-400, -108), (-330, -70), (330, -66), (410, -100), (366, 26), (-350, 30)], g(0.12), 9, smooth=False); shape(c, [(-392, -86), (-330, -50), (330, -46), (402, -78), (398, -62), (330, -30), (-330, -34), (-388, -70)], g(0.86), 4, smooth=False); c.restore()
+
+
+def open_sea(c):
+    """Nothing but water and a big moon."""
+    PL.sky(c, 0.02, 0.34, 900, moon=(330, 420, 120), seed=44, clouds=18)
+    grad(c, 0, 930, 0, H, 0.10, 0.26, [(-60, 936), (W + 60, 936), (W + 60, H + 60), (-60, H + 60)]); r = random.Random(9)
+    for k in range(110):
+        q = (k / 110) ** 1.4; y = 950 + q * 930; x = r.uniform(-120, W); L = 40 + 150 * q
+        brush(c, [(x, y), (x + L * 0.5, y - 16 * q), (x + L, y + 6 * q)], 3 + 9 * q, g(0.85 if abs(x + L / 2 - 330) < 130 + 120 * q and k % 2 else r.choice((0.05, 0.40))), salt=k)
+
+
+def deck(c):
+    """On board at night: planks, a mast, ropes, the sea."""
+    PL.sky(c, 0.03, 0.32, 900, moon=(860, 300, 46), seed=46, clouds=18); grad(c, 0, 900, 0, 1120, 0.08, 0.2, [(-60, 900), (W + 60, 900), (W + 60, 1130), (-60, 1130)])
+    shape(c, [(-60, 1090), (1140, 1090), (1140, 1130), (-60, 1130)], g(0.5), 8, smooth=False)
+    for k in range(10):
+        shape(c, [(k * 124 - 30, 1130), (k * 124 - 4, 1130), (k * 124 - 4, 1250), (k * 124 - 30, 1250)], g(0.34), 6, smooth=False, salt=k)
+    shape(c, [(-60, 1250), (1140, 1250), (1140, H + 60), (-60, H + 60)], g(0.28), 9, smooth=False)
+    for k in range(12):
+        x = 540 + (k - 5.5) * 80; brush(c, [(x, 1254), (540 + (k - 5.5) * 130, 1560), (540 + (k - 5.5) * 190, H + 40)], 7, g(0.06), taper=0.05, salt=k)
+    shape(c, [(486, 1380), (500, -60), (580, -60), (594, 1380)], g(0.20), 10, smooth=False)
+    for y in (700, 860):
+        shape(c, [(480, y), (600, y), (602, y + 34), (478, y + 34)], g(0.62), 6, smooth=False)
+    for sx in (-1, 1):                                        # shrouds
+        for k in range(4):
+            brush(c, [(540 + sx * 20, 60), (540 + sx * (190 + k * 60), 600), (540 + sx * (330 + k * 90), 1100)], 6, g(0.55), taper=0.05, salt=k)
+        for k in range(8):
+            u = 0.25 + k * 0.09; y = 60 + 1040 * u; brush(c, [(540 + sx * (20 + 310 * u), y), (540 + sx * (30 + 440 * u), y + 5), (540 + sx * (20 + 580 * u), y)], 4, g(0.5), taper=0.05, salt=k)
+
+
+def mansion(c, lit=(), dark=False):
+    """A big half-timbered house among palms: Los Angeles, 1920. lit = windows with a light (0..5)."""
+    PL.sky(c, 0.04, 0.34, 900, moon=(880, 240, 48), seed=48, clouds=18)
+    for x, h, s in ((60, 720, 1.0), (985, 780, 1.1), (150, 560, 0.7)):
+        brush(c, [(x, 1230), (x + 16, 1230 - h * 0.5), (x + 4, 1230 - h)], 26 * s, g(0.10), taper=0.2)
+        for k in range(10):
+            a = -math.pi * (k + 0.5) / 10; brush(c, [(x + 4, 1230 - h), (x + 4 + math.cos(a) * 90 * s, 1230 - h + math.sin(a) * 74 * s), (x + 4 + math.cos(a) * 160 * s, 1230 - h + math.sin(a) * 40 * s + 50 * s)], 17 * s, g(0.13 + 0.05 * (k % 2)), salt=k)
+    shape(c, [(150, 1230), (150, 760), (930, 760), (930, 1230)], g(0.44), 10, smooth=False); shape(c, [(110, 776), (190, 600), (890, 600), (970, 776)], g(0.11), 10, smooth=False)
+    for x0, x1, yt in ((190, 470, 420), (640, 890, 450)):     # two gables with dark timber
+        xm = (x0 + x1) / 2; shape(c, [(x0, 1230), (x0, 700), (xm, yt), (x1, 700), (x1, 1230)], g(0.66), 10, smooth=False)
+        for q in (-1, 1):
+            brush(c, [(xm, yt - 14), (xm + q * (x1 - x0) * 0.27, (yt + 700) / 2 - 10), (xm + q * (x1 - x0) * 0.56, 720)], 30, g(0.07), taper=0.05)
+        for y in (700, 930):
+            shape(c, [(x0, y), (x1, y), (x1, y + 24), (x0, y + 24)], g(0.09), 5, smooth=False)
+        for q in (0.0, 0.30, 0.62, 0.93):
+            x = x0 + (x1 - x0) * q; shape(c, [(x, 724), (x + 18, 724), (x + 18, 930), (x, 930)], g(0.09), 5, smooth=False)
+        shape(c, [(xm - 9, yt + 40), (xm + 9, yt + 40), (xm + 9, 700), (xm - 9, 700)], g(0.09), 5, smooth=False)
+    for k, (x, y, w, h) in enumerate(((276, 760, 100, 130), (724, 760, 96, 130), (250, 990, 150, 170), (700, 990, 140, 170), (500, 800, 90, 120))):
+        shape(c, [(x, y), (x + w, y), (x + w, y + h), (x, y + h)], g(0.96 if k in lit else 0.03), 7, smooth=False)
+        for q in (1, 2):
+            brush(c, [(x + w * q / 3, y), (x + w * q / 3, y + h / 2), (x + w * q / 3, y + h)], 6, g(0.35), taper=0.02)
+    shape(c, [(490, 1230), (490, 1040), (554, 985), (618, 1040), (618, 1230)], g(0.05), 9); shape(c, [(740, 600), (740, 400), (800, 400), (800, 600)], g(0.30), 8, smooth=False)
+    shape(c, [(-80, 1230), (1160, 1230), (1160, H + 60), (-80, H + 60)], g(0.15), 8, smooth=False); shape(c, [(490, 1236), (620, 1236), (800, H + 60), (300, H + 60)], g(0.40), 7, smooth=False)
+
+
+def basement(c):
+    """A stone cellar: wooden stairs come down on the right, black under them."""
+    b = PL.Box(540, 760, 800, 780, 1120, 1.9)
+    b.shell(c, 0.26, 0.16, 0.18, 0.09, 0.26, 0.6); (x0, y0), (x1, y1) = b.p(-1, -1, b.Z), b.p(1, 1, b.Z); r = random.Random(8)
+    for q in range(11):
+        x = x0 - 40 * (q % 2)
+        while x < x1:
+            w = r.uniform(70, 130); xa, xb = max(x0, x), min(x1, x + w)
+            if xb - xa > 14:
+                yy = y0 + (y1 - y0) * q / 11; shape(c, [(xa + 3, yy + 3), (xb - 3, yy + 3), (xb - 3, yy + (y1 - y0) / 11 - 3), (xa + 3, yy + (y1 - y0) / 11 - 3)], g(0.24 + r.uniform(-0.08, 0.10)), 5, smooth=False, salt=int(x) + q)
+            x += w
+    b.grime(c, 5, 8); b.edges(c, 7)
+    shape(c, [(610, 1330), (1000, 560), (1140, 560), (1140, 1330)], g(0.0), 0, smooth=False)
+    for k in range(9):                                        # the stairs
+        x, y = 600 + k * 54, 1290 - k * 94; shape(c, [(x, y), (x + 150, y - 8), (x + 160, y + 18), (x + 6, y + 26)], g(0.62 - 0.03 * k), 8, smooth=False, salt=k)
+    shape(c, [(560, 1346), (600, 1330), (1100, 440), (1064, 430)], g(0.34), 9, smooth=False); shape(c, [(700, 1346), (740, 1336), (1180, 560), (1150, 540)], g(0.24), 9, smooth=False)
+    PL.bulb(c, 400, 300, 0.9, 0.9)
+
+
+def soil(c, x, y, s, u=1.0, shrooms=0.0, n=120):
+    """A heap of earth; mushrooms come up on it."""
+    r = random.Random(9)
+    for k in range(int(n * u)):
+        q = (k / n) ** 0.8; a = r.uniform(-1, 1); px, py = x + a * 380 * s * (1 - 0.8 * q), y - 260 * s * q * (1 - 0.25 * abs(a)); z = r.uniform(22, 50) * s
+        shape(c, [(px + math.cos(b) * z * r.uniform(0.8, 1.2), py + math.sin(b) * z * 0.7) for b in (0, 1.2, 2.4, 3.6, 5.0)], g(r.uniform(0.09, 0.30)), 5, smooth=False, salt=k)
+    for k, (dx, dy, q) in enumerate(((-210, -50, 0.9), (-110, -150, 1.2), (10, -230, 1.4), (120, -140, 1.0), (230, -40, 1.1), (30, -60, 0.8))):
+        v = max(0.0, min(1.0, shrooms * 6 - k))
+        if v > 0:
+            c.save(); c.translate(x + dx * s, y + dy * s); c.scale(q * s * v, q * s * v)
+            shape(c, [(-15, 10), (-12, -60), (12, -60), (17, 10)], g(0.90), 7); shape(c, [(-62, -56), (-50, -100), (0, -124), (50, -100), (62, -56), (0, -44)], g(0.97), 8); c.restore()
+
+
+def one_arm(c, who, x, y, s, m="sick", u=0.5, look=(0, 0)):
+    """Somebody whose left sleeve is empty and pinned up (somebody made it up: see peete)."""
+    b = who.get("build", 1.0)
+    side = [(-60, -900), (-150, -400), (-150, -120), (-74, 10), (-150, 40), (-190, 92), (-176, 200), (-150, 330), (-150, 480), (-140, 1100)]
+    c.save(); c.translate(x, y); c.scale(s, s); I.trace(c, [(q * b, yy) for q, yy in side] + [(500, 1100), (500, -900)]); c.restore(); c.save(); c.clip(); person(c, who, x, y, s, look=look, **S.mood(m, u)); c.restore()
+    if not I.HIDE[0]:
+        c.save(); c.translate(x, y); c.scale(s, s); v = who.get("top", 0.3)
+        shape(c, [(-118 * b, 44), (-182 * b, 66), (-214 * b, 140), (-196 * b, 262), (-130 * b, 270), (-124 * b, 160)], g(v), 7); brush(c, [(-190 * b, 236), (-160 * b, 214), (-130 * b, 232)], 7, g(0.05)); brush(c, [(-184 * b, 222), (-160 * b, 200), (-136 * b, 206)], 6, WHITE, taper=0.1); c.restore()
+
+
+def _name(c, x, y, s, wobble, u, n=30, seed=2, w=11, col=None):
+    """A signature nobody can read. wobble = by the wrong hand."""
+    r = random.Random(seed); pts = []
+    for k in range(n * 4):
+        q = k / (n * 4 - 1); amp = 60 if q < 0.10 or 0.50 < q < 0.60 else 24
+        pts.append((x + (q * 470 + 17 * math.sin(k * 1.05)) * s, y - (amp * abs(math.sin(k * 0.52)) + 12 * math.sin(q * 5)) * s + wobble * (r.uniform(-15, 15) + 24 * math.sin(k * 0.23)) * s))
+    m = max(2, int(len(pts) * max(0.0, min(1.0, u))))
+    if u > 0:
+        c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:m]]; c.set_line_join(1); c.set_source_rgb(*(col or g(0.03))); c.set_line_width(w * s); c.stroke()
+    return pts[m - 1]
+
+
+def cheque(c, x, y, s, u=1.0, wobble=1.0, tilt=-0.03, who_hand=0.86, col=None, payee="LOUISE PEETE", total="$"):
+    """A cheque that is being signed."""
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s)
+    shape(c, [(-440, -230), (440, -230), (440, 230), (-440, 230)], g(0.92), 11, smooth=False); shape(c, [(-416, -206), (416, -206), (416, 206), (-416, 206)], None, 4, smooth=False)
+    K.text(c, "BANK OF LOS ANGELES", -80, -140, 44, g(0.10), "Courier Prime", bold=True); K.text(c, "PAY TO", -330, -40, 34, g(0.25), "Courier Prime", bold=True); K.text(c, payee, -80, -38, 48, g(0.05), "Courier Prime", bold=True)
+    shape(c, [(230, -92), (400, -92), (400, -22), (230, -22)], g(0.99), 6, smooth=False); K.text(c, total, 315, -36, 52, g(0.05), "Anton", bold=False)
+    for q in ((-250, -20, 200), (-400, 40, 400), (-80, 150, 410)):
+        brush(c, [(q[0], q[1]), ((q[0] + q[2]) / 2, q[1] + 2), (q[2], q[1])], 5, g(0.35), taper=0.02)
+    px, py = _name(c, -70, 140, 1.0, wobble, u, col=tuple(0.55 * v for v in col) if col else None)
+    if who_hand:                                              # the left hand
+        c.translate(px, py); c.rotate(-0.55); shape(c, [(3, 0), (-12, -40), (-14, -230), (14, -230), (12, -40)], g(0.12), 5, smooth=False); I.hand(c, -6, -110, -0.2, who_hand, 1.5, -1, 0.1, 4)
+    c.restore()
+
+
+def two_names(c, x, y, s, u0=1.0, u1=1.0, title="PAROLE REPORT", col=None):
+    """The same name twice: one steady hand, one that is not."""
+    c.save(); c.translate(x, y); c.rotate(0.02); c.scale(s, s); shape(c, [(-360, -460), (360, -456), (356, 460), (-364, 456)], g(0.92), 10, smooth=False)
+    K.text(c, title, 0, -340, min(76, 76 * 620 / max(1.0, K.text_width(c, title, 76, "Courier Prime", True))), g(0.06), "Courier Prime", bold=True)
+    for k in range(3):
+        brush(c, [(-300, -260 + k * 44), (0, -258 + k * 44), (300 - 120 * (k == 2), -260 + k * 44)], 7, g(0.55), taper=0.02)
+    for k, (yy, m, wb, u) in enumerate(((20, "MAY", 0.0, u0), (270, "JUNE", 1.2, u1))):
+        K.text(c, m, -230, yy - 70, 48, g(0.3), "Courier Prime", bold=True)
+        if k and col and u > 0.6:
+            light(c, 20, yy - 20, 330, col, 0.7); shape(c, [(-310, yy - 60), (310, yy - 60), (310, yy + 34), (-310, yy + 34)], tuple(0.5 + 0.5 * v for v in col), 4, smooth=False)
+        _name(c, -240, yy, 1.0, wb, u, seed=2); brush(c, [(-300, yy + 30), (0, yy + 32), (300, yy + 30)], 5, g(0.3), taper=0.02)
+    c.restore()
+
+
+def garden(c):
+    """A backyard in California: a big avocado tree, a white fence."""
+    PL.sky(c, 0.04, 0.36, 900, moon=(200, 260, 50), seed=51, clouds=18)
+    for k in range(12):
+        x = -30 + k * 100; shape(c, [(x, 1130), (x, 860), (x + 42, 820), (x + 84, 860), (x + 84, 1130)], g(0.52), 7, smooth=False, salt=k)
+    shape(c, [(-80, 1110), (400, 1090), (1160, 1115), (1160, H + 60), (-80, H + 60)], g(0.17), 8)
+    shape(c, [(590, 1190), (640, 900), (610, 700), (720, 700), (735, 900), (800, 1200), (690, 1170)], g(0.15), 10); r = random.Random(14)
+    for k in range(6):
+        a = -2.7 + k * 0.45; brush(c, [(670, 760), (670 + math.cos(a) * 150, 740 + math.sin(a) * 130), (670 + math.cos(a) * 330, 720 + math.sin(a) * 270)], 34, g(0.14), salt=k)
+    for k in range(110):                                      # leaves
+        a, q = r.uniform(0, 6.283), r.random() ** 0.6; x, y = 660 + math.cos(a) * 430 * q, 540 + math.sin(a) * 280 * q; b = r.uniform(0, 6.3)
+        shape(c, [(x + math.cos(b) * 62, y + math.sin(b) * 62), (x + math.cos(b + 1.5) * 22, y + math.sin(b + 1.5) * 22), (x - math.cos(b) * 62, y - math.sin(b) * 62), (x + math.cos(b - 1.5) * 22, y + math.sin(b - 1.5) * 22)], g(r.uniform(0.10, 0.40)), 4, salt=k)
+    for x, y in ((420, 700), (560, 780), (800, 760), (930, 690), (690, 640), (330, 600)):
+        brush(c, [(x, y - 90), (x + 2, y - 60), (x, y - 40)], 6, g(0.3)); shape(c, [(x, y - 52), (x + 26, y - 14), (x + 38, y + 30), (x + 18, y + 62), (x - 18, y + 62), (x - 38, y + 30), (x - 26, y - 14)], g(0.44), 7); brush(c, [(x - 16, y - 4), (x - 22, y + 20), (x - 16, y + 38)], 7, g(0.85))
+    for k in range(80):
+        x, y = r.uniform(-20, W), r.uniform(1140, 1890); q = (y - 900) / 800; brush(c, [(x, y), (x + 5, y - 28 * q), (x + 16 * q, y - 50 * q)], 5 * q + 1, g(r.choice((0.06, 0.45))), salt=k)
+
+
+def xcandle(c, x, y, s, t=0.0):
+    """One candle in a holder, burning."""
+    light(c, x, y - 190 * s, 420 * s, (1, 0.95, 0.82), 0.8); c.save(); c.translate(x, y); c.scale(s, s)
+    c.save(); c.scale(1, 0.3); c.arc(0, 60, 92, 0, 7); c.restore(); c.set_source_rgb(*g(0.4)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(8); c.stroke()
+    shape(c, [(-24, 14), (-22, -140), (22, -140), (24, 14)], g(0.93), 8, smooth=False); w = 5 * math.sin(t * 9); brush(c, [(0, -140), (2, -152), (0, -162)], 6, g(0.1))
+    shape(c, [(-17, -170), (-13 + w, -204), (w, -246), (14 + w, -204), (17, -170), (0, -154)], (1, 0.95, 0.82), 4); c.restore()
