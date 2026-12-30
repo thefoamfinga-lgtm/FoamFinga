@@ -10,7 +10,8 @@ they are in the owner's private claude.ai project, `claude/foamfinga-repo-privat
 - Render: `python -m yourlife.noir NAME OUT.mp4` (`--stills DIR` = one frame per scene). Finished scenes are cached in `.cache/scenes/`.
 - New lines: `python tools/export_lines.py NAME`, then `narrate.yml` with `episodes=NAME`; recordings land in the branch `voices` as wav; convert to `yourlife/voice/NAME/whisper/KEY.ogg`.
 - Finished mp4s wait in the branch `floor-queue`, captions in `floor/queue.json`. `floor.yml` schedules the day's posts at 8:17 am Eastern. `history/floor.json` = what went out.
-  `floor/post.py`: `plan | today | list | swap EP... | replace EP... | youtube EP`.
+  `floor/post.py`: `plan | today | list | swap EP... | replace EP... | youtube EP | clean [look]`.
+- Videos are hosted for TikTok on the Pages site (1 GB limit). `today` first deletes the ones whose posts were sent, for good (files and history; `tiktok.clean`). Scheduled, failed or unknown ones stay.
 - On-screen text stays between y 275 and 1540 of 1080x1920 (`noir.SAFE_*`).
 
 ## Others

@@ -2,7 +2,8 @@
 
 Buffer only accepts media by public link, so each video is first published on the channel's GitHub Pages site
 (https://thefoamfinga-lgtm.github.io/v/...), which needs PAGES_TOKEN: a fine-grained token with Contents
-read/write on that one repo. Videos older than KEEP_DAYS are removed from the site on later runs.
+read/write on that one repo. Videos older than KEEP_DAYS are removed from the site on later runs; clean() deletes videos for good,
+from the site's files and from its history (floor/post.py does that every day with videos whose posts were sent).
 
 Review mode: the post is sent as a Buffer *reminder* (you tap Post in the Buffer app). Otherwise it auto-publishes.
 Run `python -m pipeline.tiktok --check` to test the Buffer key, the TikTok channel and the Pages token."""
@@ -120,8 +121,47 @@ def _git(*args, cwd=None):
     subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True, timeout=300)      # a push once hung for 25 minutes
 
 
-def host(mp4, name, log=print):
-    """Commit the video to the Pages site and wait until its public URL serves it."""
+def status(post_id):
+    """What Buffer says about a post: draft, error, needs_approval, scheduled, sending or sent."""
+    return gql("query($i: PostInput!) { post(input: $i) { status } }", {"i": {"id": post_id}})["post"]["status"]
+
+
+def clean(gone, log=print, dry=False, url=None):
+    """Delete hosted videos for good: gone(path) says which ones ("v/20261230-0541-x.mp4"). Copies that are only left in the history go too.
+    Nothing else on the site changes, and if anybody pushed in the meantime nothing is deleted. Returns the paths that went."""
+    url = url or f"https://x-access-token:{os.environ['PAGES_TOKEN']}@github.com/{PAGES_REPO}.git"
+    tmp = tempfile.mkdtemp()
+    repo = os.path.join(tmp, "site.git")
+    env = {**os.environ, "FILTER_BRANCH_SQUELCH_WARNING": "1"}
+    git = lambda *a: subprocess.run(["git", "-c", "core.quotepath=off", *a], cwd=repo, env=env, check=True, capture_output=True, text=True, timeout=600).stdout
+    try:
+        _git("clone", "-q", "--bare", "--filter=blob:none", url, repo)      # names only: the videos themselves are not downloaded
+        git("config", "user.name", "foam-finger-bot"); git("config", "user.email", "actions@users.noreply.github.com")
+        head, old = git("symbolic-ref", "--short", "HEAD").strip(), git("rev-parse", "HEAD").strip()
+        tree = lambda: {l.split("\t", 1)[1]: l.split("\t", 1)[0] for l in git("ls-tree", "-r", "HEAD").splitlines()}
+        before = tree()
+        ever = {f for f in git("log", "--format=", "--name-only", "--no-renames", "HEAD", "--", "v").splitlines() if f}
+        drop = sorted(f for f in ever if f.startswith("v/") and (f not in before or gone(f)))
+        log(f"site: {len([f for f in before if f.startswith('v/')])} videos, {len(drop)} to delete for good" + (" (not deleted, only looking)" if dry else ""))
+        for f in drop:
+            log(f"  {f}" + ("" if f in before else " (only in the history)"))
+        if dry or not drop:
+            return drop
+        lst = os.path.join(tmp, "drop.txt")
+        with open(lst, "w") as o:
+            o.write("\n".join(drop) + "\n")
+        git("filter-branch", "-f", "--prune-empty", "--index-filter", f"git --literal-pathspecs rm -rq --cached --ignore-unmatch --pathspec-from-file={lst}", "--", head)
+        if tree() != {k: v for k, v in before.items() if k not in drop}:
+            raise RuntimeError("the cleaned site isn't the old one minus those videos: nothing deleted")
+        git("push", "-q", f"--force-with-lease={head}:{old}", "origin", f"{head}:{head}")
+        log(f"deleted {len(drop)}")
+        return drop
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def host(mp4, name, log=print, prune=True):
+    """Commit the video to the Pages site and wait until its public URL serves it. prune = take videos older than KEEP_DAYS off the site."""
     tok = os.environ["PAGES_TOKEN"]
     tmp = tempfile.mkdtemp()
     repo = os.path.join(tmp, "site")
@@ -131,7 +171,7 @@ def host(mp4, name, log=print):
     cutoff = (datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)).strftime("%Y%m%d")
     for f in os.listdir(vdir):                      # files are named YYYYMMDD-...; old ones come off the site
         m = re.match(r"(\d{8})-", f)
-        if m and m.group(1) < cutoff:
+        if prune and m and m.group(1) < cutoff:
             os.remove(os.path.join(vdir, f))
     shutil.copy(mp4, os.path.join(vdir, name))
     if not os.path.exists(os.path.join(repo, ".nojekyll")):

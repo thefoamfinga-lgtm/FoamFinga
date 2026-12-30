@@ -7,10 +7,14 @@ floor/queue.json; what went out in history/floor.json. No repeats, and nothing i
     python floor/post.py today           schedule today's posts
     python floor/post.py now EPISODE     one episode, right away
     python floor/post.py youtube EPISODE one episode to YouTube only, right away
+    python floor/post.py clean [look]    delete videos that are out from the hosting site, for good ("look": only show which)
+
+`today` cleans first (ten videos a day add up fast; the site may hold 1 GB). Only videos whose post Buffer calls "sent" are deleted.
 
 YouTube Shorts gets the same videos at the same times when floor/config.json says "youtube": true (approved on 12/28).
 """
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -82,7 +86,7 @@ def send(cfg, when, ep, yt=None):
     from pipeline import tiktok as T
     _, ch, _ = T.tiktok_channel(cfg["account"])
     mp4 = fetch(ep["file"])
-    url = T.host(mp4, f"{datetime.now(timezone.utc):%Y%m%d-%H%M}-{ep['id']}.mp4")
+    url = T.host(mp4, f"{datetime.now(timezone.utc):%Y%m%d-%H%M}-{ep['id']}.mp4", prune=False)      # clean() decides what goes, not the date
     when = max(when, datetime.now(ET) + timedelta(minutes=2))      # hosting takes a few minutes
     T.due_time = lambda now=None: when.astimezone(timezone.utc)
     p = T.create_post(ch["id"], url, ep["caption"], ep["thumb_ms"], False)
@@ -98,6 +102,36 @@ def send(cfg, when, ep, yt=None):
         except Exception as e:
             print("::warning::YouTube upload failed for", ep["id"], e, getattr(e, "read", lambda: b"")()[:300])
     print("scheduled", ep["id"], when, p["id"])
+
+
+def is_out(name, done, now, status):
+    """May this hosted file ("v/20261230-0541-petiot.mp4") be deleted? Only if every post of that episode was due an hour ago or more and was really sent."""
+    m = re.fullmatch(r"v/\d{8}-\d{4}-(.+)\.mp4", name)
+    posts = [d for d in done if m and d["id"] == m[1]]
+    if not posts or any(datetime.fromisoformat(d["due"]) > now - timedelta(hours=1) for d in posts):
+        return False
+    for d in posts:
+        try:
+            s = status(d["post"])
+        except Exception as e:
+            s = f"unknown ({str(e)[:120]})"
+        if s != "sent":
+            print(f"::warning::{d['id']}: its TikTok post is '{s}', so its video stays on the site")
+            return False
+    return True
+
+
+def clean(done, now, dry=False):
+    """Posted videos leave the hosting site for good. A problem here never stops the posts."""
+    from pipeline import tiktok as T
+    seen = {}
+    ask = lambda p: seen[p] if p in seen else seen.setdefault(p, T.status(p))
+    try:
+        for d in done[-12:] if dry else []:
+            print(" ", d["id"], "due", d["due"][:16], "Buffer says:", ask(d["post"]))
+        T.clean(lambda f: is_out(f, done, now, ask), dry=dry)
+    except Exception as e:                                     # never print the command: it holds the token
+        print("::warning::the hosting site was not cleaned:", type(e).__name__, "" if isinstance(e, subprocess.SubprocessError) else str(e)[:200])
 
 
 def pull(done, eps, youtube=True):
@@ -164,6 +198,8 @@ def main():
     now, what = datetime.now(ET), sys.argv[1]
     if what == "probe":
         return probe()
+    if what == "clean":
+        return clean(done, now, dry="look" in sys.argv[2:])
     if what == "list":
         return listing(cfg)
     if what == "pull":                                        # pull ep1 ep2: take scheduled posts back so that they can be replaced
@@ -210,6 +246,8 @@ def main():
     if not cfg["account"]:
         print("no account set in floor/config.json: nothing posted")
         return
+    if what == "today":
+        clean(done, now)
     for when, ep in jobs:
         send(cfg, when, ep)
     if what == "today" and cfg.get("youtube"):
