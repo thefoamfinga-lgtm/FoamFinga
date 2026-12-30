@@ -1,0 +1,122 @@
+{
+ "place": "AMY ARCHER GILLIGAN",
+ "year": "1914",
+ "search": "amy archer-gilligan",
+ "caption": "He paid her $1,000 to look after him until he died. Connecticut, 1914.\n\nA true story. Look up Amy Archer-Gilligan.\n\n#amyarchergilligan #connecticut #arsenicandoldlace #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "gilligan",
+  "first": "AMY ARCHER",
+  "last": "GILLIGAN",
+  "where": "CONNECTICUT, 1914",
+  "color": [
+   0.44,
+   0.54,
+   1.0
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Amy Archer-Gilligan. Connecticut, 1914.",
+   "say": "Amy Archer Gilligan. Connecticut. Nineteen fourteen."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "You pay a woman a thousand dollars. She has to take care of you until you die.",
+   "key": "until you die"
+  },
+  {
+   "line": "It costs the same if you live twenty years. Or two weeks.",
+   "key": "Or two weeks"
+  },
+  {
+   "line": "It's 1914 in Connecticut. You're about sixty. You're healthy. But you don't want to grow old alone.",
+   "key": "You're healthy",
+   "say": "It's nineteen fourteen in Connecticut. You're about sixty. You're healthy. But you don't want to grow old alone."
+  },
+  {
+   "line": "There's a big house on a quiet street. It's a home for old people.",
+   "key": "a home for old people"
+  },
+  {
+   "line": "The owner is a tiny woman called Amy. She even gave the church a new window.",
+   "key": "Amy"
+  },
+  {
+   "line": "You sign. You pay once and you never have to pay again.",
+   "key": "never have to pay again"
+  },
+  {
+   "line": "People die here. But they're old. So nobody thinks much about it.",
+   "key": "People die here"
+  },
+  {
+   "line": "The undertaker only comes at night. Amy says she doesn't want to upset the others.",
+   "key": "only comes at night"
+  },
+  {
+   "line": "Then she writes you a letter. She needs another five hundred dollars.",
+   "key": "five hundred dollars"
+  },
+  {
+   "line": "One day in May you're working in the yard. You look fine. Then suddenly you're dead.",
+   "key": "suddenly you're dead"
+  },
+  {
+   "line": "The doctor writes down a stomach ulcer.",
+   "key": "a stomach ulcer"
+  },
+  {
+   "line": "But your sister goes through your papers. She finds the letter about the money.",
+   "key": "the letter"
+  },
+  {
+   "line": "The state's attorney isn't interested. So she goes to the newspaper.",
+   "key": "the newspaper"
+  },
+  {
+   "line": "One man there writes about everybody who dies in town. He's been wondering about that house too.",
+   "key": "wondering"
+  },
+  {
+   "line": "He asks at the drugstore. Amy keeps buying arsenic. She says it's for the rats.",
+   "key": "arsenic"
+  },
+  {
+   "line": "Then they count. Sixty people have died in that house. Forty-eight of them in five years.",
+   "key": "Sixty people"
+  },
+  {
+   "line": "So the police open five graves. They find poison in every single one.",
+   "key": "every single one"
+  },
+  {
+   "line": "One is yours. One is her husband's. He died three months after the wedding.",
+   "key": "her husband's"
+  },
+  {
+   "line": "Now the price makes sense. Every empty bed was worth another thousand dollars.",
+   "key": "Every empty bed"
+  },
+  {
+   "line": "She was sentenced to death. But she got a second trial. She died in an asylum in 1962.",
+   "key": "in 1962",
+   "say": "She was sentenced to death. But she got a second trial. She died in an asylum in nineteen sixty-two."
+  },
+  {
+   "line": "And somebody turned her story into a comedy. It was a huge hit on Broadway.",
+   "key": "a comedy"
+  },
+  {
+   "line": "Look up Amy Archer-Gilligan.",
+   "key": "Amy Archer-Gilligan",
+   "say": "Look up Amy Archer Gilligan.",
+   "end": true
+  }
+ ]
+}

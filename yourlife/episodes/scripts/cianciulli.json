@@ -1,0 +1,125 @@
+{
+ "place": "LEONARDA CIANCIULLI",
+ "year": "1940",
+ "search": "soap maker of correggio",
+ "caption": "Her friend asked her to write the postcards before she left. Italy, 1940.\n\nA true story. Look up the Soap-Maker of Correggio.\n\n#leonardacianciulli #italy #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "cianciulli",
+  "first": "LEONARDA",
+  "last": "CIANCIULLI",
+  "where": "ITALY, 1940",
+  "color": [
+   1.0,
+   0.44,
+   0.5
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Leonarda Cianciulli. Italy, 1940.",
+   "say": "Leonarda Chan-choolee. Italy. Nineteen forty."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "Your friend asks you to write some postcards. They tell everyone that you've moved away.",
+   "key": "moved away"
+  },
+  {
+   "line": "But you're still sitting in her kitchen.",
+   "key": "still sitting"
+  },
+  {
+   "line": "It's 1940 in a small town in Italy. You're in your fifties. You want a fresh start.",
+   "key": "a fresh start",
+   "say": "It's nineteen forty in a small town in Italy. You're in your fifties. You want a fresh start."
+  },
+  {
+   "line": "Everybody here loves Leonarda. She has a little shop. And she can tell your future.",
+   "key": "tell your future"
+  },
+  {
+   "line": "She gave birth to fourteen children. Only four of them are still alive.",
+   "key": "Only four"
+  },
+  {
+   "line": "One day she has wonderful news. She found you a job. At a girls' school in another city.",
+   "key": "She found you a job"
+  },
+  {
+   "line": "She says write your postcards now. Then nobody has to worry about you.",
+   "key": "write your postcards now"
+  },
+  {
+   "line": "On the day you leave you stop by to say goodbye. She pours you a glass of wine.",
+   "key": "a glass of wine"
+  },
+  {
+   "line": "Your friends get the postcards. So nobody looks for you.",
+   "key": "nobody looks for you"
+  },
+  {
+   "line": "A few weeks later she finds a job for somebody else. A retired opera singer.",
+   "key": "opera singer"
+  },
+  {
+   "line": "She tells her to keep it a secret.",
+   "key": "a secret"
+  },
+  {
+   "line": "Then the singer is gone too. All that's left is a goodbye card.",
+   "key": "a goodbye card"
+  },
+  {
+   "line": "But the singer has a sister-in-law. And she doesn't believe a word of it.",
+   "key": "doesn't believe"
+  },
+  {
+   "line": "She saw her walk into Leonarda's house. Nobody has seen her since.",
+   "key": "Leonarda's house"
+  },
+  {
+   "line": "So she goes to the police. They start to suspect Leonarda's favorite son.",
+   "key": "favorite son"
+  },
+  {
+   "line": "And that's when Leonarda tells them everything.",
+   "key": "tells them everything"
+  },
+  {
+   "line": "There was never any job. The wine was drugged. You were the second of three.",
+   "key": "The wine was drugged"
+  },
+  {
+   "line": "Her son had to go to war. She believed he'd only live if somebody else died.",
+   "key": "if somebody else died"
+  },
+  {
+   "line": "And the bodies? She said she made soap. Then she gave it to the neighbors.",
+   "key": "soap"
+  },
+  {
+   "line": "At her trial she wasn't ashamed. When they got something wrong she corrected them.",
+   "key": "she corrected them"
+  },
+  {
+   "line": "Long ago a palm reader had looked at her hands. In one she saw a prison. In the other an asylum.",
+   "key": "a prison"
+  },
+  {
+   "line": "She got thirty years in prison. She died in an asylum.",
+   "key": "She died in an asylum"
+  },
+  {
+   "line": "Look up the Soap-Maker of Correggio.",
+   "key": "the Soap-Maker",
+   "say": "Look up the Soap Maker of Correggio.",
+   "end": true
+  }
+ ]
+}
