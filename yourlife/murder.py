@@ -42,7 +42,7 @@ def shade(c, id_, x, y, s, col, eyes=1.0, back=False, v=0.012):
     c.push_group(); HU.figure(c, id_, x, y, s, q=0.0)
     p = c.pop_group(); c.set_source_rgb(v, v, v + 0.002); c.mask(p)
     if eyes > 0 and not back:
-        for dx in ((0,) if id_ != "burkehare" else (-104, 128)):
+        for dx in ((0,) if id_ not in HU.PAIRS else [q[1] for q in HU.PAIRS[id_]]):
             for sx in (-1, 1):
                 ex, ey = x + (dx + sx * 47) * s, y - 232 * s
                 light(c, ex, ey, 70 * s, col, 0.8 * eyes)

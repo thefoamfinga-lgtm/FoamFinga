@@ -1,0 +1,125 @@
+{
+ "place": "DOCTOR CREAM",
+ "year": "1892",
+ "search": "thomas neill cream",
+ "caption": "The doctor gave her two pills. She only pretended to swallow them. London, 1892.\n\nA true story. Look up Thomas Neill Cream.\n\n#doctorcream #london #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "cream",
+  "first": "DOCTOR",
+  "last": "CREAM",
+  "where": "LONDON, 1892",
+  "color": [
+   1.0,
+   0.26,
+   0.76
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Doctor Cream. London, 1892.",
+   "say": "Doctor Cream. London. Eighteen ninety-two."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "A doctor gives you two pills. You only pretend to swallow them.",
+   "key": "only pretend"
+  },
+  {
+   "line": "That's the only reason you're alive.",
+   "key": "you're alive"
+  },
+  {
+   "line": "It's 1891 in London. You're poor. You walk the streets at night for money.",
+   "key": "You're poor",
+   "say": "It's eighteen ninety-one in London. You're poor. You walk the streets at night for money."
+  },
+  {
+   "line": "One night you meet a doctor in a top hat. He's polite. He buys you a glass of wine.",
+   "key": "a doctor"
+  },
+  {
+   "line": "He says your skin looks bad. He has something for that.",
+   "key": "something for that"
+  },
+  {
+   "line": "So you meet him again by the river. He puts two pills in your hand.",
+   "key": "two pills"
+  },
+  {
+   "line": "He wants you to swallow them right now. While he watches.",
+   "key": "While he watches"
+  },
+  {
+   "line": "Something about it feels wrong. So you put your hand to your mouth. And when he looks away you throw them in the river.",
+   "key": "in the river"
+  },
+  {
+   "line": "He says he'll meet you at eleven. You wait. He never comes.",
+   "key": "never comes"
+  },
+  {
+   "line": "He thinks you're already dead.",
+   "key": "already dead"
+  },
+  {
+   "line": "Other women did swallow them. They thought he was helping.",
+   "key": "did swallow them"
+  },
+  {
+   "line": "It was poison. It took hours.",
+   "key": "poison"
+  },
+  {
+   "line": "One of them was called Matilda. Her doctor said she drank too much. So nobody knew it was murder.",
+   "key": "Matilda"
+  },
+  {
+   "line": "Nobody except the man who did it.",
+   "key": "the man who did it"
+  },
+  {
+   "line": "Then he starts sending letters. He blames other doctors. He wants money to keep quiet.",
+   "key": "money to keep quiet"
+  },
+  {
+   "line": "He even meets a detective from New York. And he shows him where every woman died.",
+   "key": "a detective"
+  },
+  {
+   "line": "But he knows too much. He says two names that nobody has ever heard.",
+   "key": "two names"
+  },
+  {
+   "line": "One of them is Matilda. So they open her grave. And they find the poison.",
+   "key": "open her grave"
+  },
+  {
+   "line": "The other name is yours.",
+   "key": "yours"
+  },
+  {
+   "line": "He told everybody you were dead. Then you walk into the courtroom.",
+   "key": "you walk into"
+  },
+  {
+   "line": "He killed at least five people. He was hanged in 1892.",
+   "key": "five people",
+   "say": "He killed at least five people. He was hanged in eighteen ninety-two."
+  },
+  {
+   "line": "He would have gotten away with it. He just couldn't stop talking.",
+   "key": "couldn't stop talking"
+  },
+  {
+   "line": "Look up Thomas Neill Cream.",
+   "key": "Thomas Neill Cream",
+   "end": true
+  }
+ ]
+}

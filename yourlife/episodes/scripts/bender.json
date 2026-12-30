@@ -1,0 +1,124 @@
+{
+ "place": "THE BENDERS",
+ "year": "1873",
+ "search": "bloody benders",
+ "caption": "The family at this inn always gives you the same chair. Kansas, 1873.\n\nA true story. Look up the Bloody Benders.\n\n#bloodybenders #kansas #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "bender",
+  "first": "THE",
+  "last": "BENDERS",
+  "where": "KANSAS, 1873",
+  "color": [
+   1.0,
+   0.8,
+   0.1
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "The Benders. Kansas, 1873.",
+   "say": "The Benders. Kansas. Eighteen seventy-three."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "The family at this inn always gives you the same chair.",
+   "key": "the same chair"
+  },
+  {
+   "line": "Your back is to a curtain. And the curtain just moved.",
+   "key": "just moved"
+  },
+  {
+   "line": "It's 1873 in Kansas. You're crossing the prairie alone. It takes days.",
+   "key": "alone",
+   "say": "It's eighteen seventy-three in Kansas. You're crossing the prairie alone. It takes days."
+  },
+  {
+   "line": "There's one little house on the trail. You can eat there. You can sleep there.",
+   "key": "one little house"
+  },
+  {
+   "line": "It's one room with a curtain across the middle. A family of four runs it.",
+   "key": "A family of four"
+  },
+  {
+   "line": "The daughter is called Kate. She's friendly. She says she can talk to the dead.",
+   "key": "talk to the dead"
+  },
+  {
+   "line": "She gives you the chair by the curtain. She talks and talks. You only look at her.",
+   "key": "only look at her"
+  },
+  {
+   "line": "Nobody ever sees you again.",
+   "key": "ever sees you"
+  },
+  {
+   "line": "People get lost out here all the time. So nobody asks questions.",
+   "key": "nobody asks"
+  },
+  {
+   "line": "Then a doctor goes missing. But this one has a brother. And his brother is a senator.",
+   "key": "a senator"
+  },
+  {
+   "line": "The senator follows his trail to the inn. The family is very sorry. They even give him dinner.",
+   "key": "give him dinner"
+  },
+  {
+   "line": "So the whole town has a meeting. They're going to search every farm.",
+   "key": "search every farm"
+  },
+  {
+   "line": "Two of the Benders are sitting in the room.",
+   "key": "sitting in the room"
+  },
+  {
+   "line": "A few days later the inn is empty. Nobody has fed the animals.",
+   "key": "empty"
+  },
+  {
+   "line": "Inside there's a terrible smell. It comes from a trap door in the floor.",
+   "key": "a trap door"
+  },
+  {
+   "line": "There's a hole under the house. But there's no body in it.",
+   "key": "no body"
+  },
+  {
+   "line": "Then somebody looks at the apple trees. The ground is sinking between them. In long narrow shapes.",
+   "key": "long narrow shapes"
+  },
+  {
+   "line": "The doctor is the first one they find. There are at least ten more.",
+   "key": "at least ten more"
+  },
+  {
+   "line": "They think Kate kept you talking. And somebody stood behind the curtain with a hammer.",
+   "key": "behind the curtain"
+  },
+  {
+   "line": "They did it for your horse and your money.",
+   "key": "your money"
+  },
+  {
+   "line": "There was a reward of three thousand dollars. Nobody ever claimed it.",
+   "key": "Nobody ever claimed it"
+  },
+  {
+   "line": "Four people walked away. They were never caught.",
+   "key": "never caught"
+  },
+  {
+   "line": "Look up the Bloody Benders.",
+   "key": "Bloody Benders",
+   "end": true
+  }
+ ]
+}

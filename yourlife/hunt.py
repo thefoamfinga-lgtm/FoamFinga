@@ -26,8 +26,16 @@ _M, _L = {}, {}
 # ------------------------------------------------------------------ the row (invented faces)
 ROW = ["holmes", "ripper", "dyer", "axeman", "landru", "gunness", "cream", "burkehare", "petiot"]
 NAMES = dict(holmes="H. H. HOLMES", ripper="JACK THE RIPPER", dyer="AMELIA DYER", axeman="THE AXEMAN", landru="HENRI LANDRU", gunness="BELLE GUNNESS", cream="DR. CREAM",
-             burkehare="BURKE & HARE", petiot="DR. PETIOT")
+             burkehare="BURKE & HARE", petiot="DR. PETIOT", bender="THE BENDERS", smith="G. J. SMITH", haigh="JOHN HAIGH")
+# two people in one cell: who, x, y, size, tilt (far one first)
+PAIRS = {"burkehare": (("hare", 128, 26, 0.90, 0.06), ("burke", -104, 6, 0.95, -0.04)),
+         "bender": (("benderson", 128, 0, 0.92, 0.05), ("kate", -100, 34, 0.93, -0.04))}
+# a new killer: one entry here and one in NAMES. "wear" / "coat" = hat or clothes of somebody who is already drawn; opening() finds him a cell.
 WHO = {
+    "kate": dict(hair="long", hair_v=0.30, tone=0.88, top=0.24, pants=0.12, jaw=0.90, age=0.2, bags=0.9, build=0.88, brow=8, collar=False, coat="gunness"),
+    "benderson": dict(hair="short", hair_v=0.10, tone=0.72, top=0.16, pants=0.08, jaw=1.12, age=0.6, bags=1.2, stubble=True, build=1.10, brow=17, wear="slouch"),
+    "smith": dict(hair="slick", hair_v=0.14, tone=0.82, top=0.13, pants=0.08, jaw=1.02, age=0.4, bags=1.1, mustache=True, brow=13, wear="bowler", coat="petiot"),
+    "haigh": dict(hair="slick", hair_v=0.06, tone=0.88, top=0.30, pants=0.14, jaw=0.92, age=0.2, bags=0.9, mustache=True, brow=10),
     "ripper": dict(hair="slick", hair_v=0.10, tone=0.72, top=0.07, pants=0.05, jaw=0.92, age=0.4, bags=1.1, long=1.05, brow=15, collar=False),
     "axeman": dict(hair="short", hair_v=0.05, tone=0.62, top=0.13, pants=0.08, jaw=1.12, age=0.6, bags=1.2, stubble=True, build=1.16, brow=17),
     "gunness": dict(hair="slick", hair_v=0.16, tone=0.84, top=0.10, pants=0.08, jaw=1.04, age=0.7, bags=1.0, build=1.10, brow=9, collar=False),
@@ -43,6 +51,15 @@ WHO = {
 
 def wear(c, who):
     """Hats and hair, in head coordinates, over the head."""
+    who = WHO[who].get("wear", who)
+    if who == "bowler":
+        shape(c, [(-92, -112), (-88, -170), (-54, -214), (0, -226), (54, -214), (88, -170), (92, -112), (0, -98)], g(0.09), 6, salt=860)
+        shape(c, [(-91, -140), (0, -124), (91, -140), (93, -112), (0, -96), (-93, -112)], g(0.30), 4, smooth=False, salt=861)
+        shape(c, [(-140, -130), (-92, -110), (0, -98), (92, -110), (140, -130), (128, -92), (0, -74), (-128, -92)], g(0.10), 6, salt=862)
+    elif who == "slouch":                                     # a wide, worn farm hat
+        shape(c, [(-90, -108), (-84, -190), (-44, -216), (0, -196), (44, -216), (84, -190), (90, -108), (0, -92)], g(0.30), 6, salt=863)
+        shape(c, [(-91, -134), (0, -116), (91, -134), (93, -108), (0, -90), (-93, -108)], g(0.08), 4, smooth=False, salt=864)
+        shape(c, [(-210, -76), (-120, -112), (0, -100), (120, -112), (212, -84), (130, -66), (0, -54), (-130, -62)], g(0.24), 6, salt=865)
     if who in ("ripper", "cream"):
         h = 210 if who == "ripper" else 150
         shape(c, [(-84, -118), (-92, -118 - h), (92, -118 - h), (84, -118), (0, -106)], g(0.05), 6, smooth=False, salt=800)
@@ -77,6 +94,7 @@ def wear(c, who):
 
 def coat(c, who):
     """Over the body; origin = pit of the neck."""
+    who = WHO[who].get("coat", who)
     if who == "ripper":                                       # cape and a turned-up collar
         shape(c, [(-60, -40), (-150, 30), (-236, 260), (-262, 700), (-90, 740), (0, 700), (90, 740), (262, 700), (236, 260), (150, 30), (60, -40), (0, 90)], g(0.055), 7, salt=830)
         for sx in (-1, 1):
@@ -128,8 +146,9 @@ def man(c, who, x, y, s, q=0.0, glow=0.0, col=(1, 0, 0), tilt=0.0, legs=True, li
 def figure(c, id_, x, y, s, **k):
     if I.HIDE[0]:
         return
-    if id_ == "burkehare":
-        man(c, "hare", x + 128 * s, y + 26 * s, s * 0.90, **{**k, "tilt": k.get("tilt", 0) + 0.06}); man(c, "burke", x - 104 * s, y + 6 * s, s * 0.95, **{**k, "tilt": k.get("tilt", 0) - 0.04})
+    if id_ in PAIRS:
+        for who, dx, dy, q, tl in PAIRS[id_]:
+            man(c, who, x + dx * s, y + dy * s, s * q, **{**k, "tilt": k.get("tilt", 0) + tl})
     else:
         man(c, id_, x, y, s, **k)
 
@@ -344,9 +363,9 @@ def cooked(s, t, d, i):
     v = t - t0
     dark = stage < 2 and ((0.0, COOK * 0.46, COOK)[stage + 1] - t) < 0.10
     size = (1.30, 1.85, 2.75)[stage] * (1 + 0.035 * v)
-    if s["id"] == "burkehare":
+    if s["id"] in PAIRS:
         size *= (0.95, 0.86, 0.72)[stage]
-    ny = (1120, 1220, 1440 if s["id"] != "burkehare" else 1290)[stage]
+    ny = (1120, 1220, 1440 if s["id"] not in PAIRS else 1290)[stage]
     bg = picture(s["id"], 0, src="bare")
     bg = warp(bg * cone(0, 420, 0.05), (1.7, 1.9, 2.3)[stage], 0, 120, 0, (540, 800))
     bg = cv2.GaussianBlur(cv2.resize(bg, (W // 4, H // 4)), (0, 0), (1.2, 2.5, 5)[stage]); bg = cv2.resize(bg, (W, H))
@@ -456,6 +475,8 @@ def sound_end(d):
 # ------------------------------------------------------------------ into an episode
 def opening(s, line, say):
     """Recordings: 00_0.ogg = whispered "One of these serial killers is after you." (voice/hunt/whisper/after.ogg), 01_* = name, place, year, 02_0 = "You are absolutely cooked." """
+    if s["id"] not in ROW:                                    # somebody new gets one of the nine cells
+        ROW[sum(map(ord, s["id"])) % len(ROW)] = s["id"]
     return [dict(line="One of these serial killers is after you.", nocap=True, raw=lambda t, d, i: spin(s, t, d, i), sound=sound_spin, ends_at=STOP, music_from=2, music_at=2),
             dict(line=line, say=say, nocap=True, raw=lambda t, d, i: name(s, t, d, i), sound=sound_name, wait=0.10, gap=[0.18, 0.12], pause=0.22),
             dict(line="You are absolutely cooked.", nocap=True, raw=lambda t, d, i: cooked(s, t, d, i), sound=sound_cooked, wait=0.0, pause=0.75)]

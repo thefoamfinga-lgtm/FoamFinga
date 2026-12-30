@@ -1,0 +1,125 @@
+{
+ "place": "GEORGE JOSEPH SMITH",
+ "year": "1914",
+ "search": "brides in the bath",
+ "caption": "Her new husband only asked the landlady one question. London, 1914.\n\nA true story. Look up the Brides in the Bath.\n\n#bridesinthebath #london #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "smith",
+  "first": "GEORGE JOSEPH",
+  "last": "SMITH",
+  "where": "LONDON, 1914",
+  "color": [
+   0.1,
+   0.92,
+   0.8
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "George Joseph Smith. London, 1914.",
+   "say": "George Joseph Smith. London. Nineteen fourteen."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "You just got married. Your husband asks the landlady one question.",
+   "key": "one question"
+  },
+  {
+   "line": "He wants to know if there's a bath.",
+   "key": "a bath"
+  },
+  {
+   "line": "It's 1914 in London. You're thirty-eight. You thought you'd never get married.",
+   "key": "never get married",
+   "say": "It's nineteen fourteen in London. You're thirty-eight. You thought you'd never get married."
+  },
+  {
+   "line": "Then you meet John. He's charming. And he doesn't want to wait.",
+   "key": "John"
+  },
+  {
+   "line": "Three days before the wedding you get life insurance. If you die John gets seven hundred pounds.",
+   "key": "seven hundred pounds"
+  },
+  {
+   "line": "The day after the wedding you write a will. John gets everything.",
+   "key": "John gets everything"
+  },
+  {
+   "line": "The same day you take out all your savings.",
+   "key": "all your savings"
+  },
+  {
+   "line": "That evening you take a bath. The landlady is downstairs. She hears splashing.",
+   "key": "splashing"
+  },
+  {
+   "line": "Then it's quiet. And somebody starts to play a hymn on the organ.",
+   "key": "a hymn"
+  },
+  {
+   "line": "Then John goes out to buy tomatoes.",
+   "key": "tomatoes"
+  },
+  {
+   "line": "When he comes back he finds you in the bath. You've been married for one day.",
+   "key": "one day"
+  },
+  {
+   "line": "They call it an accident. The newspaper writes about the poor bride.",
+   "key": "an accident"
+  },
+  {
+   "line": "Far away a father reads it. And something is wrong.",
+   "key": "something is wrong"
+  },
+  {
+   "line": "His daughter died last year. She'd just got married. She died in the bath too.",
+   "key": "in the bath too"
+  },
+  {
+   "line": "Her husband had another name. But it's the same story. So he writes to the police.",
+   "key": "the same story"
+  },
+  {
+   "line": "The police look closer. And they find a third bride.",
+   "key": "a third bride"
+  },
+  {
+   "line": "But there was no sign of a fight. So how did he do it?",
+   "key": "how did he do it"
+  },
+  {
+   "line": "A detective asks a diver to sit in a bath. Then he pulls her feet up. Fast.",
+   "key": "pulls her feet up"
+  },
+  {
+   "line": "She passes out at once. It takes half an hour to wake her up.",
+   "key": "passes out"
+  },
+  {
+   "line": "John wasn't his name. It was George Joseph Smith. He'd been married eight times.",
+   "key": "eight times"
+  },
+  {
+   "line": "Most of them only lost their money. Three of them never got out of the bath.",
+   "key": "Three of them"
+  },
+  {
+   "line": "The jury needed twenty minutes. He was hanged in 1915.",
+   "key": "twenty minutes",
+   "say": "The jury needed twenty minutes. He was hanged in nineteen fifteen."
+  },
+  {
+   "line": "Look up the Brides in the Bath.",
+   "key": "Brides in the Bath",
+   "end": true
+  }
+ ]
+}

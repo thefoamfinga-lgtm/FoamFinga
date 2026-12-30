@@ -1,0 +1,129 @@
+{
+ "place": "H. H. HOLMES",
+ "year": "1894",
+ "search": "h h holmes",
+ "caption": "Her children were three blocks away. Nobody told her. America, 1894.\n\nA true story. Look up H. H. Holmes.\n\n#hhholmes #chicago #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "holmes",
+  "first": "H. H.",
+  "last": "HOLMES",
+  "where": "AMERICA, 1894",
+  "color": [
+   1.0,
+   0.46,
+   0.08
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "H. H. Holmes. America, 1894.",
+   "say": "H. H. Holmes. America. Eighteen ninety-four."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "Your children are in a hotel three blocks away. You have no idea.",
+   "key": "three blocks away"
+  },
+  {
+   "line": "One man knows. And he says he's helping you.",
+   "key": "One man knows"
+  },
+  {
+   "line": "It's 1894 in America. Your husband and his friend have a plan to get rich.",
+   "key": "a plan",
+   "say": "It's eighteen ninety-four in America. Your husband and his friend have a plan to get rich."
+  },
+  {
+   "line": "Your husband will fake his own death. Then the insurance pays you ten thousand dollars.",
+   "key": "fake his own death"
+  },
+  {
+   "line": "And it works. They find a burned body. The insurance pays.",
+   "key": "a burned body"
+  },
+  {
+   "line": "The friend says it's a stranger's body. Your husband is fine. He's just hiding.",
+   "key": "just hiding"
+  },
+  {
+   "line": "He says your husband misses the children. So you let him take three of them on a trip.",
+   "key": "three of them"
+  },
+  {
+   "line": "Then he tells you to come too. A new city every few days. A new name every time.",
+   "key": "A new name"
+  },
+  {
+   "line": "But you never see your children. They never even write.",
+   "key": "never even write"
+  },
+  {
+   "line": "They do write. He keeps the letters in a tin box.",
+   "key": "a tin box"
+  },
+  {
+   "line": "In Detroit they write that they miss you. You're three blocks away.",
+   "key": "they miss you"
+  },
+  {
+   "line": "Then he's arrested for the insurance trick. The children aren't with him.",
+   "key": "aren't with him"
+  },
+  {
+   "line": "A detective opens the tin box. He reads the letters. And he follows them from city to city.",
+   "key": "follows them"
+  },
+  {
+   "line": "The last letter is from Detroit. The next city is Toronto.",
+   "key": "The last letter"
+  },
+  {
+   "line": "There a neighbor remembers a man with two girls. He asked to borrow a shovel.",
+   "key": "borrow a shovel"
+  },
+  {
+   "line": "He said it was for planting potatoes. In the cellar.",
+   "key": "In the cellar"
+  },
+  {
+   "line": "So the detective goes down into the cellar. The ground is soft.",
+   "key": "soft"
+  },
+  {
+   "line": "And your husband was never hiding. It was his body all along.",
+   "key": "his body"
+  },
+  {
+   "line": "In Chicago women had been vanishing around this man for years.",
+   "key": "vanishing"
+  },
+  {
+   "line": "He confessed to twenty-seven murders. Some of those people were still alive.",
+   "key": "still alive"
+  },
+  {
+   "line": "They're sure of nine. Nobody knows the real number.",
+   "key": "sure of nine"
+  },
+  {
+   "line": "He was hanged in 1896. He asked to be buried in cement.",
+   "key": "in cement",
+   "say": "He was hanged in eighteen ninety-six. He asked to be buried in cement."
+  },
+  {
+   "line": "He was afraid that somebody would dig him up.",
+   "key": "dig him up"
+  },
+  {
+   "line": "Look up H. H. Holmes.",
+   "key": "H. H. Holmes",
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "place": "HENRI LANDRU",
+ "year": "1917",
+ "search": "henri landru",
+ "caption": "He bought two train tickets. Hers only went one way. Paris, 1917.\n\nA true story. Look up Henri Landru.\n\n#landru #paris #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "landru",
+  "first": "HENRI",
+  "last": "LANDRU",
+  "where": "PARIS, 1917",
+  "color": [
+   0.72,
+   0.36,
+   1.0
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Henri Landru. Paris, 1917.",
+   "say": "Henri Landru. Paris. Nineteen seventeen."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "The man you're going to marry buys two train tickets.",
+   "key": "two train tickets"
+  },
+  {
+   "line": "His is a return ticket. Yours only goes one way.",
+   "key": "one way"
+  },
+  {
+   "line": "It's 1917 in France. The war has taken almost every man you know.",
+   "key": "The war",
+   "say": "It's nineteen seventeen in France. The war has taken almost every man you know."
+  },
+  {
+   "line": "You're a widow. You're lonely. Then you see an ad in the newspaper.",
+   "key": "an ad"
+  },
+  {
+   "line": "A nice man with good money wants to marry a widow.",
+   "key": "marry a widow"
+  },
+  {
+   "line": "So you write to him. He's polite. He's serious. Even your sister meets him.",
+   "key": "your sister"
+  },
+  {
+   "line": "You're getting married. So you let him look after your money.",
+   "key": "your money"
+  },
+  {
+   "line": "Then he invites you to his house in the country. That's what the two tickets are for.",
+   "key": "two tickets"
+  },
+  {
+   "line": "Your sister never hears from you again.",
+   "key": "never hears"
+  },
+  {
+   "line": "The neighbors notice something. Black smoke from his chimney. It smells awful.",
+   "key": "Black smoke"
+  },
+  {
+   "line": "The police go and ask him. He says he's burning garbage. So they leave.",
+   "key": "burning garbage"
+  },
+  {
+   "line": "Two years go by. Your sister doesn't stop looking.",
+   "key": "doesn't stop"
+  },
+  {
+   "line": "Then one day in Paris she sees him in a shop. With another woman.",
+   "key": "another woman"
+  },
+  {
+   "line": "She calls the police. They find a little black notebook.",
+   "key": "black notebook"
+  },
+  {
+   "line": "He wrote down everything he paid for. Even the train tickets.",
+   "key": "Even the train tickets"
+  },
+  {
+   "line": "One return. One single. Again and again.",
+   "key": "One single"
+  },
+  {
+   "line": "There's a list of names too. Eleven of them. All eleven are missing.",
+   "key": "All eleven"
+  },
+  {
+   "line": "They all fell for the same trick. He wrote to two hundred and eighty-three women.",
+   "key": "two hundred and eighty-three"
+  },
+  {
+   "line": "In the ashes from his stove they find pieces of bone.",
+   "key": "pieces of bone"
+  },
+  {
+   "line": "But they never find a body. And he never tells them anything.",
+   "key": "never find a body"
+  },
+  {
+   "line": "He was executed in 1922. Seventy-two of those women were never traced.",
+   "key": "Seventy-two",
+   "say": "He was executed in nineteen twenty-two. Seventy-two of those women were never traced."
+  },
+  {
+   "line": "Look up Henri Landru.",
+   "key": "Henri Landru",
+   "end": true
+  }
+ ]
+}

@@ -61,9 +61,12 @@ jobs:
           mkdir -p /tmp/have /tmp/voices; git fetch -q --depth 1 origin voices && git archive FETCH_HEAD | tar -x -C /tmp/have || true
           cp -r /tmp/voices/. /tmp/have/
           python3 - <<'P'
-          import json, os, subprocess
+          import json, os, shutil, subprocess
           for e in os.environ["EPS"].split():
               d = f"yourlife/voice/{e}/whisper"; os.makedirs(d, exist_ok=True)
+              if '"hunt"' in open(f"yourlife/episodes/scripts/{e}.json").read():      # the whispered line and "cooked" are the same in every video
+                  for a, b in (("after", "00_0"), ("cooked", "02_0")):
+                      shutil.copy(f"yourlife/voice/hunt/whisper/{a}.ogg", f"{d}/{b}.ogg")
               for k in json.load(open(f"yourlife/voice/{e}/lines.json")):
                   if not os.path.exists(f"/tmp/have/{e}/{k}.wav") and os.path.exists(f"{d}/{k}.ogg"):
                       continue

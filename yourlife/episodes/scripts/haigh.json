@@ -1,0 +1,124 @@
+{
+ "place": "JOHN GEORGE HAIGH",
+ "year": "1949",
+ "search": "john george haigh",
+ "caption": "The nice man at the next table had a steel drum and a lot of acid. London, 1949.\n\nA true story. Look up John George Haigh.\n\n#johnhaigh #london #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "haigh",
+  "first": "JOHN GEORGE",
+  "last": "HAIGH",
+  "where": "LONDON, 1949",
+  "color": [
+   0.56,
+   1.0,
+   0.14
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "John George Haigh. London, 1949.",
+   "say": "John George Haig. London. Nineteen forty-nine."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "The nice man at the next table has a steel drum and a lot of acid.",
+   "key": "a lot of acid"
+  },
+  {
+   "line": "Tomorrow he wants to show you his workshop.",
+   "key": "his workshop"
+  },
+  {
+   "line": "It's 1949. You're a rich widow. You live in a quiet hotel in London.",
+   "key": "a rich widow",
+   "say": "It's nineteen forty-nine. You're a rich widow. You live in a quiet hotel in London."
+  },
+  {
+   "line": "You eat next to the same man every day. He's polite. He says he's an inventor.",
+   "key": "an inventor"
+  },
+  {
+   "line": "And you have an idea. Fake fingernails made of plastic.",
+   "key": "Fake fingernails"
+  },
+  {
+   "line": "He loves it. He says he can make them in his workshop.",
+   "key": "He loves it"
+  },
+  {
+   "line": "So one day you drive there with him. You wear your best fur coat.",
+   "key": "fur coat"
+  },
+  {
+   "line": "But it's just a shed. There are no machines. There's only a steel drum.",
+   "key": "a steel drum"
+  },
+  {
+   "line": "You never come back to the hotel.",
+   "key": "never come back"
+  },
+  {
+   "line": "The next morning he asks your friend where you are. He looks worried.",
+   "key": "He looks worried"
+  },
+  {
+   "line": "She wants to go to the police. So he drives her there himself.",
+   "key": "he drives her"
+  },
+  {
+   "line": "But one policewoman doesn't like him. So she checks his name.",
+   "key": "checks his name"
+  },
+  {
+   "line": "He's been to prison before. For fraud and for stealing.",
+   "key": "been to prison"
+  },
+  {
+   "line": "They search his workshop. They find a receipt from a dry cleaner. For a fur coat.",
+   "key": "a receipt"
+  },
+  {
+   "line": "He isn't scared at all. He says you don't exist anymore.",
+   "key": "don't exist anymore"
+  },
+  {
+   "line": "The acid took everything. And he thinks there's no murder without a body.",
+   "key": "without a body"
+  },
+  {
+   "line": "He's wrong about the law. And he's wrong about the acid.",
+   "key": "wrong about the acid"
+  },
+  {
+   "line": "An expert looks at the ground behind the shed. He picks up a little stone. But it's not a stone. It came from inside a person.",
+   "key": "not a stone"
+  },
+  {
+   "line": "And then he finds your false teeth. The acid couldn't touch them.",
+   "key": "false teeth"
+  },
+  {
+   "line": "Your dentist knows them right away.",
+   "key": "Your dentist"
+  },
+  {
+   "line": "You weren't the first. He'd killed five people before you. And he kept everything they owned.",
+   "key": "five people before you"
+  },
+  {
+   "line": "The jury needed seventeen minutes. He was hanged that summer.",
+   "key": "seventeen minutes"
+  },
+  {
+   "line": "Look up John George Haigh.",
+   "key": "John George Haigh",
+   "end": true
+  }
+ ]
+}
