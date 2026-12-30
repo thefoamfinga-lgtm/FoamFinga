@@ -15,7 +15,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,7 +24,7 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
-          TIKTOK_KEEP_DAYS: "3"      # five videos of 50 MB a day would fill the free site
+          TIKTOK_KEEP_DAYS: "1"      # ten videos of 50 MB a day would fill the free site
           TIKTOK_AI_LABEL: "0"       # hand-coded cartoon, generic narrator
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

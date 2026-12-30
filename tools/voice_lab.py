@@ -3,6 +3,7 @@
 No real person's voice is used or imitated.  python tools/voice_lab.py design|VOICE:PART/PARTS EPISODE OUTDIR"""
 import json, sys, time
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np, soundfile as sf, torch
 from qwen_tts import Qwen3TTSModel
 
@@ -39,10 +40,19 @@ elif what.startswith("saved:"):                             # saved:PART/PARTS "
     if any(q.startswith("w_") for _, q, _ in jobs):         # w_*: really whispered, from the same narrator with his vocal cords taken out (dread.air)
         r2, s3 = sf.read("yourlife/voice/ref/ref_air.wav", dtype="float32")
         pr2 = m.create_voice_clone_prompt(ref_audio=(r2, s3), ref_text=REF)
+    from tools.heard import score                            # speech recognition: a line that was misread is read again
     for e, q, text in jobs:
-        t = time.time()
-        torch.manual_seed(11 + (int(q[2:]) if q.startswith("w_") else 0))
-        w, s2 = m.generate_voice_clone(text=text, language="English", voice_clone_prompt=pr2 if q.startswith("w_") else pr, max_new_tokens=130)
+        t, best = time.time(), None
+        for seed in (11, 12, 13, 14):
+            torch.manual_seed(seed + (int(q[2:]) if q.startswith("w_") else 0))
+            w, s2 = m.generate_voice_clone(text=text, language="English", voice_clone_prompt=pr2 if q.startswith("w_") else pr, max_new_tokens=130)
+            r = 1.0 if q.startswith("w_") else score(np.asarray(w[0], np.float32), s2, text)
+            if best is None or r > best[0]:
+                best = (r, w, s2)
+            if r >= 0.82:
+                break
+        r, w, s2 = best
+        print("heard %.2f" % r, "LOOK" if r < 0.7 else "", flush=True)
         (out / e).mkdir(exist_ok=True)
         sf.write(out / e / f"{q}.wav", np.asarray(w[0], np.float32), s2)
         (out / e / f"{q}.txt").write_text(text)

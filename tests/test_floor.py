@@ -8,23 +8,23 @@ spec = importlib.util.spec_from_file_location("floor_post", ROOT / "floor" / "po
 P = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(P)
 CFG = json.loads((ROOT / "floor" / "config.json").read_text())
-Q = [{"id": f"e{k}"} for k in range(8)]
 
 
 def test_slots_stay_in_the_window():
     assert set(CFG["slots"]) == set(P.DAYS)
     for s in CFG["slots"].values():
         m = [int(t[:2]) * 60 + int(t[3:]) for t in s]
-        assert len(m) == 5 and min(m) >= 600 and max(m) <= 1260 and all(b - a >= 120 for a, b in zip(m, m[1:]))
+        assert len(m) == CFG["per_day"] == 10 and min(m) >= 600 and max(m) <= 1260 and all(b - a >= 55 for a, b in zip(m, m[1:]))
 
 
-def test_five_a_day_no_repeats():
-    now = datetime(2026, 12, 29, 8, 17, tzinfo=P.ET)
-    jobs = P.plan(CFG, Q, [], now)
-    assert [e["id"] for _, e in jobs] == ["e0", "e1", "e2", "e3", "e4"]
+def test_ten_a_day_no_repeats():
+    now, q = datetime(2026, 12, 29, 8, 17, tzinfo=P.ET), [{"id": f"e{k}"} for k in range(13)]
+    jobs = P.plan(CFG, q, [], now)
+    assert [e["id"] for _, e in jobs] == [f"e{k}" for k in range(10)]
     done = [dict(id=e["id"], due=w.isoformat()) for w, e in jobs]
-    assert P.plan(CFG, Q, done, now) == []                       # a second run the same day adds nothing
-    assert [e["id"] for _, e in P.plan(CFG, Q, done, now.replace(day=30))] == ["e5", "e6", "e7"]
+    assert P.plan(CFG, q, done, now) == []                       # a second run the same day adds nothing
+    jobs = P.plan(CFG, q, done, now.replace(day=30))
+    assert [(w.strftime("%H:%M"), e["id"]) for w, e in jobs] == [("10:15", "e10"), ("15:15", "e11"), ("20:55", "e12")]      # few videos: over the whole day
 
 
 def test_youtube_is_scheduled_and_off_by_default():

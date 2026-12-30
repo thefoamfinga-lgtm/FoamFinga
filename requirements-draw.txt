@@ -1,0 +1,12 @@
+-r requirements.txt
+cairocffi==1.7.1
+opencv-contrib-python-headless
+numpy==2.5.3
+scipy==1.18.1
+soundfile==0.14.0
+pedalboard==0.9.26
+librosa==1.0.1
+pyworld==0.3.5
+faster-whisper
+skia-python
+imageio-ffmpeg

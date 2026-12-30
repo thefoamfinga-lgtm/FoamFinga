@@ -36,14 +36,18 @@ def waiting(queue, done):
 
 def plan(cfg, queue, done, now):
     """[(when, episode)] for the rest of today."""
-    out, left = [], waiting(queue, done)
+    left = waiting(queue, done)
     taken = {datetime.fromisoformat(d["due"]).astimezone(ET).replace(second=0, microsecond=0) for d in done}
+    free = []
     for hhmm in cfg["slots"].get(DAYS[now.weekday()], [])[:cfg["per_day"]]:
         h, m = map(int, hhmm.split(":"))
         when = now.replace(hour=h, minute=m, second=0, microsecond=0)
-        if when > now + timedelta(minutes=10) and left and when not in taken:      # extra posts made by hand don't cost a slot
-            out.append((when, left.pop(0)))
-    return out
+        if when > now + timedelta(minutes=10) and when not in taken:               # extra posts made by hand don't cost a slot
+            free.append(when)
+    n = min(len(free), len(left))
+    if cfg.get("spread") and 1 < n < len(free):                # fewer videos than slots: spread them over the day
+        free = [free[round(k * (len(free) - 1) / (n - 1))] for k in range(n)]
+    return list(zip(free, left))
 
 
 def fetch(name):
@@ -205,6 +209,24 @@ def main():
         return
     for when, ep in jobs:
         send(cfg, when, ep)
+    if what == "today" and cfg.get("youtube"):
+        catch_up(queue, now)
+
+
+def catch_up(queue, now):
+    """YouTube takes about ten uploads in 24 hours: what it refused goes up later, newest first, until it refuses again."""
+    done = load(HIST, [])
+    for d in reversed(done):
+        ep = next((q for q in queue if q["id"] == d["id"]), None)
+        if d.get("youtube") or not ep or datetime.fromisoformat(d["due"]) < now - timedelta(days=4):
+            continue
+        due = datetime.fromisoformat(d["due"])
+        try:
+            d["youtube"] = youtube(ep, fetch(ep["file"]), due if due > datetime.now(ET) + timedelta(minutes=10) else None)
+        except Exception as e:
+            print("::warning::YouTube", ep["id"], str(e)[:200])
+            return
+        HIST.write_text(json.dumps(done, indent=1))
 
 
 if __name__ == "__main__":
