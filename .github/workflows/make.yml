@@ -99,7 +99,11 @@ jobs:
           mkdir -p out/review
       - run: |
           python -m yourlife.noir ${{ matrix.ep }} out/v.mp4
-          ffmpeg -v error -y -i out/v.mp4 -c:v copy -af volume=-1.4dB -c:a aac -b:a 192k -movflags +faststart out/review/${{ matrix.ep }}.mp4
+          for v in 1.4 2.4 3.4; do                            # a little quieter until nothing clips
+            ffmpeg -v error -y -i out/v.mp4 -c:v copy -af volume=-${v}dB -c:a aac -b:a 192k -movflags +faststart out/review/${{ matrix.ep }}.mp4
+            P=$(ffmpeg -hide_banner -i out/review/${{ matrix.ep }}.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | grep "Peak:" | tail -1 | grep -oE -- "-?[0-9.]+")
+            echo "peak $P at -$v dB"; python3 -c "import sys; sys.exit(not float('$P') < -0.5)" && break
+          done
           python tools/check_video.py ${{ matrix.ep }} out/review/${{ matrix.ep }}.mp4 out/review
       - uses: actions/upload-artifact@v4
         with: {name: "video-${{ matrix.ep }}", path: out/review}
