@@ -4,7 +4,7 @@ Faceless short-video channels that run on their own on GitHub Actions. Working n
 they are in the owner's private claude.ai project, `claude/foamfinga-repo-private-notes.md` and `claude/scary-history-channel.md`. Read those first.
 **This repo is public. Never commit private notes, names, emails, chat quotes, unlicensed music or keys. Job logs are public too: never print anything private.**
 
-## the.floor.below (live)
+## Serial-killer channel, TikTok the.next.victim (live; the account is set in `floor/config.json`)
 - `yourlife/`: `ink.py` characters, `plate.py` engraving, `places.py`, `stock.py`, `murder.py` sets and props, `cuts.py` scene changes (never the same one twice in an episode),
   `noir.py` renderer, `dread.py` / `score.py` sound, `hunt.py` and `globe.py` openings, `episodes/` one file per video with its sources, `episodes/scripts/` the words.
 - Render: `python -m yourlife.noir NAME OUT.mp4` (`--stills DIR` = one frame per scene). Finished scenes are cached in `.cache/scenes/`.
