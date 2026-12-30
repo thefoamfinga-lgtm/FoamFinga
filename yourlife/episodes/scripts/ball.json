@@ -35,13 +35,9 @@
    "key": "all her clothes"
   },
   {
-   "line": "It's 1938 in Texas. You pour beer in a little bar.",
-   "key": "a little bar",
-   "say": "It's nineteen thirty-eight in Texas. You pour beer in a little bar."
-  },
-  {
-   "line": "The owner is called Joe. Everybody in town knows him.",
-   "key": "Joe"
+   "line": "It's 1938 in Texas. The owner is called Joe. Everybody in town knows him.",
+   "key": "Joe",
+   "say": "It's nineteen thirty-eight in Texas. The owner is called Joe. Everybody in town knows him."
   },
   {
    "line": "On weekends people come to watch him feed the alligators.",
@@ -60,7 +56,7 @@
    "key": "a barrel"
   },
   {
-   "line": "The next morning the barrel is gone. So two deputies come to ask Joe some questions.",
+   "line": "The next morning the barrel is gone. So two deputies go to see Joe.",
    "key": "gone"
   },
   {

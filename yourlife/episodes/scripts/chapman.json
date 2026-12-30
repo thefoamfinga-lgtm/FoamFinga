@@ -35,20 +35,16 @@
    "key": "a few months left"
   },
   {
-   "line": "It's 1897 in England. You and George have a barber shop in a town by the sea.",
+   "line": "It's 1897 in England. You and George have a barber shop by the sea.",
    "key": "a barber shop",
-   "say": "It's eighteen ninety-seven in England. You and George have a barber shop in a town by the sea."
+   "say": "It's eighteen ninety-seven in England. You and George have a barber shop by the sea."
   },
   {
-   "line": "George knows a lot about medicine. He used to work for a surgeon.",
+   "line": "George knows a lot about medicine.",
    "key": "about medicine"
   },
   {
-   "line": "Then he takes over a pub in London. So you go with him.",
-   "key": "a pub in London"
-  },
-  {
-   "line": "That fall your stomach starts to hurt. You get thinner and thinner.",
+   "line": "Then he takes over a pub in London. And your stomach starts to hurt.",
    "key": "your stomach"
   },
   {

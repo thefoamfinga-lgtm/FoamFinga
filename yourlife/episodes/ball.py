@@ -158,7 +158,6 @@ def sign(c, t):
 SPEC, BEATS = S.episode("ball", COL, C["you"], [
     S.shot(five, X.pond, cam="slow", music=0, calm=True, sfx=[("drops", 0.0), ("bow", 0.8)]),
     S.shot(dresses, PL.home, cam="push", music=-1, calm=True, sfx=[("gong_soft", "end")], pause=0.6),
-    S.shot(pours, X.saloon, cam="slow", music=-4),
     S.shot(boss, X.saloon, cam="push", music=-3),
     S.shot(feeding, X.pond, cam="crash", music=1, calm=True, sfx=[("drag", 0.3), ("slam", 0.9, 0.4)], out="ink", pause=0.5),
     S.shot(X.two(C["you"], C["boy"], "happy", "happy"), S.pasture, cam="slow", music=-4),

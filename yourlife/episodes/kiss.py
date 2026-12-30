@@ -129,7 +129,6 @@ SPEC, BEATS = S.episode("kiss", COL, C["you"], [
     S.shot(says, X.shed, cam="slow", music=-1, pause=0.7),
     S.shot(sweeps, PL.home, cam="slow", music=-4, sfx=[("scrape", 0.2)]),
     S.shot(visitor, PL.hallway, cam="slow", music=-2, fg=S.behind(x=170, y=1360, s=1.7, long=True), sfx=[("creak", 0.5)]),
-    S.shot(door, PL.concrete, cam="push", music=0, calm=True, sfx=[("door", 0.4), ("gong_soft", "end")], out="shut", pause=0.6),
     S.shot(winter, snowy, cam="pull", music=-4, over=S.words("1916", 260, 400, COL, t0=0.3), sfx=[("rub2", 0.3)]),
     S.shot(pries, X.shed, cam="push", music=0, sfx=[("creak", 0.3), ("scrape", 1.2)]),
     S.face(C["lord"], "fear", PL.rays, look=(0, 0.6), music=2, hush=0.6, sfx=[("gong", "end")], out="dark", pause=0.9),
@@ -140,6 +139,5 @@ SPEC, BEATS = S.episode("kiss", COL, C["you"], [
     S.shot(visitors, PL.hallway, cam="slow", music=0, sfx=[("gong_soft", "end")], out="bloom", at=(545, 900), pause=0.7),
     M.close(K, COL, q=(0.0, 1.0), music=3, sfx=[("bow", 0.6)], out="eye"),
     S.shot(not_him, PL.ward, cam="slam", music=3, sfx=[("hit", "end", 1.0), ("gong", "end")], pause=1.0),
-    S.shot(walks_out, X.subway, cam="slow", music=0, sfx=[("engine", 0.2)], out="doors"),
     S.shot(gone, S.alleyway, cam="slow", music=0, swell=0.5, sfx=[("gong_soft", "end")], out="ink", pause=0.9),
 ])

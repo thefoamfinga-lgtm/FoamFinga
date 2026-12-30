@@ -126,7 +126,6 @@ SPEC, BEATS = S.episode("gilligan", COL, C["you"], [
     S.shot(beds, PL.hallway, cam="pull", music=-2, calm=True, sfx=[("rub2", 0.4)], pause=0.5),
     S.shot(night, home_dark, cam="slow", music=0, calm=True, sfx=[("drag", 0.2), ("creak", 1.2)], out="dark", pause=0.6),
     S.shot(goes, home_day, cam="slam", music=2, sfx=[("hit", "end", 1.1), ("gong", "end")], out="drop", pause=1.0),
-    S.shot(lambda c, t, d: M.paper(c, ["Cause of death", "", "stomach ulcer"], t, w=760, h=620, size=74, rate=18), PL.office, cam="slow", music=-4, calm=True, pool=(540, 800, 900, 0.8)),
     S.shot(X.reads(C["sis"], lambda c, t, d: M.paper(c, ["$500"], 9, x=540, y=1330, w=420, h=230, size=110, tilt=0.03), "sick"), PL.home, cam="push", music=-3),
     S.shot(asks_too, PL.office, cam="push", music=-1, sfx=[("bow", 0.8)], pause=0.5),
     S.shot(arsenic, M.shop, cam="crash", music=3, sfx=[("bow", 0.4), ("gong_soft", "end")], out="ink", pause=0.7),

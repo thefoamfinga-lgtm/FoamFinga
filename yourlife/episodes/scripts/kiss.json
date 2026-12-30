@@ -44,10 +44,6 @@
    "key": "a woman"
   },
   {
-   "line": "One room is always locked. He told you never to go in.",
-   "key": "always locked"
-  },
-  {
    "line": "Then the war starts. Béla has to go. Two years later people say he's dead.",
    "key": "he's dead",
    "say": "Then the war starts. Bayla has to go. Two years later people say he's dead."
@@ -69,7 +65,7 @@
    "key": "twenty-four people"
   },
   {
-   "line": "In the locked room there are letters. From seventy-four women.",
+   "line": "In his room there are letters from seventy-four women.",
    "key": "seventy-four women"
   },
   {
@@ -89,11 +85,6 @@
    "line": "But the man in the bed is another soldier. Béla put him there and walked out.",
    "key": "walked out",
    "say": "But the man in the bed is another soldier. Bayla put him there and walked out."
-  },
-  {
-   "line": "In 1932 a detective in New York was sure he saw him.",
-   "key": "New York",
-   "say": "In nineteen thirty-two a detective in New York was sure he saw him."
   },
   {
    "line": "He was never caught. Nobody knows where he went.",

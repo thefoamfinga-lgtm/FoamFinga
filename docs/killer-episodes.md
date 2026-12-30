@@ -1,6 +1,6 @@
 # Making serial-killer episodes, start to finish
 
-One episode = 15 to 17 story lines with one shot each, **65 to 75 seconds** (never under 62). Since 12/30: in the first numbers most viewers left after a second and 6% finished a 105 second video. The slow parts run on GitHub; a session only writes, looks and approves.
+One episode = 13 to 15 story lines with one shot each, **65 to 75 seconds** (never under 62). Since 12/30: in the first numbers most viewers left after a second and 6% finished a 105 second video. The slow parts run on GitHub; a session only writes, looks and approves.
 
 ## 1. Pick cases
 Old and closed (before about 1970), adult victims, covered by more than one good source, not in `yourlife/episodes/` yet. Skip recent killers, mass shooters, sexual crimes and cases where children are the victims.
@@ -19,7 +19,7 @@ Copy the shape of `landru.json` (`hunt`, `pace` 1.3, `caption`, `lines`). Lines 
 - how it came out, then the trick, how many fell for it, how many died, how he was caught or that he never was;
 - the hook is answered. Last line: "Look up NAME."
 
-Short plain sentences, few commas (he is recorded clause by clause). `key` = the words to highlight, taken from the line. `say` = the spoken version when years, numbers or names need help. No gore, no wounds, no praise. A suicide is said in one plain sentence without how, and never drawn. **200 to 215 words for the whole script**, opening and last line included. Count them. Cut whole details instead of squeezing sentences: keep the hook, who you are, the lure, the turn, how it came out, the trick, the numbers, the ending. What is left still has to make sense to somebody who never heard of the case. Never mention a narrator or AI. Caption: the odd detail as one line with place and year, "A true story. Look up X.", hashtags as in the others.
+Short plain sentences, few commas (he is recorded clause by clause). `key` = the words to highlight, taken from the line. `say` = the spoken version when years, numbers or names need help. No gore, no wounds, no praise. A suicide is said in one plain sentence without how, and never drawn. **175 to 195 words for the whole script** (215 gave 77 to 82 seconds), opening and last line included. Count them. Cut whole details instead of squeezing sentences: keep the hook, who you are, the lure, the turn, how it came out, the trick, the numbers, the ending. What is left still has to make sense to somebody who never heard of the case. Never mention a narrator or AI. Caption: the odd detail as one line with place and year, "A true story. Look up X.", hashtags as in the others.
 
 ## 4. Draw `yourlife/episodes/ID.py`
 One shot per line, in order (`S.episode` refuses a wrong number). Copy `landru.py` or `haigh.py`.

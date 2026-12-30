@@ -147,7 +147,6 @@ SPEC, BEATS = S.episode("chapman", COL, C["you"], [
     S.shot(happy, PL.rays, cam="push", music=-1, sfx=[("gong_soft", "end")], pause=0.7),
     S.shot(by_the_sea, S.harbor, cam="slow", music=-4),
     S.shot(medicine, PL.office, cam="push", music=-3),
-    S.shot(landlord, pub, cam="slow", music=-3, out="shut"),
     S.shot(ill, pub, cam="push", music=-1, sfx=[("rub2", 0.2)]),
     S.shot(christmas, PL.home, cam="slow", music=-4, hush=0.6, sfx=[("groan", 0.8)], out="dark", pause=0.7),
     S.shot(opens, pub, cam="slam", music=2, sfx=[("hit", "end", 1.1), ("gong", "end")], pause=1.0),
