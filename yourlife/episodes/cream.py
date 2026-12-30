@@ -15,7 +15,7 @@ ACCENT, LEAD = COL, 0.12
 C = {
     "you": dict(hair="long", hair_v=0.12, tone=0.84, top=0.34, jaw=0.88, age=0.2, bags=1.1, brow=8, build=0.84, collar=False),
     "mat": dict(hair="long", hair_v=0.34, tone=0.88, top=0.52, jaw=0.86, age=0.2, bags=1.0, brow=7, build=0.82, collar=False),
-    "third": dict(hair="slick", hair_v=0.10, tone=0.86, top=0.22, jaw=0.88, age=0.3, bags=1.0, brow=7, build=0.84, collar=False),
+    "third": dict(hair="long", hair_v=0.10, tone=0.86, top=0.22, jaw=0.88, age=0.3, bags=1.0, brow=7, build=0.84, collar=False),
     "doc": dict(hair="bald", hair_v=0.6, tone=0.82, top=0.12, jaw=1.0, age=0.8, mustache=True),
     "ny": dict(hair="short", hair_v=0.12, tone=0.80, top=0.26, jaw=1.08, age=0.4, mustache=True),
     "cop": dict(hair="short", hair_v=0.08, tone=0.80, top=0.10, pants=0.07, jaw=1.06, age=0.4, mustache=True),

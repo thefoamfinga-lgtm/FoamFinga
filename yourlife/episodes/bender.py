@@ -19,7 +19,7 @@ C = {
     "b": dict(hair="bald", hair_v=0.7, tone=0.82, top=0.46, jaw=0.96, age=0.9, bags=1.2),
     "w": dict(hair="long", hair_v=0.24, tone=0.86, top=0.5, jaw=0.88, age=0.4, brow=8, build=0.84, collar=False),
     "pa": dict(hair="bald", hair_v=0.4, tone=0.70, top=0.14, pants=0.08, jaw=1.12, age=1.0, bags=1.5, stubble=True, build=1.08),
-    "ma": dict(hair="slick", hair_v=0.45, tone=0.78, top=0.18, pants=0.10, jaw=1.06, age=1.0, bags=1.3, build=1.06, collar=False),
+    "ma": dict(hair="long", hair_v=0.45, tone=0.78, top=0.18, pants=0.10, jaw=1.06, age=1.0, bags=1.3, build=1.06, collar=False),
 }
 K = "bender"
 

@@ -13,7 +13,7 @@ from ..ink import brush, g, light, person, shape
 COL = (1.0, 0.46, 0.08)
 ACCENT, LEAD = COL, 0.12
 C = {
-    "you": dict(hair="slick", hair_v=0.20, tone=0.85, top=0.26, jaw=0.90, age=0.6, bags=1.2, brow=9, build=0.86, collar=False),
+    "you": dict(hair="long", hair_v=0.20, tone=0.85, top=0.26, jaw=0.90, age=0.6, bags=1.2, brow=9, build=0.86, collar=False),
     "man": dict(hair="short", hair_v=0.14, tone=0.80, top=0.34, jaw=1.04, age=0.5, bags=1.0, mustache=True),
     "girl": dict(hair="long", hair_v=0.24, tone=0.90, top=0.66, jaw=0.84, age=0.0, brow=6, build=0.74, collar=False),
     "girl2": dict(hair="long", hair_v=0.10, tone=0.90, top=0.46, jaw=0.84, age=0.0, brow=6, build=0.72, collar=False),

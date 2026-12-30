@@ -13,9 +13,9 @@ from ..ink import brush, g, light, person, shape
 COL = (0.56, 1.0, 0.14)
 ACCENT, LEAD = COL, 0.12
 C = {
-    "you": dict(hair="slick", hair_v=0.75, tone=0.88, top=0.16, jaw=0.96, age=1.0, bags=1.1, brow=8, build=0.98, collar=False),
-    "friend": dict(hair="short", hair_v=0.65, tone=0.86, top=0.46, jaw=0.90, age=0.9, bags=1.1, brow=8, build=0.86),
-    "wpc": dict(hair="short", hair_v=0.14, tone=0.87, top=0.10, pants=0.08, jaw=0.90, age=0.3, brow=10, build=0.88),
+    "you": dict(hair="long", hair_v=0.75, tone=0.88, top=0.16, jaw=0.96, age=1.0, bags=1.1, brow=8, build=0.98, collar=False),
+    "friend": dict(hair="long", hair_v=0.65, tone=0.86, top=0.46, jaw=0.90, age=0.9, bags=1.1, brow=8, build=0.86),
+    "wpc": dict(hair="long", hair_v=0.14, tone=0.87, top=0.10, pants=0.08, jaw=0.90, age=0.3, brow=10, build=0.88),
     "cop": dict(hair="short", hair_v=0.10, tone=0.80, top=0.12, pants=0.08, jaw=1.06, age=0.5),
     "exp": dict(hair="slick", hair_v=0.35, tone=0.84, top=0.90, jaw=0.96, age=0.6, bags=1.0),
     "v1": dict(hair="short", hair_v=0.10, tone=0.82, top=0.26, jaw=1.0, age=0.3),
@@ -58,7 +58,7 @@ def nails(c, t, d):
 
 def drives(c, t, d):
     u = t / d
-    X.black_car(c, 430 + 210 * u, 1300 + 5 * math.sin(t * 13), 0.86); 
+    X.black_car(c, 430 + 210 * u, 1300 + 5 * math.sin(t * 13), 0.86)
 
 
 def lady_fur(c, t, d):
@@ -99,7 +99,7 @@ def calm_man(c, t, d):
 
 
 def boils(c, t, d):
-    X.drum(c, 540, 1230, 1.25, COL, t=t); M.shade(c, K, 540, 560, 0.85, COL, eyes=S.ease((t - d * 0.4) / 0.4)) if t < 0 else None
+    X.drum(c, 540, 1230, 1.25, COL, t=t)
 
 
 def wrong(c, t, d):
@@ -138,6 +138,6 @@ SPEC, BEATS = S.episode("haigh", COL, C["you"], [
     S.shot(stone, PL.yard, cam="push", music=1, sfx=[("creak", 0.8), ("bow", 3.2)], calm=False),
     S.shot(lambda c, t, d: X.teeth(c, 540, 930, 1.5, COL), PL.rays, cam="slam", music=4, calm=True, pool=(540, 900, 900, 0.5), sfx=[("hit", "end", 1.1), ("gong", "end")], pause=1.0),
     S.shot(dentist, PL.office, cam="push", music=0),
-    S.shot(X.people([C["v1"], C["v2"], C["friend"]], 6, dark=range(6), t0=0.30, cols=3, y0=800, dy=330, s0=0.85, col=COL), M.lane, cam="pull", music=2, sfx=[("gong_soft", 1.4)], out="bars", pause=0.6),
-    S.shot(X.dock(K, COL, 0.0), X.court, cam="push", music=-1, over=S.words("17 MINUTES", 200, 400, COL, t0=0.4), sfx=[("slam", "end", 1.0)], out="bury", pause=0.9),
+    S.shot(X.people([C["v1"], C["v2"], C["friend"]], 5, dark=range(5), t0=0.30, cols=3, y0=800, dy=330, s0=0.85, col=COL), M.lane, cam="pull", music=2, sfx=[("gong_soft", 1.4)], out="bars", pause=0.6),
+    S.shot(X.dock(K, COL, 0.0, y=930), X.court, cam="push", music=-1, over=S.words("17 MINUTES", 200, 400, COL, t0=0.4), sfx=[("slam", "end", 1.0)], out="bury", pause=0.9),
 ])

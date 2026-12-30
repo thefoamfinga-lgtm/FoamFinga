@@ -13,8 +13,8 @@ from ..ink import brush, g, light, person, shape
 COL = (0.10, 0.92, 0.80)
 ACCENT, LEAD = COL, 0.12
 C = {
-    "you": dict(hair="slick", hair_v=0.18, tone=0.87, top=0.44, jaw=0.90, age=0.5, bags=1.0, brow=8, build=0.84, collar=False),
-    "lady": dict(hair="slick", hair_v=0.55, tone=0.84, top=0.20, jaw=0.98, age=0.9, bags=1.1, brow=9, build=0.98),
+    "you": dict(hair="long", hair_v=0.18, tone=0.87, top=0.44, jaw=0.90, age=0.5, bags=1.0, brow=8, build=0.84, collar=False),
+    "lady": dict(hair="long", hair_v=0.55, tone=0.84, top=0.20, jaw=0.98, age=0.9, bags=1.1, brow=9, build=0.98),
     "dad": dict(hair="bald", hair_v=0.6, tone=0.80, top=0.24, jaw=1.06, age=0.9, bags=1.2, mustache=True),
     "alice": dict(hair="long", hair_v=0.14, tone=0.90, top=0.64, jaw=0.86, age=0.1, brow=7, build=0.86, collar=False),
     "bess": dict(hair="long", hair_v=0.30, tone=0.88, top=0.30, jaw=0.88, age=0.3, brow=7, build=0.84, collar=False),
@@ -29,7 +29,7 @@ def asks(c, t, d):
 
 
 def bath(col=None, **k):
-    return lambda c, t, d: X.tub(c, 540, 1180, 1.12, col=col, **k)
+    return lambda c, t, d: X.tub(c, 530, 1180, 0.96, col=col, **k)
 
 
 def downstairs(c, t, d):
@@ -51,11 +51,6 @@ def tomatoes(c, t, d):
         c.arc(dx, y + dy, 36, 0, 7); c.set_source_rgb(*g(0.30)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(7); c.stroke(); brush(c, [(dx - 13, y + dy - 30), (dx, y + dy - 38), (dx + 14, y + dy - 30)], 6, g(0.9))
 
 
-def finds(c, t, d):
-    X.tub(c, 540, 1240, 1.12, col=COL)
-    HU.figure(c, K, 540, 690, 0.86, q=0.0 if t < d * 0.6 else 0.35 * S.ease((t - d * 0.6) / 0.5), lit=False, legs=False) if False else None
-
-
 def father(c, t, d):
     person(c, C["dad"], 540, 700, 1.3, legs=False, look=(0, 0.85) if t < d * 0.6 else (0, 0), **S.mood("fear", 0.6 * S.ease(t / d))); M.counter(c, 1210)
     c.save(); c.translate(540, 1330); c.scale(0.62, 0.30); c.translate(-540, -850); X.news("BRIDE DEAD", "IN BATH", name="NEWS OF THE WORLD")(c, t, d); c.restore()
@@ -63,7 +58,7 @@ def father(c, t, d):
 
 def daughter(c, t, d):
     on = t > d * 0.62
-    X.tub(c, 540, 1240, 1.05, col=COL) if on else person(c, C["alice"], 540, 830, 1.2, look=(0, 0), **S.mood("happy", 0.6))
+    X.tub(c, 530, 1240, 0.96, col=COL) if on else person(c, C["alice"], 540, 830, 1.2, look=(0, 0), **S.mood("happy", 0.6))
 
 
 def writes(c, t, d):
@@ -91,7 +86,7 @@ def out_cold(c, t, d):
 
 
 def brides(c, t, d):
-    X.people([C["you"], C["alice"], C["bess"], C["lady"]], 8, dark=(1, 4, 6), t0=0.55, col=COL)(c, t, d)
+    X.people([C["you"], C["alice"], C["bess"]], 8, dark=(1, 4, 6), t0=0.55, col=COL)(c, t, d)
 
 
 SPEC, BEATS = S.episode("smith", COL, C["you"], [
@@ -102,7 +97,7 @@ SPEC, BEATS = S.episode("smith", COL, C["you"], [
     S.shot(X.signs(title="LIFE INSURANCE", sum_="£700", col=COL), PL.office, cam="push", music=-1, calm=True, sfx=[("scrape", 1.2)]),
     S.shot(X.with_him(K, C["you"], table=1220), PL.office, cam="slow", music=0, sfx=[("creak", 0.4)]),
     S.shot(X.money(14), PL.office, cam="slow", music=-1, calm=True, out="shut"),
-    S.shot(X.at(0.42, lambda c, t, d: X.tub(c, 540, 1180, 1.12, who=C["you"]), downstairs), X.bathroom, cam="slow", music=-2, sfx=[("drops", 0.0)]),
+    S.shot(X.at(0.42, lambda c, t, d: X.tub(c, 530, 1180, 0.96, who=C["you"]), downstairs), X.bathroom, cam="slow", music=-2, sfx=[("drops", 0.0)]),
     S.shot(plays, PL.home, cam="push", music=1, sfx=[("bow", 1.2)], pause=0.6),
     S.shot(tomatoes, M.shop, cam="slow", music=-3, pause=0.5),
     S.shot(bath(COL), X.bathroom, cam="slam", music=3, calm=True, sfx=[("drops", 0.0), ("hit", "end", 1.1), ("gong", "end")], pause=1.0),
@@ -116,5 +111,5 @@ SPEC, BEATS = S.episode("smith", COL, C["you"], [
     S.shot(out_cold, PL.office, cam="push", music=1),
     M.close(K, COL, q=(0.0, 1.0), over=M.count(8, COL, y=430, t0=2.4, dur=0.6), music=3, sfx=[("bow", 1.0)]),
     S.shot(brides, M.lane, cam="pull", music=1, sfx=[("gong_soft", 2.4)], out="bars", pause=0.6),
-    S.shot(X.dock(K, COL, 0.0), X.court, cam="push", music=-1, over=S.words("20 MINUTES", 200, 400, COL, t0=0.4), sfx=[("slam", "end", 1.0)], out="bury", pause=0.9),
+    S.shot(X.dock(K, COL, 0.0, y=930), X.court, cam="push", music=-1, over=S.words("20 MINUTES", 200, 400, COL, t0=0.4), sfx=[("slam", "end", 1.0)], out="bury", pause=0.9),
 ])

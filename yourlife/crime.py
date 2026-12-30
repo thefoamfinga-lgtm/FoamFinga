@@ -142,8 +142,8 @@ def news(*lines, name="THE DAILY NEWS", col=None, size=104, tilt=-0.03):
             brush(c, [(-330, y), (0, y + 1), (330, y)], 4, g(0.2), taper=0.02)
         for k, l in enumerate(lines):
             z = min(size, size * 640 / max(1.0, K.text_width(c, l, size, "Anton", False)))
-            K.text(c, l, 0, -240 + k * size * 1.16, z, tuple(0.6 * v for v in col) if col and k == len(lines) - 1 else g(0.03), "Anton", bold=False)
-        y0 = -190 + len(lines) * size * 1.16
+            K.text(c, l, 0, -240 + (size - 104) * 0.9 + k * size * 1.16, z, tuple(0.6 * v for v in col) if col and k == len(lines) - 1 else g(0.03), "Anton", bold=False)
+        y0 = -190 + (size - 104) * 0.9 + len(lines) * size * 1.16
         r = random.Random(4)
         for q in range(3):
             y = y0
@@ -234,7 +234,7 @@ def pills(col, throw=False):
         u = ease((t - d * 0.55) / 0.35) if throw else 0.0
         I.limb(c, [(980, 2000), (820, 1640), (640, 1330)], 230, 150, g(0.2), 5, 10)
         c.save(); c.translate(560, 1250); c.rotate(-0.35); c.scale(1, -1); I.hand(c, 0, 0, 0.0, 0.88, 4.6, 1, 0.28, 4); c.restore()
-        for k, (x, y) in enumerate(((470, 1110), (590, 1060))):
+        for k, (x, y) in enumerate(((455, 1120), (545, 1050))):
             x, y = x - 420 * u * (1 + 0.2 * k), y - 520 * u + 1500 * max(0, u - 0.35) ** 2
             light(c, x, y, 150, col, 0.8); c.save(); c.translate(x, y); c.rotate(0.6 + 2.2 * k + 6 * u)
             shape(c, [(-46, -20), (-30, -27), (30, -27), (46, -20), (52, 0), (46, 20), (30, 27), (-30, 27), (-46, 20), (-52, 0)], WHITE, 7); shape(c, [(0, -27), (30, -27), (46, -20), (52, 0), (46, 20), (30, 27), (0, 27)], col, 5, smooth=False); c.restore()
@@ -248,7 +248,7 @@ def tub(c, x=540, y=1180, s=1.0, who=None, u=1.0, col=None, feet=False):
         q = (k * 0.37 + I._time[0] * 0.16) % 1
         blob(c, -300 + k * 76 + 26 * math.sin(I._time[0] + k), -190 - 420 * q, 70 + 90 * q, 0.7, 0.20 * (1 - q))
     if who:
-        person(c, who, -210, 20 + 70 * (1 - u), 0.86, legs=False, tilt=-0.10, look=(0.4, -0.2), **S.mood("calm", 0.2))
+        c.save(); c.rectangle(-900, -1200, 1800, 1100); c.clip(); person(c, who, -210, 20 + 70 * (1 - u), 0.86, legs=False, tilt=-0.10, look=(0.4, -0.2), **S.mood("calm", 0.2)); c.restore()
     if feet:
         for q in (0, 1):
             I.limb(c, [(300 + q * 40, -60), (322 + q * 46, -190), (336 + q * 50, -300)], 62, 44, g(0.88), q, 6); shape(c, [(312 + q * 50, -300), (330 + q * 50, -356), (376 + q * 50, -366), (372 + q * 50, -300)], g(0.9), 6)
