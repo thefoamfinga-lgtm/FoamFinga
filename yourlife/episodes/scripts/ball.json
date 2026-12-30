@@ -35,29 +35,17 @@
    "key": "all her clothes"
   },
   {
-   "line": "It's 1938 in Texas. You pour beer in a little bar outside a small town.",
+   "line": "It's 1938 in Texas. You pour beer in a little bar.",
    "key": "a little bar",
-   "say": "It's nineteen thirty-eight in Texas. You pour beer in a little bar outside a small town."
+   "say": "It's nineteen thirty-eight in Texas. You pour beer in a little bar."
   },
   {
    "line": "The owner is called Joe. Everybody in town knows him.",
    "key": "Joe"
   },
   {
-   "line": "He built a pond behind the bar. People pay to see it.",
-   "key": "a pond"
-  },
-  {
-   "line": "On weekends he feeds them. And everybody watches.",
-   "key": "he feeds them"
-  },
-  {
-   "line": "His wife only has one arm. It was a car crash. But people whisper that it was an alligator.",
-   "key": "one arm"
-  },
-  {
-   "line": "Then in April she disappears too.",
-   "key": "disappears too"
+   "line": "On weekends people come to watch him feed the alligators.",
+   "key": "feed the alligators"
   },
   {
    "line": "You fall in love with a customer. You want to quit.",
@@ -68,23 +56,15 @@
    "key": "nobody sees you"
   },
   {
-   "line": "People ask Joe where the women are. He says they left town.",
-   "key": "left town"
-  },
-  {
-   "line": "In September a man goes to the police. There's a barrel behind a barn. It smells like something dead.",
+   "line": "In September the police hear about a barrel at his sister's place. It smells like something dead.",
    "key": "a barrel"
   },
   {
-   "line": "The next morning the barrel is gone. So two deputies drive to the bar.",
+   "line": "The next morning the barrel is gone. So two deputies come to ask Joe some questions.",
    "key": "gone"
   },
   {
-   "line": "They want to take Joe in for questions. He says he has to close up first.",
-   "key": "close up first"
-  },
-  {
-   "line": "He goes to the cash register. He presses the button that says no sale.",
+   "line": "Joe goes to the cash register. He presses the button that says no sale.",
    "key": "no sale"
   },
   {
@@ -92,28 +72,16 @@
    "key": "nobody can ask him"
   },
   {
-   "line": "So they ask the man who did odd jobs for him. And he talks.",
-   "key": "he talks"
-  },
-  {
-   "line": "He leads them to a hill near the river. That's where you are.",
+   "line": "But the man who did odd jobs for him talks. He leads them to a hill near the river. That's where you are.",
    "key": "where you are"
   },
   {
-   "line": "Then he takes them to the beach. They dig for two weeks. And they find the first waitress.",
+   "line": "Then he shows them where the first waitress is. On the beach.",
    "key": "the first waitress"
   },
   {
-   "line": "He says you knew about her. You told Joe you'd go to the police.",
-   "key": "you knew"
-  },
-  {
-   "line": "And Joe's wife? She really did leave town.",
-   "key": "really did"
-  },
-  {
-   "line": "Did he feed anyone to the alligators? People still say so. But nobody ever found a body in that pond.",
-   "key": "nobody ever found a body"
+   "line": "Did he feed anyone to the alligators? Nobody ever found a body in that pond.",
+   "key": "found a body"
   },
   {
    "line": "They could only prove two murders. The alligators went to the zoo.",

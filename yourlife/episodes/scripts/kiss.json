@@ -40,29 +40,21 @@
    "say": "It's nineteen fourteen in a village near Budapest. You keep house for a man called Bayla."
   },
   {
-   "line": "He makes things out of tin. He's polite. The neighbors like him.",
-   "key": "The neighbors like him"
-  },
-  {
-   "line": "Sometimes a woman comes to visit. She's never from around here. He doesn't tell you her name.",
+   "line": "Sometimes a woman comes to visit. He doesn't tell you her name.",
    "key": "a woman"
   },
   {
-   "line": "And one room is always locked. You have the key. But he told you never to go in.",
+   "line": "One room is always locked. He told you never to go in.",
    "key": "always locked"
   },
   {
-   "line": "Then the war starts. Béla has to go. You look after the house.",
-   "key": "the war starts",
-   "say": "Then the war starts. Bayla has to go. You look after the house."
+   "line": "Then the war starts. Béla has to go. Two years later people say he's dead.",
+   "key": "he's dead",
+   "say": "Then the war starts. Bayla has to go. Two years later people say he's dead."
   },
   {
-   "line": "Two years go by. People say he died at the front.",
-   "key": "he died"
-  },
-  {
-   "line": "So the landlord wants the house back. He finds the drums. And he opens one.",
-   "key": "he opens one"
+   "line": "So the landlord opens one of the drums.",
+   "key": "opens one"
   },
   {
    "line": "It isn't gasoline.",
@@ -73,23 +65,15 @@
    "key": "one in every drum"
   },
   {
-   "line": "Then they search the rest of the property. They find twenty-four people.",
+   "line": "They search the rest of the property. They find twenty-four people.",
    "key": "twenty-four people"
   },
   {
-   "line": "A detective comes from Budapest. He looks at you. You lived here. You must have known.",
-   "key": "You must have known"
-  },
-  {
-   "line": "You swear you didn't know anything. And you give him the key.",
-   "key": "the key"
-  },
-  {
-   "line": "There are no bodies in the locked room. There are letters. From seventy-four women.",
+   "line": "In the locked room there are letters. From seventy-four women.",
    "key": "seventy-four women"
   },
   {
-   "line": "He'd put ads in the newspaper. He said he was lonely. He was looking for a wife.",
+   "line": "He'd put ads in the newspaper. He said he was looking for a wife.",
    "key": "looking for a wife"
   },
   {
@@ -97,26 +81,22 @@
    "key": "your visitors"
   },
   {
-   "line": "Then the detective gets a letter. Béla isn't dead. He's in a hospital in Serbia.",
+   "line": "Then a letter comes. Béla isn't dead. He's in a hospital in Serbia.",
    "key": "isn't dead",
-   "say": "Then the detective gets a letter. Bayla isn't dead. He's in a hospital in Serbia."
+   "say": "Then a letter comes. Bayla isn't dead. He's in a hospital in Serbia."
   },
   {
-   "line": "He hurries there. And there's somebody in the bed.",
-   "key": "somebody in the bed"
-  },
-  {
-   "line": "It's another soldier. He's dead. Béla put him there and walked out.",
+   "line": "But the man in the bed is another soldier. Béla put him there and walked out.",
    "key": "walked out",
-   "say": "It's another soldier. He's dead. Bayla put him there and walked out."
+   "say": "But the man in the bed is another soldier. Bayla put him there and walked out."
   },
   {
-   "line": "In 1932 a detective in New York was sure he saw him. Coming out of the subway.",
+   "line": "In 1932 a detective in New York was sure he saw him.",
    "key": "New York",
-   "say": "In nineteen thirty-two a detective in New York was sure he saw him. Coming out of the subway."
+   "say": "In nineteen thirty-two a detective in New York was sure he saw him."
   },
   {
-   "line": "He was never caught. Nobody knows where he went. Or how many women there were.",
+   "line": "He was never caught. Nobody knows where he went.",
    "key": "never caught"
   },
   {

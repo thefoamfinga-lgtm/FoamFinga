@@ -367,9 +367,9 @@ def spin(s, t, d, i):
     q = random.Random(i // 2)
     f = noir.u8(np.clip(f, 0, 1))
     j = 5 * min(1, sp * 5)
-    f = noir.finish(warp(f, 1.02 + 0.02 * ease(t / STOP), q.uniform(-j, j), LOW + q.uniform(-j, j)), i)
+    f = noir.finish(warp(f, 1.02 + 0.02 * ease(t / STOP), q.uniform(-j, j), LOW + 46 + q.uniform(-j, j)), i)
     red = tuple(0.15 + 0.85 * v for v in (0.95, 0.10, 0.06))
-    return words(f, [("SERIAL KILLERS", 440, 106, red, 1), ("ONE OF THESE", 335, 64, WHITE, 1), ("IS AFTER YOU.", 522, 66, WHITE, 1)])
+    return words(f, [("SERIAL KILLERS", 484, 128, red, 1), ("ONE OF THESE", 356, 88, WHITE, 1), ("IS AFTER YOU.", 588, 88, WHITE, 1)])
 
 
 def name(s, t, d, i):
@@ -507,6 +507,7 @@ def sound_spin(d):
     finally:
         G.STOP, G.BRAKE = keep
     _clanks(o, gone, STOP, -22)
+    o *= 0.45                                                 # his first words come first (12/30: most viewers left after one second)
     o[int((STOP - 0.10) * dread.SR):] = 0
     return o
 
@@ -542,7 +543,7 @@ def opening(s, line, say):
     """Recordings: 00_0.ogg = whispered "One of these serial killers is after you." (voice/hunt/whisper/after.ogg), 01_* = name, place, year, 02_0 = "You are absolutely cooked." """
     if s["id"] not in ROW:                                    # somebody new gets one of the nine cells
         ROW[sum(map(ord, s["id"])) % len(ROW)] = s["id"]
-    return [dict(line="One of these serial killers is after you.", nocap=True, raw=lambda t, d, i: spin(s, t, d, i), sound=sound_spin, ends_at=STOP, music_from=2, music_at=2),
+    return [dict(line="One of these serial killers is after you.", nocap=True, raw=lambda t, d, i: spin(s, t, d, i), sound=sound_spin, ends_at=STOP, lift=2.6, music_from=2, music_at=2),
             dict(line=line, say=say, nocap=True, raw=lambda t, d, i: name(s, t, d, i), sound=sound_name, wait=0.10, gap=[0.18, 0.12], pause=0.22),
             dict(line="You are absolutely cooked.", nocap=True, raw=lambda t, d, i: cooked(s, t, d, i), sound=sound_cooked, wait=0.0, pause=0.75)]
 

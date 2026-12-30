@@ -40,28 +40,16 @@
    "say": "It's eighteen ninety-seven in England. You and George have a barber shop in a town by the sea."
   },
   {
-   "line": "People come for a shave with music. For a while you make good money.",
-   "key": "a shave with music"
-  },
-  {
-   "line": "George is from Poland. He used to work for a surgeon. He knows a lot about medicine.",
+   "line": "George knows a lot about medicine. He used to work for a surgeon.",
    "key": "about medicine"
   },
   {
-   "line": "You aren't really married. He just tells everybody you are. But you gave him all your money.",
-   "key": "aren't really married"
-  },
-  {
-   "line": "Then he wants something new. He takes over a pub in London. So you go with him.",
+   "line": "Then he takes over a pub in London. So you go with him.",
    "key": "a pub in London"
   },
   {
-   "line": "That fall your stomach starts to hurt. It doesn't stop. You get thinner and thinner.",
+   "line": "That fall your stomach starts to hurt. You get thinner and thinner.",
    "key": "your stomach"
-  },
-  {
-   "line": "George never leaves your side.",
-   "key": "never leaves your side"
   },
   {
    "line": "On Christmas Day you die. He stands by your bed and he cries.",
@@ -72,15 +60,11 @@
    "key": "opens the pub"
   },
   {
-   "line": "The doctor says it was your lungs. A few months later there's a new wife. Bessie.",
+   "line": "Soon there's a new wife. She gets sick too. And she dies.",
    "key": "a new wife"
   },
   {
-   "line": "Bessie gets sick too. It's the same thing. And George takes care of her until she's dead.",
-   "key": "the same thing"
-  },
-  {
-   "line": "Then he marries Maud. Her stomach starts to hurt. But Maud has a mother. And she comes to help.",
+   "line": "Then he marries Maud. Her stomach starts to hurt. But Maud has a mother.",
    "key": "a mother"
   },
   {
@@ -88,7 +72,7 @@
    "key": "It burns her throat"
   },
   {
-   "line": "So the family finds another doctor. When Maud dies they look for poison. And there it is.",
+   "line": "When Maud dies they look for poison. And there it is.",
    "key": "there it is"
   },
   {
@@ -100,21 +84,12 @@
    "key": "keeps your body fresh"
   },
   {
-   "line": "A pharmacist has the book where George signed for it. April 1897.",
-   "key": "April 1897",
-   "say": "A pharmacist has the book where George signed for it. April. Eighteen ninety-seven."
-  },
-  {
-   "line": "You were still playing the piano.",
-   "key": "still playing"
-  },
-  {
-   "line": "Nobody knows why he did it. The jury needed eleven minutes. He was hanged in 1903.",
+   "line": "The jury needed eleven minutes. He was hanged in 1903.",
    "key": "eleven minutes",
-   "say": "Nobody knows why he did it. The jury needed eleven minutes. He was hanged in nineteen oh three."
+   "say": "The jury needed eleven minutes. He was hanged in nineteen oh three."
   },
   {
-   "line": "The detective who hunted Jack the Ripper thought it was the same man. Nobody could prove it.",
+   "line": "One famous detective thought he was Jack the Ripper. Nobody could prove it.",
    "key": "Jack the Ripper"
   },
   {

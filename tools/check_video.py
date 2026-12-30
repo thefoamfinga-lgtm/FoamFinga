@@ -23,7 +23,7 @@ def main():
     bad, info = [], []
     dur = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4))
     info.append(f"{dur:.1f} s, {Path(mp4).stat().st_size / 1e6:.0f} MB")
-    if not 55 < dur < 135:
+    if not 61.5 < dur < 82:
         bad.append(f"length {dur:.0f} s")
     if Path(mp4).stat().st_size > 95e6:
         bad.append("file over 95 MB")

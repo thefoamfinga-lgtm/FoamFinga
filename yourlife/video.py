@@ -100,6 +100,9 @@ def narrate(beats, lead=0.25, clips=None):
         for i, p in enumerate(pieces):
             if clips:
                 a = _clip(Path(clips) / f"{bi:02d}_{i}.ogg") if any(ch.isalpha() for ch in p) else np.zeros(1, np.float32)
+                if b.get("lift"):                             # a whisper that has to be heard at once: starts on its first sound, quiet parts up
+                    a = a[int(np.argmax(np.abs(a) > np.abs(a).max() * 0.05)):]
+                    a = np.tanh(a / np.abs(a).max() * b["lift"]) * 0.62
                 if b.get("rate") and len(a) > 9:
                     a = _brisk(a, b["rate"])
             else:

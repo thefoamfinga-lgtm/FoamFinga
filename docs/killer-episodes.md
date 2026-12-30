@@ -1,6 +1,6 @@
 # Making serial-killer episodes, start to finish
 
-One episode = about 22 lines and 22 shots, 85 to 110 seconds. The slow parts run on GitHub; a session only writes, looks and approves.
+One episode = 15 to 17 story lines with one shot each, **65 to 75 seconds** (never under 62). Since 12/30: in the first numbers most viewers left after a second and 6% finished a 105 second video. The slow parts run on GitHub; a session only writes, looks and approves.
 
 ## 1. Pick cases
 Old and closed (before about 1970), adult victims, covered by more than one good source, not in `yourlife/episodes/` yet. Skip recent killers, mass shooters, sexual crimes and cases where children are the victims.
@@ -19,7 +19,7 @@ Copy the shape of `landru.json` (`hunt`, `pace` 1.3, `caption`, `lines`). Lines 
 - how it came out, then the trick, how many fell for it, how many died, how he was caught or that he never was;
 - the hook is answered. Last line: "Look up NAME."
 
-Short plain sentences, few commas (he is recorded clause by clause). `key` = the words to highlight, taken from the line. `say` = the spoken version when years, numbers or names need help. No gore, no wounds, no praise. A suicide is said in one plain sentence without how, and never drawn. About 310 words for the whole script (that gives 100 to 110 seconds); 350 is too long. Never mention a narrator or AI. Caption: the odd detail as one line with place and year, "A true story. Look up X.", hashtags as in the others.
+Short plain sentences, few commas (he is recorded clause by clause). `key` = the words to highlight, taken from the line. `say` = the spoken version when years, numbers or names need help. No gore, no wounds, no praise. A suicide is said in one plain sentence without how, and never drawn. **200 to 215 words for the whole script**, opening and last line included. Count them. Cut whole details instead of squeezing sentences: keep the hook, who you are, the lure, the turn, how it came out, the trick, the numbers, the ending. What is left still has to make sense to somebody who never heard of the case. Never mention a narrator or AI. Caption: the odd detail as one line with place and year, "A true story. Look up X.", hashtags as in the others.
 
 ## 4. Draw `yourlife/episodes/ID.py`
 One shot per line, in order (`S.episode` refuses a wrong number). Copy `landru.py` or `haigh.py`.
@@ -27,7 +27,7 @@ One shot per line, in order (`S.episode` refuses a wrong number). Copy `landru.p
 - Draw something new for the odd detail and two or three other shots. Put anything others can use in `crime.py`.
 - A new killer: one entry in `hunt.WHO` (`wear` / `coat` reuse drawn clothes) and one in `hunt.NAMES`. An invented face, never from a photo. Women: `hair="long"`.
 - Before the reveal: no accent colour and no lit eyes on the killer (`lit=False`).
-- An accent colour different from the last few episodes. Each way out (`out=`) at most once per episode, about seven in all.
+- An accent colour different from the last few episodes. Each way out (`out=`) at most once per episode, about five in all.
 - Two or three `cam="slam"` shots with `sfx=[("hit", "end", 1.1), ("gong", "end")]` and `pause=1.0`, on the real turns.
 - Text between y 275 and 1540, at most 720 px wide.
 

@@ -35,36 +35,24 @@
    "key": "Or two weeks"
   },
   {
-   "line": "It's 1914 in Connecticut. You're about sixty. You're healthy. But you don't want to grow old alone.",
+   "line": "It's 1914 in Connecticut. You're healthy. But you don't want to grow old alone.",
    "key": "You're healthy",
-   "say": "It's nineteen fourteen in Connecticut. You're about sixty. You're healthy. But you don't want to grow old alone."
+   "say": "It's nineteen fourteen in Connecticut. You're healthy. But you don't want to grow old alone."
   },
   {
-   "line": "There's a big house on a quiet street. It's a home for old people.",
-   "key": "a home for old people"
-  },
-  {
-   "line": "The owner is a tiny woman called Amy. She even gave the church a new window.",
+   "line": "So you move into a home for old people. The owner is a tiny woman called Amy.",
    "key": "Amy"
-  },
-  {
-   "line": "You sign. You pay once and you never have to pay again.",
-   "key": "never have to pay again"
   },
   {
    "line": "People die here. But they're old. So nobody thinks much about it.",
    "key": "People die here"
   },
   {
-   "line": "The undertaker only comes at night. Amy says she doesn't want to upset the others.",
+   "line": "The undertaker only comes at night. Amy doesn't want to upset the others.",
    "key": "only comes at night"
   },
   {
-   "line": "Then she writes you a letter. She needs another five hundred dollars.",
-   "key": "five hundred dollars"
-  },
-  {
-   "line": "One day in May you're working in the yard. You look fine. Then suddenly you're dead.",
+   "line": "One day in May you're working in the yard. Then suddenly you're dead.",
    "key": "suddenly you're dead"
   },
   {
@@ -72,15 +60,11 @@
    "key": "a stomach ulcer"
   },
   {
-   "line": "But your sister goes through your papers. She finds the letter about the money.",
-   "key": "the letter"
+   "line": "But your sister goes through your papers. Amy had asked you for more money.",
+   "key": "more money"
   },
   {
-   "line": "The state's attorney isn't interested. So she goes to the newspaper.",
-   "key": "the newspaper"
-  },
-  {
-   "line": "One man there writes about everybody who dies in town. He's been wondering about that house too.",
+   "line": "So she goes to the newspaper. One man there has been wondering about that house too.",
    "key": "wondering"
   },
   {
@@ -88,7 +72,7 @@
    "key": "arsenic"
   },
   {
-   "line": "Then they count. Sixty people have died in that house. Forty-eight of them in five years.",
+   "line": "Then they count. Sixty people have died in that house.",
    "key": "Sixty people"
   },
   {
@@ -96,21 +80,12 @@
    "key": "every single one"
   },
   {
-   "line": "One is yours. One is her husband's. He died three months after the wedding.",
-   "key": "her husband's"
-  },
-  {
    "line": "Now the price makes sense. Every empty bed was worth another thousand dollars.",
    "key": "Every empty bed"
   },
   {
-   "line": "She was sentenced to death. But she got a second trial. She died in an asylum in 1962.",
-   "key": "in 1962",
-   "say": "She was sentenced to death. But she got a second trial. She died in an asylum in nineteen sixty-two."
-  },
-  {
-   "line": "And somebody turned her story into a comedy. It was a huge hit on Broadway.",
-   "key": "a comedy"
+   "line": "She was sentenced to death. But she got a second trial. She died in an asylum.",
+   "key": "in an asylum"
   },
   {
    "line": "Look up Amy Archer-Gilligan.",

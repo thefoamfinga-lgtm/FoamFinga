@@ -465,7 +465,7 @@ def build(ep, out, spoken=None):
     B = ep.BEATS
     cuts.check(B)
     clips = Path(__file__).parent / "voice" / ep.__name__.split(".")[-1] / (VOICE or "none")
-    audio, tl = spoken or YV.narrate(B, lead=ep.LEAD, clips=clips if clips.is_dir() else None)
+    audio, tl = spoken or YV.narrate(B, lead=0.02 if B[0].get("lift") else ep.LEAD, clips=clips if clips.is_dir() else None)
     tl = [(0 if k == 0 else tl[k - 1][1], e, w) for k, (s, e, w) in enumerate(tl)]
     total = tl[-1][1] + 0.7
     tl[-1] = (tl[-1][0], total, tl[-1][2])

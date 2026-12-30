@@ -35,20 +35,16 @@
    "key": "still sitting"
   },
   {
-   "line": "It's 1940 in a small town in Italy. You're in your fifties. You want a fresh start.",
+   "line": "It's 1940 in a small town in Italy. You want a fresh start.",
    "key": "a fresh start",
-   "say": "It's nineteen forty in a small town in Italy. You're in your fifties. You want a fresh start."
+   "say": "It's nineteen forty in a small town in Italy. You want a fresh start."
   },
   {
    "line": "Everybody here loves Leonarda. She has a little shop. And she can tell your future.",
    "key": "tell your future"
   },
   {
-   "line": "She gave birth to fourteen children. Only four of them are still alive.",
-   "key": "Only four"
-  },
-  {
-   "line": "One day she has wonderful news. She found you a job. At a girls' school in another city.",
+   "line": "One day she has wonderful news. She found you a job in another city.",
    "key": "She found you a job"
   },
   {
@@ -64,31 +60,15 @@
    "key": "nobody looks for you"
   },
   {
-   "line": "A few weeks later she finds a job for somebody else. A retired opera singer.",
+   "line": "Then she finds a job for an opera singer. And the singer is gone too.",
    "key": "opera singer"
   },
   {
-   "line": "She tells her to keep it a secret.",
-   "key": "a secret"
-  },
-  {
-   "line": "Then the singer is gone too. All that's left is a goodbye card.",
-   "key": "a goodbye card"
-  },
-  {
-   "line": "But the singer has a sister-in-law. And she doesn't believe a word of it.",
-   "key": "doesn't believe"
-  },
-  {
-   "line": "She saw her walk into Leonarda's house. Nobody has seen her since.",
+   "line": "But her sister-in-law saw her walk into Leonarda's house. She goes to the police.",
    "key": "Leonarda's house"
   },
   {
-   "line": "So she goes to the police. They start to suspect Leonarda's favorite son.",
-   "key": "favorite son"
-  },
-  {
-   "line": "And that's when Leonarda tells them everything.",
+   "line": "In the end Leonarda tells them everything.",
    "key": "tells them everything"
   },
   {
@@ -102,14 +82,6 @@
   {
    "line": "And the bodies? She said she made soap. Then she gave it to the neighbors.",
    "key": "soap"
-  },
-  {
-   "line": "At her trial she wasn't ashamed. When they got something wrong she corrected them.",
-   "key": "she corrected them"
-  },
-  {
-   "line": "Long ago a palm reader had looked at her hands. In one she saw a prison. In the other an asylum.",
-   "key": "a prison"
   },
   {
    "line": "She got thirty years in prison. She died in an asylum.",
