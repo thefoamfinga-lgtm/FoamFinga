@@ -112,3 +112,12 @@ def test_cleaning_trouble_never_stops_the_posts(monkeypatch, capsys):
     P.clean(DONE, NOW)
     out = capsys.readouterr().out
     assert "not cleaned" in out and "SECRET" not in out
+
+
+def test_every_script_compiles():
+    import py_compile
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    for d in ("floor", "tools", "yourlife", "yourlife/episodes"):
+        for f in (root / d).glob("*.py"):
+            py_compile.compile(str(f), doraise=True)

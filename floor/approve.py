@@ -47,7 +47,7 @@ def main(eps):
     push(q, "floor-queue"); push(r, "review")
     (ROOT / "floor/queue.json").write_text(json.dumps(queue, indent=2, ensure_ascii=False))
     git("add", "floor/queue.json"); git("commit", "-qm", "Queue: " + " ".join(eps), "--allow-empty");      # a new version of a waiting video changes nothing here
-     git("pull", "-q", "--rebase", "origin", "main"); git("push", "-q", "origin", "HEAD:main")
+    git("pull", "-q", "--rebase", "origin", "main"); git("push", "-q", "origin", "HEAD:main")
     print("waiting:", [x["id"] for x in queue if x["id"] not in out])
 
 
