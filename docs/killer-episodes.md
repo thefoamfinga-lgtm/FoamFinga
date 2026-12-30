@@ -4,6 +4,8 @@ One episode = about 22 lines and 22 shots, 85 to 110 seconds. The slow parts run
 
 ## 1. Pick cases
 Old and closed (before about 1970), adult victims, covered by more than one good source, not in `yourlife/episodes/` yet. Skip recent killers, mass shooters, sexual crimes and cases where children are the victims.
+Check the list of suspected victims too: if children are on it, leave the case out.
+Done so far: everything in `yourlife/episodes/`. Good next ones, not made yet: Johann Hoch (Chicago 1905: courts his dying wife's sister in the kitchen, marries her days later; Wikipedia, crimemagazine.com, americanheritage.com). Dropped because children are among the suspected victims: William Palmer, Tillie Klimek, Gesche Gottfried, Nannie Doss, Amelia Dyer.
 Look for **one odd, true, specific detail** that makes a stranger ask why (a one-way ticket; the same chair by the curtain; pills she only pretended to swallow). No such detail, no episode.
 
 ## 2. Check facts
@@ -17,11 +19,11 @@ Copy the shape of `landru.json` (`hunt`, `pace` 1.3, `caption`, `lines`). Lines 
 - how it came out, then the trick, how many fell for it, how many died, how he was caught or that he never was;
 - the hook is answered. Last line: "Look up NAME."
 
-Short plain sentences, few commas (he is recorded clause by clause). `key` = the words to highlight, taken from the line. `say` = the spoken version when years, numbers or names need help. No gore, no wounds, no praise. Never mention a narrator or AI. Caption: the odd detail as one line with place and year, "A true story. Look up X.", hashtags as in the others.
+Short plain sentences, few commas (he is recorded clause by clause). `key` = the words to highlight, taken from the line. `say` = the spoken version when years, numbers or names need help. No gore, no wounds, no praise. A suicide is said in one plain sentence without how, and never drawn. About 310 words for the whole script (that gives 100 to 110 seconds); 350 is too long. Never mention a narrator or AI. Caption: the odd detail as one line with place and year, "A true story. Look up X.", hashtags as in the others.
 
 ## 4. Draw `yourlife/episodes/ID.py`
 One shot per line, in order (`S.episode` refuses a wrong number). Copy `landru.py` or `haigh.py`.
-- Ready-made scenes: `crime.py` (`him with_him two alone walks_away fade reads police people news signs tickets box_of route money dock at`; props `tub drum teeth pebble organ black_car bottles`; places `platform prairie inn orchard shed court dining bathroom`), `murder.py` (`killer close letter bed pile count shade digger stove pit_view`; places `square lane farm shop roofs cell_room`), `stock.py` (`one face crowd empty words smoke rain mist`), `places.py` (`home hallway alley ward office graves river yard rays concrete`).
+- Ready-made scenes: `crime.py` (`him with_him two alone walks_away fade reads police people news signs tickets box_of route money dock at candles`; props `tub drum teeth pebble organ black_car bottles gator register postcard wine beer soap palms hearse cot pole customer piano pages locked big_key pot jar tag cards mask xmas open_coffin shovel broom stetson`; places `platform prairie inn orchard shed court dining bathroom saloon pond beach kitchen rest_home barbershop subway stage church`), `murder.py` (`killer close letter bed pile count shade digger stove pit_view`; places `square lane farm shop roofs cell_room`), `stock.py` (`one face crowd empty words smoke rain mist`), `places.py` (`home hallway alley ward office graves river yard rays concrete`).
 - Draw something new for the odd detail and two or three other shots. Put anything others can use in `crime.py`.
 - A new killer: one entry in `hunt.WHO` (`wear` / `coat` reuse drawn clothes) and one in `hunt.NAMES`. An invented face, never from a photo. Women: `hair="long"`.
 - Before the reveal: no accent colour and no lit eyes on the killer (`lit=False`).
@@ -29,11 +31,14 @@ One shot per line, in order (`S.episode` refuses a wrong number). Copy `landru.p
 - Two or three `cam="slam"` shots with `sfx=[("hit", "end", 1.1), ("gong", "end")]` and `pause=1.0`, on the real turns.
 - Text between y 275 and 1540, at most 720 px wide.
 
+Vary the rooms: not the same bed or the same wallpaper three times in a row.
+
 ## 5. Look before you render
-`python -m yourlife.noir ID --stills OUTDIR` (the folder comes last). Look at every frame: right number of people, women read as women, nothing over a face, nothing cut off, the picture shows what is being said.
+`python -m yourlife.hunt --still OUT.png ID n1.6 c1.6` shows a new face. `python -m yourlife.noir ID --stills OUTDIR` (the folder comes last) takes half a minute per episode. Look at every frame: right number of people, women read as women, nothing over a face, nothing cut off, the picture shows what is being said.
 
 ## 6. Make
 `python tools/export_lines.py ID ...`, commit, push, then run `make.yml` with `episodes="ID1 ID2 ..."`. It reads (a misread line is read again), draws, checks and puts the results in the branch `review`: `ID.mp4`, `ID.png` (40 frames), `ID.txt` (PASS or what is wrong). Only drawings changed? Run it again: recordings are kept.
+Save time: push the scripts and `lines.json` first and start `make.yml` right away. Reading five episodes takes about 20 minutes, drawing 15; drawing uses whatever is on `main` when it starts, so the drawings can be made and pushed meanwhile. Pushed too late? The drawing jobs fail; run it again.
 
 ## 7. Approve
 Look at `ID.png` and read `ID.txt`. For the good ones run `approve.yml` with their names: video to `floor-queue`, caption to `floor/queue.json`. `floor.yml` posts up to ten a day at 8:17 am Eastern; to use slots that are still free today, run it with `what=today`.
