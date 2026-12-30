@@ -149,7 +149,10 @@ def probe():
     from pipeline import publish as P, tiktok as T
     f = T.gql('query { __type(name: "Mutation") { fields { name args { name type { name ofType { name } } } } } }')["__type"]["fields"]
     print("buffer:", [(x["name"], [(y["name"], y["type"]["name"] or (y["type"]["ofType"] or {}).get("name")) for y in x["args"]]) for x in f if "ost" in x["name"]])
-    for n in ("DeletePostInput", "DeletePostPayload"):
+    q = T.gql('query { __type(name: "Query") { fields { name args { name type { name ofType { name } } } } } }')["__type"]["fields"]
+    print("buffer asks:", [(x["name"], [(y["name"], y["type"]["name"] or (y["type"]["ofType"] or {}).get("name")) for y in x["args"]]) for x in q if "ost" in x["name"]])
+    print("statuses:", [v["name"] for v in (T.gql('query { __type(name: "PostStatus") { enumValues { name } } }')["__type"] or {}).get("enumValues", [])])
+    for n in ("DeletePostInput", "DeletePostPayload", "PostInput"):
         t = T.gql('query { __type(name: "%s") { kind inputFields { name type { name ofType { name } } } possibleTypes { name fields { name } } } }' % n)["__type"]
         print(n, t)
     with urllib.request.urlopen("https://oauth2.googleapis.com/tokeninfo?access_token=" + P.access_token(), timeout=30) as r:
