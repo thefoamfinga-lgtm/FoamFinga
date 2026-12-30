@@ -1,9 +1,7 @@
 {
- "01_0": "H.",
- "01_1": "H.",
- "01_2": "Holmes.",
- "01_3": "America.",
- "01_4": "Eighteen ninety-four.",
+ "01_0": "H H Holmes.",
+ "01_1": "America.",
+ "01_2": "Eighteen ninety-four.",
  "03_0": "Your children are in a hotel three blocks away.",
  "03_1": "You have no idea.",
  "04_0": "One man knows.",
@@ -52,7 +50,5 @@
  "24_0": "He was hanged in eighteen ninety-six.",
  "24_1": "He asked to be buried in cement.",
  "25_0": "He was afraid that somebody would dig him up.",
- "26_0": "Look up H.",
- "26_1": "H.",
- "26_2": "Holmes."
+ "26_0": "Look up H H Holmes."
 }

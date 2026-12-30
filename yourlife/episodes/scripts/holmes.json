@@ -21,7 +21,7 @@
   },
   {
    "line": "H. H. Holmes. America, 1894.",
-   "say": "H. H. Holmes. America. Eighteen ninety-four."
+   "say": "H H Holmes. America. Eighteen ninety-four."
   },
   {
    "line": "You are absolutely cooked."
@@ -123,7 +123,8 @@
   {
    "line": "Look up H. H. Holmes.",
    "key": "H. H. Holmes",
-   "end": true
+   "end": true,
+   "say": "Look up H H Holmes."
   }
  ]
 }
