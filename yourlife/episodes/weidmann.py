@@ -43,11 +43,11 @@ def tourists(c, t, d):
 
 
 def arrives(c, t, d):
-    M.shade(c, K, 540, 905, 0.21, COL, eyes=0.0); X.walks_away(C["you"], 0.86, 0.60, 540, 1010)(c, t, d)
+    M.shade(c, K, 540, 905, 0.21, COL, eyes=0.0); X.walks_away(C["you"], 0.86, 0.60, 540, 1010, carry=lambda c, x, y, s, v: (brush(c, [(x + 8 * s, y - 230 * s), (x - 60 * s, y - 330 * s), (x - 120 * s, y - 640 * s)], 9 * s, g(0.75), taper=0.02), X.camera(c, x + 4 * s, y - 170 * s, 0.34 * s, tilt=0.06)))(c, t, d)
 
 
 def ransom(c, t, d):
-    X.reads(C["aunt"], lambda c, t, d: M.paper(c, ["$500", "for", "your niece"], t, x=540, y=1330, w=560, h=400, size=76, tilt=-0.02, rate=12), "fear", s=1.22, y=690)(c, t, d)
+    X.reads(C["aunt"], lambda c, t, d: M.paper(c, ["$500"], t, x=540, y=1255, w=560, h=300, size=150, tilt=-0.02, rate=5), "fear", s=1.22, y=690)(c, t, d)
 
 
 def missing(c, t, d):

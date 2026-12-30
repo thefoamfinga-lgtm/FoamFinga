@@ -70,7 +70,7 @@ def two_arms(c, t, d):
 
 
 def life(c, t, d):
-    HU.figure(c, K, 540, 850, 1.10, q=0.10 + 0.85 * S.ease((t - d * 0.55) / 0.4), glow=0.6, col=COL, lit=True)
+    HU.figure(c, K, 540, 960, 1.10, q=0.10 + 0.85 * S.ease((t - d * 0.55) / 0.4), glow=0.6, col=COL, lit=True)
 
 
 def new_home(c, t, d):

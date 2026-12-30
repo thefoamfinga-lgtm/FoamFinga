@@ -519,7 +519,7 @@ def digger(c, x, y, s, t, col, id_="gunness", eyes=0.9):
         c.arc(px, py, r.uniform(6, 17) * s, 0, 7); c.set_source_rgb(*g(0.08)); c.fill()
 
 
-def pit_view(c, faces, t, d, m="fear"):
+def pit_view(c, faces, t, d, m="fear", dirt=True):
     """We lie at the bottom of a hole. Somebody looks down."""
     pts = [(540 + math.cos(k * 0.3927) * (400 + 34 * math.sin(k * 2.7)), 780 + math.sin(k * 0.3927) * (560 + 40 * math.sin(k * 1.9))) for k in range(16)]
     for who, x, y, s, tl in faces:
@@ -531,7 +531,7 @@ def pit_view(c, faces, t, d, m="fear"):
         x, y = 540 + math.cos(a) * 430 * q, 780 + math.sin(a) * 600 * q
         shape(c, [(x + math.cos(b) * 26, y + math.sin(b) * 18) for b in (0, 1.3, 2.5, 3.9, 5.1)], g(r.uniform(0.03, 0.30)), 4, smooth=False, salt=k)
     I.trace(c, I.curve(pts)); c.set_source_rgb(*g(0.0)); c.set_line_width(26); c.stroke()
-    for k in range(16):                                       # dirt falling on us
+    for k in range(16 if dirt else 0):                        # dirt falling on us
         u = (r.random() + t * r.uniform(0.4, 0.8)) % 1; x = 540 + (r.uniform(-330, 330)) * (0.6 + u)
         c.arc(x, 500 + 1500 * u * u, 8 + 26 * u, 0, 7); c.set_source_rgb(*g(0.06)); c.fill()
 

@@ -89,7 +89,7 @@ def opens_grave(c, t, d):
 
 def races(c, t, d):
     for n, (y, s, sp) in enumerate(((1010, 0.62, 270), (1130, 0.78, 330), (1290, 0.98, 390))):
-        X.horse(c, 120 + sp * t * 0.55 + 90 * n, y, s, t, n + 2, COL if n == 1 else None)
+        X.horse(c, 110 + sp * t * 0.22 + 90 * n, y, s, t, n + 2, COL if n == 1 else None)
 
 
 def wheeled_in(c, t, d):

@@ -62,7 +62,7 @@ def waits(c, t, d):
 
 
 def look_down(c, t, d):
-    M.pit_view(c, [(C["cop"], 380, 980, 1.15, 0.05), (C["s2"], 720, 960, 1.05, -0.06)], t, d, "fear")
+    M.pit_view(c, [(C["cop"], 380, 980, 1.15, 0.05), (C["s2"], 720, 960, 1.05, -0.06)], t, d, "fear", dirt=False)
 
 
 def own_grave(c, t, d):
