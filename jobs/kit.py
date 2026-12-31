@@ -91,7 +91,7 @@ class Guy:
     """About 1.95 tall. Pivots: root (feet), body, neck. Hands go where hand() sends them."""
 
     def __init__(self, loc=(0, 0, 0), rot=0, skin="#F2B48C", shirt="#3E6FB0", vest="#FF7A1A", pants="#3C4A66", boots="#8A5A32", hat="#FFC928", hat_back=False, hair="#7A3E1D",
-                 mustache=True, mouth="grin", brow=(0.05, 0.05), lid=0.45, look=(0, 0), tie=None, scrubs=False, bandage=False, derp=0.0, legs=True, s=1.0, wide=1.0, hoodie=False, pack=None, tassel=None, curls=False, bags=False):
+                 mustache=True, mouth="grin", brow=(0.05, 0.05), lid=0.45, look=(0, 0), tie=None, scrubs=False, bandage=False, derp=0.0, legs=True, s=1.0, wide=1.0, hoodie=False, pack=None, tassel=None, curls=False, bags=False, bud=False, pony=False):
         self.skin, self.shirt = skin, shirt
         self.root = empty(loc, rot=(0, 0, R(rot))); self.root.scale = (s,) * 3
         self.body = b = empty((0, 0, 0.86), self.root)
@@ -181,6 +181,10 @@ class Guy:
         if bags:
             for q in (-1, 1):
                 ball((0.120 * q, -0.243, 0.348), 0.084, L._shade(skin, 0.91), n, scale=(1.0, 0.60, 0.56))
+        self.bud = bu = empty((-0.352, -0.035, 0.335), n)                          # a white earbud (no brand)
+        ball((0, 0, 0), 0.052, "#FFFFFF", bu, scale=(0.75, 1, 1), rough=0.2); aim(rod(0.024, "#FFFFFF", bu, rough=0.2), (-0.012, -0.03, 0.0), (-0.012, -0.055, -0.155)); show(bu, bud)
+        if pony:
+            ball((0, 0.33, 0.40), 0.13, hair, n, scale=(0.9, 0.9, 1.0)); ball((0, 0.42, 0.24), 0.11, hair, n, scale=(0.8, 0.8, 1.7)); [ball((0.325 * q, 0.03, 0.27), 0.10, hair, n, scale=(0.75, 1.25, 2.5)) for q in (-1, 1)]
         self.tassel = None
         if tassel:                                                               # from his graduation cap; he moves it to every hat
             f = 1 if hat_back else -1; ts = empty((0.205, -0.275, 0.115), h); self.tassel = ts; ball((0, 0, 0), 0.030, tassel, ts); aim(rod(0.012, tassel, ts), (0, 0, 0), (0.075, -0.06, -0.17)); aim(rod(0.044, tassel, ts, r2=0.024), (0.075, -0.06, -0.33), (0.075, -0.06, -0.17)); ball((0.075, -0.06, -0.17), 0.030, L._shade(tassel, 0.8), ts)
@@ -213,15 +217,33 @@ class Guy:
         for n, o in self.mouths.items():
             show(o, n == k)
 
+    def talk(self, t, a, b, shut="flat", open_="grin"):
+        """flap the mouth between a and b seconds"""
+        self.mouth(open_ if a < t < b and math.sin((t - a) * 2 * math.pi * 4.3) > -0.25 else shut)
+
     def face(self, brow=(0.05, 0.05), lid=0.45, look=(0, 0), derp=0.0, blink=0.0):
         """brow = (inner, outer) up. lid 0 = wide open .. 1 = shut. look = (right, up) in -1..1. derp = eyes drift apart."""
         for k, q in enumerate((-1, 1)):
             self.pupils[k].rotation_euler = (R(-24 * look[1]), 0, R(30 * look[0] + 14 * derp * q))
-            l = max(lid, blink); self.lids[k].rotation_euler = (R(-62 + 118 * l), 0, 0)
+            l = max(lid, blink); self.pupils[k].scale = (0.001 if l > 0.85 else 1.0,) * 3; self.lids[k].rotation_euler = (R(-62 + 118 * l), 0, 0)
             w = self.brows[k]; w.location.z = 0.490 + (brow[0] + brow[1]) / 2; w.rotation_euler = (0, R(math.degrees(math.atan2((brow[0] - brow[1]) * q, 0.15))), 0)
 
     def head(self, nod=0, turn=0, tilt=0):
         self.neck.rotation_euler = (R(nod), R(tilt), R(turn))
+
+
+SH, T0 = {}, 0.0                    # set by render.py: every shot's (start, end), and when the current one starts
+BPM = 130.0
+
+
+def beat(t, drop="helicopter"):
+    """how many beats of the song have gone by, counted from its drop"""
+    return (T0 + t - (SH[drop][0] if SH else 0.0)) * BPM / 60
+
+
+def bounce(t):
+    """0..1, down on every beat"""
+    return abs(math.cos(math.pi * beat(t))) ** 1.5
 
 
 def blink(t, every=2.3, off=0.9):
@@ -232,6 +254,7 @@ def blink(t, every=2.3, off=0.9):
 # the star of every episode: just out of college, broke, no idea. Same hoodie, backpack and graduation tassel in every job
 KID = dict(skin="#F0BC98", shirt="#6B46C1", pants="#A7AEBB", boots="#F4F4F6", hair="#4A2A18", mustache=False, wide=0.80, hoodie=True, pack="#1FA39A", tassel="#E5304F", curls=True, bags=True, hat_back=True, derp=0.55, lid=0.36, brow=(0.075, 0.055), mouth="grin")
 BOSS = dict(skin="#E79C7C", shirt="#F2F2F2", vest=None, pants="#2E3440", hat="#FFFFFF", hair="#4A4A4F", mouth="frown", brow=(-0.045, 0.045), lid=0.40, tie="#C62F3A")
+WORKER = dict(skin="#C98F68", shirt="#D8447A", hair="#2A1810", mustache=False, pony=True, mouth="scream", brow=(0.09, 0.02), lid=0.0, wide=0.9)
 CREW = [dict(skin="#8E5B3C", shirt="#D9D9D9", hair="#1C1410", mustache=False), dict(skin="#F0C8A8", shirt="#2F6FA8", hair="#C9A23A"), dict(skin="#C48A62", shirt="#2E9E6B", hair="#23170F", mustache=False), dict(skin="#5E3B27", shirt="#E2B33C", hair="#111", hat="#E2452F"),
         dict(skin="#E3AE88", shirt="#C8463C", hair="#6B4A2A", mustache=False, hat="#E2452F")]
 

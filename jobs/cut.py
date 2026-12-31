@@ -1,6 +1,6 @@
 """Timing and final cut of a joke video.
-python jobs/cut.py NAME times VOICE [VOICE ...]     -> jobs/NAME.times.json (one timing that fits every voice)
-python jobs/cut.py NAME VOICE SILENT.mp4 OUT.mp4 [SONG]    -> voice, captions, music and sounds on the drawn frames"""
+python jobs/cut.py NAME times                     -> jobs/NAME.times.json, from the recordings
+python jobs/cut.py NAME SILENT.mp4 OUT.mp4 SONG   -> voices, captions, song and sounds on the drawn frames"""
 import importlib, json, math, re, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
@@ -16,23 +16,19 @@ def line(name, v, k):
     y = np.frombuffer(p.stdout, np.float32).copy(); n = int(.008 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); return y
 
 
-def plan(name, voices):
+def plan(name):
+    """J["lines"] = [who, words] or ["", seconds] for a shot without words"""
     J = json.loads((H / f"{name}.json").read_text()); m = importlib.import_module(name); t, L, S = 0.0, [], []
-    for k in range(len(J["lines"])):
-        a, b = m.REST.get(k, (0.0, 0.0)); d = max(len(line(name, v, k)) / SR for v in voices); s = t; e = t + a + 0.06 + d + b + GAP; L.append([round(s, 3), round(s + a + 0.06, 3), round(e, 3)]); t = e
-        q = s
+    for k, (who, x) in enumerate(J["lines"]):
+        a, b = m.REST.get(k, (0.0, 0.0)); s = t; e = t + a + 0.06 + len(line(name, who, k)) / SR + b + GAP if who else t + x; L.append([round(s, 3), round(s + a + 0.06, 3), round(e, 3)]); t = e; q = s
         for sid, i, share, _ in m.SHOTS:
             if i == k:
                 S.append([sid, round(q, 3), round(q + (e - s) * share, 3)]); q += (e - s) * share
     return {"lines": L, "shots": S}
 
 
-def times(name, voices):
-    Z = plan(name, voices); (H / f"{name}.times.json").write_text(json.dumps(Z, indent=1)); print("%.1f s" % Z["lines"][-1][2], Z["shots"])
-
-
 if __name__ == "__main__":
     if sys.argv[2] == "times":
-        times(sys.argv[1], sys.argv[3:])
+        Z = plan(sys.argv[1]); (H / f"{sys.argv[1]}.times.json").write_text(json.dumps(Z, indent=1)); print("%.1f s" % Z["lines"][-1][2], Z["shots"])
     else:
-        import mixdown; mixdown.main(*sys.argv[1:6])
+        import mixdown; mixdown.main(*sys.argv[1:5])

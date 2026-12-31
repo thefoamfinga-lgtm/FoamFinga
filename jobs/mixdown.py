@@ -1,4 +1,4 @@
-"""Voice, captions, music and sounds for a joke video. The tune is Grieg's "In the Hall of the Mountain King" (1875, public domain), played here by made-up instruments; it gets faster as things go wrong.
+"""Voice, captions, music and sounds for a joke video. The song is a file outside this repo (jobs/music/ is not committed).
 The recorded sounds are the CC0 ones in yourlife/sfx (see CREDITS.md there)."""
 import json, math, re, subprocess
 from pathlib import Path
@@ -8,7 +8,6 @@ from loops import sound as S
 S.SR = SR
 W, HH, FPS = 1080, 1920, 30
 rnd = np.random.default_rng(5)
-SONG = None                                                  # a real song instead of the tune: set by main(), file outside the repo
 T = lambda d: np.arange(int(d * SR)) / SR
 
 
@@ -81,15 +80,13 @@ def song(put, a, b, i0, e0, e1, vol, band):
     return pos
 
 
-def cut_song(path, sh, end, drop, quiet, at_song, stop):
-    """The song only gets cut, never changed (the NCS rules). It starts from its beginning, stops during `quiet`, and comes back so that its drop (at_song seconds into it) lands on the shot `drop`."""
+def cut_song(path, parts, end):
+    """The song only gets cut and turned up or down, never changed (the NCS rules). parts = (from, to, place in the song, loudness)"""
     p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True); y = np.frombuffer(p.stdout, np.float32).astype(float); y = y / (np.sqrt(np.mean(y[:30 * SR] ** 2)) + 1e-9) * .16
-    at = sh[drop][0]; cut = max([sh[s][1] for s in quiet if sh[s][1] <= at + .01] or [0.0]); n, m, N = int(cut * SR), int((at_song - (at - cut)) * SR), int(end * SR); out = np.zeros(N); assert m >= 0
-    out[:n] = y[:n]; q = y[m:m + N - n]; out[n:n + len(q)] = q; g = np.ones(N); f = int(.03 * SR)
-    for s in quiet:
-        g[int(sh[s][0] * SR):int(sh[s][1] * SR)] = 0
-    a, b = sh[stop[0]]; g[int((a + stop[1] * (b - a)) * SR):] = 0                     # he pulls the plug
-    c = np.cumsum(np.r_[np.zeros(f), g]); return out * (c[f:] - c[:-f]) / f
+    N = int(end * SR); out = np.zeros(N); f = int(.012 * SR)
+    for a, b, pos, g in parts:
+        n, m, k = int(a * SR), int(b * SR), int(pos * SR); assert k >= 0, (a, b, pos); q = y[k:k + m - n].copy() * g; e = np.ones(len(q)); e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f); out[n:n + len(q)] += (q * e)[:N - n]
+    return out
 
 
 # ------------------------------------------------------------------ captions
@@ -127,41 +124,53 @@ def words_of(text, y, t0):
 
 
 def clean(w):
-    return re.sub(r"(?i)fucking", "f**king", re.sub(r"(?i)shit", "sh*t", w))
+    return re.sub(r"(?i)fuck", "f**k", re.sub(r"(?i)shit", "sh*t", w))
 
 
-def main(name, voice, silent, out, song_file=None):
-    global SONG; import mixdown as me; SONG = me.SONG = song_file
-    J = json.loads((H / f"{name}.json").read_text()); Z0 = json.loads((H / f"{name}.times.json").read_text())      # the timing the frames were drawn with
-    Z = plan(name, [voice]); src = {s: (a, b) for s, a, b in Z0["shots"]}      # the narrator's own timing: every shot is played a bit faster or slower to fit
-    sh = {s: (a, b) for s, a, b in Z["shots"]}; end = Z["lines"][-1][2]; N = int(end * SR)
-    vo, mu, fx = np.zeros(N), np.zeros(N), np.zeros(N); caps = []
+COL = {"narrator": (1, 1, 1), "kid": (1, .88, .25), "boss": (1, .62, .35), "worker": (.55, .92, 1)}
+
+
+def loud(wav, out, target=-14.0):
+    """one steady gain for the whole video (so quiet parts stay quiet), then a limiter"""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"volume={target - I:.2f}dB,aresample=192000,alimiter=limit=0.80:level=false:attack=3:release=60,aresample=48000", "-c:a", "pcm_s24le", str(out)], check=True)
+
+
+def main(name, silent, out, song_file):
+    J = json.loads((H / f"{name}.json").read_text()); Z0 = json.loads((H / f"{name}.times.json").read_text()); Z = plan(name); src = {s: (a, b) for s, a, b in Z0["shots"]}      # Z0 = the timing the frames were drawn with
+    sh = {s: (a, b) for s, a, b in Z["shots"]}; end = Z["lines"][-1][2]; N = int(end * SR); vo, fx, hi = np.zeros(N), np.zeros(N), np.zeros(N); caps = []
+    import kit; kit.SH.clear(); kit.SH.update(sh); snd = __import__(name + "_sound")
     def adder(tr):
         def put(y, t, g=1.0):
             i = int(max(0, t) * SR); n = min(len(y), N - i)
             if n > 0:
                 tr[i:i + n] += y[:n] * g
         return put
-    V, M, F = adder(vo), adder(mu), adder(fx)
-    for k, text in enumerate(J["lines"]):
-        y = line(name, voice, k); y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16; t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
+    V, F, X = adder(vo), adder(fx), adder(hi)                    # X = sounds he hears himself, even with the earbud in
+    for k, (who, text) in enumerate(J["lines"]):
+        if not who:
+            continue
+        y = line(name, who, k); y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16 * snd.VOL.get(k, 1.0); t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
+        for t1, g in snd.GHOST.get(k, lambda sh: [])(sh):         # the same words again, heard through the music
+            F(y, t1, g)
         for i, w in enumerate(ws):
             cur.append(w); s = " ".join(x[0] for x in cur)
             if len(cur) == 3 or len(s) > 11 or w[0][-1] in ".,!?" or i == len(ws) - 1:
-                caps.append([cur[0][1], cur[-1][2], pic([clean(x[0]).rstrip(".,!") for x in cur], 104, (1, 1, 1))]); cur = []
+                caps.append([cur[0][1], cur[-1][2], pic([clean(x[0]).rstrip(".,!") for x in cur], 104, COL[who])]); cur = []
     for a, b in zip(caps, caps[1:]):
         a[1] = b[0] if b[0] - a[1] < .35 else a[1] + .22
-    # ---- music
-    snd = __import__(name + "_sound"); snd.score(M, F, sh, end, rec, song)
-    if SONG:
-        mu += cut_song(SONG, sh, end, snd.DROP, snd.QUIET, snd.DROP_AT, snd.STOP)[:N]
-    e = np.convolve(np.abs(vo), np.ones(int(.12 * SR)) / int(.12 * SR), "same"); duck = 1 - (.55 if SONG else .45) * np.clip(e / .06, 0, 1)
-    mix = vo * 1.0 + mu * duck * .82 + fx * (1 - .25 * np.clip(e / .06, 0, 1)); mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR)); wav = Path(out).with_suffix(".wav"); sf.write(wav, np.stack([mix, mix], 1) / max(1, np.abs(mix).max() / .98), SR, subtype="PCM_24")
+    snd.score(F, X, sh, end, rec); parts, ears = snd.music(sh, end); mu = cut_song(song_file, parts, end)
+    g = np.zeros(N)
+    for a, b in ears:
+        g[int(a * SR):int(b * SR)] = 1
+    f = int(.03 * SR); c = np.cumsum(np.r_[np.zeros(f), g]); g = (c[f:] - c[:-f]) / f; fx = fx * (1 - g) + lp(fx, 380) * .40 * g          # earbud in: the world is dull and far away
+    e = np.convolve(np.abs(vo), np.ones(int(.12 * SR)) / int(.12 * SR), "same"); q = np.clip(e / .06, 0, 1)
+    mix = vo + mu * (1 - .55 * q) + (fx + hi) * (1 - .25 * q); mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR)); raw, wav = Path(out).with_suffix(".raw.wav"), Path(out).with_suffix(".wav"); sf.write(raw, np.stack([mix, mix], 1) / max(1, np.abs(mix).max() / .98), SR, subtype="PCM_24"); loud(raw, wav); raw.unlink()
     # ---- picture
     m = __import__(name); tags = [(s, e_, pic([t], 62, (.08, .08, .1), edge=0, maxw=640, box=(1, .82, .16))) for t, s, e_ in m_tags(m, sh)]
     cap = cv2.VideoCapture(silent); fps = cap.get(5); frames = []
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", silent, "-vf", f"scale={W}:{HH}:flags=lanczos,unsharp=5:5:0.4", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
-    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{HH}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.80:level=false,aresample=48000", "-ar", "48000", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{end:.3f}", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{HH}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-ar", "48000", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{end:.3f}", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     k, fr = -1, None
     for i in range(int(end * FPS)):
         t = i / FPS

@@ -27,7 +27,7 @@ def main():
                 an(2.6 * u, 2.6); bpy.context.view_layer.update(); L.render(out / f"{k:02d}_{sid}_{i}.png")
             print(sid, "%.1fs" % (time.time() - t0), flush=True)
         return
-    a, b = map(int, sys.argv[sys.argv.index("--part") + 1].split("/")); T = json.loads((H / f"{name}.times.json").read_text()); jobs = []
+    a, b = map(int, sys.argv[sys.argv.index("--part") + 1].split("/")); T = json.loads((H / f"{name}.times.json").read_text()); jobs = []; kit.SH.update({x: (y, z) for x, y, z in T["shots"]})
     for sid, s, e in T["shots"]:
         jobs += [(sid, f, f / FPS - s, e - s) for f in range(round(s * FPS), round(e * FPS))]
     if "--shot" in sys.argv:                                      # only the frames of one shot, e.g. --part 0/1 --shot riding
@@ -35,7 +35,7 @@ def main():
     lo, hi = len(jobs) * a // b, len(jobs) * (a + 1) // b; cur = None; by = {s[0]: s[3] for s in m.SHOTS}
     for sid, f, t, d in jobs[lo:hi]:
         if sid != cur:
-            setup((720, 1280), 7 if sid in m.BLUR else 14); an = by[sid](); cur = sid
+            kit.T0 = kit.SH[sid][0]; setup((720, 1280), 7 if sid in m.BLUR else 14); an = by[sid](); cur = sid
         t0 = time.time()
         if sid in m.BLUR:                                       # fast things: several moments in one frame
             import cv2, numpy as np; acc = 0

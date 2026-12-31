@@ -1,5 +1,6 @@
 """You lied on your resume, 1: the crane. SHOTS = (id, line, share of the line, build). build() -> anim(t, d). Invented people, nobody gets hurt."""
 from kit import *
+import kit
 
 TOP = 34.0
 JIBCOL = "#FFC21A"
@@ -68,6 +69,75 @@ def rejected():
     return anim
 
 
+# ------------------------------------------------------------------ the interview
+def ground(kx=0.62, bx=-0.62):
+    day(); city(r0=34, keep=lambda x, y: y > 10); site(); mast(30, x=3.2, y=17, w=0.7)
+    b = Guy((bx, 0.05, 0), 24, **BOSS); g = Guy((kx, 0, 0), -24, **KID)
+    p = paper([(0.20, 0.10, "RESUME", "#1B1F27"), (0.05, 0.08, "Degree: yes", "#2566B4"), (-0.07, 0.08, "Crane: yes", "#2566B4"), (-0.19, 0.08, "Lies: no", "#E2452F")], (0.60, 0.68), b.body)
+    return b, g, p
+
+
+def interview():
+    b, g, p = ground()
+    def anim(t, d):
+        p.location = (-0.34, -0.52, 0.36); p.rotation_euler = (R(-12), R(-5), R(-14)); b.hand(-1, (-0.42, -0.42, 0.14)); b.hand(1, (0.10, -0.44, 0.18)); b.face((-0.02, 0.05), 0.35, (-0.3, -0.7 + 1.2 * ease((t - d * 0.6) / 0.2)), 0, blink(t)); b.head(nod=10 - 10 * ease((t - d * 0.6) / 0.2), turn=-8 + 22 * ease((t - d * 0.6) / 0.2))
+        g.hand(1, (0.46, -0.36, 0.40 + 0.03 * math.sin(t * 9)), "thumb"); g.hand(-1, (-0.36, -0.12, 0.0)); g.face((0.075, 0.055), 0.36, (-0.2, 0), 0.55, blink(t, 2.0, 0.6)); g.head(nod=4 * math.sin(t * 9), tilt=4); cam((0, -4.7 + 0.2 * t / d, 1.62), (0, 0, 1.38), 38)
+    return anim
+
+
+def ask():
+    b, g, p = ground()
+    def anim(t, d):
+        p.location = (-0.36, -0.50, 0.20); p.rotation_euler = (R(-12), R(-12), R(-20)); b.hand(-1, (-0.46, -0.30, 0.06)); b.hand(1, (0.34, -0.40, 0.44 + 0.04 * math.sin(t * 14)), "open", rot=(20, 40, 0)); b.talk(t, 0.05, d - 0.2, "frown", "scream"); b.face((-0.045, 0.05), 0.32, (0.7, 0), 0, blink(t, 3)); b.head(nod=5 * math.sin(t * 9), turn=16)
+        g.hand(1, (0.38, -0.12, 0.0)); g.hand(-1, (-0.36, -0.12, 0.0)); g.face((0.075, 0.055), 0.36, (-0.5, 0.1), 0.4, blink(t, 1.4)); g.head(tilt=6 * math.sin(t * 2)); cam((-0.42, -3.5, 1.70), (-0.24, 0, 1.52), 40)
+    return anim
+
+
+def crane_bird(parent):
+    """what he thinks a crane is"""
+    ball((0, 0, 0), 0.13, "#FFFFFF", parent, scale=(1.35, 0.7, 0.85), emit=0.2); ball((-0.17, 0, 0.0), 0.08, "#3A3F48", parent, scale=(1.3, 0.7, 0.7))
+    aim(rod(0.024, "#FFFFFF", parent), (0.12, 0, 0.04), (0.17, 0, 0.26)); ball((0.185, 0, 0.28), 0.048, "#FFFFFF", parent, emit=0.2); ball((0.18, 0, 0.318), 0.030, "#E2452F", parent); aim(rod(0.016, "#F0A030", parent, r2=0.003), (0.22, 0, 0.275), (0.35, 0, 0.25)); ball((0.20, -0.045, 0.29), 0.010, "#111111", parent)
+    for x in (-0.03, 0.05):
+        aim(rod(0.011, "#3A3F48", parent), (x, 0, -0.10), (x, 0, -0.33))
+
+
+def birds():
+    day(); city(r0=34, keep=lambda x, y: y > 10); site(); g = Guy((0, 0, 0), 0, **KID); T = empty((-0.34, 0.10, 2.62)); c = empty((-0.02, 0.02, 0.02), T)
+    for x, z, q in ((-0.36, 0.12, 0.33), (0, 0.22, 0.44), (0.36, 0.12, 0.33), (0.16, 0.02, 0.36), (-0.18, 0.02, 0.36)):
+        ball((x, 0.25, z), q, "#FFFFFF", T, scale=(1, 0.25, 1), emit=0.35)
+    dots = [ball((0.30 + 0.07 * k, 0.1, -0.42 - 0.12 * k), 0.075 - 0.02 * k, "#FFFFFF", T, scale=(1, 0.4, 1), emit=0.35) for k in range(2)]; crane_bird(c); c.scale = (1.0,) * 3
+    def anim(t, d):
+        u = snap((t - 0.35) / 0.25); T.scale = (max(0.001, u),) * 3; c.rotation_euler = (0, R(6 * math.sin(t * 7)), 0); c.location.z = 0.02 + 0.03 * abs(math.sin(t * 7))
+        g.hand(1, (0.44, -0.36, 0.36), "open", rot=(0, 30, 0)); g.hand(-1, (-0.38, -0.14, 0.0)); g.talk(t, 0.05, d - 0.25, "grin", "scream"); g.face((0.085, 0.06), 0.34, (-0.25, 0.35 * u), 0.5, blink(t, 1.8)); g.head(nod=3 * math.sin(t * 8), tilt=-5); cam((-0.12, -3.6, 1.95), (-0.12, 0, 1.86), 40)
+    return anim
+
+
+def stare():
+    b, g, p = ground(kx=2.6, bx=0); p.location = (-0.28, -0.50, 0.16); b.hand(-1, (-0.46, -0.30, 0.06)); b.root.rotation_euler = (0, 0, 0)
+    def anim(t, d):
+        b.mouth("flat"); b.face((0.0, 0.03), 0.42, (0, 0), 0, 1.0 if d * 0.55 < t < d * 0.55 + 0.12 else 0.0); cam((0, -2.7 + 0.25 * t / d, 1.86), (0, 0, 1.72), 40)
+    return anim
+
+
+# ------------------------------------------------------------------ the earbud
+def ins():
+    """when the earbud goes in: on a bar line of the song, seen from its drop"""
+    a, b = kit.SH["earbud"]; bar = 4 * 60 / BPM; h = kit.SH["helicopter"][0]; return h - round((h - (a + 0.60 * (b - a))) / bar) * bar
+
+
+def earbud():
+    day(1.0, (45, 0, -40), 3.0); city(r0=26, n=70, z=-32); cab(empty()); g = Guy((0, 0.1, 0), 0, **KID); fill((-2.4, -2.4, 1.9), (0, 0, 1.6), 110, 1.8); rs = [torus((-0.36, 0.06, 1.86), 0.2, 0.014, "#FFFFFF", None, rot=(0, R(90), 0), major=40, minor=8) for _ in range(3)]; [L._finish(q, "#FFFFFF", None, 0.5, 2.5) for q in rs]
+    b2 = empty((0, 0, 0), g.arms[-1]["hd"]); ball((0, -0.10, 0.08), 0.052, "#FFFFFF", b2, scale=(0.75, 1, 1), rough=0.2); aim(rod(0.024, "#FFFFFF", b2, rough=0.2), (0, -0.11, 0.08), (0, -0.13, -0.07))
+    def anim(t, d):
+        k = ins() - kit.T0 if kit.SH else d * 0.6; u = ease((t - k + 0.75) / 0.70); o = ease((t - k - 0.10) / 0.25); on = t >= k
+        g.hand(-1, Vector((-0.50, -0.42, 0.42)).lerp(Vector((-0.42, -0.12, 0.93)), u * (1 - o)) if o < 1 else (-0.50, -0.42, 0.42 + 0.05 * bounce(t)), "fist", out=1.4); show(b2, not on); show(g.bud, on); g.hand(1, (0.40, -0.2, 0.0))
+        g.face((0.10, 0.08) if on else (0.075, 0.055), 0.62 if on else 0.36, (-0.4 * (not on), 0), 0.4, 1.0 if 0 <= t - k < 0.12 else 0); g.head(nod=9 * bounce(t) if on else 0, turn=16, tilt=-6 if on else 5); g.root.location.z = -0.03 * bounce(t) * on
+        for i, q in enumerate(rs):
+            v = ((t - k) / 0.55 - i * 0.33) % 1.0 if on else 0.0; q.scale = (max(0.001, v * 2.6),) * 3; show(q, on and v < 0.93)
+        z = 1 - 0.10 * ease((t - k) / 0.12); cam((-1.02 * z, -1.95 * z, 1.92), (-0.14, 0, 1.70), 34)
+    return anim
+
+
 # ------------------------------------------------------------------ 1: very high up
 def high():
     day(); city(r0=30, n=95); site(); s, j, c = tower(); g = Guy((0, -0.15, 0), 0, **KID); g.root.parent = c; j.rotation_euler = (0, 0, R(38))
@@ -131,7 +201,7 @@ def in_potty(P, **k):
         for z in (0.06, -0.02, -0.10, -0.18):
             box((0.235 * q, -0.012, z), (0.36, 0.004, 0.025), "#8E8A80", n, rot=(0, 0, R(14 * q)))
     text("NEWS", (0, -0.075, 0.19), 0.15, "#1B1F27", n, extrude=0.001)
-    b.hand(-1, (-0.44, -0.55, 0.16)); b.hand(1, (0.44, -0.55, 0.16))
+    b.hand(-1, (-0.44, -0.55, 0.16)); b.hand(1, (0.44, -0.55, 0.16)); b.paper = n
     return b
 
 
@@ -144,23 +214,43 @@ def boss_in_it():
     return anim
 
 
+def putdown():
+    day(1.0, (38, 0, -18), 3.0); city(r0=30, n=80, z=-32, keep=lambda x, y: y > 0); S = empty((0, 0, 6)); P, door = potty((0, 0, -6), S); chain(40, empty((0, 0, 2.62), P)); b = in_potty(P); show(b.paper, False); lamp((0, -1.9, 1.9), 60, "#FFFFFF", 0.6); door.rotation_euler = (0, 0, R(-118))
+    def anim(t, d):
+        S.rotation_euler = (R(2 * math.sin(t * 5)), R(2.4 * math.sin(t * 4.2)), 0); b.talk(t, 0.0, d, "scream", "scream"); b.face((-0.06, 0.06), 0.10, (0, 0), 0, 0); b.head(nod=-6 + 6 * math.sin(t * 17), turn=6 * math.sin(t * 13), tilt=5 * math.sin(t * 11))
+        b.hand(1, (0.50, -0.42, 0.62 + 0.14 * math.sin(t * 16)), "fist", out=1.0); b.hand(-1, (-0.52, -0.42, 0.50 + 0.12 * math.sin(t * 16 + 2)), "fist", out=1.0); s = 0.012 * math.sin(t * 60); cam((0.0 + s, -3.5 + 0.3 * t / d, 1.65 + s), (0, 0, 1.45), 34)
+    return anim
+
+
+def in_cab(x=0.0):
+    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); cab(empty()); fill((0.5, -3.2, 1.9), (0, 0, 1.5), 125, 2.2); return Guy((x, 0.1, 0), 0, **{**KID, "bud": True})
+
+
+def thanks():
+    g = in_cab()
+    def anim(t, d):
+        q = bounce(t); u = snap(t / 0.25); g.hand(1, (0.46, -0.42, 0.20 + 0.32 * u - 0.05 * q), "thumb"); g.hand(-1, (-0.42, -0.30, 0.20 - 0.05 * q)); g.talk(t, 0.05, d * 0.80, "grin", "scream"); g.face((0.085, 0.065), 0.40, (0.1, 0), 0.5, blink(t, 2.4)); g.head(nod=8 * q, tilt=7 * math.sin(math.pi * beat(t) / 2)); g.root.location.z = -0.03 * q; cam((-0.1, -3.0, 1.80), (0, 0, 1.52), 40)
+    return anim
+
+
 # ------------------------------------------------------------------ 5: hello
 def wave():
-    day(1.0, (45, 0, -30), 3.2); city(r0=26, n=80, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((-0.32, 0.1, 0), 180, **KID); r, f, lv = panel((0.0, 0.92, 0.72), 180, w=2.2, d=0.55, rows=2, cols=10)
-    S = empty((0.85, 4.6, 8)); P, door = potty((0, 0, -8.15), S); chain(60, empty((0, 0, 2.62), P)); b = in_potty(P); door.rotation_euler = (0, 0, R(-118))
+    day(1.0, (45, 0, -30), 3.2); city(r0=26, n=80, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((-0.32, 0.1, 0), 180, **{**KID, "bud": True}); r, f, lv = panel((0.0, 0.92, 0.72), 180, w=2.2, d=0.55, rows=2, cols=10)
+    S = empty((0.85, 4.6, 8)); P, door = potty((0, 0, -8.15), S); chain(60, empty((0, 0, 2.62), P)); b = in_potty(P); show(b.paper, False); door.rotation_euler = (0, 0, R(-118))
     def anim(t, d):
+        b.talk(t, 0, d, "scream", "scream"); b.hand(1, (0.50, -0.42, 0.62 + 0.16 * math.sin(t * 16)), "fist", out=1.0); b.hand(-1, (-0.52, -0.42, 0.50 + 0.16 * math.sin(t * 16 + 2)), "fist", out=1.0); b.head(nod=-6 + 8 * math.sin(t * 17), turn=8 * math.sin(t * 13))
         S.rotation_euler = (R(1.5 * math.sin(t * 2)), R(2.6 * math.sin(t * 1.7)), 0)
         on = t < d * 0.80; g.hand(-1, (-0.64 + 0.10 * math.sin(t * 12) * on, -0.12, 0.96), "open", rot=(0, 22 * math.sin(t * 12) * on, 0), out=1.0); g.hand(1, (0.38, -0.25, 0.10)); g.head(tilt=6 * math.sin(t * 3) * on)
-        b.face((-0.045, 0.045), 0.42, (-0.25, 0), 0, blink(t, 9, 9 - d * 0.62)); cam((0.42, -3.35, 1.92), (0.22, 3, 1.40), 33)
+        b.face((-0.06, 0.06), 0.10, (-0.25, 0), 0, 0); g.head(nod=8 * bounce(t)); cam((0.42, -3.35, 1.92), (0.22, 3, 1.40), 33)
     return anim
 
 
 # ------------------------------------------------------------------ 6: no down
 def searching():
-    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((0, 0.25, 0), 0, **KID); r, f, lv = panel((0, -0.55, 0.80), 180, w=2.1, d=0.6, rows=2, cols=10, tilt=20)
+    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((0, 0.25, 0), 0, **{**KID, "bud": True}); r, f, lv = panel((0, -0.55, 0.80), 180, w=2.1, d=0.6, rows=2, cols=10, tilt=20)
     fill((0.5, -3.2, 1.9), (0, 0, 1.5), 125, 2.2)
     def anim(t, d):
-        seq = ((-0.9, -0.7), (0.8, -0.8), (-0.3, -0.9), (0.95, -0.4), (-0.95, -0.5), (0, -0.9)); k = min(len(seq) - 1, int(t / d * len(seq))); g.face((0.085, 0.045), 0.30, seq[k], 0.25, 0); g.head(turn=24 * seq[k][0], nod=14, tilt=6 * seq[k][0])
+        seq = ((-0.9, -0.7), (0.8, -0.8), (-0.3, -0.9), (0.95, -0.4), (-0.95, -0.5), (0, -0.9)); k = min(len(seq) - 1, int(t / d * len(seq))); g.face((0.085, 0.045), 0.30, seq[k], 0.25, 0); g.head(turn=24 * seq[k][0], nod=10 + 8 * bounce(t), tilt=6 * seq[k][0])
         g.hand(-1, (-0.38 + 0.12 * seq[k][0], -0.50, 0.14 + 0.04 * (k % 2)), "fist"); g.hand(1, (0.38 + 0.12 * seq[k][0], -0.50, 0.14 + 0.04 * (1 - k % 2)), "fist"); cam((0, -3.5, 1.80), (0, 0, 1.38), 46)
     return anim
 
@@ -182,7 +272,7 @@ def faster():
 
 # ------------------------------------------------------------------ 7: helicopter
 def helicopter():
-    day(); city(r0=30, n=95); site(); s, j, c = tower(); g = Guy((0, -0.15, 0), 0, **KID); g.root.parent = c; T = empty((4.0, 0, 0), j); aim(rod(0.05, "#3A3F48", T, verts=8), (0, 0, 0), (0, 0, -6.2)); P, door = potty((0, 0, -12.0), T); b = in_potty(P)
+    day(); city(r0=30, n=95); site(); s, j, c = tower(); g = Guy((0, -0.15, 0), 0, **{**KID, "bud": True}); g.root.parent = c; T = empty((4.0, 0, 0), j); aim(rod(0.05, "#3A3F48", T, verts=8), (0, 0, 0), (0, 0, -6.2)); P, door = potty((0, 0, -12.0), T); b = in_potty(P)
     P.scale = (1.9,) * 3; P.location = (0, 0, -6.0 - 2.62 * 1.9)
     def anim(t, d):
         a = -150 + 300 * t + 90 * t * t; s.rotation_euler = (0, 0, 0); j.rotation_euler = (0, 0, R(a)); T.rotation_euler = (R(14), R(-62), 0); door.rotation_euler = (0, 0, R(-100 - 18 * math.sin(t * 30)))
@@ -214,14 +304,37 @@ def screaming():
     return anim
 
 
-def clapping():
-    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); R0 = empty(); cab(R0); g = Guy((0, 0.1, 0), 0, **KID); fill((0.5, -3.2, 1.9), (0, 0, 1.5), 125, 2.2)
-    W = empty(); [setattr(o, "parent", W) for o in bpy.context.scene.collection.all_objects if o.type == "MESH" and o.parent is None and abs(o.location.z) > 3]
+def spin_world():
+    """the city goes round outside his cab"""
+    W = empty(); [setattr(o, "parent", W) for o in bpy.context.scene.collection.all_objects if o.type == "MESH" and o.parent is None and abs(o.location.z) > 3]; return W
+
+
+def vibing():
+    g = in_cab(); W = spin_world()
     def anim(t, d):
-        W.rotation_euler = (0, 0, R(-420 * t)); c = 0.5 + 0.5 * math.cos(t * 21)
+        W.rotation_euler = (0, 0, R(-420 * t)); q = bounce(t); s_ = math.sin(math.pi * beat(t))
+        g.hand(-1, (-0.46, -0.20, 0.78 + 0.22 * s_), "fist", out=1.2); g.hand(1, (0.46, -0.20, 0.78 - 0.22 * s_), "fist", out=1.2); g.mouth("grin"); g.face((0.10, 0.08), 0.98, (0, 0), 0, 0); g.head(nod=10 * q, tilt=12 * s_); g.root.location = (0.06 * s_, 0.1, -0.05 * q); cam((0, -3.3, 1.75), (0, 0, 1.46), 40)
+    return anim
+
+
+# ------------------------------------------------------------------ somebody tries to help
+def dontlet():
+    day(); city(r0=36, keep=lambda x, y: y > 6); site(); w = Guy((0, 0, 0), 0, **WORKER); a = Guy((-1.3, 1.3, 0), 10, **CREW[4], mouth="scream", lid=0.0, brow=(0.09, 0.02)); c = Guy((1.3, 1.5, 0), -10, **CREW[0], mouth="scream", lid=0.0, brow=(0.09, 0.02))
+    def anim(t, d):
         for q in (-1, 1):
-            g.hand(q, (q * (0.06 + 0.24 * c), -0.46, 0.50), "open", rot=(-14, -q * 6, q * 80))
-        g.head(nod=5 * math.sin(t * 10), tilt=6 * math.sin(t * 5)); g.face((0.09, 0.07), 0.30, (0, 0), 0.6, blink(t, 1.6, 0.7)); g.root.location.z = 0.03 * abs(math.sin(t * 10)); cam((0, -3.2, 1.72), (0, 0, 1.40), 45)
+            w.hand(q, (0.27 * q, -0.40, 0.74), "open", rot=(-14, 14 * q, 0), out=1.4)
+        w.talk(t, 0.0, d - 0.12, "frown", "scream"); w.face((0.09, 0.02), 0.0, (0, 0.7), 0, 0); w.head(nod=-14 + 4 * math.sin(t * 15))
+        for k, g in enumerate((a, c)):
+            g.head(nod=-20, turn=20 * math.cos(t * 9.5)); [g.hand(q, (0.42 * q, -0.1, 1.0), "open", rot=(0, 14 * math.sin(t * 19 + k), 0), out=1.0) for q in (-1, 1)]
+        cam((0, -3.0 + 0.25 * t / d, 1.50), (0, 0, 1.62), 36)
+    return anim
+
+
+def heard():
+    g = in_cab(); W = spin_world()
+    def anim(t, d):
+        W.rotation_euler = (0, 0, R(-420 * t)); u = snap(t / 0.22); v = snap((t - d * 0.58) / 0.22); g.hand(1, Vector((0.44, -0.30, 0.2)).lerp(Vector((0.50, -0.14, 0.94)), u * (1 - v)) + Vector((0.02, -0.12, 0.22)) * v, "open" if v < 0.4 else "thumb", rot=(0, -20, 0) if v < 0.4 else (0, 0, 0), out=1.4); g.hand(-1, (-0.42, -0.25, 0.05))
+        g.talk(t, 0.05, d - 0.25, "grin", "scream"); g.face((0.10, 0.03), 0.30, (0.7 * (1 - v), 0.1), 0.35, blink(t, 1.9)); g.head(turn=-14 * (1 - v), tilt=10 * (1 - v), nod=6 * bounce(t)); cam((0, -2.9, 1.80), (0.03, 0, 1.60), 40)
     return anim
 
 
@@ -244,14 +357,21 @@ def flies():
 
 
 # ------------------------------------------------------------------ 10: well
-def well():
-    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); cab(empty()); g = Guy((0, 0.1, 0), 0, **KID); fill((0.5, -3.2, 1.9), (0, 0, 1.5), 125, 2.2); g.hand(-1, (-0.40, -0.2, 0.0)); g.hand(1, (0.40, -0.2, 0.0))
+OUT_AT = 0.42                                                                 # seconds into the shot
+
+
+def airout():
+    g = in_cab(); b2 = empty((0, 0, 0), g.arms[-1]["hd"]); ball((0, -0.10, 0.08), 0.052, "#FFFFFF", b2, scale=(0.75, 1, 1), rough=0.2); aim(rod(0.024, "#FFFFFF", b2, rough=0.2), (0, -0.11, 0.08), (0, -0.13, -0.07)); g.hand(1, (0.40, -0.2, 0.0))
     def anim(t, d):
-        g.face((0.075, 0.055), 0.36, (0.0, 0), 0.55, 1.0 if d * 0.62 < t < d * 0.62 + 0.13 else 0.0); cam((0, -2.55 + 0.25 * ease(t / d), 1.80), (0, 0, 1.68), 38)
+        k = OUT_AT; on = t < k; u = ease((t - k - 0.03) / 0.30); show(g.bud, on); show(b2, not on); g.hand(-1, Vector((-0.42, -0.12, 0.93)).lerp(Vector((-0.46, -0.44, 0.52)), u), "fist", out=1.4)
+        look = 0.0 if t < k + 0.55 else (-0.9 if t < k + 0.95 else 0.9 if t < k + 1.4 else 0.0); g.face((0.085, 0.055), 0.32, (look, 0.05), 0.35 if look == 0 else 0.0, 1.0 if d * 0.90 < t < d * 0.90 + 0.12 else 0); g.head(turn=14 * look, nod=8 * bounce(t) * on, tilt=5 * (not on)); g.talk(t, 0.75, d - 0.75, "grin", "scream"); cam((0, -2.9 + 0.2 * t / d, 1.80), (0, 0, 1.64), 40)
     return anim
 
 
 # ------------------------------------------------------------------ 11: Monday
+UNPLUG = 0.80
+
+
 def hospital(close=False):
     def build():
         world("#CFEDE8", 0.62); lamp((0, -1.2, 3.6), 90, "#FFFFFF", 0.9); fill((1.5, -4, 3), (0, 0, 1.2), 90); W = "#A9DDD3"
@@ -269,39 +389,42 @@ def hospital(close=False):
             if k < 6:
                 aim(rod(0.010, "#3BE36B", m, verts=8), (-0.19 + 0.063 * k, -0.31, 1.12 + z), (-0.19 + 0.063 * (k + 1), -0.31, 1.12 + (0, 0.02, 0.10, -0.08, 0.02, 0, 0)[k + 1]))
         p = empty((0, -0.02, 1.45), m); aim(rod(0.028, "#FFFFFF", p), (0, 0, 0), (0, 0, 0.26)); heart(p, 0.32, 0.15); torus((0, 0, 0), 0.07, 0.025, "#FFD2E8", p, major=16, minor=6)
+        pl = empty((1.25, 0.35, 1.44)); rbox((0, 0, 0.06), (0.13, 0.10, 0.16), "#22262E", pl, bevel=0.03); cord = rod(0.022, "#FF7A1A"); cord2 = rod(0.022, "#FF7A1A"); rbox((1.25, 0.35, 1.445), (0.20, 0.17, 0.03), "#C9D2DC", bevel=0.01); case = rbox((0, -0.13, 0.07), (0.19, 0.09, 0.15), "#FFFFFF", g.arms[-1]["hd"], bevel=0.04); led = ball((0, -0.05, -0.02), 0.020, "#FF2A2A", case, emit=6.0); show(case, False)
         def anim(t, d):
+            up = 0.26 * ease((t - d * UNPLUG) / 0.10) if close else 0.0; pl.location.z = 1.44 + up; top = Vector((1.25, 0.35, 1.58 + up)); aim(cord, top, (1.42, 0.45, 1.82 + up / 2)); aim(cord2, (1.42, 0.45, 1.82 + up / 2), (2.3, 0.7, 1.70))
             if not close:
                 g.hand(-1, (-0.42, -0.34, 0.36), "thumb"); g.hand(1, (0.42, -0.2, 0.05)); g.face((0.075, 0.055), 0.36, (0, 0), 0.55, blink(t, 2.4)); g.head(tilt=4 * math.sin(t * 3))
                 b.face((-0.045, 0.045), 0.42, (0.2, 0.2), 0); cam((0.20 + 0.1 * t / d, -5.2 + 0.4 * ease(t / d), 1.95), (0.22, 0.2, 1.22), 38)
             else:
-                u = ease((t - d * 0.34) / (d * 0.28)); g.head(turn=30 * ease((t - d * 0.08) / 0.25), nod=8 * u); g.face((0.10, 0.08), 0.22, (0.9 * ease((t - d * 0.05) / 0.2), -0.35), 0.3); g.hand(1, (0.42 + 0.33 * u, -0.2 - 0.42 * u, 0.05 + 0.62 * u), "open" if u < 0.9 else "fist"); g.hand(-1, (-0.42, -0.34, 0.36), "thumb")
-                w = ease((t - d * 0.45) / 0.2); b.face((-0.045 + 0.13 * w, 0.045), 0.42 - 0.42 * w, (0.9 * w, 0.4 * w), 0); b.mouth("scream" if w > 0.5 else "flat"); p.rotation_euler = (R(-20 * ease((t - d * 0.72) / 0.2)), 0, 0); cam((0.30, -4.8 + 0.5 * ease(t / d), 1.95), (0.32, 0.2, 1.28), 38)
+                u = ease((t - d * 0.50) / (d * 0.22)); g.talk(t, 0.05, d * 0.70, "grin", "scream"); v = ease((t - d * 0.40) / 0.2); g.head(turn=-16 + 46 * v, nod=8 * u, tilt=4); g.face((0.10, 0.08), 0.22, (-0.6 + 1.5 * v, -0.35), 0.3); g.hand(1, (0.42 + 0.08 * u, -0.2 - 0.36 * u, 0.05 + 0.60 * u + up), "open" if u < 0.9 else "fist"); g.hand(-1, (-0.36, -0.42, 0.80 + 0.03 * math.sin(t * 9)), "fist"); show(case, True)
+                w = ease((t - d * 0.55) / 0.2); b.face((-0.045 + 0.13 * w, 0.045), 0.42 - 0.42 * w, (0.9 * w, 0.4 * w), 0); b.mouth("scream" if w > 0.5 else "flat"); p.rotation_euler = (R(-20 * ease((t - d * UNPLUG) / 0.12)), 0, 0); cam((0.40, -4.8 + 0.5 * ease(t / d), 1.98), (0.42, 0.2, 1.34), 38)
         return anim
     build.__name__ = "monday2" if close else "monday"
     return build
 
 
-TAGS = [("CRANE OPERATOR: DAY 1", "lie", "lie"), ("CRANE OPERATOR: DAY 1", "high", "high"), ("SURGEON: DAY 1", "monday", "monday2")]
+TAGS = [("CRANE OPERATOR: DAY 1", "high", "earbud"), ("SURGEON: DAY 1", "monday", "monday2")]
 
 
 def touch(f, t, sh, end):
     """2D touches on the finished picture: camera shake, and the lights go out at the end"""
     import cv2, numpy as np
     a, b = sh["helicopter"]; s = 0.0
-    if a <= t < sh["clapping"][1]:
+    if a <= t < sh["heard"][1]:
         s = 9.0
     if sh["boss_in_it"][0] + 0.42 <= t < sh["boss_in_it"][0] + 0.75:
         s = 14.0 * (1 - (t - sh["boss_in_it"][0] - 0.42) / 0.33)
     if s:
         f = cv2.warpAffine(f, np.float32([[1.03, 0, -16 + s * math.sin(t * 71)], [0, 1.03, -28 + s * math.cos(t * 59)]]), (1080, 1920), borderMode=cv2.BORDER_REFLECT)
-    m = sh["monday2"][0] + 0.76 * (sh["monday2"][1] - sh["monday2"][0])
+    m = sh["monday2"][0] + (UNPLUG + 0.02) * (sh["monday2"][1] - sh["monday2"][0])
     if t >= m:
         f = (f * (0.10 if t > m + 0.08 else 0.45)).astype(np.uint8)
     return f
 
 
-BLUR = {"riding", "helicopter", "flies", "clapping"}
+BLUR = {"riding", "helicopter", "flies", "vibing", "heard"}
 # extra quiet per line: (before, after) in seconds
-REST = {4: (0.12, 0.6), 5: (0.0, 0.45), 7: (0.0, 0.35), 9: (0.0, 0.7), 10: (0.7, 0.45), 11: (0.0, 0.9)}
-SHOTS = [("lie", 0, 1, lie), ("rejected", 1, 0.52, rejected), ("high", 1, 0.48, high), ("pretty", 2, 1, pretty), ("comes_up", 3, 1, comes_up), ("boss_in_it", 4, 1, boss_in_it), ("wave", 5, 1, wave), ("searching", 6, 0.56, searching), ("faster", 6, 0.44, faster), ("helicopter", 7, 0.42, helicopter), ("riding", 7, 0.58, riding),
-         ("screaming", 8, 0.55, screaming), ("clapping", 8, 0.45, clapping), ("let_go", 9, 0.60, let_go), ("flies", 9, 0.40, flies), ("well", 10, 1, well), ("monday", 11, 0.55, hospital()), ("monday2", 11, 0.45, hospital(True))]
+REST = {3: (0.0, 0.75), 4: (0.0, 0.55), 7: (0.05, 0.45), 8: (0.0, 0.10), 9: (0.0, 0.35), 11: (0.0, 0.3), 16: (0.95, 1.0), 18: (0.0, 1.0)}
+SHOTS = [("lie", 0, 1, lie), ("rejected", 1, 0.52, rejected), ("interview", 1, 0.48, interview), ("ask", 2, 1, ask), ("birds", 3, 0.70, birds), ("stare", 3, 0.30, stare), ("high", 4, 0.36, high), ("earbud", 4, 0.64, earbud), ("pretty", 5, 1, pretty), ("comes_up", 6, 1, comes_up), ("boss_in_it", 7, 1, boss_in_it),
+         ("putdown", 8, 1, putdown), ("thanks", 9, 0.60, thanks), ("wave", 9, 0.40, wave), ("searching", 10, 0.46, searching), ("faster", 10, 0.54, faster), ("helicopter", 11, 0.42, helicopter), ("riding", 11, 0.58, riding), ("screaming", 12, 0.48, screaming), ("vibing", 12, 0.52, vibing), ("dontlet", 13, 1, dontlet), ("heard", 14, 1, heard),
+         ("let_go", 15, 0.42, let_go), ("flies", 15, 0.58, flies), ("airout", 16, 1, airout), ("monday", 17, 1, hospital()), ("monday2", 18, 1, hospital(True))]
