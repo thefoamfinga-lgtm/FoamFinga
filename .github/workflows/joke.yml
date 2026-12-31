@@ -31,7 +31,7 @@ jobs:
         with: {path: /tmp/frames, pattern: "frames-*", merge-multiple: true}
       - uses: actions/checkout@v4
       - run: |
-          ls /tmp/frames | wc -l
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y ffmpeg >/dev/null; ls /tmp/frames | wc -l
           ffmpeg -v error -y -framerate 15 -i /tmp/frames/%05d.jpg -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p /tmp/${{ inputs.job }}.mp4
           git config user.name "joke video"; git config user.email "actions@users.noreply.github.com"
           git checkout --orphan joke-frames && git rm -rfq . && cp /tmp/${{ inputs.job }}.mp4 . && git add ${{ inputs.job }}.mp4

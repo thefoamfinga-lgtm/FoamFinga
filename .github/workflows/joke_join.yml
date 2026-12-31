@@ -1,0 +1,22 @@
+name: join the frames of a joke video
+on:
+  workflow_dispatch:
+    inputs:
+      job: {description: "name in jobs/", required: true}
+      run: {description: "run that drew the frames", required: true}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/frames, pattern: "frames-*", merge-multiple: true, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y ffmpeg >/dev/null; ls /tmp/frames | wc -l
+          ffmpeg -v error -y -framerate 15 -i /tmp/frames/%05d.jpg -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p /tmp/${{ inputs.job }}.mp4
+          git config user.name "joke video"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan joke-frames && git rm -rfq . && cp /tmp/${{ inputs.job }}.mp4 . && git add ${{ inputs.job }}.mp4
+          git commit -qm "Frames" && git push -f -q origin joke-frames

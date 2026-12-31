@@ -1,0 +1,167 @@
+"""Voice, captions, music and sounds for a joke video. The tune is Grieg's "In the Hall of the Mountain King" (1875, public domain), played here by made-up instruments; it gets faster as things go wrong.
+The recorded sounds are the CC0 ones in yourlife/sfx (see CREDITS.md there)."""
+import json, math, re, subprocess
+from pathlib import Path
+import cairocffi as cairo, cv2, numpy as np, soundfile as sf
+from cut import H, ROOT, SR, line
+from loops import sound as S
+S.SR = SR
+W, HH, FPS = 1080, 1920, 30
+rnd = np.random.default_rng(5)
+T = lambda d: np.arange(int(d * SR)) / SR
+
+
+def lp(x, hz):
+    f = np.fft.rfft(x); q = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(f / np.sqrt(1 + (q / hz) ** 6), len(x))
+
+
+def hp(x, hz):
+    return x - lp(x, hz)
+
+
+def rec(n, rate=1.0, a=0.0, d=None):
+    y, s = sf.read(ROOT / "yourlife" / "sfx" / f"{n}.ogg", dtype="float32"); y = y if y.ndim == 1 else y.mean(1); i = np.arange(0, len(y) - 1, rate * s / SR); y = np.interp(i, np.arange(len(y)), y); y = y / (np.abs(y).max() + 1e-9)
+    y = y[int(a * SR):None if d is None else int((a + d) * SR)]; n = min(len(y), int(.03 * SR)); y = y.copy(); y[-n:] *= np.linspace(1, 0, n); return y
+
+
+def tuba(m, d=0.22):
+    t = T(d); f = S._f(m); y = sum(np.sin(2 * np.pi * f * k * t) / k ** 1.3 for k in range(1, 7)); return y * np.minimum(1, t / .012) * np.exp(-t * 7) * 0.5
+
+
+def pizz(m, d=0.35):
+    return S.harp(m, d) * np.exp(-T(d) * 9)[:len(S.harp(m, d))]
+
+
+def bassoon(m, d):
+    t = T(d); f = S._f(m); v = 1 + 0.004 * np.sin(2 * np.pi * 5.5 * t); ph = 2 * np.pi * np.cumsum(f * v) / SR
+    return sum(a * np.sin(k * ph) for k, a in ((1, .5), (2, 1), (3, .7), (4, .35), (5, .2))) * np.minimum(1, t / .015) * np.minimum(1, (d - t) / .03) * 0.35
+
+
+def drum(kind):
+    if kind == "k":
+        t = T(.25); return np.sin(2 * np.pi * (55 * t + 22 * (1 - np.exp(-t * 28)))) * np.exp(-t * 14)
+    if kind == "s":
+        t = T(.16); return hp(rnd.standard_normal(len(t)), 900) * np.exp(-t * 26) * .5
+    t = T(1.4); return hp(rnd.standard_normal(len(t)), 3500) * np.exp(-t * 3.2) * .45
+
+
+# the theme: (step from the root, eighths)
+A = [(0, 1), (2, 1), (3, 1), (5, 1), (7, 1), (3, 1), (7, 2), (6, 1), (2, 1), (6, 2), (5, 1), (1, 1), (5, 2), (0, 1), (2, 1), (3, 1), (5, 1), (7, 1), (3, 1), (7, 1), (12, 1), (10, 1), (7, 1), (3, 1), (7, 1), (10, 4)]
+TUNE = [(0, A), (0, A), (7, A), (7, A), (0, A), (0, A), (7, A), (7, A)] * 3
+ROOT_ = 47
+
+
+def song(put, a, b, i0, e0, e1, vol, band):
+    """play from a to b, eighths going from e0 to e1 seconds, starting i0 eighths into the tune; returns the place where it stopped"""
+    seq = [(tr + n, d) for tr, ph in TUNE for n, d in ph]; pos = 0; k = 0
+    while pos < i0:
+        pos += seq[k][1]; k += 1
+    t = a
+    while t < b - 0.05:
+        n, d = seq[k]; e = e0 * (e1 / e0) ** ((t - a) / (b - a)); u = (t - a) / (b - a); m = ROOT_ + n
+        put(pizz(m + 12), t, vol * .75); put(pizz(m, .4), t, vol * .6)
+        if band >= 1:
+            put(bassoon(m, min(.9, d * e * .8)), t, vol * .34)
+        if band >= 2:
+            put(S.xylophone(m + 12, .25), t, vol * .30)
+        for q in range(d):
+            p, x = pos + q, t + q * e
+            if x > b - .05:
+                break
+            if p % 4 == 0:
+                put(tuba(ROOT_ - 12 + (n // 7 * 7 if n >= 7 else 0) * 0), x, vol * .8)
+            if p % 4 == 2:
+                put(tuba(ROOT_ - 5 - 12 + 12 * 0), x, vol * .6)
+            if band >= 2:
+                put(drum("k" if p % 4 == 0 else "s"), x, vol * (.8 if p % 4 == 0 else .5)) if p % 2 == 0 else None
+            if band >= 3:
+                put(drum("s"), x, vol * .35)
+        t += d * e; pos += d; k += 1
+    return pos
+
+
+# ------------------------------------------------------------------ captions
+def pic(words, size, col, edge=20, maxw=720, font="Anton", box=None):
+    sf_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8); c = cairo.Context(sf_); c.select_font_face(font); c.set_font_size(size); s = " ".join(w.upper() for w in words); tw = c.text_extents(s)[4]; k = min(1.0, maxw / tw); w, h = int(tw * k) + 70, int(size * 1.3 * k) + 50
+    sf_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(sf_)
+    if box:
+        c.set_source_rgb(*box); r = 22; c.arc(r, r, r, math.pi, 1.5 * math.pi); c.arc(w - r, r, r, -.5 * math.pi, 0); c.arc(w - r, h - r, r, 0, .5 * math.pi); c.arc(r, h - r, r, .5 * math.pi, math.pi); c.fill()
+    c.translate(35, h / 2 + size * k * .43); c.scale(k, k); c.select_font_face(font); c.set_font_size(size); x = 0
+    for i, wd in enumerate(words):
+        hot = "*" in wd; c.move_to(x, 0); c.text_path(wd.upper()); c.set_line_join(cairo.LINE_JOIN_ROUND)
+        if edge:
+            c.set_source_rgb(.05, .05, .08); c.set_line_width(edge); c.stroke_preserve()
+        c.set_source_rgb(*((1, .26, .18) if hot else col)); c.fill(); x += c.text_extents(wd.upper() + " " if False else wd.upper())[4] + c.text_extents("n n")[4] - 2 * c.text_extents("n")[4]
+    sf_.flush(); return np.ndarray((h, w, 4), np.uint8, sf_.get_data()).copy()
+
+
+def blend(f, im, cx, cy, s=1.0):
+    if s != 1.0:
+        im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)
+    h, w = im.shape[:2]; x, y = int(cx - w / 2), int(cy - h / 2); r = f[y:y + h, x:x + w]; a = im[..., 3:].astype(np.uint16); r[:] = (im[..., :3] + r.astype(np.uint16) * (255 - a) // 255).clip(0, 255).astype(np.uint8)
+
+
+def words_of(text, y, t0):
+    """(word, start, end): sentences start after the real pauses, words share the time by their length"""
+    parts = [p.split() for p in re.findall(r"[^.]+\.", text)]; e = np.convolve(np.abs(y), np.ones(int(.03 * SR)) / int(.03 * SR), "same"); q = e < .012; g = []; i = 0
+    d = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0])); g = [(b - a, a, b) for a, b in zip(d[::2], d[1::2]) if a > .1 * SR and b < len(y) - .1 * SR]
+    cut = sorted(sorted(g, reverse=True)[:len(parts) - 1], key=lambda z: z[1]); 
+    if len(cut) < len(parts) - 1:
+        parts, cut = [sum(parts, [])], []
+    lo = [0] + [z[2] for z in cut]; hi = [z[1] for z in cut] + [len(y)]; out = []
+    for p, a, b in zip(parts, lo, hi):
+        L = [len(re.sub(r"\W", "", w)) + 1.6 for w in p]; c = np.cumsum([0] + L) / sum(L); out += [(w, t0 + (a + (b - a) * c[i]) / SR, t0 + (a + (b - a) * c[i + 1]) / SR) for i, w in enumerate(p)]
+    return out
+
+
+def clean(w):
+    return re.sub(r"(?i)fucking", "f**king", re.sub(r"(?i)shit", "sh*t", w))
+
+
+def main(name, voice, silent, out):
+    J = json.loads((H / f"{name}.json").read_text()); Z = json.loads((H / f"{name}.times.json").read_text()); sh = {s: (a, b) for s, a, b in Z["shots"]}; end = Z["lines"][-1][2]; N = int(end * SR)
+    vo, mu, fx = np.zeros(N), np.zeros(N), np.zeros(N); caps = []
+    def adder(tr):
+        def put(y, t, g=1.0):
+            i = int(max(0, t) * SR); n = min(len(y), N - i)
+            if n > 0:
+                tr[i:i + n] += y[:n] * g
+        return put
+    V, M, F = adder(vo), adder(mu), adder(fx)
+    for k, text in enumerate(J["lines"]):
+        y = line(name, voice, k); y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16; t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
+        for i, w in enumerate(ws):
+            cur.append(w); s = " ".join(x[0] for x in cur)
+            if len(cur) == 3 or len(s) > 11 or w[0][-1] in ".," or i == len(ws) - 1:
+                caps.append([cur[0][1], cur[-1][2], pic([clean(x[0]).rstrip(".,") for x in cur], 104, (1, 1, 1))]); cur = []
+    for a, b in zip(caps, caps[1:]):
+        a[1] = b[0] if b[0] - a[1] < .35 else a[1] + .22
+    # ---- music
+    getattr(__import__(name + "_sound"), "score")(M, F, sh, end, rec, song)
+    e = np.convolve(np.abs(vo), np.ones(int(.12 * SR)) / int(.12 * SR), "same"); duck = 1 - .45 * np.clip(e / .06, 0, 1)
+    mix = vo * 1.0 + mu * duck * .82 + fx * (1 - .25 * np.clip(e / .06, 0, 1)); mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR)); wav = Path(out).with_suffix(".wav"); sf.write(wav, np.stack([mix, mix], 1) / max(1, np.abs(mix).max() / .98), SR, subtype="PCM_24")
+    # ---- picture
+    m = __import__(name); tags = [(s, e_, pic([t], 62, (.08, .08, .1), edge=0, maxw=640, box=(1, .82, .16))) for t, s, e_ in m_tags(m, sh)]
+    cap = cv2.VideoCapture(silent); fps = cap.get(5); frames = []
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", silent, "-vf", f"scale={W}:{HH}:flags=lanczos,unsharp=5:5:0.4", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{HH}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.2:LRA=11", "-ar", "48000", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{end:.3f}", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    k, fr = -1, None
+    for i in range(int(end * FPS)):
+        t = i / FPS
+        while k < int(t * fps + 1e-6):
+            b = dec.stdout.read(W * HH * 3); k += 1
+            if len(b) == W * HH * 3:
+                fr = np.frombuffer(b, np.uint8).reshape(HH, W, 3)
+        f = m.touch(fr.copy(), t, sh, end) if hasattr(m, "touch") else fr.copy()
+        for a, b, im in tags:
+            if a <= t < b:
+                blend(f, im, W / 2, 335, .6 + .4 * min(1, (t - a) / .12))
+        c = [z for z in caps if z[0] - .02 <= t < z[1]]
+        if c:
+            blend(f, c[-1][2], W / 2, 1400, .80 + .20 * min(1, (t - c[-1][0] + .03) / .09))
+        enc.stdin.write(f.tobytes())
+    enc.stdin.close(); enc.wait(); dec.kill(); wav.unlink(); print(out, "%.1f s" % end)
+
+
+def m_tags(m, sh):
+    return [(t, sh[a][0], sh[b][1]) for t, a, b in m.TAGS]

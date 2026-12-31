@@ -254,6 +254,25 @@ def hospital(close=False):
     return build
 
 
+TAGS = [("CRANE OPERATOR: DAY 1", "lie", "high"), ("SURGEON: DAY 1", "monday", "monday2")]
+
+
+def touch(f, t, sh, end):
+    """2D touches on the finished picture: camera shake, and the lights go out at the end"""
+    import cv2, numpy as np
+    a, b = sh["helicopter"]; s = 0.0
+    if a <= t < sh["clapping"][1]:
+        s = 9.0
+    if sh["boss_in_it"][0] + 0.42 <= t < sh["boss_in_it"][0] + 0.75:
+        s = 14.0 * (1 - (t - sh["boss_in_it"][0] - 0.42) / 0.33)
+    if s:
+        f = cv2.warpAffine(f, np.float32([[1.03, 0, -16 + s * math.sin(t * 71)], [0, 1.03, -28 + s * math.cos(t * 59)]]), (1080, 1920), borderMode=cv2.BORDER_REFLECT)
+    m = sh["monday2"][0] + 0.76 * (sh["monday2"][1] - sh["monday2"][0])
+    if t >= m:
+        f = (f * (0.10 if t > m + 0.08 else 0.45)).astype(np.uint8)
+    return f
+
+
 BLUR = {"helicopter", "flies", "clapping"}
 # extra quiet per line: (before, after) in seconds
 REST = {4: (0.12, 0.6), 5: (0.0, 0.45), 7: (0.0, 0.35), 9: (0.0, 0.7), 10: (0.7, 0.45), 11: (0.0, 0.9)}
