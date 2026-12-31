@@ -21,16 +21,18 @@ def pitch(y, sr):
 
 J, v, out = json.loads(Path(sys.argv[1]).read_text()), sys.argv[2], Path(sys.argv[3]) / sys.argv[2]
 out.mkdir(parents=True, exist_ok=True)
+REF = J.get("refs", {}).get(v, J["ref"]); HZ = J.get("pitch"); HZ = HZ.get(v) if isinstance(HZ, dict) else HZ
+LINES = [(k, x) for k, x in enumerate(J["lines"]) if isinstance(x, str)] or [(k, x[1]) for k, x in enumerate(J["lines"]) if x[0] == v]      # [who, words]: every voice reads its own lines
 load = lambda n: Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-" + n, device_map="cpu", dtype=torch.float32)
 saved = Path("jobs/voice") / f"{v}.wav"
 if saved.exists():
     ref, sr = sf.read(saved, dtype="float32")
 else:
-    m = load("VoiceDesign"); best = None; want = J.get("pitch")
+    m = load("VoiceDesign"); best = None; want = HZ
     for seed in range(7, 17 if want else 10):
         torch.manual_seed(seed)
-        w, sr = m.generate_voice_design(text=J["ref"], language="English", instruct=J["voices"][v], max_new_tokens=400)
-        y = np.asarray(w[0], np.float32); r = score(y, sr, J["ref"]); hz = pitch(y, sr); print("design", seed, "%.2f" % r, "%.1fs" % (len(y) / sr), "%.0f Hz" % hz, flush=True)
+        w, sr = m.generate_voice_design(text=REF, language="English", instruct=J["voices"][v], max_new_tokens=400)
+        y = np.asarray(w[0], np.float32); r = score(y, sr, REF); hz = pitch(y, sr); print("design", seed, "%.2f" % r, "%.1fs" % (len(y) / sr), "%.0f Hz" % hz, flush=True)
         q = r - (abs(np.log2(hz / want)) if want else 0)
         if best is None or q > best[0] + 0.03:
             best = (q, y)
@@ -39,15 +41,15 @@ else:
     ref = best[1]; del m
 sf.write(out / "ref.wav", ref, sr)
 m = load("Base")
-pr = m.create_voice_clone_prompt(ref_audio=(ref, sr), ref_text=J["ref"])
-for k, text in enumerate(J["lines"]):
+pr = m.create_voice_clone_prompt(ref_audio=(ref, sr), ref_text=REF)
+for k, text in LINES:
     if J.get("only") and k not in J["only"]:                  # reworded lines only; the other recordings stay
         continue
     best = None
     for seed in (11, 12, 13, 14, 15):
         torch.manual_seed(seed)
         w, s2 = m.generate_voice_clone(text=text, language="English", voice_clone_prompt=pr, max_new_tokens=160)
-        y = np.asarray(w[0], np.float32); r = score(y, s2, text) - (0.5 * max(0.0, float(np.log2(pitch(y, s2) / J["pitch"])) - 0.45) if J.get("pitch") else 0)
+        y = np.asarray(w[0], np.float32); r = score(y, s2, text) - (0.5 * max(0.0, float(np.log2(pitch(y, s2) / HZ)) - 0.45) if HZ else 0)
         if best is None or r > best[0]:
             best = (r, y, s2)
         if r > 0.9:
