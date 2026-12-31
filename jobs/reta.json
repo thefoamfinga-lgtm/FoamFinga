@@ -1,0 +1,149 @@
+{
+ "title": "reta",
+ "ref": "Bro, you are not going to believe this! He told them he could do the job, and they actually hired him! It's his first day, and nobody has checked anything!",
+ "match": [
+  "guy",
+  "kid",
+  "pal"
+ ],
+ "pitch": {
+  "guy": 155,
+  "kid": 140,
+  "boss": 115,
+  "pal": 165
+ },
+ "refs": {
+  "guy": "You can't hear him, so you turn it up! That was not the volume.",
+  "kid": "Oh yeah, for sure. I've done this, like, a million times. Honestly, I could do it in my sleep. Wait, what does this button do?",
+  "boss": "I've been doing this for thirty years. I don't have time for this. You either know the job, or you don't. So which one is it?",
+  "pal": "Bro, I'm not even joking. I am a machine right now. People keep staring at me, bro. It's honestly kind of hard being this big."
+ },
+ "voices": {
+  "guy": "(saved: jobs/voice/guy.wav)",
+  "kid": "(saved: jobs/voice/kid.wav)",
+  "boss": "(saved: jobs/voice/boss.wav)",
+  "pal": "A skinny 21-year-old American man who believes he is huge. Cocky, a little nasal, light young adult male voice, very self confident, slow and smug, frat boy slang, natural."
+ },
+ "lines": [
+  [
+   "guy",
+   "Your best friend has been going to the gym for one fucking week!"
+  ],
+  [
+   "guy",
+   "Now he thinks he's Mr. Olympia!"
+  ],
+  [
+   "pal",
+   "Don't touch me, bro. I'm too big right now."
+  ],
+  [
+   "kid",
+   "You look exactly the same."
+  ],
+  [
+   "pal",
+   "That's jealousy, bro."
+  ],
+  [
+   "guy",
+   "He's on Reta. He got it from a guy named Gary!"
+  ],
+  [
+   "kid",
+   "Is that stuff even legal?"
+  ],
+  [
+   "pal",
+   "Gary said, don't worry about it."
+  ],
+  [
+   "guy",
+   "He can't even fit through a door anymore!"
+  ],
+  [
+   "pal",
+   "Sorry, bro. It's my lats."
+  ],
+  [
+   "kid",
+   "What lats?"
+  ],
+  [
+   "pal",
+   "Look at this pump!"
+  ],
+  [
+   "kid",
+   "That's a mosquito bite."
+  ],
+  [
+   "guy",
+   "And now he signed up for a fucking bodybuilding show!"
+  ],
+  [
+   "kid",
+   "Why are you squeaking?"
+  ],
+  [
+   "pal",
+   "That's pure muscle, bro."
+  ],
+  [
+   "guy",
+   "He walks on stage, and puts his AirPod in!"
+  ],
+  [
+   "kid",
+   "Dude! Your chest is leaking!"
+  ],
+  [
+   "pal",
+   "My chest is freaky? Thanks, bro!"
+  ],
+  [
+   "guy",
+   "So he hits his biggest pose!"
+  ],
+  [
+   "",
+   2.8
+  ],
+  [
+   "boss",
+   "I give him a one."
+  ],
+  [
+   "pal",
+   "Number one? Let's go!"
+  ],
+  [
+   "guy",
+   "The winner is somebody's fucking grandma!"
+  ],
+  [
+   "kid",
+   "Dude, you came in last."
+  ],
+  [
+   "pal",
+   "So, top ten?"
+  ],
+  [
+   "guy",
+   "It's been one week! And now he's your coach!"
+  ],
+  [
+   "pal",
+   "Rule number one. Never skip a week."
+  ],
+  [
+   "kid",
+   "You went once."
+  ],
+  [
+   "pal",
+   "And look at me."
+  ]
+ ]
+}

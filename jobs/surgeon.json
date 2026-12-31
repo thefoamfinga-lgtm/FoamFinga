@@ -1,0 +1,145 @@
+{
+ "title": "surgeon",
+ "ref": "Bro, you are not going to believe this! He told them he could do the job, and they actually hired him! It's his first day, and nobody has checked anything!",
+ "match": [
+  "guy",
+  "kid",
+  "boss"
+ ],
+ "pitch": {
+  "guy": 155,
+  "kid": 140,
+  "boss": 115,
+  "nurse": 205
+ },
+ "refs": {
+  "guy": "You can't hear him, so you turn it up! That was not the volume.",
+  "kid": "Oh yeah, for sure. I've done this, like, a million times. Honestly, I could do it in my sleep. Wait, what does this button do?",
+  "boss": "I've been doing this for thirty years. I don't have time for this. You either know the job, or you don't. So which one is it?",
+  "nurse": "Good morning, doctor. The patient is ready for you. Please wash your hands. No, not in there. That's the coffee machine."
+ },
+ "voices": {
+  "guy": "(saved: jobs/voice/guy.wav)",
+  "kid": "(saved: jobs/voice/kid.wav)",
+  "boss": "(saved: jobs/voice/boss.wav)",
+  "nurse": "A 32-year-old American nurse. Clear, quick, stressed but professional adult female voice, medium pitch, worried, natural."
+ },
+ "lines": [
+  [
+   "guy",
+   "You lied on your fucking resume! Again! So now you're a surgeon!"
+  ],
+  [
+   "nurse",
+   "Where did you go to medical school?"
+  ],
+  [
+   "kid",
+   "YouTube."
+  ],
+  [
+   "guy",
+   "Your first patient is your old boss. You dropped him off a crane!"
+  ],
+  [
+   "boss",
+   "Not him! Anybody but him!"
+  ],
+  [
+   "kid",
+   "Aw, he remembers me!"
+  ],
+  [
+   "guy",
+   "So you put your AirPod in!"
+  ],
+  [
+   "nurse",
+   "Doctor! He's still awake!"
+  ],
+  [
+   "kid",
+   "A steak? No thanks. I'm working."
+  ],
+  [
+   "boss",
+   "I can feel everything!"
+  ],
+  [
+   "kid",
+   "Me too, man. This song gets me every time."
+  ],
+  [
+   "guy",
+   "You open him up! There's so much stuff in here!"
+  ],
+  [
+   "kid",
+   "Do you need this?"
+  ],
+  [
+   "boss",
+   "Yes!"
+  ],
+  [
+   "kid",
+   "What about this?"
+  ],
+  [
+   "boss",
+   "Yes! Put it back!"
+  ],
+  [
+   "nurse",
+   "We're losing him!"
+  ],
+  [
+   "kid",
+   "What? He's right here."
+  ],
+  [
+   "guy",
+   "So you turn up the music! That was not the volume."
+  ],
+  [
+   "guy",
+   "Now your boss is a fucking race car!"
+  ],
+  [
+   "boss",
+   "Stop the bed!"
+  ],
+  [
+   "kid",
+   "Go ahead? You got it!"
+  ],
+  [
+   "",
+   2.4
+  ],
+  [
+   "boss",
+   "Finally."
+  ],
+  [
+   "nurse",
+   "Where is your patient?"
+  ],
+  [
+   "kid",
+   "He left early. He felt great."
+  ],
+  [
+   "guy",
+   "It's fine! You still owe sixty grand. On Monday, you're a pilot!"
+  ],
+  [
+   "kid",
+   "Hi, everybody. Does anybody know how to land this?"
+  ],
+  [
+   "boss",
+   "You gotta be fucking kidding me."
+  ]
+ ]
+}
