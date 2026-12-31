@@ -130,7 +130,7 @@ SPEC, BEATS = S.episode("watson", COL, C["you"], [
     S.shot(trip, S.lake, cam="right", music=-2, sfx=[("engine", 0.9), ("gong_soft", "end")], pause=0.6),
     S.shot(arrested, X.mansion, cam="slow", music=-1, sfx=[("door", 0.2, 0.7)]),
     S.shot(grave, X.desert, cam="slam", music=4, sfx=[("bow", 0.3), ("hit", "end", 1.1), ("gong", "end")], out="bury", pause=1.0),
-    S.shot(writes, PL.rays, cam="push", music=1, calm=True, pitch=13, sfx=[("scrape", 0.6), ("gong_soft", "end")], pause=0.8),
-    S.shot(family, X.kitchen, cam="slow", music=-4, out="ink", pause=0.6),
+    S.shot(writes, PL.rays, cam="push", music=1, calm=True, pitch=13, sfx=[("scrape", 0.6), ("gong_soft", "end")], out="ink", pause=0.8),
+    S.shot(family, X.kitchen, cam="slow", music=-4, pause=0.6),
     S.shot(next_one, M.cell_room, cam="crash", music=2, sfx=[("bow", 0.3), ("gong", "end")], out="eye", pause=0.9),
 ])
