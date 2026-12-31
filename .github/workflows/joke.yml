@@ -1,0 +1,38 @@
+name: draw a joke video
+on:
+  workflow_dispatch:
+    inputs:
+      job: {description: "name in jobs/", required: true}
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          pip install -q bpy==5.3.0 opencv-python-headless numpy
+      - run: python jobs/render.py ${{ inputs.job }} /tmp/frames --part ${{ matrix.part }}/20 | grep -v Saved
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.part }}", path: /tmp/frames, retention-days: 3}
+  save:
+    needs: draw
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/frames, pattern: "frames-*", merge-multiple: true}
+      - uses: actions/checkout@v4
+      - run: |
+          ls /tmp/frames | wc -l
+          ffmpeg -v error -y -framerate 15 -i /tmp/frames/%05d.jpg -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p /tmp/${{ inputs.job }}.mp4
+          git config user.name "joke video"; git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan joke-frames && git rm -rfq . && cp /tmp/${{ inputs.job }}.mp4 . && git add ${{ inputs.job }}.mp4
+          git commit -qm "Frames" && git push -f -q origin joke-frames
