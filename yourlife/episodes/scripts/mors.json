@@ -1,0 +1,98 @@
+{
+ "place": "FREDERICK MORS",
+ "year": "1915",
+ "search": "frederick mors 1915",
+ "caption": "The children liked the man in the white coat. The old people were terrified of him. New York, 1915.\n\nA true story. Look up Frederick Mors.\n\n#frederickmors #newyork #bronx #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "mors",
+  "first": "FREDERICK",
+  "last": "MORS",
+  "where": "NEW YORK, 1915",
+  "color": [
+   0.62,
+   0.36,
+   1.0
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Frederick Mors. New York, 1915.",
+   "say": "Frederick Mors. New York. Nineteen fifteen."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "The children in this house like the man in the white coat.",
+   "key": "the man in the white coat"
+  },
+  {
+   "line": "The old people are terrified of him.",
+   "key": "terrified"
+  },
+  {
+   "line": "It's 1914 in New York. You're seventy-five. You live in a home for orphans and old people.",
+   "key": "orphans and old people",
+   "say": "It's nineteen fourteen in New York. You're seventy-five. You live in a home for orphans and old people."
+  },
+  {
+   "line": "There's a new helper from Vienna. He carries a stethoscope. But he isn't a doctor.",
+   "key": "isn't a doctor"
+  },
+  {
+   "line": "You have to call him Herr Doktor anyway.",
+   "key": "Herr Doktor",
+   "say": "You have to call him hair doctor anyway."
+  },
+  {
+   "line": "Then the beds get empty. Seventeen people die in four months. You're one of them.",
+   "key": "Seventeen people"
+  },
+  {
+   "line": "On paper everybody died of natural causes.",
+   "key": "natural causes"
+  },
+  {
+   "line": "In February he visits the district attorney. He's wearing a hunting outfit and a hat with a feather.",
+   "key": "a hat with a feather"
+  },
+  {
+   "line": "He says he killed eight people. It was like putting a baby to sleep, he says.",
+   "key": "eight people"
+  },
+  {
+   "line": "They don't know if they should believe him. Maybe he's just crazy.",
+   "key": "believe him"
+  },
+  {
+   "line": "He says his boss asked him to do it. Nobody can prove that.",
+   "key": "his boss"
+  },
+  {
+   "line": "There's never a trial. They send him to a mental hospital.",
+   "key": "never a trial"
+  },
+  {
+   "line": "In 1916 he escapes. Nobody brings him back.",
+   "key": "he escapes",
+   "say": "In nineteen sixteen he escapes. Nobody brings him back."
+  },
+  {
+   "line": "Seven years later somebody finds a skeleton in the woods. They think it's him.",
+   "key": "a skeleton in the woods"
+  },
+  {
+   "line": "The old people had been right all along.",
+   "key": "right all along"
+  },
+  {
+   "line": "Look up Frederick Mors.",
+   "key": "Frederick Mors",
+   "end": true
+  }
+ ]
+}

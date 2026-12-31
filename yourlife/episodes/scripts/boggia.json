@@ -1,0 +1,97 @@
+{
+ "place": "ANTONIO BOGGIA",
+ "year": "1859",
+ "search": "antonio boggia monster of milan",
+ "caption": "The nice old man was carrying bricks into his cellar. Nobody had seen her for months. Milan, 1859.\n\nA true story. Look up Antonio Boggia.\n\n#antonioboggia #milan #italy #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "boggia",
+  "first": "ANTONIO",
+  "last": "BOGGIA",
+  "where": "MILAN, 1859",
+  "color": [
+   1.0,
+   0.84,
+   0.16
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Antonio Boggia. Milan, 1859.",
+   "say": "Antonio Bodja. Milan. Eighteen fifty-nine."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "The nice old man in your building is carrying bricks into his cellar.",
+   "key": "bricks into his cellar"
+  },
+  {
+   "line": "Nobody has seen you for months.",
+   "key": "for months"
+  },
+  {
+   "line": "It's 1859 in Milan. You're a widow. You're over seventy. You own a house with tenants.",
+   "key": "You own a house",
+   "say": "It's eighteen fifty-nine in Milan. You're a widow. You're over seventy. You own a house with tenants."
+  },
+  {
+   "line": "Antonio is one of them. He's quiet. He goes to church. Everybody likes him.",
+   "key": "Everybody likes him"
+  },
+  {
+   "line": "Then you're gone. Antonio collects the rent now. And he raises it.",
+   "key": "he raises it"
+  },
+  {
+   "line": "People say you've moved to the lake.",
+   "key": "moved to the lake"
+  },
+  {
+   "line": "Your son doesn't believe it. He goes to a judge.",
+   "key": "doesn't believe it"
+  },
+  {
+   "line": "The judge finds a paper. It gives Antonio everything you own. It's fake.",
+   "key": "It's fake"
+  },
+  {
+   "line": "Then he finds an old file. Antonio once attacked a man with an axe.",
+   "key": "an old file"
+  },
+  {
+   "line": "They thought he was insane. A few months later they let him go.",
+   "key": "let him go"
+  },
+  {
+   "line": "So the police go down to his cellar. And they open the wall.",
+   "key": "open the wall"
+  },
+  {
+   "line": "That's what the bricks were for. And you're not alone.",
+   "key": "not alone"
+  },
+  {
+   "line": "He'd killed three men before you. Fake papers gave him their things too.",
+   "key": "three men before you"
+  },
+  {
+   "line": "He was hanged in 1862. He was the last one in Milan for a very long time.",
+   "key": "the last one in Milan",
+   "say": "He was hanged in eighteen sixty-two. He was the last one in Milan for a very long time."
+  },
+  {
+   "line": "His street is still there. They say it's the narrowest in the city.",
+   "key": "His street is still there"
+  },
+  {
+   "line": "Look up the Monster of Milan.",
+   "key": "Monster of Milan",
+   "end": true
+  }
+ ]
+}

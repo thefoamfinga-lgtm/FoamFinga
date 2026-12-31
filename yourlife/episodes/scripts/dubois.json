@@ -1,0 +1,94 @@
+{
+ "place": "EMILE DUBOIS",
+ "year": "1906",
+ "search": "emile dubois valparaiso",
+ "caption": "His grave is covered in thank-you signs. He was shot for murder. Valparaíso, Chile, 1906.\n\nA true story. Look up Émile Dubois.\n\n#emiledubois #valparaiso #chile #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "dubois",
+  "first": "EMILE",
+  "last": "DUBOIS",
+  "where": "CHILE, 1906",
+  "color": [
+   1.0,
+   0.24,
+   0.72
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Emile Dubois. Chile, 1906.",
+   "say": "Emeel Dubwah. Chile. Nineteen oh six."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "This grave is covered in thank-you signs. People ask the dead man for good grades.",
+   "key": "good grades"
+  },
+  {
+   "line": "But he wasn't a saint. He tried to kill you.",
+   "key": "He tried to kill you"
+  },
+  {
+   "line": "It's 1906 in Chile. You're a foreign dentist in a city by the sea.",
+   "key": "foreign dentist",
+   "say": "It's nineteen oh six in Chile. You're a foreign dentist in a city by the sea."
+  },
+  {
+   "line": "Somebody is killing rich foreigners. One of them was found at his desk.",
+   "key": "rich foreigners"
+  },
+  {
+   "line": "In June there's a well-dressed man at your door. He means no harm, he says.",
+   "key": "no harm"
+  },
+  {
+   "line": "Then he hits you over the head. But you don't fall. You scream.",
+   "key": "You scream"
+  },
+  {
+   "line": "He runs. Half the street runs after him.",
+   "key": "Half the street"
+  },
+  {
+   "line": "They catch him. His card says he's an engineer. He also carries lock picks.",
+   "key": "lock picks"
+  },
+  {
+   "line": "And he had a gold watch. It belonged to one of the dead men.",
+   "key": "one of the dead men"
+  },
+  {
+   "line": "Then an earthquake hits the city. The prison breaks open. Hundreds of men run away.",
+   "key": "an earthquake"
+  },
+  {
+   "line": "He's still there. They find him under a pile of cans. Freshly shaved.",
+   "key": "Freshly shaved"
+  },
+  {
+   "line": "He says he's innocent. Four soldiers shoot him in 1907.",
+   "key": "he's innocent",
+   "say": "He says he's innocent. Four soldiers shoot him in nineteen oh seven."
+  },
+  {
+   "line": "People said the dead men were loan sharks. So the poor made him their hero. Then their saint.",
+   "key": "their hero"
+  },
+  {
+   "line": "The men he killed had names too. Ernesto and Reinaldo. Gustavo and Isidoro.",
+   "key": "had names too"
+  },
+  {
+   "line": "Look up Emile Dubois.",
+   "key": "Emile Dubois",
+   "end": true,
+   "say": "Look up Emeel Dubwah."
+  }
+ ]
+}

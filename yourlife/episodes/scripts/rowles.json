@@ -1,0 +1,94 @@
+{
+ "place": "SNOWY ROWLES",
+ "year": "1930",
+ "search": "murchison murders 1930",
+ "caption": "A writer asked how to make a body disappear. One man listened very carefully. Australia, 1930.\n\nA true story. Look up the Murchison Murders.\n\n#murchisonmurders #snowyrowles #australia #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "rowles",
+  "first": "SNOWY",
+  "last": "ROWLES",
+  "where": "AUSTRALIA, 1930",
+  "color": [
+   1.0,
+   0.46,
+   0.06
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Snowy Rowles. Australia, 1930.",
+   "say": "Snowy Rowles. Australia. Nineteen thirty."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "A writer asks his friends how to make a body disappear.",
+   "key": "make a body disappear"
+  },
+  {
+   "line": "One of the men at the table is listening very carefully.",
+   "key": "listening very carefully"
+  },
+  {
+   "line": "It's 1929 in the Australian outback. You've come here to find work.",
+   "key": "find work",
+   "say": "It's nineteen twenty-nine in the Australian outback. You've come here to find work."
+  },
+  {
+   "line": "The writer needs an idea for his crime novel. A friend has the perfect one. Soon the whole outback knows it.",
+   "key": "the perfect one"
+  },
+  {
+   "line": "Two months later a man called Snowy leaves with two others. He comes back alone.",
+   "key": "comes back alone"
+  },
+  {
+   "line": "They went for a walk, he says. One of them lent him his truck.",
+   "key": "lent him his truck"
+  },
+  {
+   "line": "In May you quit your job. Snowy gives you a ride.",
+   "key": "gives you a ride"
+  },
+  {
+   "line": "You always write to your friends. Then the letters stop.",
+   "key": "the letters stop"
+  },
+  {
+   "line": "The police know the story of the novel too. So they look for old campfires.",
+   "key": "old campfires"
+  },
+  {
+   "line": "In the ashes there's a wedding ring. It's yours.",
+   "key": "It's yours"
+  },
+  {
+   "line": "A jeweler had once fixed it with the wrong gold. There's only one like it.",
+   "key": "the wrong gold"
+  },
+  {
+   "line": "The first two were never found. With you he got lazy.",
+   "key": "he got lazy"
+  },
+  {
+   "line": "Snowy said there was no crime at all. He was hanged in 1932.",
+   "key": "no crime at all",
+   "say": "Snowy said there was no crime at all. He was hanged in nineteen thirty-two."
+  },
+  {
+   "line": "And the novel? It came out anyway. It's called The Sands of Windee.",
+   "key": "The Sands of Windee",
+   "say": "And the novel? It came out anyway. It's called The Sands of Windy."
+  },
+  {
+   "line": "Look up the Murchison Murders.",
+   "key": "Murchison Murders",
+   "end": true
+  }
+ ]
+}

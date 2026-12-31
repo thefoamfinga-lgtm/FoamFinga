@@ -1,0 +1,92 @@
+{
+ "place": "THE THAMES TORSO KILLER",
+ "year": "1888",
+ "search": "whitehall mystery 1888",
+ "caption": "The police were building their new headquarters. There was already a body in the basement. London, 1888.\n\nA true story. Look up the Whitehall Mystery.\n\n#whitehallmystery #scotlandyard #london #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "whitehall",
+  "first": "THE THAMES TORSO",
+  "last": "KILLER",
+  "where": "LONDON, 1888",
+  "color": [
+   0.42,
+   1.0,
+   0.3
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "The Thames Torso Killer. London, 1888.",
+   "say": "The Tems Torso Killer. London. Eighteen eighty-eight."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "The police are building their new headquarters.",
+   "key": "new headquarters"
+  },
+  {
+   "line": "There's already a body in the basement.",
+   "key": "a body in the basement"
+  },
+  {
+   "line": "It's 1888 in London. You're a carpenter at the new Scotland Yard.",
+   "key": "Scotland Yard",
+   "say": "It's eighteen eighty-eight in London. You're a carpenter at the new Scotland Yard."
+  },
+  {
+   "line": "You hide your tools in the darkest corner of the cellar. Even at noon you need a match.",
+   "key": "the darkest corner"
+  },
+  {
+   "line": "On Monday there's something in your corner. You think it's an old coat.",
+   "key": "an old coat"
+  },
+  {
+   "line": "That evening you light a match. It's still there. There's no smell.",
+   "key": "still there"
+  },
+  {
+   "line": "You tell the others. One of them thinks it's old bacon.",
+   "key": "old bacon"
+  },
+  {
+   "line": "Then they cut the strings. It's a woman. And not all of her is there.",
+   "key": "not all of her is there"
+  },
+  {
+   "line": "On Saturday that corner was empty. A worker had looked.",
+   "key": "empty"
+  },
+  {
+   "line": "A stranger would get lost down there. So how did the killer know the way?",
+   "key": "know the way"
+  },
+  {
+   "line": "Two weeks later a reporter brings his dog. It finds something the police had missed.",
+   "key": "the police had missed"
+  },
+  {
+   "line": "There are four women in the end. Only one ever got her name back.",
+   "key": "her name back"
+  },
+  {
+   "line": "That autumn everybody's looking for Jack the Ripper. The police say it isn't him.",
+   "key": "it isn't him"
+  },
+  {
+   "line": "He was never caught. The police moved in anyway. They worked above that cellar for seventy-seven years.",
+   "key": "seventy-seven years"
+  },
+  {
+   "line": "Look up the Whitehall Mystery.",
+   "key": "Whitehall Mystery",
+   "end": true
+  }
+ ]
+}
