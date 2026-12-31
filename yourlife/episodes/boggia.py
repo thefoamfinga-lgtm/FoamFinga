@@ -154,7 +154,7 @@ SPEC, BEATS = S.episode("boggia", COL, C["you"], [
     S.shot(locked_up, M.cell_room, cam="slow", music=-1, fg=M.f_bars, sfx=[("door", 1.6, 0.6)], out="bars", pause=0.6),
     S.shot(open_it, X.vault, cam="push", music=1, sfx=[("slam", 0.9, 0.4), ("slam", 1.7, 0.6)]),
     S.shot(behind_it, PL.concrete, cam="slam", music=4, sfx=[("bow", 0.2), ("hit", "end", 1.1), ("gong", "end")], out="dark", pause=1.0),
-    S.shot(three, X.shed, cam="slow", music=0, sfx=[("rub2", 0.4), ("gong_soft", "end")]),
+    S.shot(three, lambda c: X.shed(c, False), cam="slow", music=0, sfx=[("rub2", 0.4), ("gong_soft", "end")]),
     M.close(K, COL, PL.rays, music=3, sfx=[("hit", "end", 1.1), ("gong", "end")], out="shut", pause=0.9),
     S.shot(the_bend, X.slit, cam="push", music=1, sfx=[("creak", 0.4), ("gong_soft", "end")], out="eye", pause=0.9),
 ])

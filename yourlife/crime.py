@@ -426,7 +426,7 @@ def graves_in(n, col, x0=300, dx=240, y0=1130, dy=170, cols=3, t1=0.6):
     return f
 
 
-def shed(c):
+def shed(c, bulb=True):
     """A brick workshop with one bulb."""
     b = PL.Box(540, 800, 760, 860, 1120, 1.9)
     b.shell(c, 0.24, 0.15, 0.22, 0.12, 0.26, 0.6)
@@ -438,7 +438,9 @@ def shed(c):
             x = q0[0] + (q1[0] - q0[0]) * (q + 0.5 * (k % 2)) / 9
             if x < q1[0] - 50:
                 fill(c, [(x + 3, y + 3), (x + 70, y + 3), (x + 70, y + 34), (x + 3, y + 34)], 0.26 + r.uniform(-0.07, 0.08))
-    b.floor(c, 7, step=0.12); b.grime(c, 4, 14); b.edges(c, 7); PL.bulb(c, 540, 330, 1.0, 1.0)
+    b.floor(c, 7, step=0.12); b.grime(c, 4, 14); b.edges(c, 7)
+    if bulb:
+        PL.bulb(c, 540, 330, 1.0, 1.0)
 
 
 def court(c):
@@ -1537,7 +1539,7 @@ def mansion(c, lit=(), dark=False):
     shape(c, [(-80, 1230), (1160, 1230), (1160, H + 60), (-80, H + 60)], g(0.15), 8, smooth=False); shape(c, [(490, 1236), (620, 1236), (800, H + 60), (300, H + 60)], g(0.40), 7, smooth=False)
 
 
-def basement(c):
+def basement(c, bulb=True):
     """A stone cellar: wooden stairs come down on the right, black under them."""
     b = PL.Box(540, 760, 800, 780, 1120, 1.9)
     b.shell(c, 0.26, 0.16, 0.18, 0.09, 0.26, 0.6); (x0, y0), (x1, y1) = b.p(-1, -1, b.Z), b.p(1, 1, b.Z); r = random.Random(8)
@@ -1553,7 +1555,8 @@ def basement(c):
     for k in range(9):                                        # the stairs
         x, y = 600 + k * 54, 1290 - k * 94; shape(c, [(x, y), (x + 150, y - 8), (x + 160, y + 18), (x + 6, y + 26)], g(0.62 - 0.03 * k), 8, smooth=False, salt=k)
     shape(c, [(560, 1346), (600, 1330), (1100, 440), (1064, 430)], g(0.34), 9, smooth=False); shape(c, [(700, 1346), (740, 1336), (1180, 560), (1150, 540)], g(0.24), 9, smooth=False)
-    PL.bulb(c, 400, 300, 0.9, 0.9)
+    if bulb:
+        PL.bulb(c, 400, 300, 0.9, 0.9)
 
 
 def soil(c, x, y, s, u=1.0, shrooms=0.0, n=120):
