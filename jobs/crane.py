@@ -59,7 +59,7 @@ def rejected():
     rbox((-1.15, 2.05, 2.15), (0.78, 0.05, 1.05), "#E2662F", rot=(0, R(4), 0)); rbox((1.25, 1.5, 0.35), (1.6, 1.2, 0.7), "#39406B", bevel=0.1); ball((1.3, 1.3, 0.78), 0.33, "#C9CEDB", scale=(1.2, 1, 0.55))
     g = Guy((0, 0.25, 0), 0, **{**KID, "hat": None, "vest": None, "tassel": None, "mouth": "flat", "derp": 0.0}); lap = empty((0, -0.42, 0.98)); rbox((0, 0, 0), (0.78, 0.50, 0.035), "#C6CCD6", lap, bevel=0.015); s_ = empty((0, -0.25, 0.01), lap, rot=(R(24), 0, 0)); rbox((0, 0, 0.25), (0.78, 0.03, 0.50), "#C6CCD6", s_, bevel=0.015); ball((0, -0.02, 0.27), 0.05, "#FFFFFF", s_, scale=(1, 0.2, 1), emit=0.6)
     g.hand(-1, (-0.22, -0.52, 0.17)); g.hand(1, (0.22, -0.52, 0.17)); B = []
-    for k, (x, z, t_) in enumerate(((-0.60, 2.16, "NO"), (0.50, 2.34, "NO"), (-0.28, 2.58, "NO THANKS"), (0.60, 1.98, "LOL NO"), (0.55, 2.74, "NO"), (-0.68, 1.76, "NO"))):
+    for k, (x, z, t_) in enumerate(((-0.60, 2.16, "NO"), (0.50, 2.34, "NO"), (-0.28, 2.58, "NO THANKS"), (0.50, 2.02, "LOL NO"), (0.55, 2.74, "NO"), (-0.62, 1.74, "NO"))):
         q = empty((x, -0.35, z)); wd = 0.17 + 0.105 * len(t_); rbox((0, 0, 0), (wd, 0.05, 0.27), "#E2452F" if k % 2 else "#FFFFFF", q, bevel=0.02, emit=0.35); text(t_, (0, -0.035, -0.005), 0.155, "#FFFFFF" if k % 2 else "#C1121F", q, extrude=0.001, emit=0.3); B.append(q)
     def anim(t, d):
         for k, q in enumerate(B):
@@ -146,7 +146,7 @@ def boss_in_it():
 
 # ------------------------------------------------------------------ 5: hello
 def wave():
-    day(1.0, (45, 0, -30), 3.2); city(r0=26, n=80, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((-0.42, 0.1, 0), 180, **KID); r, f, lv = panel((0.0, 0.92, 0.72), 180, w=2.2, d=0.55, rows=2, cols=10)
+    day(1.0, (45, 0, -30), 3.2); city(r0=26, n=80, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((-0.32, 0.1, 0), 180, **KID); r, f, lv = panel((0.0, 0.92, 0.72), 180, w=2.2, d=0.55, rows=2, cols=10)
     S = empty((0.85, 4.6, 8)); P, door = potty((0, 0, -8.15), S); chain(60, empty((0, 0, 2.62), P)); b = in_potty(P); door.rotation_euler = (0, 0, R(-118))
     def anim(t, d):
         S.rotation_euler = (R(1.5 * math.sin(t * 2)), R(2.6 * math.sin(t * 1.7)), 0)

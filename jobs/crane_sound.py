@@ -33,6 +33,8 @@ def score(M, F, sh, end, rec, song):
     muzak(M, sh["monday"][0], at("monday2", .74), .20)
     # sounds
     F(S.pop(64), .02, .4); F(S.bell(88, .9), .58, .18); F(rec("wind", 1.0, 1.0, L("high")), sh["high"][0], .30); F(zap(900, 260, 1.5, .10), at("high", .12))
+    for k in range(6):                                          # a dull buzz for every no
+        t = T(.13); F(np.sign(np.sin(2 * np.pi * (150 - 9 * k) * t)) * np.exp(-t * 12) * np.minimum(1, t / .004), sh["rejected"][0] + .12 + .20 * k, .13)
     for k in range(9):
         F(S.glass(76 + (0, 4, 7, 11, 12, 16, 19, 23, 24)[k], .7), sh["pretty"][0] + .1 + .09 * k, .07)
     F(rec("thunk"), at("pretty", .81), .7); F(rec("rummage", 1.0, 0, .25), at("pretty", .72), .2)

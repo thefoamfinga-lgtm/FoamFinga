@@ -173,11 +173,14 @@ class Guy:
             rn = random.Random(4)
             for k in range(26):                                                  # a messy ring that sticks out under any hat
                 an = R(-58 + 296 * k / 25); ball((0.300 * math.cos(an), 0.02 + 0.285 * math.sin(an), 0.47 + rn.uniform(-0.05, 0.05) + (0.05 if math.sin(an) < -0.3 else 0)), rn.uniform(0.070, 0.095), hair, n, seg=14)
+            if not hat:
+                for k in range(34):                                              # the top of his head
+                    a_, h_ = 2.4 * k, (k + 0.5) / 34; q_ = math.sqrt(1 - h_ * h_); ball((0.27 * q_ * math.cos(a_), 0.03 + 0.26 * q_ * math.sin(a_), 0.47 + 0.24 * h_), rn.uniform(0.075, 0.10), hair, n, seg=14)
             for x, z in ((-0.20, 0.60), (-0.12, 0.625), (-0.04, 0.63), (0.05, 0.625), (0.13, 0.61), (0.205, 0.59), (-0.245, 0.56), (0.245, 0.55)):
                 ball((x, -0.235 + 0.55 * x * x, z), 0.064, hair, n, seg=14)
         if bags:
             for q in (-1, 1):
-                ball((0.120 * q, -0.243, 0.348), 0.088, L._shade(skin, 0.84), n, scale=(1.02, 0.62, 0.62))
+                ball((0.120 * q, -0.243, 0.348), 0.084, L._shade(skin, 0.91), n, scale=(1.0, 0.60, 0.56))
         self.tassel = None
         if tassel:                                                               # from his graduation cap; he moves it to every hat
             f = 1 if hat_back else -1; ts = empty((0.205, -0.275, 0.115), h); self.tassel = ts; ball((0, 0, 0), 0.030, tassel, ts); aim(rod(0.012, tassel, ts), (0, 0, 0), (0.075, -0.06, -0.17)); aim(rod(0.044, tassel, ts, r2=0.024), (0.075, -0.06, -0.33), (0.075, -0.06, -0.17)); ball((0.075, -0.06, -0.17), 0.030, L._shade(tassel, 0.8), ts)
