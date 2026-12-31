@@ -46,7 +46,7 @@ def lie():
     day(); city(r0=34, keep=lambda x, y: y > 10); site(); mast(30, x=5.5, y=16, w=0.6)
     g = Guy(**KID); p = paper([(0.27, 0.125, "RESUME", "#1B1F27"), (0.08, 0.098, "Degree: yes", "#2566B4"), (-0.06, 0.098, "Crane: yes", "#2566B4"), (-0.20, 0.098, "Lies: no", "#E2452F")], (0.74, 0.84), g.body)
     def anim(t, d):
-        u = snap(t / 0.35); g.hand(-1, (-0.47, -0.36, 0.16 + 0.26 * u), "fist", rot=(0, 0, 0)); p.location = (-0.50, -0.56, 0.28 + 0.38 * u); p.rotation_euler = (R(-4), R(-7 + 3 * math.sin(t * 5)), R(12))
+        u = snap(t / 0.35); g.hand(-1, (-0.47, -0.36, 0.10 + 0.17 * u), "fist", rot=(0, 0, 0)); p.location = (-0.50, -0.56, 0.22 + 0.27 * u); p.rotation_euler = (R(-4), R(-7 + 3 * math.sin(t * 5)), R(12))
         v = snap((t - 0.55) / 0.3); g.hand(1, (0.50, -0.38, 0.10 + 0.32 * v), "thumb", rot=(0, 0, 0))
         g.head(nod=2 * math.sin(t * 5), tilt=5 * math.sin(t * 2.4)); g.face((0.075, 0.055), 0.36, (0, 0), 0.55, blink(t, 2.0, 0.6))
         z = 1.0 - 0.07 * ease(t / d); cam((-0.17, -3.6 * z, 1.66), (-0.17, 0, 1.36), 38)
@@ -59,7 +59,7 @@ def rejected():
     rbox((-1.15, 2.05, 2.15), (0.78, 0.05, 1.05), "#E2662F", rot=(0, R(4), 0)); rbox((1.25, 1.5, 0.35), (1.6, 1.2, 0.7), "#39406B", bevel=0.1); ball((1.3, 1.3, 0.78), 0.33, "#C9CEDB", scale=(1.2, 1, 0.55))
     g = Guy((0, 0.25, 0), 0, **{**KID, "hat": None, "vest": None, "tassel": None, "mouth": "flat", "derp": 0.0}); lap = empty((0, -0.42, 0.98)); rbox((0, 0, 0), (0.78, 0.50, 0.035), "#C6CCD6", lap, bevel=0.015); s_ = empty((0, -0.25, 0.01), lap, rot=(R(24), 0, 0)); rbox((0, 0, 0.25), (0.78, 0.03, 0.50), "#C6CCD6", s_, bevel=0.015); ball((0, -0.02, 0.27), 0.05, "#FFFFFF", s_, scale=(1, 0.2, 1), emit=0.6)
     g.hand(-1, (-0.22, -0.52, 0.17)); g.hand(1, (0.22, -0.52, 0.17)); B = []
-    for k, (x, z, t_) in enumerate(((-0.60, 2.16, "NO"), (0.50, 2.34, "NO"), (-0.28, 2.58, "NO THANKS"), (0.50, 2.02, "LOL NO"), (0.55, 2.74, "NO"), (-0.62, 1.74, "NO"))):
+    for k, (x, z, t_) in enumerate(((-0.60, 2.16, "NO"), (0.68, 1.78, "NO"), (-0.28, 2.58, "NO THANKS"), (0.46, 2.37, "LOL NO"), (0.55, 2.74, "NO"), (-0.62, 1.74, "NO"))):
         q = empty((x, -0.35, z)); wd = 0.17 + 0.105 * len(t_); rbox((0, 0, 0), (wd, 0.05, 0.27), "#E2452F" if k % 2 else "#FFFFFF", q, bevel=0.02, emit=0.35); text(t_, (0, -0.035, -0.005), 0.155, "#FFFFFF" if k % 2 else "#C1121F", q, extrude=0.001, emit=0.3); B.append(q)
     def anim(t, d):
         for k, q in enumerate(B):
