@@ -24,7 +24,7 @@ def muzak(put, a, b, vol):
         t += e; k += 1
 
 
-DROP, QUIET = "helicopter", ("boss_in_it", "wave", "well")            # with a real song: where its drop lands, and where it stops for the joke
+DROP, QUIET = "helicopter", ("boss_in_it", "wave", "well"); DROP_AT, STOP = 14.8, ("monday2", .74)            # with a real song: where its drop lands, and where it stops for the joke
 
 
 def score(M, F, sh, end, rec, song):

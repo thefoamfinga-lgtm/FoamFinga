@@ -3,7 +3,7 @@ The recorded sounds are the CC0 ones in yourlife/sfx (see CREDITS.md there)."""
 import json, math, re, subprocess
 from pathlib import Path
 import cairocffi as cairo, cv2, numpy as np, soundfile as sf
-from cut import H, ROOT, SR, line
+from cut import H, ROOT, SR, line, plan
 from loops import sound as S
 S.SR = SR
 W, HH, FPS = 1080, 1920, 30
@@ -81,19 +81,14 @@ def song(put, a, b, i0, e0, e1, vol, band):
     return pos
 
 
-def cut_song(path, sh, end, drop, quiet):
-    """The song only gets cut and faded, never changed (the NCS rules). Its drop (the biggest jump in bass) lands on the shot `drop`; it stops during `quiet`."""
-    p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True); y = np.frombuffer(p.stdout, np.float32).astype(float); y = y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .16
-    h = SR // 20; b = lp(y, 140)[:len(y) // h * h].reshape(-1, h); e = np.sqrt((b ** 2).mean(1)); k = 40; at = sh[drop][0]
-    jump = np.array([e[i:i + k].mean() - e[i - k:i].mean() if i >= k and i + k < len(e) else -1 for i in range(len(e))]); ok = np.arange(len(e)) / 20; jump[(ok > len(y) / SR - (end - at) - .5)] = -1
-    d = int(np.argmax(jump)) / 20; print("drop in the song at %.2f s" % d); out = np.zeros(int(end * SR)); a = d - at
-    if a >= 0:
-        q = y[int(a * SR):][:len(out)]; out[:len(q)] = q
-    else:                                                      # the drop comes too early in the song: play the start first, then cut to the drop
-        n = int(at * SR); q = np.resize(y[:max(1, int(d * SR))] if d > 4 else y, n); out[:n] = q; q = y[int(d * SR):][:len(out) - n]; out[n:n + len(q)] = q
-    g = np.ones(len(out)); f = int(.03 * SR)
+def cut_song(path, sh, end, drop, quiet, at_song, stop):
+    """The song only gets cut, never changed (the NCS rules). It starts from its beginning, stops during `quiet`, and comes back so that its drop (at_song seconds into it) lands on the shot `drop`."""
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True); y = np.frombuffer(p.stdout, np.float32).astype(float); y = y / (np.sqrt(np.mean(y[:30 * SR] ** 2)) + 1e-9) * .16
+    at = sh[drop][0]; cut = max([sh[s][1] for s in quiet if sh[s][1] <= at + .01] or [0.0]); n, m, N = int(cut * SR), int((at_song - (at - cut)) * SR), int(end * SR); out = np.zeros(N); assert m >= 0
+    out[:n] = y[:n]; q = y[m:m + N - n]; out[n:n + len(q)] = q; g = np.ones(N); f = int(.03 * SR)
     for s in quiet:
         g[int(sh[s][0] * SR):int(sh[s][1] * SR)] = 0
+    a, b = sh[stop[0]]; g[int((a + stop[1] * (b - a)) * SR):] = 0                     # he pulls the plug
     c = np.cumsum(np.r_[np.zeros(f), g]); return out * (c[f:] - c[:-f]) / f
 
 
@@ -120,7 +115,7 @@ def blend(f, im, cx, cy, s=1.0):
 
 def words_of(text, y, t0):
     """(word, start, end): sentences start after the real pauses, words share the time by their length"""
-    parts = [p.split() for p in re.findall(r"[^.]+\.", text)]; e = np.convolve(np.abs(y), np.ones(int(.03 * SR)) / int(.03 * SR), "same"); q = e < .012; g = []; i = 0
+    parts = [p.split() for p in re.findall(r"[^.!?]+[.!?]+", text)]; e = np.convolve(np.abs(y), np.ones(int(.03 * SR)) / int(.03 * SR), "same"); q = e < .012; g = []; i = 0
     d = np.flatnonzero(np.diff(np.r_[0, q.astype(int), 0])); g = [(b - a, a, b) for a, b in zip(d[::2], d[1::2]) if a > .1 * SR and b < len(y) - .1 * SR]
     cut = sorted(sorted(g, reverse=True)[:len(parts) - 1], key=lambda z: z[1]); 
     if len(cut) < len(parts) - 1:
@@ -137,7 +132,9 @@ def clean(w):
 
 def main(name, voice, silent, out, song_file=None):
     global SONG; import mixdown as me; SONG = me.SONG = song_file
-    J = json.loads((H / f"{name}.json").read_text()); Z = json.loads((H / f"{name}.times.json").read_text()); sh = {s: (a, b) for s, a, b in Z["shots"]}; end = Z["lines"][-1][2]; N = int(end * SR)
+    J = json.loads((H / f"{name}.json").read_text()); Z0 = json.loads((H / f"{name}.times.json").read_text())      # the timing the frames were drawn with
+    Z = plan(name, [voice]); src = {s: (a, b) for s, a, b in Z0["shots"]}      # the narrator's own timing: every shot is played a bit faster or slower to fit
+    sh = {s: (a, b) for s, a, b in Z["shots"]}; end = Z["lines"][-1][2]; N = int(end * SR)
     vo, mu, fx = np.zeros(N), np.zeros(N), np.zeros(N); caps = []
     def adder(tr):
         def put(y, t, g=1.0):
@@ -150,15 +147,15 @@ def main(name, voice, silent, out, song_file=None):
         y = line(name, voice, k); y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16; t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
         for i, w in enumerate(ws):
             cur.append(w); s = " ".join(x[0] for x in cur)
-            if len(cur) == 3 or len(s) > 11 or w[0][-1] in ".," or i == len(ws) - 1:
-                caps.append([cur[0][1], cur[-1][2], pic([clean(x[0]).rstrip(".,") for x in cur], 104, (1, 1, 1))]); cur = []
+            if len(cur) == 3 or len(s) > 11 or w[0][-1] in ".,!?" or i == len(ws) - 1:
+                caps.append([cur[0][1], cur[-1][2], pic([clean(x[0]).rstrip(".,!") for x in cur], 104, (1, 1, 1))]); cur = []
     for a, b in zip(caps, caps[1:]):
         a[1] = b[0] if b[0] - a[1] < .35 else a[1] + .22
     # ---- music
     snd = __import__(name + "_sound"); snd.score(M, F, sh, end, rec, song)
     if SONG:
-        mu += cut_song(SONG, sh, end, snd.DROP, snd.QUIET)[:N]
-    e = np.convolve(np.abs(vo), np.ones(int(.12 * SR)) / int(.12 * SR), "same"); duck = 1 - .45 * np.clip(e / .06, 0, 1)
+        mu += cut_song(SONG, sh, end, snd.DROP, snd.QUIET, snd.DROP_AT, snd.STOP)[:N]
+    e = np.convolve(np.abs(vo), np.ones(int(.12 * SR)) / int(.12 * SR), "same"); duck = 1 - (.55 if SONG else .45) * np.clip(e / .06, 0, 1)
     mix = vo * 1.0 + mu * duck * .82 + fx * (1 - .25 * np.clip(e / .06, 0, 1)); mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR)); wav = Path(out).with_suffix(".wav"); sf.write(wav, np.stack([mix, mix], 1) / max(1, np.abs(mix).max() / .98), SR, subtype="PCM_24")
     # ---- picture
     m = __import__(name); tags = [(s, e_, pic([t], 62, (.08, .08, .1), edge=0, maxw=640, box=(1, .82, .16))) for t, s, e_ in m_tags(m, sh)]
@@ -168,7 +165,8 @@ def main(name, voice, silent, out, song_file=None):
     k, fr = -1, None
     for i in range(int(end * FPS)):
         t = i / FPS
-        while k < int(t * fps + 1e-6):
+        s_ = next((x for x in Z["shots"] if x[1] <= t < x[2]), Z["shots"][-1]); a_, b_ = src[s_[0]]; want = min(round(b_ * fps) - 1, max(round(a_ * fps), int((a_ + (b_ - a_) * (t - s_[1]) / (s_[2] - s_[1])) * fps + 1e-6)))
+        while k < want:
             b = dec.stdout.read(W * HH * 3); k += 1
             if len(b) == W * HH * 3:
                 fr = np.frombuffer(b, np.uint8).reshape(HH, W, 3)

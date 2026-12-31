@@ -16,7 +16,7 @@ def line(name, v, k):
     y = np.frombuffer(p.stdout, np.float32).copy(); n = int(.008 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); return y
 
 
-def times(name, voices):
+def plan(name, voices):
     J = json.loads((H / f"{name}.json").read_text()); m = importlib.import_module(name); t, L, S = 0.0, [], []
     for k in range(len(J["lines"])):
         a, b = m.REST.get(k, (0.0, 0.0)); d = max(len(line(name, v, k)) / SR for v in voices); s = t; e = t + a + 0.06 + d + b + GAP; L.append([round(s, 3), round(s + a + 0.06, 3), round(e, 3)]); t = e
@@ -24,7 +24,11 @@ def times(name, voices):
         for sid, i, share, _ in m.SHOTS:
             if i == k:
                 S.append([sid, round(q, 3), round(q + (e - s) * share, 3)]); q += (e - s) * share
-    (H / f"{name}.times.json").write_text(json.dumps({"lines": L, "shots": S}, indent=1)); print("%.1f s" % t, S)
+    return {"lines": L, "shots": S}
+
+
+def times(name, voices):
+    Z = plan(name, voices); (H / f"{name}.times.json").write_text(json.dumps(Z, indent=1)); print("%.1f s" % Z["lines"][-1][2], Z["shots"])
 
 
 if __name__ == "__main__":
