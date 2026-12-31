@@ -13,7 +13,7 @@ The same broke college grad (`KID` in `jobs/kit.py`: hoodie, backpack, graduatio
 The song may only be cut and turned up or down. Its drop lands on the biggest gag. The mp3 stays out of this repo (`jobs/music/` is ignored).
 The punchline has to be big in the picture: get close to a face.
 Original characters only. Sounds: CC0 (`yourlife/sfx/CREDITS.md`).
-Nothing is posted from here.
+**Posting:** put the mp4s in the branch `joke-queue`, the caption in `jobs/queue.json`, then run `joke_post.yml` with `now ID` (only when the owner says so; `look` shows what is live). It never posts the same video twice; `history/jokes.json` = what went out.
 
 **Changing a finished video:** `joke.yml` has an input `shots` (names with commas): only those are drawn, about 9 minutes. Keep the old silent mp4 and its `times.json`, then `python jobs/patch.py NAME OLD.mp4 OLD.times.json NEW.mp4 shots OUT.mp4` puts both together, then `cut.py`.
 **A voice that failed:** the others are saved anyway; run `design.yml` again with only that voice. `rescue_voices.yml` (run id + job) saves recordings of a run whose save job did not run.
