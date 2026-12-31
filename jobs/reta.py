@@ -240,9 +240,9 @@ POPS = (0.10, 0.24, 0.36, 0.47, 0.57, 0.66)                                    #
 def fly():
     stage(); g = pal((0, 0, FL), 0, bud=True, air=9); piv = empty((0, 0, FL + 1.15)); g.root.parent = piv; g.root.location = (0, 0, -1.15); star8 = [flat([(0.36 * (1 if k % 2 else 0.45) * math.sin(k * math.pi / 8), 0.36 * (1 if k % 2 else 0.45) * math.cos(k * math.pi / 8)) for k in range(16)], "#FFF6A8", None, thick=0.02, emit=4.0) for _ in range(6)]; order = (0, 3, 6, 2, 8, 7); puffs = [ball((0, 0, 0), 0.13, "#FFFFFF", seg=14, emit=0.4) for _ in range(12)]; hist = []
     def where(v):                                                               # a balloon that lost its knot
-        return Vector((1.15 * math.sin(7.3 * v) * min(1, v * 3), 0.5 * math.sin(5.1 * v + 1) - 0.4 * math.sin(1), FL + 1.15 + 1.35 * abs(math.sin(4.1 * v)) * min(1, v * 3)))
+        return Vector((0.80 * math.sin(7.3 * v) * min(1, v * 3), 0.5 * math.sin(5.1 * v + 1) - 0.4 * math.sin(1), FL + 1.15 + 1.35 * abs(math.sin(4.1 * v)) * min(1, v * 3)))
     def anim(t, d):
-        t0 = 0.76; v = max(0.0, t - t0); end = 1.45; f = min(v, end); land = ease((v - end) / 0.22); p = where(f); fl = Vector((0.05, -0.2, FL + 0.32)); piv.location = p.lerp(fl, land); a = 760 * f; piv.rotation_euler = (R(35 * math.sin(6 * f)) * (1 - land), R(a * (1 - land) + 90 * land), 0)
+        t0 = 0.76; v = max(0.0, t - t0); end = 1.45; f = min(v, end); land = ease((v - end) / 0.22); p = where(f); fl = Vector((0.05, -0.2, FL + 0.42)); piv.location = p.lerp(fl, land); a = 760 * f; piv.rotation_euler = (R(35 * math.sin(6 * f)) * (1 - land), R(a + (1260 - a) * land + 5 * math.sin(t * 24) * land * math.exp(-(v - end) * 2.5)), 0)
         for i, o in enumerate(star8):
             q = t - POPS[i]; e = g.air[order[i]]; show(o, 0 <= q < 0.11); o.location = (e.location.x * 1.1, -0.62, FL + 0.86 + e.location.z); o.scale = (0.6 + 6 * max(0, q),) * 3; show(e, q < 0)
         for i, e in enumerate(g.air):
