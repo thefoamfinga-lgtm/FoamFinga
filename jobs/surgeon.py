@@ -28,9 +28,9 @@ def lie():
 
 def doors():
     """in through the swing doors, hands up like on TV"""
-    ward(); box((-2.2, 1.0, 1.7), (2.4, 0.2, 5.2), "#7FC7BA"); box((2.2, 1.0, 1.7), (2.4, 0.2, 5.2), "#7FC7BA"); box((0, 1.0, 3.45), (2.2, 0.2, 1.7), "#7FC7BA"); ds = [empty((1.0 * q, 1.0, 0)) for q in (-1, 1)]; g = doc((0, 2.2, 0))
+    ward(); box((-2.2, 1.0, 1.7), (2.4, 0.2, 5.2), "#EBC98A"); box((2.2, 1.0, 1.7), (2.4, 0.2, 5.2), "#EBC98A"); box((0, 1.0, 3.45), (1.99, 0.2, 1.7), "#EBC98A"); ds = [empty((1.0 * q, 1.0, 0)) for q in (-1, 1)]; g = doc((0, 2.2, 0))
     for q, e in zip((-1, 1), ds):
-        rbox((-0.5 * q, 0, 1.3), (0.98, 0.08, 2.55), "#F4F6F8", e, bevel=0.02); cyl((-0.5 * q, -0.05, 1.75), 0.19, 0.03, "#8FD0F0", e, verts=28).rotation_euler = (R(90), 0, 0)
+        rbox((-0.5 * q, 0, 1.3), (0.98, 0.08, 2.55), "#F4F6F8", e, bevel=0.02); rbox((-0.5 * q, 0, 1.75), (0.36, 0.10, 0.5), "#8FD0F0", e, bevel=0.03)
     rbox((0, 0.86, 3.05), (1.5, 0.1, 0.42), "#E2452F", bevel=0.04); text("SURGERY", (0, 0.79, 3.04), 0.27, "#FFFFFF", extrude=0.006, emit=0.5)
     def anim(t, d):
         u = ease(t / 0.55); g.root.location = (0, 2.0 - 2.1 * u, 0.04 * abs(math.sin(t * 11)) * (u < 1)); w = 78 * ease((t - 0.05) / 0.22) * (0.55 + 0.45 * math.exp(-t * 1.5) * math.cos(t * 9)); ds[0].rotation_euler = (0, 0, R(-w)); ds[1].rotation_euler = (0, 0, R(w))
@@ -106,14 +106,14 @@ def opened():
 
 def hold(kind):
     def ex(g):
-        h = empty((0, -0.08, 0.28), g.arms[1]["hd"]); o = cone(0, 0, -0.30, 0.72, h) if kind == "cone" else face_heart(h)
+        h = empty((0, -0.08, 0.28), g.arms[1]["hd"]); o = cone(0, 0, -0.30, 0.72, h) if kind == "cone" else face_heart(h, 0.25)
         def f(t, d):
             s = 1 + (0.10 * bounce(t) if kind == "heart" else 0.0); h.scale = (s,) * 3; h.rotation_euler = (0, R(8 * math.sin(t * 9)), 0)
         return f
     return ex
 
 
-HOLD = lambda g, t, d: (g.hand(1, (0.30, -0.46, 0.30 + 0.34 * snap(t / 0.2)), "fist", out=1.6), g.hand(-1, (-0.38, -0.15, 0.0)))
+HOLD = lambda g, t, d: (g.hand(1, (0.46, -0.42, 0.16 + 0.34 * snap(t / 0.2)), "fist", out=1.6), g.hand(-1, (-0.38, -0.15, 0.0)))
 need1 = solo("need1", ward, BUD, HOLD, look=(0.5, -0.2), music=True, extra=hold("cone"), **D)
 need2 = solo("need2", ward, BUD, HOLD, look=(0.5, -0.2), music=True, extra=hold("heart"), **{**D, "brow": (0.12, 0.05)})
 yes1 = solo("yes1", bed, lambda: BED[0](), look=(0.3, 0.4), brow=(0.10, 0.02), lid=0.0, shut="scream", tilt=0, dist=2.35, h=1.85, at=1.76)
@@ -121,17 +121,17 @@ yes2 = solo("yes2", bed, lambda: BED[0](), lambda g, t, d: [g.hand(q, (0.34 * q,
 
 
 def losing():
-    ward(); n = nurse((-0.42, 0, 0), 14); m = empty((0.62, 0.15, 0)); rbox((0, 0, 0.90), (0.92, 0.55, 1.80), "#EDF2F7", m, bevel=0.06); rbox((0, -0.28, 1.36), (0.78, 0.04, 0.62), "#0F2A24", m); seg = [rod(0.013, "#FF5147", m, verts=8) for _ in range(12)]; red = ball((0, -0.05, 1.90), 0.12, "#FF2A2A", m, emit=5.0)
+    ward(); n = nurse((-0.48, 0, 0), 14); m = empty((0.56, 0.15, 0)); rbox((0, 0, 0.90), (0.92, 0.55, 1.80), "#EDF2F7", m, bevel=0.06); rbox((0, -0.28, 1.36), (0.78, 0.04, 0.62), "#0F2A24", m); seg = [rod(0.013, "#FF5147", m, verts=8) for _ in range(12)]; red = ball((0, -0.05, 1.90), 0.12, "#FF2A2A", m, emit=5.0)
     def anim(t, d):
         z = [0.22 * math.sin(k * 2.3 + int(t * 10) * 1.7) * (k % 3 > 0) for k in range(13)]; [aim(s, (-0.34 + 0.057 * k, -0.315, 1.36 + z[k]), (-0.34 + 0.057 * (k + 1), -0.315, 1.36 + z[k + 1])) for k, s in enumerate(seg)]; show(red, int(t * 7) % 2 == 0)
-        n.talk(t, 0.0, d - 0.12, "frown", "scream"); n.face((0.10, 0.01), 0.0, (0.2, 0), 0, 0); n.head(turn=6, nod=5 * math.sin(t * 13)); n.hand(1, (0.44, -0.30, 0.66), "open", rot=(0, 60, 0)); n.hand(-1, (-0.40, -0.2, 0.92), "open", out=1.5); cam((0.05, -3.6, 1.85), (0.05, 0, 1.58), 38)
+        n.talk(t, 0.0, d - 0.12, "frown", "scream"); n.face((0.10, 0.01), 0.0, (0.2, 0), 0, 0); n.head(turn=6, nod=5 * math.sin(t * 13)); n.hand(1, (0.44, -0.30, 0.66), "open", rot=(0, 60, 0)); n.hand(-1, (-0.40, -0.2, 0.92), "open", out=1.5); cam((0.05, -4.15, 1.85), (0.05, 0, 1.55), 38)
     return anim
 
 
 def here():
-    b, g, lid = theatre(True); g.root.location = (-0.55, 0.85, 0.02)
+    b, g, lid = theatre(True); g.root.location = (-1.30, 0.50, 0.02)
     def anim(t, d):
-        q = bounce(t); g.hand(1, (0.10, -0.62, 0.42 + 0.05 * abs(math.sin(t * 8))), "open", rot=(80, 0, 0), out=1.4); g.hand(-1, (-0.46, -0.3, 0.55), "open", rot=(0, -40, 0)); g.talk(t, 0.05, d - 0.2, "grin", "scream"); g.face((0.10, 0.07), 0.34, (0.1, -0.2), 0.4, blink(t, 1.8)); g.head(nod=6 * q + 4, tilt=6); b.mouth("flat"); b.face((-0.045, 0.045), 0.42, (0.5, 0.8), 0, blink(t, 1.3)); cam((-0.45, -3.7, 1.95), (-0.45, 0, 1.45), 38)
+        q = bounce(t); g.hand(1, (0.42, -0.38, 0.62 + 0.05 * abs(math.sin(t * 8))), "open", rot=(60, 40, 0), out=1.4); g.hand(-1, (-0.46, -0.3, 0.55), "open", rot=(0, -40, 0)); g.talk(t, 0.05, d - 0.2, "grin", "scream"); g.face((0.10, 0.07), 0.34, (0.1, -0.2), 0.4, blink(t, 1.8)); g.head(nod=6 * q + 4, tilt=6); b.mouth("flat"); b.face((-0.045, 0.045), 0.42, (0.5, 0.8), 0, blink(t, 1.3)); cam((-0.78, -4.1, 1.95), (-0.78, 0, 1.42), 38)
     return anim
 
 

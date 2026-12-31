@@ -47,15 +47,15 @@ def bud_in(name, bg, make, drop):
 
 
 # ------------------------------------------------------------------ hospital
-WALL, MINT, SCRUB = "#A9DDD3", "#8FC4BD", "#3FB8A5"
-DOC = {**KID, "hat": None, "vest": None, "pants": SCRUB, "scrubs": SCRUB}
+WALL, MINT, SCRUB = "#F4DFB4", "#B9C6CF", "#2FB39E"
+DOC = {**KID, "hat": SCRUB, "vest": None, "pants": SCRUB, "scrubs": SCRUB}
 NURSE = dict(skin="#A96F4E", shirt="#F48FB1", vest=None, pants="#F48FB1", boots="#FFFFFF", hat=None, hair="#2B1712", mustache=False, pony=True, mouth="flat", brow=(0.06, 0.0), lid=0.18, wide=0.88)
 HURT = dict(skin="#E79C7C", shirt="#F2F2F2", vest=None, pants="#2E3440", hat=None, hair="#4A4A4F", mouth="frown", brow=(-0.045, 0.045), lid=0.40, tie="#C62F3A", bandage=True)
 
 
 def doc(loc=(0, 0, 0), rot=0, bud=False, **k):
     """the star as a surgeon: green cap with his tassel, mask under the chin"""
-    g = Guy(loc, rot, **{**DOC, "bud": bud, **k}); n = g.neck; ball((0, 0.03, 0.520), 0.355, SCRUB, n, scale=(1.03, 1.0, 0.86)); torus((0, 0.01, 0.525), 0.350, 0.026, "#2F9384", n, rot=(R(-6), 0, 0), major=36, minor=8).scale = (1.02, 1.0, 1)
+    g = Guy(loc, rot, **{**DOC, "bud": bud, **k}); n = g.neck; [show(o, False) for o in g.hat.children if o != g.tassel]; ball((0, 0.03, 0.565), 0.355, SCRUB, n, scale=(1.05, 1.02, 0.78)); torus((0, 0.01, 0.590), 0.352, 0.030, "#2F9384", n, rot=(R(-6), 0, 0), major=36, minor=8).scale = (1.02, 1.0, 1)
     if k.get("mask", True):
         rbox((0, -0.27, 0.02), (0.28, 0.10, 0.13), "#DDF3F0", n, bevel=0.04)
     return g
@@ -66,10 +66,10 @@ def nurse(loc=(0, 0, 0), rot=0, **k):
 
 
 def ward():
-    world("#CFEDE8", 0.62); lamp((0, -1.2, 3.6), 90, "#FFFFFF", 0.9); fill((1.5, -4, 3), (0, 0, 1.2), 90); box((0, 3.0, 2), (18, 0.2, 6), WALL); box((0, 0, -0.05), (18, 18, 0.1), MINT)
+    world("#E4EEF5", 0.60); lamp((0, -1.2, 3.6), 90, "#FFFFFF", 0.9); fill((1.5, -4, 3), (0, 0, 1.2), 90); box((0, 3.0, 2), (18, 0.2, 6), WALL); box((0, 0, -0.05), (18, 18, 0.1), MINT)
     for k in range(14):
-        box((-6.5 + k, 2.89, 1.0), (0.03, 0.02, 2.0), "#8CCABF")
-    box((0, 2.88, 2.0), (18, 0.04, 0.10), "#5FB3A5"); rbox((-1.6, 2.85, 2.72), (0.62, 0.06, 0.62), "#FFFFFF"); heart(empty((-1.6, 2.78, 2.72)), 0.0, 0.2, "#E2452F"); rbox((1.55, 2.80, 2.70), (1.2, 0.35, 0.8), "#FFFFFF", bevel=0.05); aim(rod(0.02, "#9AA6B2"), (1.55, 2.60, 2.36), (1.55, 2.60, 3.04))
+        box((-6.5 + k, 2.89, 1.0), (0.03, 0.02, 2.0), "#E3C993")
+    box((0, 2.88, 2.0), (18, 0.04, 0.10), "#E08F5A"); rbox((-1.6, 2.85, 2.72), (0.62, 0.06, 0.62), "#FFFFFF"); heart(empty((-1.6, 2.78, 2.72)), 0.0, 0.2, "#E2452F"); rbox((1.55, 2.80, 2.70), (1.2, 0.35, 0.8), "#FFFFFF", bevel=0.05); aim(rod(0.02, "#9AA6B2"), (1.55, 2.60, 2.36), (1.55, 2.60, 3.04))
 
 
 def theatre(bud=True):
@@ -86,7 +86,7 @@ def theatre(bud=True):
 
 def bedtop():
     """the boss in bed, seen from above"""
-    world("#CFEDE8", 0.65); fill((1.4, -3.4, 3.0), (0, 0, 1.5), 105, 1.8); lamp((-1.6, -1.6, 3.2), 60, "#FFFFFF", 0.8); box((0, 1.2, 1.5), (9, 0.1, 9), MINT); rbox((0, 0.62, 1.3), (2.05, 0.2, 5.0), "#FFFFFF", bevel=0.09); rbox((0, 0.42, 1.98), (1.35, 0.34, 0.86), "#EAF3FA", bevel=0.16)
+    world("#CFEDE8", 0.65); fill((1.4, -3.4, 3.0), (0, 0, 1.5), 80, 1.8); lamp((-1.6, -1.6, 3.2), 40, "#FFFFFF", 0.8); box((0, 1.2, 1.5), (9, 0.1, 9), MINT); rbox((0, 0.62, 1.0), (2.05, 0.2, 3.2), "#C4D6E6", bevel=0.09); rbox((0, 0.42, 1.95), (1.35, 0.34, 0.86), "#E9F0F6", bevel=0.16); rbox((0, 0.60, 2.75), (2.15, 0.3, 0.16), "#9AA6B2", bevel=0.05)
     b = Guy((0, 0, 0), 0, **HURT, legs=False); rbox((0, 0.05, 0.62), (1.85, 0.72, 1.05), "#8FD0F0", bevel=0.2); return b
 
 
