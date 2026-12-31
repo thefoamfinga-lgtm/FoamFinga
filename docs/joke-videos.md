@@ -14,3 +14,7 @@ The song may only be cut and turned up or down. Its drop lands on the biggest ga
 The punchline has to be big in the picture: get close to a face.
 Original characters only. Sounds: CC0 (`yourlife/sfx/CREDITS.md`).
 Nothing is posted from here.
+
+**Changing a finished video:** `joke.yml` has an input `shots` (names with commas): only those are drawn, about 9 minutes. Keep the old silent mp4 and its `times.json`, then `python jobs/patch.py NAME OLD.mp4 OLD.times.json NEW.mp4 shots OUT.mp4` puts both together, then `cut.py`.
+**A voice that failed:** the others are saved anyway; run `design.yml` again with only that voice. `rescue_voices.yml` (run id + job) saves recordings of a run whose save job did not run.
+**Videos so far:** `crane` (48 s), `crane2` (80 s, the version to use), `gym` ("your meathead friend": `Bro` in `gym.py`, he has the earbud in, his legs stay in baggy pants until the last shot). `kit.DROP` = the shot the drop of the song lands on. `FX` in the sound file = a voice through a radio or megaphone.
