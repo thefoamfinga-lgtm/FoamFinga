@@ -8,6 +8,7 @@ from loops import sound as S
 S.SR = SR
 W, HH, FPS = 1080, 1920, 30
 rnd = np.random.default_rng(5)
+SONG = None                                                  # a real song instead of the tune: set by main(), file outside the repo
 T = lambda d: np.arange(int(d * SR)) / SR
 
 
@@ -80,6 +81,22 @@ def song(put, a, b, i0, e0, e1, vol, band):
     return pos
 
 
+def cut_song(path, sh, end, drop, quiet):
+    """The song only gets cut and faded, never changed (the NCS rules). Its drop (the biggest jump in bass) lands on the shot `drop`; it stops during `quiet`."""
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True); y = np.frombuffer(p.stdout, np.float32).astype(float); y = y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * .16
+    h = SR // 20; b = lp(y, 140)[:len(y) // h * h].reshape(-1, h); e = np.sqrt((b ** 2).mean(1)); k = 40; at = sh[drop][0]
+    jump = np.array([e[i:i + k].mean() - e[i - k:i].mean() if i >= k and i + k < len(e) else -1 for i in range(len(e))]); ok = np.arange(len(e)) / 20; jump[(ok > len(y) / SR - (end - at) - .5)] = -1
+    d = int(np.argmax(jump)) / 20; print("drop in the song at %.2f s" % d); out = np.zeros(int(end * SR)); a = d - at
+    if a >= 0:
+        q = y[int(a * SR):][:len(out)]; out[:len(q)] = q
+    else:                                                      # the drop comes too early in the song: play the start first, then cut to the drop
+        n = int(at * SR); q = np.resize(y[:max(1, int(d * SR))] if d > 4 else y, n); out[:n] = q; q = y[int(d * SR):][:len(out) - n]; out[n:n + len(q)] = q
+    g = np.ones(len(out)); f = int(.03 * SR)
+    for s in quiet:
+        g[int(sh[s][0] * SR):int(sh[s][1] * SR)] = 0
+    c = np.cumsum(np.r_[np.zeros(f), g]); return out * (c[f:] - c[:-f]) / f
+
+
 # ------------------------------------------------------------------ captions
 def pic(words, size, col, edge=20, maxw=720, font="Anton", box=None):
     sf_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8); c = cairo.Context(sf_); c.select_font_face(font); c.set_font_size(size); s = " ".join(w.upper() for w in words); tw = c.text_extents(s)[4]; k = min(1.0, maxw / tw); w, h = int(tw * k) + 70, int(size * 1.3 * k) + 50
@@ -118,7 +135,8 @@ def clean(w):
     return re.sub(r"(?i)fucking", "f**king", re.sub(r"(?i)shit", "sh*t", w))
 
 
-def main(name, voice, silent, out):
+def main(name, voice, silent, out, song_file=None):
+    global SONG; import mixdown as me; SONG = me.SONG = song_file
     J = json.loads((H / f"{name}.json").read_text()); Z = json.loads((H / f"{name}.times.json").read_text()); sh = {s: (a, b) for s, a, b in Z["shots"]}; end = Z["lines"][-1][2]; N = int(end * SR)
     vo, mu, fx = np.zeros(N), np.zeros(N), np.zeros(N); caps = []
     def adder(tr):
@@ -137,7 +155,9 @@ def main(name, voice, silent, out):
     for a, b in zip(caps, caps[1:]):
         a[1] = b[0] if b[0] - a[1] < .35 else a[1] + .22
     # ---- music
-    getattr(__import__(name + "_sound"), "score")(M, F, sh, end, rec, song)
+    snd = __import__(name + "_sound"); snd.score(M, F, sh, end, rec, song)
+    if SONG:
+        mu += cut_song(SONG, sh, end, snd.DROP, snd.QUIET)[:N]
     e = np.convolve(np.abs(vo), np.ones(int(.12 * SR)) / int(.12 * SR), "same"); duck = 1 - .45 * np.clip(e / .06, 0, 1)
     mix = vo * 1.0 + mu * duck * .82 + fx * (1 - .25 * np.clip(e / .06, 0, 1)); mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR)); wav = Path(out).with_suffix(".wav"); sf.write(wav, np.stack([mix, mix], 1) / max(1, np.abs(mix).max() / .98), SR, subtype="PCM_24")
     # ---- picture

@@ -1,6 +1,6 @@
 """Timing and final cut of a joke video.
 python jobs/cut.py NAME times VOICE [VOICE ...]     -> jobs/NAME.times.json (one timing that fits every voice)
-python jobs/cut.py NAME VOICE SILENT.mp4 OUT.mp4    -> voice, captions, music and sounds on the drawn frames"""
+python jobs/cut.py NAME VOICE SILENT.mp4 OUT.mp4 [SONG]    -> voice, captions, music and sounds on the drawn frames"""
 import importlib, json, math, re, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
@@ -31,4 +31,4 @@ if __name__ == "__main__":
     if sys.argv[2] == "times":
         times(sys.argv[1], sys.argv[3:])
     else:
-        import mixdown; mixdown.main(*sys.argv[1:5])
+        import mixdown; mixdown.main(*sys.argv[1:6])

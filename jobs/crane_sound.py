@@ -1,5 +1,6 @@
 """Music and sounds of the crane video."""
 from mixdown import *
+import mixdown
 
 
 def claps(n=1):
@@ -23,14 +24,18 @@ def muzak(put, a, b, vol):
         t += e; k += 1
 
 
+DROP, QUIET = "helicopter", ("boss_in_it", "wave", "well")            # with a real song: where its drop lands, and where it stops for the joke
+
+
 def score(M, F, sh, end, rec, song):
     L = lambda s: sh[s][1] - sh[s][0]
     at = lambda s, u: sh[s][0] + u * L(s)
-    # the tune: sneaky, stops dead at the boss, comes back, runs away
-    p = song(M, 0.0, sh["boss_in_it"][0], 0, .25, .215, .26, 1)
-    p = song(M, sh["searching"][0], sh["faster"][0] + L("faster") * .66, p, .20, .165, .27, 2)
-    song(M, sh["helicopter"][0], at("let_go", .56), p, .145, .098, .30, 3); M(drum("c"), sh["helicopter"][0], .5)
-    muzak(M, sh["monday"][0], at("monday2", .74), .20)
+    if not mixdown.SONG:
+        # the tune: sneaky, stops dead at the boss, comes back, runs away
+        p = song(M, 0.0, sh["boss_in_it"][0], 0, .25, .215, .26, 1)
+        p = song(M, sh["searching"][0], sh["faster"][0] + L("faster") * .66, p, .20, .165, .27, 2)
+        song(M, sh["helicopter"][0], at("let_go", .56), p, .145, .098, .30, 3); M(drum("c"), sh["helicopter"][0], .5)
+        muzak(M, sh["monday"][0], at("monday2", .74), .20)
     # sounds
     F(S.pop(64), .02, .4); F(S.bell(88, .9), .58, .18); F(rec("wind", 1.0, 1.0, L("high")), sh["high"][0], .30); F(zap(900, 260, 1.5, .10), at("high", .12))
     for k in range(6):                                          # a dull buzz for every no

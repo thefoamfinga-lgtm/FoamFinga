@@ -10,3 +10,6 @@ __pycache__/
 *.mp3
 assets/music/*.m4a
 history/analytics.csv
+
+# songs with a licence stay out of this public repo
+jobs/music/
