@@ -1,0 +1,141 @@
+{
+ "title": "gym",
+ "ref": "Bro, you are not going to believe this! He told them he could do the job, and they actually hired him! It's his first day, and nobody has checked anything!",
+ "match": [
+  "guy",
+  "kid",
+  "bro"
+ ],
+ "pitch": {
+  "guy": 155,
+  "kid": 140,
+  "bro": 120,
+  "granny": 215
+ },
+ "refs": {
+  "guy": "You can't hear him, so you turn it up! That was not the volume.",
+  "kid": "Oh yeah, for sure. I've done this, like, a million times. Honestly, I could do it in my sleep. Wait, what does this button do?",
+  "bro": "Bro! Let's go! You look so strong today, dude. I'm so proud of you, man. One more rep, light weight, baby, come on!",
+  "granny": "Oh, hello there, sweetie. What a lovely day. I baked some cookies for you, and then I went to the gym."
+ },
+ "voices": {
+  "guy": "(saved: jobs/voice/guy.wav)",
+  "kid": "(saved: jobs/voice/kid.wav)",
+  "bro": "A 25-year-old American gym bro. Big chest, loud, low male voice, extremely friendly, enthusiastic and not very smart, relaxed surfer accent, natural.",
+  "granny": "An 80-year-old American grandmother. Thin, shaky, very sweet and polite old female voice, slow, warm."
+ },
+ "lines": [
+  [
+   "guy",
+   "Never let your meathead friend take you to the fucking gym!"
+  ],
+  [
+   "guy",
+   "You said you wanna get in shape. He heard, you wanna die!"
+  ],
+  [
+   "bro",
+   "What did you eat today?"
+  ],
+  [
+   "kid",
+   "I had some cereal."
+  ],
+  [
+   "bro",
+   "Cereal? Bro, that's one bite for my left arm!"
+  ],
+  [
+   "guy",
+   "First, he gives you pre workout!"
+  ],
+  [
+   "kid",
+   "This is chalk."
+  ],
+  [
+   "bro",
+   "Yeah! It's pre, pre workout!"
+  ],
+  [
+   "guy",
+   "Then you warm up. With his fucking truck!"
+  ],
+  [
+   "kid",
+   "It's not moving!"
+  ],
+  [
+   "bro",
+   "Oh. My bad. The brake's on."
+  ],
+  [
+   "guy",
+   "Now it's bench press. He puts on six plates! You weigh two plates!"
+  ],
+  [
+   "bro",
+   "Don't worry, bro. I got you."
+  ],
+  [
+   "guy",
+   "He does not got you. He puts his AirPod in!"
+  ],
+  [
+   "kid",
+   "Help! Take it off!"
+  ],
+  [
+   "bro",
+   "Take it off? Say less!"
+  ],
+  [
+   "kid",
+   "No! Get somebody!"
+  ],
+  [
+   "bro",
+   "Great body? Thanks, bro!"
+  ],
+  [
+   "guy",
+   "And now his favorite song comes on!"
+  ],
+  [
+   "guy",
+   "Everybody's filming! You're a human fucking panini!"
+  ],
+  [
+   "granny",
+   "Are you done with this, sweetie?"
+  ],
+  [
+   "",
+   1.7
+  ],
+  [
+   "bro",
+   "Dude! You did the whole set!"
+  ],
+  [
+   "kid",
+   "I saw a light."
+  ],
+  [
+   "bro",
+   "That's the ceiling, bro."
+  ],
+  [
+   "guy",
+   "You can't feel your arms! But relax. Tomorrow is leg day!"
+  ],
+  [
+   "bro",
+   "What's leg day?"
+  ],
+  [
+   "",
+   1.3
+  ]
+ ]
+}
