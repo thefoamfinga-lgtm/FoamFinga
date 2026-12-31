@@ -5,20 +5,23 @@
   "kid": 140,
   "boss": 115,
   "worker": 260,
-  "streamer": 170
+  "streamer": 170,
+  "guy": 155
  },
  "ref": "Bro, you are not going to believe this! He told them he could do the job, and they actually hired him! It's his first day, and nobody has checked anything!",
  "refs": {
   "kid": "Oh yeah, for sure. I've done this, like, a million times. Honestly, I could do it in my sleep. Wait, what does this button do?",
   "boss": "I've been doing this for thirty years. I don't have time for this. You either know the job, or you don't. So which one is it?",
-  "worker": "Hey! Somebody stop him! Turn it off! Turn that thing off right now! Oh my god, look at him go!"
+  "worker": "Hey! Somebody stop him! Turn it off! Turn that thing off right now! Oh my god, look at him go!",
+  "guy": "You can't hear him, so you turn it up! That was not the volume."
  },
  "voices": {
   "narrator": "(saved: jobs/voice/narrator.wav)",
   "kid": "An adult man, 22 years old, American, just out of college. Relaxed, spacey, friendly and completely clueless, like nothing in the world could be wrong. Casual low-to-mid male voice, a little lazy, slightly nasal, smiling, clear words.",
   "boss": "A 58-year-old American construction foreman. Very deep, gravelly bass voice, a heavy smoker, gruff, annoyed and intimidating, slow and low, clear words.",
   "worker": "An adult American woman, 35 years old, construction worker. Loud, panicked, shouting across a building site at the top of her lungs, strong voice, clear words.",
-  "streamer": "(saved: jobs/voice/streamer.wav)"
+  "streamer": "(saved: jobs/voice/streamer.wav)",
+  "guy": "(saved: jobs/voice/guy.wav, the line the owner picked)"
  },
  "lines": [
   [
@@ -99,6 +102,10 @@
   ]
  ],
  "same_lines_as": {
-  "streamer": "narrator"
- }
+  "streamer": "narrator",
+  "guy": "narrator"
+ },
+ "match": [
+  "guy"
+ ]
 }

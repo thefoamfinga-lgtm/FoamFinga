@@ -42,17 +42,29 @@ else:
 sf.write(out / "ref.wav", ref, sr)
 m = load("Base")
 pr = m.create_voice_clone_prompt(ref_audio=(ref, sr), ref_text=REF)
+SAME = v in J.get("match", [])                                 # one voice from the first to the last line: several takes, the one closest to the sample wins
+
+
+def who(y, sr, text):
+    """the model's own fingerprint of a speaker"""
+    e = m.create_voice_clone_prompt(ref_audio=(y, sr), ref_text=text)[0].ref_spk_embedding.float().flatten(); return e / e.norm()
+
+
+if SAME:
+    me = who(ref, sr, REF)
 for k, text in LINES:
     if J.get("only") and k not in J["only"]:                  # reworded lines only; the other recordings stay
         continue
     best = None
-    for seed in (11, 12, 13, 14, 15):
+    for seed in range(11, 19 if SAME else 16):
         torch.manual_seed(seed)
         w, s2 = m.generate_voice_clone(text=text, language="English", voice_clone_prompt=pr, max_new_tokens=160)
         y = np.asarray(w[0], np.float32); r = score(y, s2, text) - (0.5 * max(0.0, float(np.log2(pitch(y, s2) / HZ)) - 0.45) if HZ else 0)
+        if SAME:
+            sim, hz = float((who(y, s2, text) * me).sum()), pitch(y, s2); ok = score(y, s2, text); r = sim - 0.35 * abs(float(np.log2(hz / HZ))) - 2 * max(0.0, 0.93 - ok); print("   take", k, seed, "words %.2f same voice %.3f %.0f Hz" % (ok, sim, hz), flush=True)
         if best is None or r > best[0]:
             best = (r, y, s2)
-        if r > 0.9:
+        if r > 0.9 and not SAME:
             break
     print(k, "%.2f" % best[0], "%.1fs" % (len(best[1]) / best[2]), "%.0f Hz" % pitch(best[1], best[2]), text, flush=True)
     sf.write(out / f"{k:02d}.wav", best[1], best[2])
