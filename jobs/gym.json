@@ -3,8 +3,7 @@
  "ref": "Bro, you are not going to believe this! He told them he could do the job, and they actually hired him! It's his first day, and nobody has checked anything!",
  "match": [
   "guy",
-  "kid",
-  "bro"
+  "kid"
  ],
  "pitch": {
   "guy": 155,
