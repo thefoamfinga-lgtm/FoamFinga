@@ -124,7 +124,7 @@ SPEC, BEATS = S.episode("mors", COL, C["you"], [
     S.shot(lives, X.rest_home, cam="slow", music=-4),
     S.shot(helper, PL.office, cam="slow", music=-3, sfx=[("rub", 0.9)]),
     S.shot(herr, PL.ward, cam="push", music=-2, sfx=[("creak", 0.4)]),
-    S.shot(beds, PL.concrete, cam="slow", music=2, calm=True, sfx=[("bow", 0.3), ("hit", "end", 1.1), ("gong", "end")], over=M.count(17, (0.98, 0.98, 0.98), 390, 230, 0.8, 1.6), out="dark", pause=1.0),
+    S.shot(beds, PL.concrete, cam="slow", music=2, calm=True, sfx=[("bow", 0.3), ("hit", "end", 1.1), ("gong", "end")], over=M.count(17, (0.98, 0.98, 0.98), 390, 230, 1.0, 4.0), out="dark", pause=1.0),
     S.shot(on_paper, PL.rays, cam="slow", music=-1, calm=True, sfx=[("slam", 0.5, 0.5)]),
     S.shot(visits, X.court, cam="slow", music=-3, sfx=[("door", 0.1, 0.5)], pause=0.6),
     M.close(H, COL, PL.rays, music=4, sfx=[("scrape", 0.3), ("hit", "end", 1.1), ("gong", "end")], out="eye", pause=1.0),

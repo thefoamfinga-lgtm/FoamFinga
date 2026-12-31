@@ -55,7 +55,7 @@ def spreads(c, t, d):
 
 def drives(c, t, d):
     if t < d * 0.58:                                          # three of them leave
-        x = 250 + 620 * S.ease(t / (d * 0.62)); person(c, C["m1"], x - 330, 940, 0.62, legs=False, look=(0.7, 0), **S.mood("calm", 0.5)); person(c, C["m2"], x - 190, 960, 0.60, legs=False, look=(0.7, 0), **S.mood("happy", 0.4)); f = 1
+        x = 250 + 620 * S.ease(t / (d * 0.62)); person(c, C["m1"], x - 268, 950, 0.52, legs=False, look=(0.7, 0), **S.mood("calm", 0.5)); person(c, C["m2"], x - 140, 965, 0.50, legs=False, look=(0.7, 0), **S.mood("happy", 0.4)); f = 1
     else:                                                     # one comes back
         x = 1000 - 480 * S.ease((t - d * 0.58) / (d * 0.30)); f = -1
     X.truck(c, x, 1240, 0.92, f, 0.30, lambda c: HU.figure(c, K, 60, -205, 0.36, lit=False, legs=False))

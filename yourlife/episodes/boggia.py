@@ -105,7 +105,7 @@ def fake(c, t, d):
 
 
 def old_file(c, t, d):
-    M.counter(c, 460, 0.28); X.file_box(c, 590, 860, 1.0, "COMI", "1851", None, S.ease((t - d * 0.42) / 0.5), lambda c: (M.axe(c, 10, 60, 0.74, 0.55), X.card(c, -190, 190, 0.36, ["1851"], -0.08)))
+    M.counter(c, 460, 0.28); X.file_box(c, 590, 860, 1.0, "COMI", "1851", None, S.ease((t - d * 0.42) / 0.5), lambda c: M.axe(c, -20, 40, 0.58, 0.80))
 
 
 def locked_up(c, t, d):
