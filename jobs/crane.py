@@ -175,6 +175,18 @@ def helicopter():
     return anim
 
 
+def riding():
+    """on board with the boss: he and the camera are thrown outward together, the city goes round"""
+    day(1.0, (38, 0, -18), 3.0); S = empty((0, 0, 0)); P, door = potty((0, 0, -1.4), S); chain(40, empty((0, 0, 2.62), P)); b = in_potty(P); lamp((0, -1.9, 0.6), 60, "#FFFFFF", 0.6)
+    have = set(bpy.context.scene.collection.all_objects); city(r0=30, n=110, r1=100, z=-26); W = empty()
+    for o in set(bpy.context.scene.collection.all_objects) - have - {W}:
+        o.parent = W
+    def anim(t, d):
+        W.rotation_euler = (0, 0, R(-430 * t)); S.rotation_euler = (R(5 * math.sin(t * 9)), R(-24 + 6 * math.sin(t * 7)), 0); door.rotation_euler = (0, 0, R(-112 - 22 * math.sin(t * 31)))
+        u = ease((t - d * 0.45) / 0.16); b.head(nod=3 * math.sin(t * 26), tilt=7 * math.sin(t * 7), turn=0); b.face((-0.045, 0.045), 0.40, (0, -0.75 + 0.75 * u), 0, 1.0 if 0 < t - d * 0.45 < 0.10 else 0.0); cam((0.1 + 0.03 * math.sin(t * 60), -4.7, 0.25), (0.1, 0, -0.32), 33)
+    return anim
+
+
 # ------------------------------------------------------------------ 8: the fans
 def screaming():
     day(); city(r0=36, keep=lambda x, y: y > 6); site(); gs = [Guy((x, y, 0), r, **CREW[k], mouth="scream", lid=0.0, brow=(0.09, 0.02), s=1.0) for k, (x, y, r) in enumerate(((-1.05, 0, 6), (0.15, 0.5, 0), (1.25, -0.1, -8), (-0.45, 1.5, 0), (0.85, 1.6, 0)))]
@@ -273,8 +285,8 @@ def touch(f, t, sh, end):
     return f
 
 
-BLUR = {"helicopter", "flies", "clapping"}
+BLUR = {"riding", "helicopter", "flies", "clapping"}
 # extra quiet per line: (before, after) in seconds
 REST = {4: (0.12, 0.6), 5: (0.0, 0.45), 7: (0.0, 0.35), 9: (0.0, 0.7), 10: (0.7, 0.45), 11: (0.0, 0.9)}
-SHOTS = [("lie", 0, 1, lie), ("high", 1, 1, high), ("pretty", 2, 1, pretty), ("comes_up", 3, 1, comes_up), ("boss_in_it", 4, 1, boss_in_it), ("wave", 5, 1, wave), ("searching", 6, 0.56, searching), ("faster", 6, 0.44, faster), ("helicopter", 7, 1, helicopter),
+SHOTS = [("lie", 0, 1, lie), ("high", 1, 1, high), ("pretty", 2, 1, pretty), ("comes_up", 3, 1, comes_up), ("boss_in_it", 4, 1, boss_in_it), ("wave", 5, 1, wave), ("searching", 6, 0.56, searching), ("faster", 6, 0.44, faster), ("helicopter", 7, 0.42, helicopter), ("riding", 7, 0.58, riding),
          ("screaming", 8, 0.55, screaming), ("clapping", 8, 0.45, clapping), ("let_go", 9, 0.60, let_go), ("flies", 9, 0.40, flies), ("well", 10, 1, well), ("monday", 11, 0.55, hospital()), ("monday2", 11, 0.45, hospital(True))]

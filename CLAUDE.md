@@ -16,6 +16,7 @@ they are in the owner's private claude.ai project, `claude/foamfinga-repo-privat
 
 ## Others
 - `pipeline/`, `run.py`, `weekly.py`: sports-stats Shorts, stopped. `loops/`: physics loops. `blender/`: low-poly test.
+- `jobs/`: "You lied on your resume" 3D cartoons (test stage, nothing posted), see `docs/joke-videos.md`.
 - Tests: `python -m pytest -q tests`.
 
 ## Rules

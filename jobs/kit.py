@@ -120,10 +120,10 @@ class Guy:
             e = empty((0.118 * q, -0.245, 0.425), n); self.eyes.append(e)
             ball((0, 0, 0), 0.102, "#FFFFFF", e, scale=(0.96, 0.72, 1.06), rough=0.25)
             p = empty((0, 0, 0), e); ball((0, -0.066, 0), 0.040, "#15151A", p, scale=(1, 0.45, 1), rough=0.2); ball((0.013, -0.083, 0.014), 0.011, "#FFFFFF", p, emit=1.0); self.pupils.append(p)
-            l = empty((0, 0, 0), e); bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=0.110); o = bpy.context.object
+            l = empty((0, 0, 0), e); l.scale = (0.98, 0.76, 1.06); l = empty((0, 0, 0), l); bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=0.110); o = bpy.context.object
             import bmesh
             bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.002], context="VERTS"); bm.to_mesh(o.data); bm.free()
-            o.scale = (0.98, 0.76, 1.06); L._finish(o, L._shade(skin, 0.93), l, 0.6, smooth=True); self.lids.append(l)
+            L._finish(o, L._shade(skin, 0.93), l, 0.6, smooth=True); self.lids.append(l)
             w = empty((0.118 * q, -0.318, 0.555), n); aim(rod(0.022, hair or "#3A2A1E", w), (-0.075, 0, 0), (0.075, 0, 0)); self.brows.append(w)
         self.mouths = {}
         M = empty((0, 0, 0), n)
