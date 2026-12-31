@@ -172,7 +172,7 @@ class Guy:
         if curls:
             rn = random.Random(4)
             for k in range(26):                                                  # a messy ring that sticks out under any hat
-                an = R(-58 + 296 * k / 25); ball((0.300 * math.cos(an), 0.02 + 0.285 * math.sin(an), 0.47 + rn.uniform(-0.05, 0.05) + (0.05 if math.sin(an) < -0.3 else 0)), rn.uniform(0.070, 0.095), hair, n, seg=14)
+                an = R(-58 + 296 * k / 25); ball((0.300 * math.cos(an), 0.02 + 0.285 * math.sin(an), 0.47 + rn.uniform(-0.05, 0.03) - (0.05 if math.sin(an) > 0.2 and hat else 0)), rn.uniform(0.070, 0.095), hair, n, seg=14)
             if not hat:
                 for k in range(34):                                              # the top of his head
                     a_, h_ = 2.4 * k, (k + 0.5) / 34; q_ = math.sqrt(1 - h_ * h_); ball((0.27 * q_ * math.cos(a_), 0.03 + 0.26 * q_ * math.sin(a_), 0.47 + 0.24 * h_), rn.uniform(0.075, 0.10), hair, n, seg=14)
