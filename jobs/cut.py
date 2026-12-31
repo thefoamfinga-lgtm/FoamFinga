@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 H = Path(__file__).resolve().parent; ROOT = H.parent
 sys.path[:0] = [str(ROOT), str(H), str(ROOT / "blender")]
-SR, PACE, GAP = 48000, 1.07, 0.24
+SR, PACE, GAP = 48000, 1.14, 0.17
 
 
 def line(name, v, k):

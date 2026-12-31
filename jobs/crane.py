@@ -256,6 +256,6 @@ def hospital(close=False):
 
 BLUR = {"helicopter", "flies", "clapping"}
 # extra quiet per line: (before, after) in seconds
-REST = {4: (0.15, 0.75), 5: (0.0, 0.55), 7: (0.0, 0.35), 9: (0.0, 0.75), 10: (0.75, 0.55), 11: (0.0, 1.0)}
+REST = {4: (0.12, 0.6), 5: (0.0, 0.45), 7: (0.0, 0.35), 9: (0.0, 0.7), 10: (0.7, 0.45), 11: (0.0, 0.9)}
 SHOTS = [("lie", 0, 1, lie), ("high", 1, 1, high), ("pretty", 2, 1, pretty), ("comes_up", 3, 1, comes_up), ("boss_in_it", 4, 1, boss_in_it), ("wave", 5, 1, wave), ("searching", 6, 0.56, searching), ("faster", 6, 0.44, faster), ("helicopter", 7, 1, helicopter),
          ("screaming", 8, 0.55, screaming), ("clapping", 8, 0.45, clapping), ("let_go", 9, 0.60, let_go), ("flies", 9, 0.40, flies), ("well", 10, 1, well), ("monday", 11, 0.55, hospital()), ("monday2", 11, 0.45, hospital(True))]
