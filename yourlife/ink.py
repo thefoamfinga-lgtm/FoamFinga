@@ -207,7 +207,7 @@ def mouth(ctx, c, smile, opn, tone):
             ctx.move_to(-w, y - lift + d * 0.45)
             ctx.curve_to(-w * 0.4, y + d * 0.62, w * 0.4, y + d * 0.62, w, y - lift + d * 0.45)
             ctx.stroke()
-        else:
+        elif not c.get("sing"):                              # somebody who sings shows no teeth (at the corners they look like fangs)
             ctx.rectangle(-w * 0.7, y - 6, w * 1.4, 13)
             ctx.set_source_rgb(*g(0.85))
             ctx.fill()
