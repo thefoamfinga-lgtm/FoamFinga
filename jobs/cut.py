@@ -31,4 +31,4 @@ if __name__ == "__main__":
     if sys.argv[2] == "times":
         Z = plan(sys.argv[1]); (H / f"{sys.argv[1]}.times.json").write_text(json.dumps(Z, indent=1)); print("%.1f s" % Z["lines"][-1][2], Z["shots"])
     else:
-        import mixdown; mixdown.main(*sys.argv[1:5])
+        import mixdown; mixdown.main(*sys.argv[1:])

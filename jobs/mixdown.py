@@ -136,7 +136,16 @@ def loud(wav, out, target=-14.0):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"volume={target - I:.2f}dB,aresample=192000,alimiter=limit=0.80:level=false:attack=3:release=60,aresample=48000", "-c:a", "pcm_s24le", str(out)], check=True)
 
 
-def main(name, silent, out, song_file):
+def fit(y, room):
+    """a recording that is a little longer than its place in the drawn video is read a little faster"""
+    if len(y) / SR <= room:
+        return y
+    q = len(y) / SR / room; print("  line %.2f s in %.2f s: %.2f times faster" % (len(y) / SR, room, q)); p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={q:.4f}", "-f", "f32le", "-"], input=y.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, np.float32).copy()
+
+
+def main(name, silent, out, song_file, *swaps):
+    swap = dict(x.split("=") for x in swaps)                   # narrator=streamer: another recording of the same lines
     J = json.loads((H / f"{name}.json").read_text()); Z0 = json.loads((H / f"{name}.times.json").read_text()); Z = Z0; src = {s: (a, b) for s, a, b in Z0["shots"]}      # Z0 = the timing the frames were drawn with
     sh = {s: (a, b) for s, a, b in Z["shots"]}; end = Z["lines"][-1][2]; N = int(end * SR); vo, fx, hi = np.zeros(N), np.zeros(N), np.zeros(N); caps = []
     import kit; kit.SH.clear(); kit.SH.update(sh); snd = __import__(name + "_sound")
@@ -150,7 +159,7 @@ def main(name, silent, out, song_file):
     for k, (who, text) in enumerate(J["lines"]):
         if not who:
             continue
-        y = line(name, who, k); y = y[:int((Z["lines"][k][2] - Z["lines"][k][1]) * SR)]; y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16 * snd.VOL.get(k, 1.0); t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
+        y = fit(line(name, swap.get(who, who), k), Z["lines"][k][2] - Z["lines"][k][1] - .04); y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16 * snd.VOL.get(k, 1.0); t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
         for t1, g in snd.GHOST.get(k, lambda sh: [])(sh):         # the same words again, heard through the music
             F(y, t1, g)
         for i, w in enumerate(ws):
