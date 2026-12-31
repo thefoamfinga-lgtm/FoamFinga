@@ -329,7 +329,7 @@ def touch(f, t, sh, end):
 
 
 BLUR = set()
-REST = {3: (0.0, 0.40), 7: (0.0, 0.25), 8: (0.0, 0.30), 12: (0.0, 0.30), 15: (0.0, 0.20), 16: (0.0, 0.60), 19: (0.0, 1.05), 21: (0.10, 0.10), 22: (0.0, 0.20), 23: (0.0, 0.40), 24: (0.28, 0.10), 25: (0.0, 0.40), 28: (0.0, 0.30), 29: (0.0, 1.05)}
+REST = {11: (0.0, 0.25), 3: (0.0, 0.40), 7: (0.0, 0.25), 8: (0.0, 0.30), 12: (0.0, 0.30), 15: (0.0, 0.20), 16: (0.0, 0.60), 19: (0.0, 1.05), 21: (0.10, 0.10), 22: (0.0, 0.20), 23: (0.0, 0.40), 24: (0.28, 0.10), 25: (0.0, 0.40), 28: (0.0, 0.30), 29: (0.0, 1.35)}
 SHOTS = [("walkin", 0, 1, walkin), ("mirror", 1, 1, mirror), ("dont", 2, 1, dont), ("same", 3, 1, same), ("jealous", 4, 1, jealous), ("proud", 5, 0.40, proud), ("gary", 5, 0.60, gary), ("legal", 6, 1, legal), ("worry", 7, 1, worry), ("door", 8, 1, door(False)), ("lats_", 9, 1, door(True)), ("whatlats", 10, 1, whatlats), ("pump", 11, 1, pump), ("bite", 12, 1, bite),
          ("signup", 13, 0.55, signup), ("lineup", 13, 0.45, lineup), ("squeak", 14, 1, squeak), ("pure", 15, 1, pure), ("onstage", 16, 0.42, onstage), ("bud", 16, 0.58, bud), ("leaking", 17, 1, leaking), ("freaky", 18, 1, freaky), ("pose", 19, 1, pose), ("fly", 20, 1, fly), ("judge", 21, 1, judge), ("numberone", 22, 1, numberone), ("winner", 23, 1, winner), ("last", 24, 1, last), ("topten", 25, 1, topten),
          ("coach", 26, 1, coach), ("rule", 27, 1, rule), ("once", 28, 1, once), ("lookat", 29, 1, lookat)]
