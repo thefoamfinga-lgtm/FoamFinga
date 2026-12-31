@@ -5,6 +5,10 @@ on:
       run_id:
         description: "a narrate run whose reading finished but whose save job didn't"
         required: true
+      job:
+        description: "for a joke video: its name in jobs/ (the recordings go to main, jobs/voice/NAME)"
+        required: false
+        default: ""
 permissions:
   contents: write
   actions: read
@@ -22,6 +26,9 @@ jobs:
           github-token: ${{ github.token }}
       - run: |
           git config user.name "voice lab"; git config user.email "actions@users.noreply.github.com"
+          if [ -n "${{ inputs.job }}" ]; then
+            mkdir -p "jobs/voice/${{ inputs.job }}"; cp -r /tmp/voices/. "jobs/voice/${{ inputs.job }}/"; git add jobs/voice; git commit -qm "Narration: ${{ inputs.job }}"; git pull -q --rebase origin main; git push -q origin HEAD:main; exit 0
+          fi
           mkdir -p /tmp/have; git fetch -q --depth 1 origin voices && git archive FETCH_HEAD | tar -x -C /tmp/have || true
           git checkout --orphan voices-new && git rm -rfq . && cp -r /tmp/have/. . && cp -r /tmp/voices/. . && git add -A
           git commit -qm "Narration" && git push -f origin voices-new:voices

@@ -29,6 +29,7 @@ jobs:
         with: {name: "voice-${{ matrix.voice }}", path: /tmp/voices}
   save:
     needs: read
+    if: ${{ !cancelled() }}                 # one voice that failed must not cost the others
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
