@@ -91,20 +91,23 @@ class Guy:
     """About 1.95 tall. Pivots: root (feet), body, neck. Hands go where hand() sends them."""
 
     def __init__(self, loc=(0, 0, 0), rot=0, skin="#F2B48C", shirt="#3E6FB0", vest="#FF7A1A", pants="#3C4A66", boots="#8A5A32", hat="#FFC928", hat_back=False, hair="#7A3E1D",
-                 mustache=True, mouth="grin", brow=(0.05, 0.05), lid=0.45, look=(0, 0), tie=None, scrubs=False, bandage=False, derp=0.0, legs=True, s=1.0):
+                 mustache=True, mouth="grin", brow=(0.05, 0.05), lid=0.45, look=(0, 0), tie=None, scrubs=False, bandage=False, derp=0.0, legs=True, s=1.0, wide=1.0, hoodie=False, pack=None, tassel=None, curls=False, bags=False):
         self.skin, self.shirt = skin, shirt
         self.root = empty(loc, rot=(0, 0, R(rot))); self.root.scale = (s,) * 3
         self.body = b = empty((0, 0, 0.86), self.root)
         if legs:
             for q in (-1, 1):
                 aim(rod(0.115, pants, self.root), (0.13 * q, 0, 0.10), (0.14 * q, 0, 0.90)); rbox((0.14 * q, -0.06, 0.08), (0.21, 0.40, 0.17), boots, self.root, bevel=0.07)
-        ball((0, 0, 0.06), 0.27, pants, b, scale=(1.05, 0.86, 0.72))
-        ball((0, 0, 0.34), 0.33, shirt, b, scale=(1.0, 0.84, 1.12))
+        T_ = empty((0, 0, 0), b); T_.scale = (wide, wide, 1)
+        ball((0, 0, 0.06), 0.27, pants, T_, scale=(1.05, 0.86, 0.72))
+        ball((0, 0, 0.34), 0.33, shirt, T_, scale=(1.0, 0.84, 1.12))
+        if scrubs:
+            ball((0, 0, 0.330), 0.347, scrubs, T_, scale=(1.0, 0.86, 1.03))
         if vest:
-            ball((0, 0, 0.345), 0.345, vest, b, scale=(1.0, 0.86, 1.06))
-            for x in (-0.15, 0.15):
-                torus((x * 0.92, 0, 0.36), 0.31, 0.030, "#F4FF5A", b, rot=(0, R(90), 0), major=28, minor=8).scale = (1.12, 0.93, 1)
-            torus((0, 0, 0.24), 0.332, 0.030, "#F4FF5A", b, major=32, minor=8).scale = (1.0, 0.87, 1)
+            ball((0, 0, 0.345), 0.345, vest, T_, scale=(1.0, 0.86, 1.06))
+            for x in () if pack else (-0.15, 0.15):
+                torus((x * 0.92, 0, 0.36), 0.31, 0.030, "#F4FF5A", T_, rot=(0, R(90), 0), major=28, minor=8).scale = (1.12, 0.93, 1)
+            torus((0, 0, 0.24), 0.332, 0.030, "#F4FF5A", T_, major=32, minor=8).scale = (1.0, 0.87, 1)
         if tie:
             flat([(-0.035, 0.0), (0.035, 0.0), (0.075, -0.34), (0, -0.42), (-0.075, -0.34)], tie, b, thick=0.03).location = (0, -0.305, 0.62)
         self.neck = n = empty((0, 0, 0.66), b)
@@ -158,16 +161,36 @@ class Guy:
                 o = torus((x, 0, 0.0), 0.312 - abs(x) * 0.25, 0.017, L._shade(hat, 0.93), h, rot=(0, R(90), 0), major=36, minor=6); o.scale = (0.95, 1.05, 1)
                 bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.x > -0.03], context="VERTS"); bm.to_mesh(o.data); bm.free()
             h.rotation_euler = (R(-7 if not hat_back else -10), R(4), 0)
+        if hoodie:                                                               # the hood behind the neck, two strings
+            torus((0, 0.05, 0.63), 0.175, 0.068, shirt, b, rot=(R(-14), 0, 0), major=28, minor=10).scale = (1.0, 0.95, 0.9); ball((0, 0.21, 0.55), 0.17, shirt, b, scale=(1.1, 0.62, 0.95))
+            for q in (-1, 1):
+                aim(rod(0.013, "#F4F4F4", b), (0.055 * q, -0.185, 0.61), (0.065 * q, -0.315 * wide, 0.40)); ball((0.065 * q, -0.318 * wide, 0.40), 0.019, "#F4F4F4", b)
+        if pack:
+            rbox((0, 0.36 * wide + 0.03, 0.34), (0.46, 0.24, 0.58), pack, b, bevel=0.10); rbox((0, 0.36 * wide + 0.17, 0.24), (0.34, 0.10, 0.28), L._shade(pack, 0.85), b, bevel=0.05)
+            for q in (-1, 1):
+                torus((0.215 * wide * q, 0.02, 0.37), 0.300, 0.034, L._shade(pack, 0.85), b, rot=(0, R(90), 0), major=28, minor=8).scale = (1.0, 0.98 * wide + 0.06, 1)
+        if curls:
+            rn = random.Random(4)
+            for k in range(26):                                                  # a messy ring that sticks out under any hat
+                an = R(-58 + 296 * k / 25); ball((0.300 * math.cos(an), 0.02 + 0.285 * math.sin(an), 0.47 + rn.uniform(-0.05, 0.05) + (0.05 if math.sin(an) < -0.3 else 0)), rn.uniform(0.070, 0.095), hair, n, seg=14)
+            for x, z in ((-0.20, 0.60), (-0.12, 0.625), (-0.04, 0.63), (0.05, 0.625), (0.13, 0.61), (0.205, 0.59), (-0.245, 0.56), (0.245, 0.55)):
+                ball((x, -0.235 + 0.55 * x * x, z), 0.064, hair, n, seg=14)
+        if bags:
+            for q in (-1, 1):
+                ball((0.120 * q, -0.243, 0.348), 0.088, L._shade(skin, 0.84), n, scale=(1.02, 0.62, 0.62))
+        self.tassel = None
+        if tassel:                                                               # from his graduation cap; he moves it to every hat
+            f = 1 if hat_back else -1; ts = empty((0.205, -0.275, 0.115), h); self.tassel = ts; ball((0, 0, 0), 0.030, tassel, ts); aim(rod(0.012, tassel, ts), (0, 0, 0), (0.075, -0.06, -0.17)); aim(rod(0.044, tassel, ts, r2=0.024), (0.075, -0.06, -0.33), (0.075, -0.06, -0.17)); ball((0.075, -0.06, -0.17), 0.030, L._shade(tassel, 0.8), ts)
         self.arms = {}
         for q in (-1, 1):
-            up, lo = rod(0.082, shirt, b), rod(0.070, skin if not scrubs else shirt, b, r2=0.062); el = ball((0, 0, 0), 0.080, shirt, b)
-            sh = ball((0.30 * q, 0, 0.53), 0.105, shirt, b); hd = empty((0, 0, 0), b); ball((0, 0, 0), 0.098, skin, hd, scale=(0.92, 0.80, 1.05))
+            up, lo = rod(0.082, shirt, b), rod(0.070, shirt if hoodie else skin, b, r2=0.062); el = ball((0, 0, 0), 0.080, shirt, b)
+            sx = 0.30 * (0.35 + 0.65 * wide); sh = ball((sx * q, 0, 0.53), 0.105 * (0.4 + 0.6 * wide), shirt, b); hd = empty((0, 0, 0), b); ball((0, 0, 0), 0.098, skin, hd, scale=(0.92, 0.80, 1.05))
             fg = empty((0, 0, 0), hd); fist = empty((0, 0, 0), hd); th = empty((0, 0, 0), hd)
             for k in range(4):
                 aim(rod(0.027, skin, fg), ((-0.06 + 0.04 * k), 0, 0.06), ((-0.082 + 0.055 * k), 0, 0.19)); ball((-0.082 + 0.055 * k, 0, 0.19), 0.027, skin, fg)
                 ball((-0.055 + 0.037 * k, -0.075, 0.0), 0.030, L._shade(skin, 0.95), fist, scale=(0.8, 1, 1.9))
             aim(rod(0.032, skin, th), (0.0, 0, 0.05), (0, 0, 0.20)); ball((0, 0, 0.20), 0.033, skin, th)
-            self.arms[q] = dict(up=up, lo=lo, el=el, sh=Vector((0.30 * q, 0, 0.53)), hd=hd, fg=fg, fist=fist, th=th)
+            self.arms[q] = dict(up=up, lo=lo, el=el, sh=Vector((sx * q, 0, 0.53)), hd=hd, fg=fg, fist=fist, th=th)
             self.hand(q, (0.44 * q, -0.06, -0.02), "fist")
         self.mouth(mouth); self.face(brow, lid, look, derp)
 
@@ -203,9 +226,10 @@ def blink(t, every=2.3, off=0.9):
     return 1.0 if u < 0.11 else 0.0
 
 
-DALE = dict(hat_back=True, derp=0.55, lid=0.36, brow=(0.075, 0.055), mouth="grin")
+# the star of every episode: just out of college, broke, no idea. Same hoodie, backpack and graduation tassel in every job
+KID = dict(skin="#F0BC98", shirt="#6B46C1", pants="#A7AEBB", boots="#F4F4F6", hair="#4A2A18", mustache=False, wide=0.80, hoodie=True, pack="#1FA39A", tassel="#E5304F", curls=True, bags=True, hat_back=True, derp=0.55, lid=0.36, brow=(0.075, 0.055), mouth="grin")
 BOSS = dict(skin="#E79C7C", shirt="#F2F2F2", vest=None, pants="#2E3440", hat="#FFFFFF", hair="#4A4A4F", mouth="frown", brow=(-0.045, 0.045), lid=0.40, tie="#C62F3A")
-CREW = [dict(skin="#8E5B3C", shirt="#D9D9D9", hair="#1C1410", mustache=False), dict(skin="#F0C8A8", shirt="#7B4FA0", hair="#C9A23A"), dict(skin="#C48A62", shirt="#2E9E6B", hair="#23170F", mustache=False), dict(skin="#5E3B27", shirt="#E2B33C", hair="#111", hat="#E2452F"),
+CREW = [dict(skin="#8E5B3C", shirt="#D9D9D9", hair="#1C1410", mustache=False), dict(skin="#F0C8A8", shirt="#2F6FA8", hair="#C9A23A"), dict(skin="#C48A62", shirt="#2E9E6B", hair="#23170F", mustache=False), dict(skin="#5E3B27", shirt="#E2B33C", hair="#111", hat="#E2452F"),
         dict(skin="#E3AE88", shirt="#C8463C", hair="#6B4A2A", mustache=False, hat="#E2452F")]
 
 

@@ -26,6 +26,8 @@ sf.write(out / "ref.wav", ref, sr)
 m = load("Base")
 pr = m.create_voice_clone_prompt(ref_audio=(ref, sr), ref_text=J["ref"])
 for k, text in enumerate(J["lines"]):
+    if J.get("only") and k not in J["only"]:                  # reworded lines only; the other recordings stay
+        continue
     best = None
     for seed in (11, 12, 13, 14, 15):
         torch.manual_seed(seed)

@@ -27,7 +27,7 @@ def panel(loc, rot=0, tilt=34, w=2.0, d=0.95, seed=2, rows=4, cols=9, skip=()):
     return r, f, lv
 
 
-def big_hand(sleeve="#3E6FB0", skin="#F2B48C"):
+def big_hand(sleeve=KID["shirt"], skin=KID["skin"]):
     """one hand and forearm for close-ups, palm down; origin = palm. grip(1) closes it."""
     r = empty(); ball((0, 0, 0), 0.115, skin, r, scale=(1.0, 1.1, 0.62)); aim(rod(0.082, skin, r, r2=0.076), (0, -0.62, 0.05), (0, -0.05, 0.0)); aim(rod(0.115, sleeve, r), (0, -1.5, 0.12), (0, -0.55, 0.045))
     fs = []
@@ -44,7 +44,7 @@ def big_hand(sleeve="#3E6FB0", skin="#F2B48C"):
 # ------------------------------------------------------------------ 0: the lie
 def lie():
     day(); city(r0=34, keep=lambda x, y: y > 10); site(); mast(30, x=5.5, y=16, w=0.6)
-    g = Guy(**DALE); p = paper([(0.27, 0.125, "RESUME", "#1B1F27"), (0.08, 0.098, "Name: yes", "#2566B4"), (-0.06, 0.098, "Crane: yes", "#2566B4"), (-0.20, 0.098, "Lies: no", "#E2452F")], (0.74, 0.84), g.body)
+    g = Guy(**KID); p = paper([(0.27, 0.125, "RESUME", "#1B1F27"), (0.08, 0.098, "Degree: yes", "#2566B4"), (-0.06, 0.098, "Crane: yes", "#2566B4"), (-0.20, 0.098, "Lies: no", "#E2452F")], (0.74, 0.84), g.body)
     def anim(t, d):
         u = snap(t / 0.35); g.hand(-1, (-0.47, -0.36, 0.16 + 0.26 * u), "fist", rot=(0, 0, 0)); p.location = (-0.50, -0.56, 0.28 + 0.38 * u); p.rotation_euler = (R(-4), R(-7 + 3 * math.sin(t * 5)), R(12))
         v = snap((t - 0.55) / 0.3); g.hand(1, (0.50, -0.38, 0.10 + 0.32 * v), "thumb", rot=(0, 0, 0))
@@ -53,14 +53,29 @@ def lie():
     return anim
 
 
+# ------------------------------------------------------------------ 1: four hundred times no
+def rejected():
+    world("#34406B", 0.75); fill((0.25, -2.2, 1.7), (0, 0, 1.45), 75, 1.2, "#BFDCFF"); lamp((-2.2, 1.0, 2.6), 110, "#FF9D5C", 0.5); box((0, 2.2, 2), (9, 0.2, 6), "#4A4F7A"); box((0, 0, -0.05), (9, 9, 0.1), "#5A4636")
+    rbox((-1.15, 2.05, 2.15), (0.78, 0.05, 1.05), "#E2662F", rot=(0, R(4), 0)); rbox((1.25, 1.5, 0.35), (1.6, 1.2, 0.7), "#39406B", bevel=0.1); ball((1.3, 1.3, 0.78), 0.33, "#C9CEDB", scale=(1.2, 1, 0.55))
+    g = Guy((0, 0.25, 0), 0, **{**KID, "hat": None, "vest": None, "tassel": None, "mouth": "flat", "derp": 0.0}); lap = empty((0, -0.42, 0.98)); rbox((0, 0, 0), (0.78, 0.50, 0.035), "#C6CCD6", lap, bevel=0.015); s_ = empty((0, -0.25, 0.01), lap, rot=(R(24), 0, 0)); rbox((0, 0, 0.25), (0.78, 0.03, 0.50), "#C6CCD6", s_, bevel=0.015); ball((0, -0.02, 0.27), 0.05, "#FFFFFF", s_, scale=(1, 0.2, 1), emit=0.6)
+    g.hand(-1, (-0.22, -0.52, 0.17)); g.hand(1, (0.22, -0.52, 0.17)); B = []
+    for k, (x, z, t_) in enumerate(((-0.60, 2.16, "NO"), (0.50, 2.34, "NO"), (-0.28, 2.58, "NO THANKS"), (0.60, 1.98, "LOL NO"), (0.55, 2.74, "NO"), (-0.68, 1.76, "NO"))):
+        q = empty((x, -0.35, z)); wd = 0.17 + 0.105 * len(t_); rbox((0, 0, 0), (wd, 0.05, 0.27), "#E2452F" if k % 2 else "#FFFFFF", q, bevel=0.02, emit=0.35); text(t_, (0, -0.035, -0.005), 0.155, "#FFFFFF" if k % 2 else "#C1121F", q, extrude=0.001, emit=0.3); B.append(q)
+    def anim(t, d):
+        for k, q in enumerate(B):
+            u = snap((t - 0.10 - 0.20 * k) / 0.16); q.scale = (max(0.001, u),) * 3; q.rotation_euler = (0, R((-1) ** k * 5), 0); q.location.z += 0
+        g.face((0.05, 0.0), 0.50, (0.15 * math.sin(t * 6), -0.55), 0, blink(t, 1.7, 0.9)); g.head(nod=9); cam((0, -3.7 + 0.35 * ease(t / d), 1.95), (0, 0, 1.70), 38)
+    return anim
+
+
 # ------------------------------------------------------------------ 1: very high up
 def high():
-    day(); city(r0=30, n=95); site(); s, j, c = tower(); g = Guy((0, -0.15, 0), 0, **DALE); g.root.parent = c; j.rotation_euler = (0, 0, R(38))
+    day(); city(r0=30, n=95); site(); s, j, c = tower(); g = Guy((0, -0.15, 0), 0, **KID); g.root.parent = c; j.rotation_euler = (0, 0, R(38))
     for x, y, z, r in ((-16, 22, 30, 3.0), (19, 34, 37, 4.0), (-30, 50, 42, 5.0), (12, -5, 24, 1.6)):
         for q in range(4):
             ball((x + (q - 1.5) * r * 0.75, y, z + (q % 2) * r * 0.25), r * (0.62 + 0.12 * (q % 2)), "#FFFFFF", emit=0.15)
     def anim(t, d):
-        u = ease((t - 0.35) / (d * 0.72)); a = Vector((2.2, -5.4, TOP + 0.05)); b = Vector((13, -58, TOP - 1)); q = a.lerp(b, u ** 1.7)
+        u = ease((t - 0.20) / (d * 0.80)); a = Vector((2.2, -5.4, TOP + 0.05)); b = Vector((13, -58, TOP - 1)); q = a.lerp(b, u ** 1.7)
         cam(q, Vector((2.2, -1.5, TOP - 0.15)).lerp(Vector((1.0, 0, TOP - 11)), u), 34 - 4 * u)
         g.hand(1, (0.42, -0.30, 0.55), "open", rot=(0, 25 * math.sin(t * 11), 0)); g.hand(-1, (-0.40, -0.2, 0.0)); g.face((0.075, 0.055), 0.36, (0, 0), 0.55, blink(t)); g.head(tilt=5 * math.sin(t * 4))
     return anim
@@ -131,7 +146,7 @@ def boss_in_it():
 
 # ------------------------------------------------------------------ 5: hello
 def wave():
-    day(1.0, (45, 0, -30), 3.2); city(r0=26, n=80, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((-0.42, 0.1, 0), 180, **DALE); r, f, lv = panel((0.0, 0.92, 0.72), 180, w=2.2, d=0.55, rows=2, cols=10)
+    day(1.0, (45, 0, -30), 3.2); city(r0=26, n=80, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((-0.42, 0.1, 0), 180, **KID); r, f, lv = panel((0.0, 0.92, 0.72), 180, w=2.2, d=0.55, rows=2, cols=10)
     S = empty((0.85, 4.6, 8)); P, door = potty((0, 0, -8.15), S); chain(60, empty((0, 0, 2.62), P)); b = in_potty(P); door.rotation_euler = (0, 0, R(-118))
     def anim(t, d):
         S.rotation_euler = (R(1.5 * math.sin(t * 2)), R(2.6 * math.sin(t * 1.7)), 0)
@@ -142,7 +157,7 @@ def wave():
 
 # ------------------------------------------------------------------ 6: no down
 def searching():
-    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((0, 0.25, 0), 0, **DALE); r, f, lv = panel((0, -0.55, 0.80), 180, w=2.1, d=0.6, rows=2, cols=10, tilt=20)
+    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); c = empty(); cab(c); g = Guy((0, 0.25, 0), 0, **KID); r, f, lv = panel((0, -0.55, 0.80), 180, w=2.1, d=0.6, rows=2, cols=10, tilt=20)
     fill((0.5, -3.2, 1.9), (0, 0, 1.5), 125, 2.2)
     def anim(t, d):
         seq = ((-0.9, -0.7), (0.8, -0.8), (-0.3, -0.9), (0.95, -0.4), (-0.95, -0.5), (0, -0.9)); k = min(len(seq) - 1, int(t / d * len(seq))); g.face((0.085, 0.045), 0.30, seq[k], 0.25, 0); g.head(turn=24 * seq[k][0], nod=14, tilt=6 * seq[k][0])
@@ -167,7 +182,7 @@ def faster():
 
 # ------------------------------------------------------------------ 7: helicopter
 def helicopter():
-    day(); city(r0=30, n=95); site(); s, j, c = tower(); g = Guy((0, -0.15, 0), 0, **DALE); g.root.parent = c; T = empty((4.0, 0, 0), j); aim(rod(0.05, "#3A3F48", T, verts=8), (0, 0, 0), (0, 0, -6.2)); P, door = potty((0, 0, -12.0), T); b = in_potty(P)
+    day(); city(r0=30, n=95); site(); s, j, c = tower(); g = Guy((0, -0.15, 0), 0, **KID); g.root.parent = c; T = empty((4.0, 0, 0), j); aim(rod(0.05, "#3A3F48", T, verts=8), (0, 0, 0), (0, 0, -6.2)); P, door = potty((0, 0, -12.0), T); b = in_potty(P)
     P.scale = (1.9,) * 3; P.location = (0, 0, -6.0 - 2.62 * 1.9)
     def anim(t, d):
         a = -150 + 300 * t + 90 * t * t; s.rotation_euler = (0, 0, 0); j.rotation_euler = (0, 0, R(a)); T.rotation_euler = (R(14), R(-62), 0); door.rotation_euler = (0, 0, R(-100 - 18 * math.sin(t * 30)))
@@ -200,7 +215,7 @@ def screaming():
 
 
 def clapping():
-    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); R0 = empty(); cab(R0); g = Guy((0, 0.1, 0), 0, **DALE); fill((0.5, -3.2, 1.9), (0, 0, 1.5), 125, 2.2)
+    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); R0 = empty(); cab(R0); g = Guy((0, 0.1, 0), 0, **KID); fill((0.5, -3.2, 1.9), (0, 0, 1.5), 125, 2.2)
     W = empty(); [setattr(o, "parent", W) for o in bpy.context.scene.collection.all_objects if o.type == "MESH" and o.parent is None and abs(o.location.z) > 3]
     def anim(t, d):
         W.rotation_euler = (0, 0, R(-420 * t)); c = 0.5 + 0.5 * math.cos(t * 21)
@@ -230,7 +245,7 @@ def flies():
 
 # ------------------------------------------------------------------ 10: well
 def well():
-    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); cab(empty()); g = Guy((0, 0.1, 0), 0, **DALE); fill((0.5, -3.2, 1.9), (0, 0, 1.5), 125, 2.2); g.hand(-1, (-0.40, -0.2, 0.0)); g.hand(1, (0.40, -0.2, 0.0))
+    day(1.0, (45, 0, 20), 3.0); city(r0=26, n=60, z=-32, keep=lambda x, y: y > 0); cab(empty()); g = Guy((0, 0.1, 0), 0, **KID); fill((0.5, -3.2, 1.9), (0, 0, 1.5), 125, 2.2); g.hand(-1, (-0.40, -0.2, 0.0)); g.hand(1, (0.40, -0.2, 0.0))
     def anim(t, d):
         g.face((0.075, 0.055), 0.36, (0.0, 0), 0.55, 1.0 if d * 0.62 < t < d * 0.62 + 0.13 else 0.0); cam((0, -2.55 + 0.25 * ease(t / d), 1.80), (0, 0, 1.68), 38)
     return anim
@@ -248,7 +263,7 @@ def hospital(close=False):
         rbox((0.15, 0.0, 0.62), (2.7, 0.95, 0.14), "#C9D2DC"); rbox((0.15, 0, 0.32), (0.5, 0.6, 0.6), "#9AA6B2"); rbox((0.15, 0.0, 0.76), (2.6, 0.9, 0.16), "#FFFFFF", bevel=0.07)
         ball((0.55, 0.0, 0.92), 0.5, "#8FD0F0", scale=(1.75, 0.80, 0.58)); rbox((-0.95, 0.0, 0.90), (0.55, 0.72, 0.16), "#FFFFFF", bevel=0.08)
         b = Guy((0, 0, 0), 0, **{**BOSS, "hat": None, "mouth": "flat", "bandage": True}, legs=False); b.root.rotation_mode = "QUATERNION"; b.root.matrix_world = Matrix.Translation((0.42, -0.02, 0.98)) @ Matrix.Rotation(R(-62), 4, "Y") @ Matrix.Rotation(R(0), 4, "Z") @ Matrix.Translation((0, 0, -0.86))
-        g = Guy((0.75, 0.95, 0.02), 0, **{**DALE, "shirt": "#3FB8A5", "vest": None, "pants": "#3FB8A5", "scrubs": True}); rbox((0, -0.27, 0.03), (0.26, 0.10, 0.13), "#DDF3F0", g.neck, bevel=0.04)
+        g = Guy((0.75, 0.95, 0.02), 0, **{**KID, "vest": None, "pants": "#3FB8A5", "scrubs": "#3FB8A5"}); rbox((0, -0.27, 0.03), (0.26, 0.10, 0.13), "#DDF3F0", g.neck, bevel=0.04)
         m = empty((1.42, 0.15, 0)); rbox((0, 0, 0.72), (0.62, 0.55, 1.44), "#EDF2F7", m, bevel=0.06); rbox((0, -0.28, 1.12), (0.46, 0.04, 0.34), "#0F2A24", m)
         for k, z in enumerate((0, 0.02, 0.10, -0.08, 0.02, 0, 0)):
             if k < 6:
@@ -266,7 +281,7 @@ def hospital(close=False):
     return build
 
 
-TAGS = [("CRANE OPERATOR: DAY 1", "lie", "high"), ("SURGEON: DAY 1", "monday", "monday2")]
+TAGS = [("CRANE OPERATOR: DAY 1", "lie", "lie"), ("CRANE OPERATOR: DAY 1", "high", "high"), ("SURGEON: DAY 1", "monday", "monday2")]
 
 
 def touch(f, t, sh, end):
@@ -288,5 +303,5 @@ def touch(f, t, sh, end):
 BLUR = {"riding", "helicopter", "flies", "clapping"}
 # extra quiet per line: (before, after) in seconds
 REST = {4: (0.12, 0.6), 5: (0.0, 0.45), 7: (0.0, 0.35), 9: (0.0, 0.7), 10: (0.7, 0.45), 11: (0.0, 0.9)}
-SHOTS = [("lie", 0, 1, lie), ("high", 1, 1, high), ("pretty", 2, 1, pretty), ("comes_up", 3, 1, comes_up), ("boss_in_it", 4, 1, boss_in_it), ("wave", 5, 1, wave), ("searching", 6, 0.56, searching), ("faster", 6, 0.44, faster), ("helicopter", 7, 0.42, helicopter), ("riding", 7, 0.58, riding),
+SHOTS = [("lie", 0, 1, lie), ("rejected", 1, 0.52, rejected), ("high", 1, 0.48, high), ("pretty", 2, 1, pretty), ("comes_up", 3, 1, comes_up), ("boss_in_it", 4, 1, boss_in_it), ("wave", 5, 1, wave), ("searching", 6, 0.56, searching), ("faster", 6, 0.44, faster), ("helicopter", 7, 0.42, helicopter), ("riding", 7, 0.58, riding),
          ("screaming", 8, 0.55, screaming), ("clapping", 8, 0.45, clapping), ("let_go", 9, 0.60, let_go), ("flies", 9, 0.40, flies), ("well", 10, 1, well), ("monday", 11, 0.55, hospital()), ("monday2", 11, 0.45, hospital(True))]

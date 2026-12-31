@@ -7,7 +7,7 @@
  },
  "lines": [
   "You lied on your fucking resume.",
-  "You said you can drive a crane. You can't even drive stick.",
+  "You have a degree and four hundred rejections. So you said you can drive a crane.",
   "There's forty levers up here. You pull the pretty one.",
   "Something's coming up. It's a porta potty.",
   "Your boss is in it.",
@@ -17,6 +17,10 @@
   "Everybody's screaming. You think they love it.",
   "So you pull one more. That one was let go.",
   "Shit.",
-  "It's fine. You start at the hospital Monday. You told them you're a surgeon."
+  "It's fine. You owe sixty grand. On Monday, you're a surgeon."
+ ],
+ "only": [
+  1,
+  11
  ]
 }
