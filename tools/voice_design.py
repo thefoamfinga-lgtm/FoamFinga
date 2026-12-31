@@ -7,6 +7,18 @@ import numpy as np, soundfile as sf, torch
 from qwen_tts import Qwen3TTSModel
 from tools.heard import score
 
+def pitch(y, sr):
+    """middle of the voice's pitch in Hz: a grown man is about 85 to 200, even excited; 250 and up sounds like a child"""
+    n, P = int(.04 * sr), []
+    for i in range(0, len(y) - n, n // 2):
+        z = y[i:i + n] - y[i:i + n].mean()
+        if np.sqrt((z ** 2).mean()) > .03:
+            a = np.correlate(z, z, "full")[n - 1:]; lo, hi = int(sr / 400), int(sr / 70); k = lo + a[lo:hi].argmax()
+            if a[k] > .5 * a[0]:
+                P.append(sr / k)
+    return float(np.median(P)) if P else 999.0
+
+
 J, v, out = json.loads(Path(sys.argv[1]).read_text()), sys.argv[2], Path(sys.argv[3]) / sys.argv[2]
 out.mkdir(parents=True, exist_ok=True)
 load = lambda n: Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-" + n, device_map="cpu", dtype=torch.float32)
@@ -14,13 +26,16 @@ saved = Path("jobs/voice") / f"{v}.wav"
 if saved.exists():
     ref, sr = sf.read(saved, dtype="float32")
 else:
-    m = load("VoiceDesign"); best = None
-    for seed in (7, 8, 9):
+    m = load("VoiceDesign"); best = None; want = J.get("pitch")
+    for seed in range(7, 17 if want else 10):
         torch.manual_seed(seed)
         w, sr = m.generate_voice_design(text=J["ref"], language="English", instruct=J["voices"][v], max_new_tokens=400)
-        y = np.asarray(w[0], np.float32); r = score(y, sr, J["ref"]); print("design", seed, "%.2f" % r, "%.1fs" % (len(y) / sr), flush=True)
-        if best is None or r > best[0] + 0.03:
-            best = (r, y)
+        y = np.asarray(w[0], np.float32); r = score(y, sr, J["ref"]); hz = pitch(y, sr); print("design", seed, "%.2f" % r, "%.1fs" % (len(y) / sr), "%.0f Hz" % hz, flush=True)
+        q = r - (abs(np.log2(hz / want)) if want else 0)
+        if best is None or q > best[0] + 0.03:
+            best = (q, y)
+        if want and r > .95 and abs(np.log2(hz / want)) < .2:
+            break
     ref = best[1]; del m
 sf.write(out / "ref.wav", ref, sr)
 m = load("Base")
@@ -32,10 +47,10 @@ for k, text in enumerate(J["lines"]):
     for seed in (11, 12, 13, 14, 15):
         torch.manual_seed(seed)
         w, s2 = m.generate_voice_clone(text=text, language="English", voice_clone_prompt=pr, max_new_tokens=160)
-        y = np.asarray(w[0], np.float32); r = score(y, s2, text)
+        y = np.asarray(w[0], np.float32); r = score(y, s2, text) - (0.5 * max(0.0, float(np.log2(pitch(y, s2) / J["pitch"])) - 0.45) if J.get("pitch") else 0)
         if best is None or r > best[0]:
             best = (r, y, s2)
         if r > 0.9:
             break
-    print(k, "%.2f" % best[0], "%.1fs" % (len(best[1]) / best[2]), text, flush=True)
+    print(k, "%.2f" % best[0], "%.1fs" % (len(best[1]) / best[2]), "%.0f Hz" % pitch(best[1], best[2]), text, flush=True)
     sf.write(out / f"{k:02d}.wav", best[1], best[2])

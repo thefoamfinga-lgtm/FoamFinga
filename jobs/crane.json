@@ -2,9 +2,9 @@
  "title": "crane",
  "ref": "Bro, you are not going to believe this! He told them he could do the job, and they actually hired him! It's his first day, and nobody has checked anything!",
  "voices": {
-  "hype": "A 21-year-old American college guy telling his friends the craziest story of his life. Very excited, bright and energetic, big grin in his voice, medium-high young male voice, fast and punchy, lots of ups and downs, almost laughing but clear.",
-  "bro": "A 22-year-old American frat bro from California. Hyped up, loud and confident, slightly raspy young male voice, playful and cocky, stretches the funny words, fast, clear.",
-  "streamer": "A 20-year-old American guy live streaming a video game to a big audience. Loud, shocked and thrilled, voice jumps up in disbelief, breathless and quick, young male voice, clear words."
+  "hype": "An adult man, 22 years old, American, just out of college. A normal male voice with a chesty low-to-mid pitch, clearly a grown man and not a boy. He is hyped, telling his friends the craziest story of his life: energetic, grinning, fast and punchy, almost laughing, clear words.",
+  "bro": "An adult man in his early twenties, American frat bro from California. Deepish, slightly raspy male chest voice, loud, confident and cocky, hyped up, stretches the funny words, quick, clear words.",
+  "streamer": "An adult man, 23 years old, American video game streamer with a low-to-mid male voice. Loud, amused disbelief, energetic and quick, like a sports commentator who can't believe what he sees, male chest voice, clear words."
  },
  "lines": [
   "You lied on your fucking resume!",
@@ -19,5 +19,6 @@
   "So you pull one more. That one was let go!",
   "Shit.",
   "It's fine! You owe sixty grand. On Monday, you're a surgeon!"
- ]
+ ],
+ "pitch": 165
 }
