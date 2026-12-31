@@ -200,7 +200,7 @@ def chalk():
     def anim(t, d):
         g.talk(t, d * 0.12, d - 0.35, "flat", "scream"); g.face((0.0, 0.03), 0.42, (0, 0), 0, 1.0 if d * 0.80 < t < d * 0.80 + 0.12 else 0); g.hand(1, (0.36, -0.1, 0)); g.hand(-1, (-0.36, -0.1, 0))
         for k, o in enumerate(puff):
-            u = (t - 0.10 - 0.02 * k) / 0.9; s = 0.001 if u <= 0 or u >= 1 else math.sin(math.pi * u ** 0.6) * 1.3; a = k * 0.7; o.location = ((0.5 * math.cos(a)) * u ** 0.5, -0.45 - 0.35 * u, 1.68 + (0.30 * math.sin(a)) * u ** 0.5 + 0.2 * u); o.scale = (s,) * 3
+            u = max(0.0, (t - 0.10 - 0.02 * k) / 0.9); s = 0.001 if u <= 0 or u >= 1 else math.sin(math.pi * u ** 0.6) * 1.3; a = k * 0.7; o.location = ((0.5 * math.cos(a)) * u ** 0.5, -0.45 - 0.35 * u, 1.68 + (0.30 * math.sin(a)) * u ** 0.5 + 0.2 * u); o.scale = (s,) * 3
         cam((0, -2.7 + 0.15 * t / d, 1.82), (0, 0, 1.70), 40)
     return anim
 
@@ -493,7 +493,7 @@ def legs():
     return anim
 
 
-TAGS = [("DAY 1", "plates", "gotyou"), ("LEG DAY", "legs", "legs")]
+TAGS = [("LEG DAY", "legs", "legs")]
 
 
 def touch(f, t, sh, end):

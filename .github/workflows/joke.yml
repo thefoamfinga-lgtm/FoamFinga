@@ -21,7 +21,8 @@ jobs:
       - run: |
           sudo apt-get update -q >/dev/null; sudo apt-get install -y libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
           pip install -q bpy==5.3.0 opencv-python-headless numpy
-      - run: python jobs/render.py ${{ inputs.job }} /tmp/frames --part ${{ matrix.part }}/20 ${{ inputs.shots && format('--shot {0}', inputs.shots) || '' }} | grep -v Saved
+      - shell: bash                                             # with pipefail: an error in a scene must stop the job
+        run: python jobs/render.py ${{ inputs.job }} /tmp/frames --part ${{ matrix.part }}/20 ${{ inputs.shots && format('--shot {0}', inputs.shots) || '' }} | { grep -v Saved || true; }
       - uses: actions/upload-artifact@v4
         with: {name: "frames-${{ matrix.part }}", path: /tmp/frames, retention-days: 3}
   save:
