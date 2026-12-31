@@ -1,24 +1,99 @@
 {
  "title": "crane",
+ "pitch": {
+  "narrator": 145,
+  "kid": 140,
+  "boss": 150,
+  "worker": 260
+ },
  "ref": "Bro, you are not going to believe this! He told them he could do the job, and they actually hired him! It's his first day, and nobody has checked anything!",
+ "refs": {
+  "kid": "Oh yeah, for sure. I've done this, like, a million times. Honestly, I could do it in my sleep. Wait, what does this button do?",
+  "boss": "I have been doing this for thirty years! Get down from there! Are you even listening to me? Put it back, right now!",
+  "worker": "Hey! Somebody stop him! Turn it off! Turn that thing off right now! Oh my god, look at him go!"
+ },
  "voices": {
-  "hype": "An adult man, 22 years old, American, just out of college. A normal male voice with a chesty low-to-mid pitch, clearly a grown man and not a boy. He is hyped, telling his friends the craziest story of his life: energetic, grinning, fast and punchy, almost laughing, clear words.",
-  "bro": "An adult man in his early twenties, American frat bro from California. Deepish, slightly raspy male chest voice, loud, confident and cocky, hyped up, stretches the funny words, quick, clear words.",
-  "streamer": "An adult man, 23 years old, American video game streamer with a low-to-mid male voice. Loud, amused disbelief, energetic and quick, like a sports commentator who can't believe what he sees, male chest voice, clear words."
+  "narrator": "(saved: jobs/voice/narrator.wav)",
+  "kid": "An adult man, 22 years old, American, just out of college. Relaxed, spacey, friendly and completely clueless, like nothing in the world could be wrong. Casual low-to-mid male voice, a little lazy, slightly nasal, smiling, clear words.",
+  "boss": "A 55-year-old American construction foreman. Gruff, gravelly, loud and furious, thick working-class voice, low pitch, shouting at an idiot, clear words.",
+  "worker": "An adult American woman, 35 years old, construction worker. Loud, panicked, shouting across a building site at the top of her lungs, strong voice, clear words."
  },
  "lines": [
-  "You lied on your fucking resume!",
-  "You have a degree and four hundred rejections. So you said you can drive a crane!",
-  "There's forty levers up here! You pull the pretty one.",
-  "Something's coming up! It's a porta potty!",
-  "Your boss is in it!",
-  "You wave! He does not wave back.",
-  "You look for the down lever. There's no down! There's just faster!",
-  "Now your boss is a fucking helicopter!",
-  "Everybody's screaming! You think they love it!",
-  "So you pull one more. That one was let go!",
-  "Shit.",
-  "It's fine! You owe sixty grand. On Monday, you're a surgeon!"
- ],
- "pitch": 165
+  [
+   "narrator",
+   "You lied on your fucking resume!"
+  ],
+  [
+   "narrator",
+   "You have a degree and four hundred rejections. So you said you can drive a crane!"
+  ],
+  [
+   "boss",
+   "You got any crane experience?"
+  ],
+  [
+   "kid",
+   "Oh, totally. I love birds."
+  ],
+  [
+   "narrator",
+   "It's your first day! So you put your AirPod in."
+  ],
+  [
+   "narrator",
+   "There's forty levers up here! You pull the pretty one."
+  ],
+  [
+   "narrator",
+   "Something's coming up! It's a porta potty!"
+  ],
+  [
+   "narrator",
+   "Your boss is in it!"
+  ],
+  [
+   "boss",
+   "Put me the fuck down!"
+  ],
+  [
+   "kid",
+   "Thanks, man! You too!"
+  ],
+  [
+   "narrator",
+   "You can't hear him, so you turn it up! That was not the volume."
+  ],
+  [
+   "narrator",
+   "Now your boss is a fucking helicopter!"
+  ],
+  [
+   "narrator",
+   "Everybody's screaming! You think they love this song!"
+  ],
+  [
+   "worker",
+   "Do not let go!"
+  ],
+  [
+   "kid",
+   "Let go? Yeah, you got it."
+  ],
+  [
+   "",
+   2.7
+  ],
+  [
+   "kid",
+   "Did somebody say something?"
+  ],
+  [
+   "narrator",
+   "It's fine! You owe sixty grand. On Monday, you're a surgeon!"
+  ],
+  [
+   "kid",
+   "Can I unplug this? My AirPods are dying."
+  ]
+ ]
 }
