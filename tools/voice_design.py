@@ -23,7 +23,19 @@ J, v, out = json.loads(Path(sys.argv[1]).read_text()), sys.argv[2], Path(sys.arg
 out.mkdir(parents=True, exist_ok=True)
 REF = J.get("refs", {}).get(v, J["ref"]); HZ = J.get("pitch"); HZ = HZ.get(v) if isinstance(HZ, dict) else HZ
 LINES = [(k, x) for k, x in enumerate(J["lines"]) if isinstance(x, str)] or [(k, x[1]) for k, x in enumerate(J["lines"]) if x[0] == J.get("same_lines_as", {}).get(v, v)]      # [who, words]: every voice reads its own lines
-load = lambda n: Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-" + n, device_map="cpu", dtype=torch.float32)
+def load(n):
+    """the model's site is sometimes busy: wait and ask again"""
+    import time
+    for k in range(4):
+        try:
+            return Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-" + n, device_map="cpu", dtype=torch.float32)
+        except OSError as e:
+            if k == 3:
+                raise
+            print("model not there yet, waiting:", str(e)[:120], flush=True); time.sleep(90 * (k + 1))
+
+
+
 saved = Path("jobs/voice") / f"{v}.wav"
 if saved.exists():
     ref, sr = sf.read(saved, dtype="float32")

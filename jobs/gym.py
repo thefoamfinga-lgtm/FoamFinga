@@ -208,7 +208,7 @@ def chalk():
 def prepre():
     gymroom(); b = Bro((0, 0, 0), 0); t_ = tub(b.arms[-1]["hd"]); t_.location = (0, -0.20, 0.05); t_.scale = (0.8,) * 3
     def anim(t, d):
-        j = abs(math.sin(t * 8)); b.root.location.z = 0.05 * j; b.hand(-1, (-0.62, -0.72, 0.86), "fist", out=1.5); b.hand(1, (0.80, -0.55, 1.32 + 0.05 * j), "thumb"); b.talk(t, 0.0, d - 0.2, "grin", "scream"); b.face((0.12, 0.10), 0.0, (0, 0), 0.35, 0); b.head(nod=4 * math.sin(t * 12), tilt=5 * math.sin(t * 6)); cam((0, -4.1, 2.2), (0, 0, 2.05), 38)
+        j = abs(math.sin(t * 8)); b.root.location.z = 0.05 * j; b.hand(-1, (-0.42, -0.80, 0.80), "fist", out=1.8); b.hand(1, (0.80, -0.55, 1.32 + 0.05 * j), "thumb"); b.talk(t, 0.0, d - 0.2, "grin", "scream"); b.face((0.12, 0.10), 0.0, (0, 0), 0.35, 0); b.head(nod=4 * math.sin(t * 12), tilt=5 * math.sin(t * 6)); cam((0, -4.1, 2.2), (0, 0, 2.05), 38)
     return anim
 
 
@@ -378,10 +378,10 @@ def song():
 
 
 def film():
-    gymroom(party=True); C = [dict(skin="#8E5B3C", shirt="#F2F2F2", hair="#1C1410"), dict(skin="#F0C8A8", shirt="#2F6FA8", hair="#C9A23A"), dict(skin="#C48A62", shirt="#E2B33C", hair="#23170F"), dict(skin="#5E3B27", shirt="#58C26A", hair="#111111"), dict(skin="#E3AE88", shirt="#F0353B", hair="#6B4A2A")]
-    gs = [Guy((x, y, 0), r, **C[k], hat=None, vest=None, mustache=False, mouth="grin", brow=(0.08, 0.06), lid=0.2) for k, (x, y, r) in enumerate(((-0.92, 0, 8), (0.02, 0.35, 0), (0.95, 0, -8), (-0.48, 1.2, 0), (0.55, 1.2, 0)))]; fl = []
-    for g in gs:
-        h = g.arms[1]["hd"]; r = empty((0, -0.10, 0.10), h); rbox((0, 0, 0), (0.15, 0.03, 0.29), "#22262E", r, bevel=0.015); fl.append(ball((0.035, -0.022, 0.10), 0.030, "#FFFFFF", r, scale=(1, 0.4, 1), emit=14.0))
+    gymroom(party=False); C = [dict(skin="#8E5B3C", shirt="#F2F2F2", hair="#1C1410"), dict(skin="#F0C8A8", shirt="#2F6FA8", hair="#C9A23A"), dict(skin="#C48A62", shirt="#E2B33C", hair="#23170F"), dict(skin="#5E3B27", shirt="#58C26A", hair="#111111"), dict(skin="#E3AE88", shirt="#F0353B", hair="#6B4A2A")]
+    gs = [Guy((x, y, 0), r, **C[k], hat=None, vest=None, mustache=False, mouth="grin", brow=(0.08, 0.06), lid=0.2) for k, (x, y, r) in enumerate(((-0.86, 0, 8), (0.02, 0.35, 0), (0.88, 0, -8), (-0.48, 1.2, 0), (0.55, 1.2, 0)))]; fl = []
+    for k, g in enumerate(gs):
+        ball((0, 0.07, 0.445), 0.348, C[k]["hair"], g.neck, scale=(1.02, 1.0, 1.0)); ball((0.05 * (-1) ** k, -0.13, 0.63), 0.19, C[k]["hair"], g.neck, scale=(1.25, 0.8, 0.5)); h = g.arms[1]["hd"]; r = empty((0, -0.10, 0.10), h); rbox((0, 0, 0), (0.15, 0.03, 0.29), "#22262E", r, bevel=0.015); fl.append(ball((0.035, -0.022, 0.10), 0.030, "#FFFFFF", r, scale=(1, 0.4, 1), emit=14.0))
     def anim(t, d):
         for k, g in enumerate(gs):
             g.hand(1, (0.20, -0.46, 0.72 + 0.03 * math.sin(t * 7 + k)), "fist", out=1.2); g.hand(-1, (-0.40, -0.25, 0.75) if k % 2 else (-0.36, -0.1, 0.0), "open" if k % 2 else "fist", out=1.2); g.talk(t, 0, d if k in (1, 2) else 0, "grin", "scream"); g.face((0.10, 0.08), 0.1, (0.1, -0.2), 0, blink(t + k * 0.4, 1.7)); g.head(nod=5 + 3 * bounce(t + 0.05 * k)); show(fl[k], int(t * 9 + k * 1.7) % 4 == 0)
@@ -390,14 +390,15 @@ def film():
 
 
 def panini():
-    K, g, B, ps, b, kick = lying(party=True, bro=False); br = []
-    for z, y, s in ((2.02, -0.10, 1), (0.20, -0.35, -1)):
-        p = empty((0, y, z), rot=(R(38), 0, 0)); rbox((0, 0, 0), (1.35, 0.95, 0.20), "#D9973F", p, bevel=0.10); rbox((0, 0, -0.03 * s), (1.27, 0.88, 0.18), "#F6DDA8", p, bevel=0.08); [rbox((0, -0.30 + 0.20 * k, 0.098 * s), (1.1, 0.06, 0.03), "#7A4516", p, bevel=0.012) for k in range(4)]; br.append((p, z, s))
+    K, g, B, ps, b, kick = lying(bro=False); br = []
+    for c, w, l, s in (((0, 0.70, 0.80), 1.75, 1.75, -1), ((0, -0.20, 1.02), 1.12, 0.80, 1)):      # one slice behind you, one on top
+        p = empty(c, rot=(R(38), 0, 0)); rbox((0, 0, 0), (w, l, 0.18), "#C98A35", p, bevel=0.09); rbox((0, 0, 0.012), (w - 0.10, l - 0.10, 0.18), "#F2CE8B", p, bevel=0.08); [rbox((0, l * (-0.33 + 0.22 * k), 0.098), (w - 0.22, 0.06, 0.03), "#7A4516", p, bevel=0.012) for k in range(4)]; br.append((p, Vector(c), s))
+    ch = rbox((0, -0.16, 0.93), (1.2, 0.84, 0.05), "#FFC93A", None, rot=(R(38), 0, 0), bevel=0.02); lt = [ball((-0.55 + 0.157 * k, -0.52 - 0.02 * (k % 2), 0.60), 0.10, "#5DBB4A", None, scale=(1.1, 0.5, 0.45)) for k in range(8)]
     def anim(t, d):
-        kick(t, 1.1); u = ease((t - d * 0.42) / 0.16)
-        for p, z, s in br:
-            p.location.z = z + s * 2.6 * (1 - u) - s * 0.05 * abs(math.sin(t * 9)) * u
-        g.mouth("scream"); g.face((0.11, 0.02), 0, (0, 0.5), 0.3, 0); g.head(nod=16, turn=9 * math.sin(t * 13)); cam((0, -4.3, 2.45), (0, 0.25, 1.22), 38)
+        kick(t, 0.9); u = ease((t - d * 0.42) / 0.16); n = Vector((0, -0.62, 0.79))
+        for p, c, s in br:
+            p.location = c + n * (3.0 * (1 - u) * (s > 0) + 0.02 * abs(math.sin(t * 9)) * u * s) + Vector((0, 0, -2.0 * (1 - u) * (s < 0)))
+        show(ch, u > 0.9); [show(o, u > 0.9) for o in lt]; g.mouth("scream"); g.face((0.11, 0.02), 0, (0, 0.35), 0.3, 0); g.head(nod=17, turn=9 * math.sin(t * 13)); cam((0, -4.4, 2.45), (0, 0.25, 1.25), 38)
     return anim
 
 
@@ -415,7 +416,7 @@ def gran(loc, rot):
 
 
 def granny():
-    K, g, B, ps, b, kick = lying(party=True, bud=True, shirt=False); o = gran((0.98, -0.30, 0), -24)
+    K, g, B, ps, b, kick = lying(party=False, bud=True, shirt=False); o = gran((0.98, -0.30, 0), -24)
     def anim(t, d):
         kick(t, 0.5); q = bounce(t); s_ = math.sin(math.pi * beat(t)); b.root.rotation_euler = (0, 0, R(160)); b.hand(1, (0.92, -0.35, 1.30 + 0.3 * s_), out=3.0); b.hand(-1, (-0.92, -0.35, 1.30 - 0.3 * s_), out=3.0); b.head(nod=12 * q)
         o.root.location.x = 0.86 + 0.9 * (1 - ease(t / 0.35)); o.talk(t, 0.15, d - 0.15); o.face((0.08, 0.03), 0.34, (-0.6, -0.5), 0, blink(t, 1.7)); o.head(turn=-18, nod=10, tilt=6); o.hand(-1, (-0.36, -0.44, 0.40), "open", rot=(20, -20, 0)); o.hand(1, (0.34, -0.2, 0.1)); g.mouth("flat" if t > d * 0.5 else "scream"); g.face((0.12, 0.03), 0, (0.7 * ease(t / 0.4), 0.4), 0, 0); g.head(nod=14, turn=24 * ease(t / 0.4)); cam((0.22, -4.9, 2.25), (0.22, 0.5, 1.50), 38)
@@ -423,7 +424,7 @@ def granny():
 
 
 def curl():
-    K, g, B, ps, b, kick = lying(party=True, bud=True, shirt=False); o = gran((0.86, -0.75, 0), -10)
+    K, g, B, ps, b, kick = lying(party=False, bud=True, shirt=False); o = gran((0.86, -0.75, 0), -10)
     def anim(t, d):
         u = ease((t - 0.10) / 0.28); reps = 0.5 - 0.5 * math.cos(max(0, t - 0.45) * 7.5); q = bounce(t); s_ = math.sin(math.pi * beat(t)); kick(t, 0.0)
         hz = 0.32 + 0.80 * u * (1 - 0.55 * reps) if t > 0.45 else 0.32 + 0.80 * u; o.hand(-1, (-0.46, -0.44, hz), "fist", out=1.6); w = o.body.matrix_world @ Vector((-0.46, -0.50, hz)); B.location = Vector((0, -0.02, 1.33)).lerp(K.matrix_world.inverted() @ w, u); B.rotation_euler = (0, R(3 * math.sin(t * 5)), 0)
@@ -439,7 +440,7 @@ OUT_AT = 0.30
 def dude():
     gymroom(); b = Bro((0, 0, 0), 0, bud=True, shirt=False); b2 = empty((0, 0, 0), b.arms[-1]["hd"]); ball((0, -0.10, 0.09), 0.040, "#FFFFFF", b2, scale=(0.75, 1, 1), rough=0.2); aim(rod(0.018, "#FFFFFF", b2, rough=0.2), (0, -0.11, 0.09), (0, -0.125, -0.03))
     def anim(t, d):
-        on = t < OUT_AT; u = ease((t - OUT_AT) / 0.25); show(b.bud, on); show(b2, not on); b.hand(-1, Vector((-0.50, -0.20, 1.50)).lerp(Vector((-0.78, -0.62, 1.10)), u), "fist", out=1.8); b.hand(1, Vector((0.95, -0.2, 0.4)).lerp(Vector((0.80, -0.62, 1.05)), u), "open", rot=(0, 20, 0)); b.talk(t, OUT_AT, d - 0.15, "grin", "scream"); b.face((0.12, 0.09), 0.0, (0, -0.35), 0, 0); b.head(nod=9 + 4 * math.sin(t * 9), tilt=5); cam((0, -3.9 + 0.2 * t / d, 2.30), (0, 0, 2.10), 38)
+        on = t < OUT_AT; u = ease((t - OUT_AT) / 0.25); show(b.bud, on); show(b2, not on); b.hand(-1, Vector((-0.50, -0.20, 1.50)).lerp(Vector((-0.55, -0.74, 1.16)), u), "fist", out=1.8); b.hand(1, Vector((0.95, -0.2, 0.4)).lerp(Vector((0.55, -0.74, 1.10)), u), "open", rot=(0, 20, 0)); b.talk(t, OUT_AT, d - 0.15, "grin", "scream"); b.face((0.12, 0.09), 0.0, (0, -0.35), 0, 0); b.head(nod=9 + 4 * math.sin(t * 9), tilt=5); cam((0, -3.9 + 0.2 * t / d, 2.30), (0, 0, 2.10), 38)
     return anim
 
 
@@ -462,7 +463,7 @@ def ceiling():
 
 def noodles():
     """your arms are done for today"""
-    gymroom(); b = Bro((0.55, 0.55, 0), -14, shirt=False); g = Guy((-0.62, -0.1, 0), 12, **KIDG); D = []
+    gymroom(); b = Bro((0.55, 0.55, 0), -14, shirt=False); g = Guy((-0.56, -0.1, 0), 12, **KIDG); D = []
     for q in (-1, 1):
         a = g.arms[q]; [show(a[k], False) for k in ("up", "lo", "el", "fist", "th")]; hd = a["hd"]; D.append((q, [rod(0.078, KID["shirt"], g.body) for _ in range(6)], [ball((0, 0, 0), 0.078, KID["shirt"], g.body) for _ in range(6)], hd, a["sh"]))
     def anim(t, d):
@@ -478,7 +479,7 @@ def noodles():
 def legday():
     gymroom(); b = Bro((0, 0, 0), 0, shirt=False)
     def anim(t, d):
-        b.hand(-1, (-0.95, -0.2, 0.3)); u = snap(t / 0.2); b.hand(1, Vector((0.95, -0.2, 0.3)).lerp(Vector((0.42, -0.36, 1.58)), u), "open", out=2.4); b.talk(t, 0.05, d - 0.30, "flat", "scream"); b.face((0.02, 0.10), 0.12, (0.4, 0.5), 0, blink(t, 1.6)); b.head(tilt=11, turn=6); cam((0, -3.7, 2.35), (0, 0, 2.10), 38)
+        b.hand(-1, (-0.95, -0.2, 0.3)); u = snap(t / 0.2); b.hand(1, Vector((0.95, -0.2, 0.3)).lerp(Vector((0.50, -0.06, 1.82)), u), "open", out=3.0); b.talk(t, 0.05, d - 0.30, "flat", "scream"); b.face((0.02, 0.10), 0.12, (0.4, 0.5), 0, blink(t, 1.6)); b.head(tilt=11, turn=6); cam((0, -3.7, 2.35), (0, 0, 2.10), 38)
     return anim
 
 
@@ -486,9 +487,9 @@ def legs():
     """the camera goes down"""
     gymroom(); b = Bro((0, 0, 0), 0, shirt=False); g = Guy((-1.12, -0.15, 0), 34, **KIDG)
     def anim(t, d):
-        f = ease((t - 0.62) / 0.20) ** 1.4; b.pants.location.z = 0.80 - 0.60 * f; b.pants.scale = (1 + 0.12 * f, 1 + 0.12 * f, 1 - 0.80 * f)
+        f = ease((t - 0.62) / 0.20) ** 1.4; b.pants.location.z = 0.80 - 0.69 * f; b.pants.scale = (1 + 0.12 * f, 1 + 0.12 * f, 1 - 0.80 * f)
         u = ease((t - 0.10) / 0.55); w = math.sin(t * 6); b.hand(-1, (-0.95, -0.2, 0.3)); b.hand(1, (0.95, -0.2, 0.3)); b.mouth("grin"); b.face((0.07, 0.05), 0.30, (0, 0), 0.4, blink(t, 1.2)); b.head(tilt=5 * w); [setattr(b.root, "rotation_euler", (0, R(1.6 * w), 0))]
-        v = t > 1.45; g.mouth("flat"); g.face((0.10, 0.03), 0.12, (0.5, -0.8) if not v else (-0.45, 0), 0, 0); g.head(nod=16 if not v else 0, turn=20 if not v else -30); cam(Vector((0, -3.7, 2.35)).lerp(Vector((-0.30, -5.6, 1.10)), u), Vector((0, 0, 2.10)).lerp(Vector((-0.30, 0, 1.28)), u), 38 - 2 * u)
+        v = t > 1.45; g.mouth("flat"); g.face((0.10, 0.03), 0.12, (0.5, -0.8) if not v else (-0.45, 0), 0, 0); g.head(nod=16 if not v else 0, turn=20 if not v else -30); cam(Vector((0, -3.7, 2.35)).lerp(Vector((-0.34, -5.1, 0.95)), u), Vector((0, 0, 2.10)).lerp(Vector((-0.34, 0, 1.16)), u), 38 - 2 * u)
     return anim
 
 
