@@ -127,7 +127,7 @@ def clean(w):
     return re.sub(r"(?i)fuck", "f**k", re.sub(r"(?i)shit", "sh*t", w))
 
 
-COL = {"narrator": (1, 1, 1), "kid": (1, .88, .25), "boss": (1, .62, .35), "worker": (.55, .92, 1)}
+COL = {"narrator": (1, 1, 1), "kid": (1, .88, .25), "boss": (1, .62, .35), "worker": (.55, .92, 1), "guy": (1, 1, 1), "mom": (1, .66, .80), "cop": (.56, .74, 1), "hr": (.60, 1, .78)}
 
 
 def loud(wav, out, target=-14.0):
@@ -159,7 +159,7 @@ def main(name, silent, out, song_file, *swaps):
     for k, (who, text) in enumerate(J["lines"]):
         if not who:
             continue
-        y = fit(line(name, swap.get(who, who), k), Z["lines"][k][2] - Z["lines"][k][1] - .04); y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16 * snd.VOL.get(k, 1.0); t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
+        y = fit(line(name, swap.get(who, who), k), Z["lines"][k][2] - Z["lines"][k][1] - .04); y = getattr(snd, "FX", {}).get(k, lambda v: v)(y); y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16 * snd.VOL.get(k, 1.0); t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
         for t1, g in snd.GHOST.get(k, lambda sh: [])(sh):         # the same words again, heard through the music
             F(y, t1, g)
         for i, w in enumerate(ws):
