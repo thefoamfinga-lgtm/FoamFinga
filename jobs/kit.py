@@ -236,9 +236,12 @@ SH, T0 = {}, 0.0                    # set by render.py: every shot's (start, end
 BPM = 130.0
 
 
-def beat(t, drop="helicopter"):
+DROP = "helicopter"                 # the shot the drop of the song lands on
+
+
+def beat(t, drop=None):
     """how many beats of the song have gone by, counted from its drop"""
-    return (T0 + t - (SH[drop][0] if SH else 0.0)) * BPM / 60
+    return (T0 + t - (SH[drop or DROP][0] if SH else 0.0)) * BPM / 60
 
 
 def bounce(t):

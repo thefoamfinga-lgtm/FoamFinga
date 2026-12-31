@@ -68,16 +68,20 @@
    "Oh, totally. I love birds."
   ],
   [
-   "worker",
-   "Listen carefully. This is the emergency stop. It could save a life."
-  ],
-  [
    "guy",
    "It's your first day! So you put your AirPod in."
   ],
   [
+   "",
+   2.4
+  ],
+  [
    "kid",
    "Cool, cool. Love that."
+  ],
+  [
+   "worker",
+   "This is the emergency stop. It could save a life."
   ],
   [
    "boss",
@@ -122,10 +126,6 @@
   [
    "",
    0.8
-  ],
-  [
-   "",
-   0.0
   ],
   [
    "kid",

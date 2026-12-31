@@ -31,7 +31,7 @@ def main():
     for sid, s, e in T["shots"]:
         jobs += [(sid, f, f / FPS - s, e - s) for f in range(round(s * FPS), round(e * FPS))]
     if "--shot" in sys.argv:                                      # only the frames of one shot, e.g. --part 0/1 --shot riding
-        jobs = [j for j in jobs if j[0] == sys.argv[sys.argv.index("--shot") + 1]]
+        jobs = [j for j in jobs if j[0] in sys.argv[sys.argv.index("--shot") + 1].split(",")]
     lo, hi = len(jobs) * a // b, len(jobs) * (a + 1) // b; cur = None; by = {s[0]: s[3] for s in m.SHOTS}
     for sid, f, t, d in jobs[lo:hi]:
         if sid != cur:

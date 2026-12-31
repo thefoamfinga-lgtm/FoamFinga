@@ -36,10 +36,10 @@ def two_in_cab(bud):
 
 
 def safety():
-    w, g = two_in_cab(False); ph = phone(g.arms[-1]["hd"])
+    w, g = two_in_cab(True)                                       # he has the earbud in: only her mouth moves
     def anim(t, d):
         w.talk(t, 0.0, d - 0.15); w.face((-0.02, 0.06), 0.15, (0.45, 0), 0, blink(t, 2.1)); w.head(nod=5 * math.sin(t * 7), turn=14); w.hand(1, (0.34, -0.36, 0.14 + 0.05 * math.sin(t * 8)), "open", rot=(10, 50, 0)); w.hand(-1, (-0.36, -0.30, 0.44 + 0.05 * math.sin(t * 8 + 1)), "open", rot=(0, -20, 0))
-        g.hand(-1, (-0.20, -0.44, 0.42), "fist"); g.hand(1, (0.38, -0.15, 0.0)); g.mouth("grin"); g.face((0.075, 0.055), 0.45, (-0.15, -0.8), 0.3, blink(t, 2.6)); g.head(nod=9 + 4 * math.sin(t * 9), tilt=4); cam((0.02, -4.35 + 0.35 * ease(t / d), 1.80), (0.02, 0, 1.46), 38)
+        q = bounce(t); s_ = math.sin(math.pi * beat(t)); g.hand(-1, (-0.36, -0.26, 0.50 + 0.10 * s_), "fist", out=1.2); g.hand(1, (0.38, -0.26, 0.50 - 0.10 * s_), "fist", out=1.2); g.mouth("grin"); g.face((0.10, 0.08), 0.98 if t < d * 0.62 else 0.50, (-0.4, 0), 0.4, 0); g.head(nod=12 * q, tilt=8 * s_); g.root.location.z = -0.03 * q; cam((0.02, -4.35 + 0.35 * ease(t / d), 1.80), (0.02, 0, 1.46), 38)
     return anim
 
 
@@ -58,11 +58,19 @@ def cool():
 
 
 # ------------------------------------------------------------------ the radio
+def listen():
+    """her voice comes out of the boss's radio"""
+    a = radio()
+    def anim(t, d):
+        a(t, d); b = a.boss; b.mouth("flat"); b.hand(1, (0.40, -0.24, 0.98), "fist", out=1.5); b.face((-0.03, 0.06), 0.42, (0.5, 0.2), 0, blink(t, 1.6)); b.head(nod=5 * math.sin(t * 5), tilt=8, turn=4); cam((0.04, -3.4 + 0.3 * t / d, 1.78), (0.08, 0, 1.56), 38)
+    return anim
+
+
 def radio():
     day(); city(r0=34, keep=lambda x, y: y > 10); site(); mast(30, x=5.2, y=16, w=0.6); P, door = potty((1.05, 1.9, 0)); door.rotation_euler = (0, 0, R(-100)); b = Guy((-0.35, 0, 0), 10, **BOSS); walkie(b.arms[1]["hd"]); n = empty((-0.40, -0.10, 0.22), b.body, rot=(0, R(70), 0)); aim(rod(0.055, "#F1EDE2", n), (0, -0.28, 0), (0, 0.28, 0))
     def anim(t, d):
         b.hand(1, (0.24, -0.46, 0.74), "fist", out=1.2); b.hand(-1, (-0.36, -0.26, 0.16)); b.talk(t, 0.05, d - 0.2, "frown", "scream"); b.face((-0.04, 0.05), 0.35, (0.1, 0.5), 0, blink(t, 3)); b.head(nod=-8 + 4 * math.sin(t * 9), turn=4); cam((-0.02, -3.9 + 0.3 * t / d, 1.70), (0.05, 0, 1.46), 38)
-    return anim
+    anim.boss = b; return anim
 
 
 def radio_kid():
@@ -192,7 +200,7 @@ def letgo2():
     return anim
 
 
-TAGS = [("CRANE OPERATOR: DAY 1", "safety", "earbud"), ("SURGEON: DAY 1", "monday", "monday2")]
+TAGS = [("CRANE OPERATOR: DAY 1", "high", "safety"), ("SURGEON: DAY 1", "monday", "monday2")]
 
 
 def touch(f, t, sh, end):
@@ -216,8 +224,8 @@ def touch(f, t, sh, end):
 
 
 BLUR = {"riding", "helicopter", "flies", "vibing", "heard"}
-REST = {3: (0.0, 0.70), 4: (0.0, 0.05), 5: (0.0, 0.95), 6: (0.0, 0.10), 8: (0.0, 0.30), 11: (0.05, 0.40), 12: (0.0, 0.10), 13: (0.0, 0.30), 15: (0.0, 0.75), 16: (0.0, 0.05), 24: (0.0, 0.35), 26: (0.0, 0.75), 30: (0.95, 0.45), 32: (0.0, 1.40), 34: (0.0, 1.0)}
-SHOTS = [("lie", 0, 1, lie), ("rejected", 1, 0.52, rejected), ("interview", 1, 0.48, interview), ("ask", 2, 1, ask), ("birds", 3, 0.70, birds), ("stare", 3, 0.30, stare), ("safety", 4, 1, safety), ("high", 5, 0.36, high2), ("earbud", 5, 0.64, earbud), ("cool", 6, 1, cool), ("radio", 7, 1, radio), ("radio_kid", 8, 1, radio_kid),
-         ("pretty", 9, 1, pretty), ("comes_up", 10, 1, comes_up), ("boss_in_it", 11, 1, boss_in_it), ("putdown", 12, 1, putdown), ("thanks", 13, 0.60, thanks), ("wave", 13, 0.40, wave), ("searching", 14, 0.46, searching), ("faster", 14, 0.54, faster), ("helicopter", 15, 0.42, helicopter), ("riding", 15, 0.58, riding),
-         ("flyby", 16, 1, flyby), ("puzzle", 17, 1, puzzle), ("hired", 19, 1, hired), ("screaming", 20, 0.48, screaming), ("vibing", 20, 0.52, vibing), ("mom", 21, 1, kitchen(False)), ("call", 22, 1, calling(False)), ("mom2", 23, 1, kitchen(True)), ("call2", 24, 1, calling(True)), ("cop", 25, 1, cop), ("where", 26, 1, where),
+REST = {3: (0.0, 0.70), 4: (0.0, 0.95), 6: (0.0, 0.10), 7: (0.12, 0.10), 9: (0.0, 0.30), 12: (0.05, 0.40), 13: (0.0, 0.10), 14: (0.0, 0.30), 16: (0.0, 0.75), 17: (0.0, 0.05), 24: (0.0, 0.35), 26: (0.0, 0.75), 30: (0.95, 0.45), 32: (0.0, 1.40), 34: (0.0, 1.0)}
+SHOTS = [("lie", 0, 1, lie), ("rejected", 1, 0.52, rejected), ("interview", 1, 0.48, interview), ("ask", 2, 1, ask), ("birds", 3, 0.70, birds), ("stare", 3, 0.30, stare), ("high", 4, 0.36, high2), ("earbud", 4, 0.64, earbud), ("safety", 5, 1, safety), ("cool", 6, 1, cool), ("listen", 7, 1, listen), ("radio", 8, 1, radio), ("radio_kid", 9, 1, radio_kid),
+         ("pretty", 10, 1, pretty), ("comes_up", 11, 1, comes_up), ("boss_in_it", 12, 1, boss_in_it), ("putdown", 13, 1, putdown), ("thanks", 14, 0.60, thanks), ("wave", 14, 0.40, wave), ("searching", 15, 0.46, searching), ("faster", 15, 0.54, faster), ("helicopter", 16, 0.42, helicopter), ("riding", 16, 0.58, riding),
+         ("flyby", 17, 1, flyby), ("puzzle", 18, 1, puzzle), ("hired", 19, 1, hired), ("screaming", 20, 0.48, screaming), ("vibing", 20, 0.52, vibing), ("mom", 21, 1, kitchen(False)), ("call", 22, 1, calling(False)), ("mom2", 23, 1, kitchen(True)), ("call2", 24, 1, calling(True)), ("cop", 25, 1, cop), ("where", 26, 1, where),
          ("dontlet", 27, 1, dontlet), ("heard", 28, 1, heard), ("let_go", 29, 0.42, let_go), ("flies", 29, 0.58, flies), ("airout", 30, 1, airout), ("hr", 31, 1, hr), ("letgo2", 32, 1, letgo2), ("monday", 33, 1, hospital()), ("monday2", 34, 1, hospital(True))]

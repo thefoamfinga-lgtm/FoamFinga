@@ -11,9 +11,9 @@ def radio_voice(y):
     return np.tanh(hp(lp(y, 3400), 380) / (np.abs(y).max() + 1e-9) * 2.2)
 
 
-FX = {25: megaphone}
-VOL = {7: 1.05, 12: 1.15, 16: 1.25, 25: 1.1, 27: 1.15}
-GHOST = {4: lambda sh: [(sh["cool"][0] + .02, .7)], 12: lambda sh: [(sh["thanks"][0] + .1, .8), (sh["wave"][0] + .05, .8)], 27: lambda sh: [(sh["heard"][0] + .5, .8)]}
+FX = {7: radio_voice, 25: megaphone}
+VOL = {8: 1.05, 13: 1.15, 17: 1.25, 25: 1.1, 27: 1.15}
+GHOST = {7: lambda sh: [(sh["safety"][0] - .1, .45)], 13: lambda sh: [(sh["thanks"][0] + .1, .8), (sh["wave"][0] + .05, .8)], 27: lambda sh: [(sh["heard"][0] + .5, .8)]}
 CALL = .22                                                    # the song while he is on the phone
 
 
@@ -58,8 +58,8 @@ def score(F, X, sh, end, rec):
                 y[max(0, i):max(0, k)] = 0
         F(y, t, g)
     base.score(F2, X, sh, end, rec); L = lambda s: sh[s][1] - sh[s][0]; at = lambda s, u: sh[s][0] + u * L(s)
-    F(rec("wind", 1.0, 2.0, L("safety")), sh["safety"][0], .20); F(S.pop(66), sh["safety"][0] + .05, .3)
-    X(click(), sh["radio"][0], .5); X(click(), sh["radio"][1] - .10, .5); X(click(), sh["radio_kid"][0] + .02, .5); X(click(), sh["radio_kid"][1] - .14, .5)
+    F(rec("wind", 1.0, 2.0, L("safety")), sh["safety"][0], .20); 
+    X(click(), sh["listen"][0], .6); X(click(), sh["listen"][1] - .1, .6); X(click(), sh["radio"][1] - .10, .5); X(click(), sh["radio_kid"][0] + .02, .5); X(click(), sh["radio_kid"][1] - .14, .5)
     for p in crane2.PASS:
         X(whoosh(), sh["flyby"][0] + p - .28, .55)
     X(zap(600, 760, .10, .18), sh["puzzle"][0] + .10); X(S.glass(84, .8), at("hired", .5), .12); X(S.glass(88, .8), at("hired", .5) + .07, .12)
