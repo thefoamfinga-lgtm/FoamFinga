@@ -161,7 +161,7 @@ def main(name, voice, silent, out, song_file=None):
     m = __import__(name); tags = [(s, e_, pic([t], 62, (.08, .08, .1), edge=0, maxw=640, box=(1, .82, .16))) for t, s, e_ in m_tags(m, sh)]
     cap = cv2.VideoCapture(silent); fps = cap.get(5); frames = []
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", silent, "-vf", f"scale={W}:{HH}:flags=lanczos,unsharp=5:5:0.4", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
-    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{HH}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.2:LRA=11", "-ar", "48000", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{end:.3f}", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{HH}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.80:level=false,aresample=48000", "-ar", "48000", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{end:.3f}", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     k, fr = -1, None
     for i in range(int(end * FPS)):
         t = i / FPS
