@@ -44,4 +44,4 @@ Once the recordings are in (`git pull`), `python tools/scene_times.py ID OUT.png
 Save time: push the scripts and `lines.json` first and start `make.yml` right away. Reading five episodes takes about 15 minutes, drawing 15; drawing uses whatever is on `main` when it starts, so the drawings can be made and pushed meanwhile. Pushed too late? The drawing jobs fail; run it again.
 
 ## 7. Approve
-Look at `ID.png` and read `ID.txt`. For the good ones run `approve.yml` with their names: video to `floor-queue`, caption to `floor/queue.json`. `floor.yml` posts up to ten a day at 8:17 am Eastern; to use slots that are still free today, run it with `what=today`.
+Look at `ID.png` and read `ID.txt`. For the good ones run `approve.yml` with their names: video to `floor-queue`, caption to `floor/queue.json`. `floor.yml` schedules the day's posts at 8:17 am Eastern: **three a day** since 12/31 (`floor/config.json`; ten a day on a new account stopped the views). Do not post more than that by hand and do not change the number; finished videos simply wait their turn.

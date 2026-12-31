@@ -17,17 +17,28 @@ def test_slots_stay_in_the_window():
     assert set(CFG["slots"]) == set(P.DAYS)
     for s in CFG["slots"].values():
         m = [int(t[:2]) * 60 + int(t[3:]) for t in s]
-        assert len(m) == CFG["per_day"] == 10 and min(m) >= 600 and max(m) <= 1260 and all(b - a >= 55 for a, b in zip(m, m[1:]))
+        assert len(m) >= CFG["per_day"] and min(m) >= 600 and max(m) <= 1260 and all(b - a >= 55 for a, b in zip(m, m[1:]))
+
+
+TEN = dict(CFG, per_day=10, slots={d: ["10:15", "11:30", "12:45", "14:00", "15:15", "16:30", "17:45", "19:00", "20:00", "20:55"] for d in CFG["slots"]})
 
 
 def test_ten_a_day_no_repeats():
     now, q = datetime(2026, 12, 29, 8, 17, tzinfo=P.ET), [{"id": f"e{k}"} for k in range(13)]
-    jobs = P.plan(CFG, q, [], now)
+    jobs = P.plan(TEN, q, [], now)
     assert [e["id"] for _, e in jobs] == [f"e{k}" for k in range(10)]
     done = [dict(id=e["id"], due=w.isoformat()) for w, e in jobs]
-    assert P.plan(CFG, q, done, now) == []                       # a second run the same day adds nothing
-    jobs = P.plan(CFG, q, done, now.replace(day=30))
+    assert P.plan(TEN, q, done, now) == []                       # a second run the same day adds nothing
+    jobs = P.plan(TEN, q, done, now.replace(day=30))
     assert [(w.strftime("%H:%M"), e["id"]) for w, e in jobs] == [("10:15", "e10"), ("15:15", "e11"), ("20:55", "e12")]      # few videos: over the whole day
+
+
+def test_never_more_than_per_day():
+    now, q = datetime(2026, 12, 31, 8, 17, tzinfo=P.ET), [{"id": f"e{k}"} for k in range(13)]
+    jobs = P.plan(CFG, q, [], now)
+    assert len(jobs) == CFG["per_day"]
+    done = [dict(id=e["id"], due=w.isoformat()) for w, e in jobs]
+    assert P.plan(CFG, q, done, now) == [] == P.plan(CFG, q, done, now.replace(hour=14))
 
 
 def test_youtube_is_scheduled_and_off_by_default():
