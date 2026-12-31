@@ -1,0 +1,92 @@
+{
+ "place": "JAMES WATSON",
+ "year": "1920",
+ "search": "bluebeard watson 1920",
+ "caption": "His bag was full of blank paper. Every page was signed by a woman. Los Angeles, 1920.\n\nA true story. Look up Bluebeard Watson.\n\n#bluebeardwatson #losangeles #california #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "watson",
+  "first": "JAMES",
+  "last": "WATSON",
+  "where": "LOS ANGELES, 1920",
+  "color": [
+   0.3,
+   0.5,
+   1.0
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "James Watson. Los Angeles, 1920.",
+   "say": "James Watson. Los Angeles. Nineteen twenty."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "Your husband has a black bag. You're not allowed to open it.",
+   "key": "a black bag"
+  },
+  {
+   "line": "It's full of blank paper. Every page is already signed by a woman.",
+   "key": "signed by a woman"
+  },
+  {
+   "line": "It's 1920 in Los Angeles. You just got married again. He's polite. He writes poems.",
+   "key": "married again",
+   "say": "It's nineteen twenty in Los Angeles. You just got married again. He's polite. He writes poems."
+  },
+  {
+   "line": "But every few weeks he's gone. He's a secret agent, he says.",
+   "key": "a secret agent"
+  },
+  {
+   "line": "You think there's another woman. So you hire a detective.",
+   "key": "another woman"
+  },
+  {
+   "line": "He waits until your husband leaves. Then he opens the bag.",
+   "key": "opens the bag"
+  },
+  {
+   "line": "There's jewelry in it. And marriage papers. A lot of them.",
+   "key": "marriage papers"
+  },
+  {
+   "line": "You're not his only wife. He thinks he married nineteen women in three years.",
+   "key": "nineteen women"
+  },
+  {
+   "line": "He found them with an ad in the paper. Then he took them on a trip. Some never came home.",
+   "key": "Some never came home"
+  },
+  {
+   "line": "The police arrest him for having too many wives. Then he starts to talk.",
+   "key": "too many wives"
+  },
+  {
+   "line": "He says he killed seven of them. He shows the police a grave in the desert.",
+   "key": "seven of them"
+  },
+  {
+   "line": "And the signed pages? That's how a dead wife could still write letters.",
+   "key": "a dead wife could still write letters"
+  },
+  {
+   "line": "Her family thought she was fine.",
+   "key": "she was fine"
+  },
+  {
+   "line": "He got life in prison. You said later that you would have been next.",
+   "key": "you would have been next"
+  },
+  {
+   "line": "Look up Bluebeard Watson.",
+   "key": "Bluebeard Watson",
+   "end": true
+  }
+ ]
+}

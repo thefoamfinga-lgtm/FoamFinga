@@ -1,0 +1,88 @@
+{
+ "place": "THE MAD BUTCHER",
+ "year": "1936",
+ "search": "mad butcher of cleveland",
+ "caption": "100,000 people looked at his face. Nobody knew his name. Cleveland, 1936.\n\nA true story. Look up the Mad Butcher of Cleveland.\n\n#madbutcher #cleveland #ohio #eliotness #unsolved #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "butcher",
+  "first": "THE MAD",
+  "last": "BUTCHER",
+  "where": "CLEVELAND, 1936",
+  "color": [
+   0.98,
+   0.16,
+   0.1
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "The Mad Butcher. Cleveland, 1936.",
+   "say": "The Mad Butcher. Cleveland. Nineteen thirty-six."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "There's a man's face at the fair. It's made of plaster and the eyes are closed.",
+   "key": "made of plaster"
+  },
+  {
+   "line": "A hundred thousand people look at him. Nobody knows who he is.",
+   "key": "Nobody knows"
+  },
+  {
+   "line": "It's 1936 in Cleveland. You lost your job. You live in a hut by the railroad tracks.",
+   "key": "in a hut",
+   "say": "It's nineteen thirty-six in Cleveland. You lost your job. You live in a hut by the railroad tracks."
+  },
+  {
+   "line": "In June they find a dead man by the tracks. He's already the fourth one.",
+   "key": "the fourth one"
+  },
+  {
+   "line": "He has no papers. But he has six tattoos. One says Helen and Paul.",
+   "key": "Helen and Paul"
+  },
+  {
+   "line": "Somebody must miss him. So they make a cast of his face and take it to the fair.",
+   "key": "a cast of his face"
+  },
+  {
+   "line": "Nobody comes. And they keep finding more people.",
+   "key": "finding more people"
+  },
+  {
+   "line": "Eliot Ness is in charge now. He's the man who went after Al Capone.",
+   "key": "Eliot Ness"
+  },
+  {
+   "line": "Two years later there are twelve dead. Ten of them have no name.",
+   "key": "no name"
+  },
+  {
+   "line": "They think most of them lived in huts like yours. So Ness burns them all down.",
+   "key": "burns them all down"
+  },
+  {
+   "line": "After that the murders stop. But he never catches the killer.",
+   "key": "never catches"
+  },
+  {
+   "line": "He thinks it was a doctor. For years that man sends him postcards.",
+   "key": "postcards"
+  },
+  {
+   "line": "And the man with the tattoos? They're testing his DNA. He still has no name.",
+   "key": "still has no name"
+  },
+  {
+   "line": "Look up the Mad Butcher of Cleveland.",
+   "key": "the Mad Butcher of Cleveland",
+   "end": true
+  }
+ ]
+}

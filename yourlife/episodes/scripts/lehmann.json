@@ -1,0 +1,93 @@
+{
+ "place": "CHRISTA LEHMANN",
+ "year": "1954",
+ "search": "christa lehmann worms",
+ "caption": "She saved the chocolate for later. That saved her life. Germany, 1954.\n\nA true story. Look up Christa Lehmann.\n\n#christalehmann #germany #1950s #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "lehmann",
+  "first": "CHRISTA",
+  "last": "LEHMANN",
+  "where": "GERMANY, 1954",
+  "color": [
+   1.0,
+   0.3,
+   0.56
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Christa Lehmann. Germany, 1954.",
+   "say": "Christa Lehmann. Germany. Nineteen fifty-four."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "Your daughter's best friend gives you a chocolate. You save it for later.",
+   "key": "save it for later"
+  },
+  {
+   "line": "That's the only reason you're still alive.",
+   "key": "still alive"
+  },
+  {
+   "line": "It's 1954 in Germany. You live with your daughter Annie. Her husband died in the war.",
+   "key": "Annie",
+   "say": "It's nineteen fifty-four in Germany. You live with your daughter Annie. Her husband died in the war."
+  },
+  {
+   "line": "Her friend Christa is a widow too. They go dancing together. You don't trust her.",
+   "key": "don't trust her"
+  },
+  {
+   "line": "One Sunday Christa brings chocolates. She really wants you to eat yours.",
+   "key": "eat yours"
+  },
+  {
+   "line": "The next day Annie finds it. It's so bitter that she spits it out. The dog eats the rest.",
+   "key": "The dog"
+  },
+  {
+   "line": "A little later both of them are dead.",
+   "key": "both of them"
+  },
+  {
+   "line": "The doctor sees the dead dog. That's why he calls the police.",
+   "key": "the dead dog"
+  },
+  {
+   "line": "It's a new poison for insects. Nobody has ever found it in a person before.",
+   "key": "poison for insects"
+  },
+  {
+   "line": "Now they dig up Christa's husband. The doctor had called it a stomach ulcer.",
+   "key": "Christa's husband"
+  },
+  {
+   "line": "They dig up his father too. He had dropped dead on his bicycle.",
+   "key": "his father"
+  },
+  {
+   "line": "It was the same poison every time.",
+   "key": "the same poison"
+  },
+  {
+   "line": "Christa confesses. The chocolate was never meant for Annie. It was meant for you.",
+   "key": "meant for you"
+  },
+  {
+   "line": "She got life in prison. After 23 years they let her out with a new name.",
+   "key": "a new name",
+   "say": "She got life in prison. After twenty-three years they let her out with a new name."
+  },
+  {
+   "line": "Look up Christa Lehmann.",
+   "key": "Christa Lehmann",
+   "end": true
+  }
+ ]
+}

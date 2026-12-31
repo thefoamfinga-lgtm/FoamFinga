@@ -1,0 +1,93 @@
+{
+ "place": "VASILI KOMAROFF",
+ "year": "1923",
+ "search": "wolf of moscow komaroff",
+ "caption": "They only ever found the sacks on Thursdays and Saturdays. Moscow, 1923.\n\nA true story. Look up the Wolf of Moscow.\n\n#wolfofmoscow #vasilikomaroff #moscow #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "komaroff",
+  "first": "VASILI",
+  "last": "KOMAROFF",
+  "where": "MOSCOW, 1923",
+  "color": [
+   1.0,
+   0.74,
+   0.2
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Vasili Komaroff. Moscow, 1923.",
+   "say": "Vasili Komaroff. Moscow. Nineteen twenty-three."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "Every Thursday and every Saturday somebody in this city finds a sack with a body in it.",
+   "key": "Every Thursday and every Saturday"
+  },
+  {
+   "line": "The police don't understand why it's always those two days.",
+   "key": "always those two days"
+  },
+  {
+   "line": "It's 1923 in Moscow. You're a farmer. You've come to the city to buy a horse.",
+   "key": "to buy a horse",
+   "say": "It's nineteen twenty-three in Moscow. You're a farmer. You've come to the city to buy a horse."
+  },
+  {
+   "line": "The horse market is open on Wednesday and Friday.",
+   "key": "Wednesday and Friday"
+  },
+  {
+   "line": "A friendly man called Vasili has a cheap one. He needs the money, he says.",
+   "key": "a cheap one"
+  },
+  {
+   "line": "It's at his house. First he pours you a vodka to celebrate.",
+   "key": "a vodka"
+  },
+  {
+   "line": "You never see the horse.",
+   "key": "never see the horse"
+  },
+  {
+   "line": "In the morning there's another sack. There are oats at the bottom.",
+   "key": "oats"
+  },
+  {
+   "line": "So the police look for a man with a horse. One is always at the market and never sells. But he always has money.",
+   "key": "never sells"
+  },
+  {
+   "line": "They knock on his door. They say they're looking for illegal vodka.",
+   "key": "They knock"
+  },
+  {
+   "line": "He jumps out of the window. In the hay they find the last farmer.",
+   "key": "In the hay"
+  },
+  {
+   "line": "He admitted to thirty-three. An awfully easy job, he called it.",
+   "key": "thirty-three"
+  },
+  {
+   "line": "All of them just wanted a horse.",
+   "key": "wanted a horse"
+  },
+  {
+   "line": "His wife had washed the floors. They were both executed in 1923.",
+   "key": "washed the floors",
+   "say": "His wife had washed the floors. They were both executed in nineteen twenty-three."
+  },
+  {
+   "line": "Look up the Wolf of Moscow.",
+   "key": "the Wolf of Moscow",
+   "end": true
+  }
+ ]
+}

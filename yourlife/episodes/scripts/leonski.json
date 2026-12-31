@@ -1,0 +1,92 @@
+{
+ "place": "EDDIE LEONSKI",
+ "year": "1942",
+ "search": "brownout strangler",
+ "caption": "He didn't want her money. He wanted her voice. Melbourne, 1942.\n\nA true story. Look up the Brownout Strangler.\n\n#brownoutstrangler #melbourne #australia #ww2 #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "leonski",
+  "first": "EDDIE",
+  "last": "LEONSKI",
+  "where": "MELBOURNE, 1942",
+  "color": [
+   0.08,
+   0.92,
+   0.74
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Eddie Leonski. Melbourne, 1942.",
+   "say": "Eddie Leonski. Melbourne. Nineteen forty-two."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "The man who walks you home tonight doesn't want your money.",
+   "key": "walks you home"
+  },
+  {
+   "line": "He wants your voice.",
+   "key": "your voice"
+  },
+  {
+   "line": "It's 1942 in Melbourne. There's a war on. The street lights are turned down so the bombers can't see the city.",
+   "key": "turned down",
+   "say": "It's nineteen forty-two in Melbourne. There's a war on. The street lights are turned down so the bombers can't see the city."
+  },
+  {
+   "line": "The city is full of American soldiers. You meet one at dinner. He's blond and he smiles a lot.",
+   "key": "American soldiers"
+  },
+  {
+   "line": "On the way home you sing into his ear.",
+   "key": "you sing"
+  },
+  {
+   "line": "In the morning they find you on your own doorstep.",
+   "key": "your own doorstep"
+  },
+  {
+   "line": "You're the second one. The first was six days ago. Her purse was still there.",
+   "key": "the second one"
+  },
+  {
+   "line": "Nine days later it rains. A third woman shares her umbrella with a soldier.",
+   "key": "her umbrella"
+  },
+  {
+   "line": "That night one of them comes back to the camp covered in mud.",
+   "key": "covered in mud"
+  },
+  {
+   "line": "His friend already knows. Eddie told him. I killed, he said. I killed.",
+   "key": "I killed"
+  },
+  {
+   "line": "The muddy clothes are still in his tent. He's twenty-four.",
+   "key": "in his tent"
+  },
+  {
+   "line": "The police ask him why.",
+   "key": "why"
+  },
+  {
+   "line": "She had a lovely voice, he says. I wanted that voice.",
+   "key": "I wanted that voice"
+  },
+  {
+   "line": "The Americans put him on trial. He was hanged in November.",
+   "key": "hanged in November"
+  },
+  {
+   "line": "Look up the Brownout Strangler.",
+   "key": "the Brownout Strangler",
+   "end": true
+  }
+ ]
+}
