@@ -1,0 +1,33 @@
+name: post a cartoon
+on:
+  workflow_dispatch:
+    inputs:
+      what: {description: "look, or: now ID ID", default: look}
+permissions:
+  contents: write
+concurrency:
+  group: floor
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Post through Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
+          TIKTOK_POST_NOW: "1"
+          TIKTOK_AI_LABEL: "0"       # a cartoon, nobody real
+          PYTHONUNBUFFERED: "1"
+          WHAT: ${{ inputs.what }}
+        run: python jobs/post.py $WHAT
+      - name: Save what was posted
+        if: always()
+        run: |
+          git config user.name "foam-finger-bot"; git config user.email "actions@users.noreply.github.com"
+          git add history/jokes.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Cartoons posted" && git pull --rebase -q && git push)
