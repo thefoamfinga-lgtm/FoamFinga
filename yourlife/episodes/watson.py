@@ -86,7 +86,7 @@ def trip(c, t, d):
     u = S.ease((t - d * 0.38) / 0.5); x = 250 + 400 * S.ease((t - d * 0.40) / (d * 0.58)); X.black_car(c, x, 1240, 0.80)
     if u < 1:
         c.save(); c.translate(0, -1500 * u); c.translate(540, 850); c.rotate(-0.03); shape(c, [(-360, -480), (360, -476), (356, 500), (-364, 496)], g(0.90), 10, smooth=False); KT.text(c, "PERSONAL", 0, -380, 74, g(0.06), "Courier Prime", bold=True); shape(c, [(-300, -310), (300, -310), (300, 190), (-300, 190)], None, 11, smooth=False)
-        for k, (l, z) in enumerate((("OBJECT", 130), ("MATRIMONY.", 116), ("Gentleman has", 58), ("nice bank account", 58))):
+        for k, (l, z) in enumerate((("OBJECT", 130), ("MATRIMONY.", 116), ("Gentleman has", 50), ("nice bank account", 50))):
             KT.text(c, l, 0, (-180, -40, 60, 134)[k], z, g(0.03), "Anton" if k < 2 else "Courier Prime", bold=k > 1)
         for q in range(6):
             brush(c, [(-300, 250 + q * 36), (0, 251 + q * 36), (300 - 90 * (q % 2), 250 + q * 36)], 7, g(0.5), taper=0.02)
