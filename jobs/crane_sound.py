@@ -16,7 +16,7 @@ def zap(f0, f1, d, g=1.0):
 
 
 DROP_AT, BAR = 32 * 60 / 130, 4 * 60 / 130                    # the song's big drop: beat 32 at 130 beats a minute
-FAINT, FULL = .055, .92
+FAINT, FULL = .055, .80
 VOL = {8: 1.15, 13: 1.15}
 GHOST = {8: lambda sh: [(sh["thanks"][0] + .1, .8), (sh["wave"][0] + .05, .8)], 13: lambda sh: [(sh["heard"][0] + .5, .8)]}
 
@@ -63,7 +63,7 @@ def score(F, X, sh, end, rec):
             y = rec("scream_raw", r, 0, max(.3, L(x) - d)); F(y, sh[x][0] + d, .24 if x == "screaming" else .10)
     F(rec("scream_raw", 1.1), sh["vibing"][0] + .1, .5)
     X(rec("thunk", .8), at("let_go", .33), .9); X(rec("snap"), at("let_go", .58), .7)
-    a = sh["flies"][0]; n = L("flies") * .7; X(zap(1900, 240, n, .20), a); y = rec("scream_fall", 1.0, 0, n); F(y * np.linspace(1, .05, len(y)), a, 1.0); X(S.glass(96, 1.2), a + n + .2, .35)
+    a = sh["flies"][0]; n = L("flies") * .7; X(zap(1900, 240, n, .10), a); y = rec("scream_fall", 1.0, 0, n); F(y * np.linspace(1, .05, len(y)), a, .6); X(S.glass(96, 1.2), a + n + .2, .35)
     w = sh["airout"][0]; k = w + crane.OUT_AT; X(S.pop(52), k, .6); F(rec("wind", 1.0, 3.0, L("airout")), w, .34); F(rec("low_blast", 1.0, 0, 1.0), k + .20, .16); F(alarm(sh["airout"][1] - k - .55), k + .55, .30); F(rec("scream_raw", 1.0), k + .8, .035); F(zap(1500, 2100, .05, .22), at("airout", .90))
     e = at("monday2", crane.UNPLUG); t = sh["monday"][0] + .2
     while t < e:

@@ -165,7 +165,7 @@ def main(name, silent, out, song_file):
         g[int(a * SR):int(b * SR)] = 1
     f = int(.03 * SR); c = np.cumsum(np.r_[np.zeros(f), g]); g = (c[f:] - c[:-f]) / f; fx = fx * (1 - g) + lp(fx, 380) * .40 * g          # earbud in: the world is dull and far away
     e = np.convolve(np.abs(vo), np.ones(int(.12 * SR)) / int(.12 * SR), "same"); q = np.clip(e / .06, 0, 1)
-    mix = vo + mu * (1 - .55 * q) + (fx + hi) * (1 - .25 * q); mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR)); raw, wav = Path(out).with_suffix(".raw.wav"), Path(out).with_suffix(".wav"); sf.write(raw, np.stack([mix, mix], 1) / max(1, np.abs(mix).max() / .98), SR, subtype="PCM_24"); loud(raw, wav); raw.unlink()
+    mix = vo + mu * (1 - .50 * q) + (fx + hi) * (1 - .25 * q); mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR)); raw, wav = Path(out).with_suffix(".raw.wav"), Path(out).with_suffix(".wav"); sf.write(raw, np.stack([mix, mix], 1) / max(1, np.abs(mix).max() / .98), SR, subtype="PCM_24"); loud(raw, wav); raw.unlink()
     # ---- picture
     m = __import__(name); tags = [(s, e_, pic([t], 62, (.08, .08, .1), edge=0, maxw=640, box=(1, .82, .16))) for t, s, e_ in m_tags(m, sh)]
     cap = cv2.VideoCapture(silent); fps = cap.get(5); frames = []
