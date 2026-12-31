@@ -121,8 +121,8 @@ def stare():
 
 # ------------------------------------------------------------------ the earbud
 def ins():
-    """when the earbud goes in: on a bar line of the song, seen from its drop"""
-    a, b = kit.SH["earbud"]; bar = 4 * 60 / BPM; h = kit.SH["helicopter"][0]; return h - round((h - (a + 0.60 * (b - a))) / bar) * bar
+    """when the earbud goes in: on a strong beat of the song, seen from its drop"""
+    a, b = kit.SH["earbud"]; bar = 2 * 60 / BPM; h = kit.SH["helicopter"][0]; return h - round((h - (a + 0.60 * (b - a))) / bar) * bar
 
 
 def earbud():
@@ -424,7 +424,7 @@ def touch(f, t, sh, end):
 
 BLUR = {"riding", "helicopter", "flies", "vibing", "heard"}
 # extra quiet per line: (before, after) in seconds
-REST = {3: (0.0, 0.75), 4: (0.0, 0.55), 7: (0.05, 0.45), 8: (0.0, 0.10), 9: (0.0, 0.35), 11: (0.0, 0.3), 16: (0.95, 1.0), 18: (0.0, 1.0)}
+REST = {3: (0.0, 0.75), 4: (0.0, 0.95), 7: (0.05, 0.45), 8: (0.0, 0.10), 9: (0.0, 0.35), 11: (0.0, 0.85), 16: (0.95, 1.0), 18: (0.0, 1.0)}
 SHOTS = [("lie", 0, 1, lie), ("rejected", 1, 0.52, rejected), ("interview", 1, 0.48, interview), ("ask", 2, 1, ask), ("birds", 3, 0.70, birds), ("stare", 3, 0.30, stare), ("high", 4, 0.36, high), ("earbud", 4, 0.64, earbud), ("pretty", 5, 1, pretty), ("comes_up", 6, 1, comes_up), ("boss_in_it", 7, 1, boss_in_it),
          ("putdown", 8, 1, putdown), ("thanks", 9, 0.60, thanks), ("wave", 9, 0.40, wave), ("searching", 10, 0.46, searching), ("faster", 10, 0.54, faster), ("helicopter", 11, 0.42, helicopter), ("riding", 11, 0.58, riding), ("screaming", 12, 0.48, screaming), ("vibing", 12, 0.52, vibing), ("dontlet", 13, 1, dontlet), ("heard", 14, 1, heard),
          ("let_go", 15, 0.42, let_go), ("flies", 15, 0.58, flies), ("airout", 16, 1, airout), ("monday", 17, 1, hospital()), ("monday2", 18, 1, hospital(True))]

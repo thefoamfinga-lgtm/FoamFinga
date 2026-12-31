@@ -3,7 +3,7 @@ The recorded sounds are the CC0 ones in yourlife/sfx (see CREDITS.md there)."""
 import json, math, re, subprocess
 from pathlib import Path
 import cairocffi as cairo, cv2, numpy as np, soundfile as sf
-from cut import H, ROOT, SR, line, plan
+from cut import H, ROOT, SR, line
 from loops import sound as S
 S.SR = SR
 W, HH, FPS = 1080, 1920, 30
@@ -137,7 +137,7 @@ def loud(wav, out, target=-14.0):
 
 
 def main(name, silent, out, song_file):
-    J = json.loads((H / f"{name}.json").read_text()); Z0 = json.loads((H / f"{name}.times.json").read_text()); Z = plan(name); src = {s: (a, b) for s, a, b in Z0["shots"]}      # Z0 = the timing the frames were drawn with
+    J = json.loads((H / f"{name}.json").read_text()); Z0 = json.loads((H / f"{name}.times.json").read_text()); Z = Z0; src = {s: (a, b) for s, a, b in Z0["shots"]}      # Z0 = the timing the frames were drawn with
     sh = {s: (a, b) for s, a, b in Z["shots"]}; end = Z["lines"][-1][2]; N = int(end * SR); vo, fx, hi = np.zeros(N), np.zeros(N), np.zeros(N); caps = []
     import kit; kit.SH.clear(); kit.SH.update(sh); snd = __import__(name + "_sound")
     def adder(tr):
@@ -150,7 +150,7 @@ def main(name, silent, out, song_file):
     for k, (who, text) in enumerate(J["lines"]):
         if not who:
             continue
-        y = line(name, who, k); y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16 * snd.VOL.get(k, 1.0); t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
+        y = line(name, who, k); y = y[:int((Z["lines"][k][2] - Z["lines"][k][1]) * SR)]; y = y / (np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9) * .16 * snd.VOL.get(k, 1.0); t0 = Z["lines"][k][1]; V(y, t0); ws = words_of(text, y, t0); cur = []
         for t1, g in snd.GHOST.get(k, lambda sh: [])(sh):         # the same words again, heard through the music
             F(y, t1, g)
         for i, w in enumerate(ws):
