@@ -73,7 +73,7 @@ def radio_kid():
 
 
 # ------------------------------------------------------------------ YOU! ARE! FIRED!
-PASS = (0.30, 1.00, 1.70)                                     # seconds into the shot: the middle of each word (set from the recording)
+PASS = (0.3, 1.2, 2.09)                                     # seconds into the shot: the middle of each word (set from the recording)
 
 
 def flying_boss(y=4.2, z=-0.35):
@@ -83,7 +83,7 @@ def flying_boss(y=4.2, z=-0.35):
 def flyby():
     g = in_cab(-0.42); g.root.location.z = -0.32; W = spin_world(); S, P, b = flying_boss()
     def anim(t, d):
-        W.rotation_euler = (0, 0, R(-300 * t)); k = min(range(3), key=lambda i: abs(t - PASS[i])); u = (t - PASS[k]) / 0.35; S.location.x = 0.62 + 1.0 * u + 4.6 * u ** 5 if abs(u) < 1.6 else 20; S.rotation_euler = (0, R(-14 + 6 * math.sin(t * 9)), 0)
+        W.rotation_euler = (0, 0, R(-300 * t)); k = min(range(3), key=lambda i: abs(t - PASS[i])); u = (t - PASS[k]) / 0.40; S.location.x = 0.62 + 1.0 * u + 4.6 * u ** 5 if abs(u) < 1.6 else 20; S.rotation_euler = (0, R(-14 + 6 * math.sin(t * 9)), 0)
         b.mouth("scream" if abs(u) < 0.75 else "frown"); b.face((-0.07, 0.06), 0.05, (-0.35, 0), 0, 0); b.head(nod=-6 + 8 * math.sin(t * 17), turn=-8 * u); b.hand(-1, (-0.38, -0.55, 0.52), "fist", out=1.0); b.hand(1, (0.50, -0.42, 0.66 + 0.1 * math.sin(t * 16)), "fist", out=1.0)
         q = bounce(t); s_ = math.sin(math.pi * beat(t)); g.hand(-1, (-0.44, -0.24, 0.62 + 0.16 * s_), "fist", out=1.2); g.hand(1, (0.42, -0.24, 0.62 - 0.16 * s_), "fist", out=1.2); g.mouth("grin"); g.face((0.10, 0.08), 0.98, (0, 0), 0, 0); g.head(nod=9 * q, tilt=9 * s_); cam((0.05, -3.5, 1.95), (0.10, 0, 1.55), 44)
     return anim
@@ -176,7 +176,7 @@ def hr():
 
 
 def LAND(d):
-    return d - 0.95                                              # the porta potty comes back this many seconds into the shot
+    return d - 1.25                                              # the porta potty comes back this many seconds into the shot
 
 
 def letgo2():
@@ -216,7 +216,7 @@ def touch(f, t, sh, end):
 
 
 BLUR = {"riding", "helicopter", "flies", "vibing", "heard"}
-REST = {3: (0.0, 0.70), 4: (0.0, 0.05), 5: (0.0, 0.95), 6: (0.0, 0.10), 8: (0.0, 0.30), 11: (0.05, 0.40), 12: (0.0, 0.10), 13: (0.0, 0.30), 15: (0.0, 0.75), 16: (0.0, 0.05), 24: (0.0, 0.15), 26: (0.0, 0.45), 30: (0.95, 0.45), 32: (0.0, 1.05), 34: (0.0, 1.0)}
+REST = {3: (0.0, 0.70), 4: (0.0, 0.05), 5: (0.0, 0.95), 6: (0.0, 0.10), 8: (0.0, 0.30), 11: (0.05, 0.40), 12: (0.0, 0.10), 13: (0.0, 0.30), 15: (0.0, 0.75), 16: (0.0, 0.05), 24: (0.0, 0.35), 26: (0.0, 0.75), 30: (0.95, 0.45), 32: (0.0, 1.40), 34: (0.0, 1.0)}
 SHOTS = [("lie", 0, 1, lie), ("rejected", 1, 0.52, rejected), ("interview", 1, 0.48, interview), ("ask", 2, 1, ask), ("birds", 3, 0.70, birds), ("stare", 3, 0.30, stare), ("safety", 4, 1, safety), ("high", 5, 0.36, high2), ("earbud", 5, 0.64, earbud), ("cool", 6, 1, cool), ("radio", 7, 1, radio), ("radio_kid", 8, 1, radio_kid),
          ("pretty", 9, 1, pretty), ("comes_up", 10, 1, comes_up), ("boss_in_it", 11, 1, boss_in_it), ("putdown", 12, 1, putdown), ("thanks", 13, 0.60, thanks), ("wave", 13, 0.40, wave), ("searching", 14, 0.46, searching), ("faster", 14, 0.54, faster), ("helicopter", 15, 0.42, helicopter), ("riding", 15, 0.58, riding),
          ("flyby", 16, 1, flyby), ("puzzle", 17, 1, puzzle), ("hired", 19, 1, hired), ("screaming", 20, 0.48, screaming), ("vibing", 20, 0.52, vibing), ("mom", 21, 1, kitchen(False)), ("call", 22, 1, calling(False)), ("mom2", 23, 1, kitchen(True)), ("call2", 24, 1, calling(True)), ("cop", 25, 1, cop), ("where", 26, 1, where),
