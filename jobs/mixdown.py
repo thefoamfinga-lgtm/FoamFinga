@@ -191,10 +191,10 @@ def main(name, silent, out, song_file, *swaps):
         f = m.touch(fr.copy(), t, sh, end) if hasattr(m, "touch") else fr.copy()
         for a, b, im in tags:
             if a <= t < b:
-                blend(f, im, W / 2, 335, .6 + .4 * min(1, (t - a) / .12))
+                blend(f, im, W / 2, getattr(m, "TAGY", {}).get(s_[0], 335), .6 + .4 * min(1, (t - a) / .12))
         c = [z for z in caps if z[0] - .02 <= t < z[1]]
         if c:
-            blend(f, c[-1][2], W / 2, 1400, .80 + .20 * min(1, (t - c[-1][0] + .03) / .09))
+            blend(f, c[-1][2], W / 2, getattr(m, "CAPY", {}).get(s_[0], 1400), .80 + .20 * min(1, (t - c[-1][0] + .03) / .09))
         enc.stdin.write(f.tobytes())
     enc.stdin.close(); enc.wait(); dec.kill(); wav.unlink(); print(out, "%.1f s" % end)
 

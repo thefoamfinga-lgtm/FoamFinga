@@ -399,6 +399,9 @@ def dollars():
 TAGS = [("STUNT 1", "standoff", "standoff"), ("STUNT 2", "ride_it", "ride_it"), ("STUNT 3", "cartshot", "hillshot")]
 
 
+CAPY = {"views": 265, "viral": 1180}                                           # where the words go when they would cover the joke
+
+
 def touch(f, t, sh, end):
     import cv2, numpy as np
     s = 2.5 if sh["ride"][0] <= t < sh["ride"][1] else 0.0; L_ = sh["lands"]

@@ -422,6 +422,9 @@ def comment():
 TAGS = [("CHALLENGE 1", "circ", "circ"), ("CHALLENGE 2", "buys", "buys"), ("CHALLENGE 3", "wild", "wild"), ("GRAND PRIZE", "sheet", "toy")]
 
 
+CAPY, TAGY = {"twelve": 265}, {"buys": 215}                                    # where the words go when they would cover the joke
+
+
 def touch(f, t, sh, end):
     import cv2, numpy as np
     s = 3.0 if sh["drift"][0] <= t < sh["wheels"][1] else 0.0
