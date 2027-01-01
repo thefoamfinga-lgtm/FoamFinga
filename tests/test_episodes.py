@@ -7,6 +7,8 @@ import pytest
 from yourlife import cuts
 
 EPS = sorted(p.stem for p in (Path(__file__).parents[1] / "yourlife/episodes/scripts").glob("*.json"))
+LONG = [e for e in EPS if (Path(__file__).parents[1] / f"yourlife/long/{e}.py").exists()]
+EPS = [e for e in EPS if e not in LONG]
 
 
 @pytest.mark.parametrize("ep", EPS)
@@ -21,3 +23,19 @@ def test_episode(ep):
         assert "Going down" not in m.BEATS[-1]["line"] + m.BEATS[-1]["say"]
     else:
         assert m.BEATS[0]["line"].startswith("You must get off here.") and m.BEATS[-1]["line"].endswith("Going down.")
+
+
+@pytest.mark.parametrize("ep", LONG)
+def test_long(ep):
+    """Long videos: a shot and a recording for every line. Own process: they change the picture size."""
+    import subprocess, sys
+    code = f"""
+import json, importlib
+from pathlib import Path
+L = json.loads(Path('yourlife/episodes/scripts/{ep}.json').read_text())['lines']
+m = importlib.import_module('yourlife.long.{ep}')
+assert len(L) == len(m.SHOTS)
+for k in json.loads(Path('yourlife/voice/{ep}/lines.json').read_text()):
+    assert Path('yourlife/voice/{ep}/whisper/' + k + '.ogg').exists(), k
+"""
+    subprocess.run([sys.executable, "-c", code], check=True, cwd=Path(__file__).parents[1])
