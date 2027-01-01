@@ -44,24 +44,37 @@ def block(c, s, x, y, size):
     w = K.text_width(c, s, size, "Anton", False); c.save(); c.translate(x, y); c.rotate(-0.03); c.set_source_rgb(0, 0, 0); c.rectangle(-30, -size * 0.98, w + 84, size * 1.24); c.fill(); c.set_source_rgb(1, 0.86, 0.05); c.rectangle(-42, -size * 1.02, w + 84, size * 1.24); c.fill(); text(c, s, 0, 0, size, (0.03, 0.03, 0.03), "Anton"); c.restore()
 
 
+def tag(c, s, x, y, size, back=(1, 1, 1), col=(0.03, 0.03, 0.03), r=0.03):
+    """words on a card, x = the middle"""
+    from .. import kit as K
+    w = K.text_width(c, s, size, "Anton", False); c.save(); c.translate(x, y); c.rotate(r)
+    for q, v in ((16, (0, 0, 0)), (0, back)):
+        c.set_source_rgb(*v); c.rectangle(-w / 2 - 36 - q, -size * 0.98 - q, w + 72 + 2 * q, size * 1.20 + 2 * q); c.fill()
+    text(c, s, 0, 0, size, col, "Anton", "center"); c.restore()
+
+
+def arrow(c, p0, p1, p2, w=46, head=120, col=(1, 0.86, 0.05)):
+    """a fat bent arrow from p0 to p2"""
+    a = math.atan2(p2[1] - p1[1], p2[0] - p1[0]); e = (p2[0] - head * 0.8 * math.cos(a), p2[1] - head * 0.8 * math.sin(a))
+    for q, v in ((20, (0, 0, 0)), (0, col)):
+        c.set_source_rgb(*v); c.set_line_join(1); c.set_line_cap(1 if q else 0); c.move_to(*p0); c.curve_to(*[z + (k - z) * 0.667 for z, k in zip(p0, p1)], *[z + (k - z) * 0.667 for z, k in zip(e, p1)], *e); c.set_line_width(w + 2 * q); c.stroke()
+        c.move_to(*p2); [c.line_to(p2[0] + head * 1.15 * math.cos(a + m * 2.56), p2[1] + head * 1.15 * math.sin(a + m * 2.56)) for m in (1, -1)]; c.close_path(); c.fill_preserve(); c.set_line_width(2 * q + 0.1); c.stroke()
+
+
+YEL = (1, 0.86, 0.05)
+
+
 def main(d):
-    d.mkdir(parents=True, exist_ok=True); D = lambda sc, bg: N.draw(dict(scene=sc, bg=bg, pool=(1360, 460, 1500, 1.9), shadow=(70, -20, 1.04)), 1.0, 3.0)
-    f = lambda sc, bg: N.shoot(D(sc, bg), (1.0, 0, 0, 0))
-    a = half(f(face("happy", 0.95), red_rays))
+    d.mkdir(parents=True, exist_ok=True); X0 = 1520
+    img = N.shoot(N.draw(dict(scene=face("happy", 0.95, x=X0, y=1090, s=2.55), bg=lambda c: red_rays(c, X0 - 20, 480), pool=(X0, 460, 1500, 1.9), shadow=(70, -20, 1.04)), 1.0, 3.0), (1.0, 0, 0, 0)); img = half(img, X0)
     def pa(c):
-        big(c, "THEY LET", 64, 450, 284); block(c, "HIM GO", 96, 850, 318)
-    finish(a, pa, d / "thumb_a.jpg")
-    def pen(c, t, dd):
-        face("happy", 0.95)(c, t, dd)
-    b = half(f(pen, red_rays))
+        tag(c, "SERIAL KILLER", 536, 290, 182, YEL, r=-0.025); big(c, "12 DEAD", 66, 662, 300); tag(c, "NEVER CAUGHT", 478, 935, 158, (0.03, 0.03, 0.03), (1, 1, 1), -0.02)
+        arrow(c, (1085, 190), (1290, 170), (1330, 405), col=(1, 1, 1)); tag(c, "THE MAD BUTCHER", 1440, 975, 112, r=0.02)
+    finish(img, pa, d / "thumb_a.jpg")
     def pb(c):
-        r = random.Random(3); P = [(0, 610)]; x = 0
-        while x < 1920:
-            x += 17; w = 1 if x < 260 else 7.5 if x < 1010 else 2.0; P.append((x, 610 + w * r.uniform(-27, 27)))
-        for q, col in ((30, (0, 0, 0)), (13, (1, 1, 1))):
-            c.move_to(*P[0]); [c.line_to(*z) for z in P[1:62]]; c.set_source_rgb(*col); c.set_line_width(q); c.set_line_join(1); c.stroke()
-        big(c, "HE FAILED", 60, 340, 246); block(c, "TWICE", 100, 1010, 300)
-    finish(b, pb, d / "thumb_b.jpg")
+        tag(c, "SERIAL KILLER?", 540, 280, 172, YEL, r=-0.025); big(c, "THEY LET", 66, 625, 262); big(c, "HIM GO", 66, 950, 322)
+        arrow(c, (1085, 185), (1290, 170), (1330, 405), col=(1, 1, 1)); tag(c, "THE DOCTOR", 1460, 975, 124, r=0.02)
+    finish(img, pb, d / "thumb_b.jpg")
 
 
 if __name__ == "__main__":
