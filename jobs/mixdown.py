@@ -146,7 +146,7 @@ def fit(y, room):
 
 def main(name, silent, out, song_file, *swaps):
     swap = dict(x.split("=") for x in swaps)                   # narrator=streamer: another recording of the same lines
-    J = json.loads((H / f"{name}.json").read_text()); Z0 = json.loads((H / f"{name}.times.json").read_text()); Z = Z0; src = {s: (a, b) for s, a, b in Z0["shots"]}      # Z0 = the timing the frames were drawn with
+    J = json.loads((H / f"{name}.json").read_text()); Z = json.loads((H / f"{name}.times.json").read_text()); dr = H / f"{name}.drawn.json"; Z0 = json.loads(dr.read_text()) if dr.exists() else Z; src = {s: (a, b) for s, a, b in Z0["shots"]}      # Z0 = the timing the frames were drawn with
     sh = {s: (a, b) for s, a, b in Z["shots"]}; end = Z["lines"][-1][2]; N = int(end * SR); vo, fx, hi = np.zeros(N), np.zeros(N), np.zeros(N); caps = []
     import kit; kit.SH.clear(); kit.SH.update(sh); snd = __import__(name + "_sound")
     def adder(tr):
