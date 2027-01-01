@@ -314,7 +314,7 @@ def lookat():
     return anim
 
 
-TAGS = [("WEEK 1", "walkin", "mirror")]
+TAGS = []
 
 
 def touch(f, t, sh, end):
