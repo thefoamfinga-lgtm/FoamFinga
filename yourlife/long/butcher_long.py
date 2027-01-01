@@ -138,7 +138,7 @@ def unknown_room(c, t, d):
 
 
 def andrassy(c, t, d):
-    Z.card(c, 640, 540, 620, 780, -0.02); Z.print_(c, 0, -30, 2.0, ease(t / (d * 0.5)) * 1.0); text(c, "RIGHT THUMB", 0, 330, 46, g(0.15), "Courier Prime", "center", True); c.restore(); Z.pin(c, 640, 180)
+    Z.card(c, 640, 540, 620, 780, -0.02); Z.print_(c, 0, -30, 2.0, ease(t / (d * 0.5)) * 1.0); text(c, "FINGERPRINT", 0, 330, 46, g(0.15), "Courier Prime", "center", True); c.restore(); Z.pin(c, 640, 180)
     u = ease((t - d * 0.34) / 0.3)
     if u > 0:
         c.push_group(); Z.card(c, 1300, 540, 560, 640, 0.025); text(c, "EDWARD", 0, -130, 120, g(0.05), "Anton", "center"); text(c, "ANDRASSY", 0, 10, 120, g(0.05), "Anton", "center"); text(c, "age 29", 0, 110, 60, g(0.15), "Courier Prime", "center", True); text(c, "worked in a hospital", 0, 186, 42, g(0.15), "Courier Prime", "center", True); c.restore(); c.pop_group_to_source(); c.paint_with_alpha(u); Z.pin(c, 1300, 250); Z.string(c, [(640, 180), (1300, 250)], u)
