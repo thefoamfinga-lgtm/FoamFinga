@@ -8,7 +8,7 @@ for name in sys.argv[1:]:
     beats = json.loads(script.read_text())["lines"] if script.exists() else importlib.import_module(f"yourlife.episodes.{name}").BEATS
     d = {}
     for i, b in enumerate(beats):
-        if script.exists() and "hunt" in script.read_text() and i in (0, 2):
+        if script.exists() and '"hunt"' in script.read_text() and i in (0, 2):
             continue                                          # the same in every video: yourlife/voice/hunt
         say = b.get("say") or b["line"]
         if not say:
