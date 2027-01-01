@@ -175,3 +175,7 @@ SHOTS = [
     SH(andrassy, Z.board, cam="slow", music=-3, calm=True),
     SH(unknown, Z.board, cam="push", music=0, calm=True, pause=1.4, sfx=[("gong_soft", 2.0)], out="black"),
 ]
+
+from .butcher_rest import SHOTS as REST  # noqa: E402
+SHOTS += REST
+assert len(SHOTS) == 91
