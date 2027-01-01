@@ -1,0 +1,95 @@
+{
+ "place": "BABA ANUJKA",
+ "year": "1928",
+ "search": "baba anujka witch of vladimirovac",
+ "caption": "She told the old woman about her problem. The old woman only asked how heavy it was. Yugoslavia, 1928.\n\nA true story. Look up Baba Anujka.\n\n#babaanujka #serbia #yugoslavia #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "anujka",
+  "first": "BABA",
+  "last": "ANUJKA",
+  "where": "YUGOSLAVIA, 1928",
+  "color": [
+   0.66,
+   1.0,
+   0.14
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Baba Anujka. Yugoslavia, 1928.",
+   "say": "Baba Anooyka. Yugoslavia. Nineteen twenty-eight."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "Your wife tells an old woman about her problem.",
+   "key": "her problem"
+  },
+  {
+   "line": "The old woman only asks one thing. How heavy is it?",
+   "key": "How heavy is it"
+  },
+  {
+   "line": "It's the 1920s in Yugoslavia. You're a farmer. You and your wife fight a lot.",
+   "key": "You're a farmer",
+   "say": "It's the nineteen twenties in Yugoslavia. You're a farmer. You and your wife fight a lot."
+  },
+  {
+   "line": "Everybody knows Anujka. She's almost ninety. She makes medicine out of herbs.",
+   "key": "almost ninety",
+   "say": "Everybody knows Anooyka. She's almost ninety. She makes medicine out of herbs."
+  },
+  {
+   "line": "She sells your wife a little bottle. It's magic water, she says.",
+   "key": "magic water"
+  },
+  {
+   "line": "You drink it. You get sick.",
+   "key": "You get sick"
+  },
+  {
+   "line": "After eight days you're dead.",
+   "key": "eight days"
+  },
+  {
+   "line": "You were the problem. She had to know how much you weigh.",
+   "key": "You were the problem"
+  },
+  {
+   "line": "There's arsenic in the water. A heavy man needs more of it.",
+   "key": "arsenic"
+  },
+  {
+   "line": "People come to her for years. Farmers' wives. Soldiers. Even from far away. In 1928 the police come too.",
+   "key": "the police come too",
+   "say": "People come to her for years. Farmers' wives. Soldiers. Even from far away. In nineteen twenty-eight the police come too."
+  },
+  {
+   "line": "They think she helped to kill at least fifty people. Maybe three times as many.",
+   "key": "at least fifty"
+  },
+  {
+   "line": "Some of the wives say they thought it was only magic.",
+   "key": "only magic"
+  },
+  {
+   "line": "In court she gets a hard question. She acts like she can't hear it.",
+   "key": "can't hear it"
+  },
+  {
+   "line": "She got fifteen years. After eight she was free. She died at home. They say she was a hundred.",
+   "key": "a hundred"
+  },
+  {
+   "line": "Look up Baba Anujka.",
+   "key": "Baba Anujka",
+   "say": "Look up Baba Anooyka.",
+   "end": true
+  }
+ ]
+}

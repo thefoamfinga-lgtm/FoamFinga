@@ -1,0 +1,93 @@
+{
+ "place": "BILLY GOHL",
+ "year": "1910",
+ "search": "billy gohl ghoul of grays harbor",
+ "caption": "There were so many bodies in this river that the town had a nickname for them. Washington, 1910.\n\nA true story. Look up Billy Gohl.\n\n#billygohl #aberdeen #washington #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "gohl",
+  "first": "BILLY",
+  "last": "GOHL",
+  "where": "WASHINGTON, 1910",
+  "color": [
+   0.06,
+   0.95,
+   0.7
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Billy Gohl. Washington, 1910.",
+   "say": "Billy Goal. Washington. Nineteen ten."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "There are so many bodies in this river that they have a nickname.",
+   "key": "they have a nickname"
+  },
+  {
+   "line": "People call them the floater fleet.",
+   "key": "the floater fleet"
+  },
+  {
+   "line": "It's 1909 in a port on America's west coast. You're a sailor.",
+   "key": "You're a sailor",
+   "say": "It's nineteen oh nine in a port on America's west coast. You're a sailor."
+  },
+  {
+   "line": "You go to the union office to get your mail. You can leave your money there too.",
+   "key": "leave your money"
+  },
+  {
+   "line": "Billy runs the office. He's friendly. He asks if you have any family in town.",
+   "key": "any family in town"
+  },
+  {
+   "line": "You say no.",
+   "key": "no"
+  },
+  {
+   "line": "They pull forty bodies out of the water in five years. Most of them don't have a name.",
+   "key": "forty bodies"
+  },
+  {
+   "line": "Sailors drink. Sailors drown. So nobody asks many questions.",
+   "key": "nobody asks"
+  },
+  {
+   "line": "Then somebody recognizes a tattoo. His name was Charles.",
+   "key": "recognizes a tattoo"
+  },
+  {
+   "line": "A young sailor admits that he was there. He says Billy gave the order.",
+   "key": "Billy gave the order"
+  },
+  {
+   "line": "Billy goes to prison for life. Now the newspaper says he killed all the others too.",
+   "key": "all the others"
+  },
+  {
+   "line": "They never proved it. But the rich men in town had wanted him gone. He organized the workers.",
+   "key": "wanted him gone"
+  },
+  {
+   "line": "Some historians think it wasn't one killer. It was just a very dangerous town.",
+   "key": "a very dangerous town"
+  },
+  {
+   "line": "So who killed the others? Nobody even knows who they were.",
+   "key": "who they were"
+  },
+  {
+   "line": "Look up Billy Gohl.",
+   "key": "Billy Gohl",
+   "say": "Look up Billy Goal.",
+   "end": true
+  }
+ ]
+}

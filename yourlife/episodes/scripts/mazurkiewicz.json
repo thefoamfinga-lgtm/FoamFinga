@@ -1,0 +1,95 @@
+{
+ "place": "WŁADYSŁAW MAZURKIEWICZ",
+ "year": "1955",
+ "search": "władysław mazurkiewicz kraków killer",
+ "caption": "A loud bang woke him up in his friend's car. Just a firecracker, his friend said. Poland, 1955.\n\nA true story. Look up Władysław Mazurkiewicz.\n\n#mazurkiewicz #krakow #poland #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "mazurkiewicz",
+  "first": "WŁADYSŁAW",
+  "last": "MAZURKIEWICZ",
+  "where": "POLAND, 1955",
+  "color": [
+   0.2,
+   0.74,
+   1.0
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Władysław Mazurkiewicz. Poland, 1955.",
+   "say": "Vladislav Mazurkevich. Poland. Nineteen fifty-five."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "You fall asleep in your friend's car. A loud bang wakes you up.",
+   "key": "A loud bang"
+  },
+  {
+   "line": "Only a firecracker, he says. Just a joke.",
+   "key": "Just a joke"
+  },
+  {
+   "line": "It's 1955 in Poland. You want to buy watches. Your friend knows somebody in the mountains.",
+   "key": "You want to buy watches",
+   "say": "It's nineteen fifty-five in Poland. You want to buy watches. Your friend knows somebody in the mountains."
+  },
+  {
+   "line": "Everybody in Kraków knows Władek. He wears the best suits. He even has his own car.",
+   "key": "his own car",
+   "say": "Everybody in Krakow knows Vladek. He wears the best suits. He even has his own car."
+  },
+  {
+   "line": "People whisper about him. But they think the secret police protect him.",
+   "key": "the secret police"
+  },
+  {
+   "line": "You go back home. Your head keeps hurting.",
+   "key": "Your head keeps hurting"
+  },
+  {
+   "line": "A few days later a doctor takes an X-ray.",
+   "key": "an X-ray"
+  },
+  {
+   "line": "There's a bullet in your head.",
+   "key": "a bullet in your head"
+  },
+  {
+   "line": "It wasn't a firecracker. Your friend shot you while you were sleeping.",
+   "key": "while you were sleeping"
+  },
+  {
+   "line": "The police search his garage. They find nothing. Then they break up the floor.",
+   "key": "break up the floor"
+  },
+  {
+   "line": "Two sisters are under there. He'd said they ran away to the West.",
+   "key": "Two sisters"
+  },
+  {
+   "line": "He did business with people who carried a lot of cash. Six of them never came home.",
+   "key": "Six of them"
+  },
+  {
+   "line": "Everybody wants to see the trial. Some people bring opera glasses.",
+   "key": "opera glasses"
+  },
+  {
+   "line": "He was hanged in 1957. You're the one who woke up.",
+   "key": "the one who woke up",
+   "say": "He was hanged in nineteen fifty-seven. You're the one who woke up."
+  },
+  {
+   "line": "Look up Władysław Mazurkiewicz.",
+   "key": "Władysław Mazurkiewicz",
+   "say": "Look up Vladislav Mazurkevich.",
+   "end": true
+  }
+ ]
+}

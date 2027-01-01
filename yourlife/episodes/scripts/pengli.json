@@ -1,0 +1,94 @@
+{
+ "place": "LIU PENGLI",
+ "year": "116 BC",
+ "search": "liu pengli first serial killer",
+ "caption": "Everybody knew who the killer was. Nobody could arrest him. China, 116 BC.\n\nA true story. Look up Liu Pengli.\n\n#liupengli #china #ancienthistory #serialkiller #truecrime #scaryhistory #darkhistory #truestory #historytok #thenextvictim",
+ "hunt": {
+  "id": "pengli",
+  "first": "LIU",
+  "last": "PENGLI",
+  "where": "CHINA, 116 BC",
+  "color": [
+   1.0,
+   0.2,
+   0.1
+  ]
+ },
+ "pace": 1.3,
+ "lines": [
+  {
+   "line": "One of these serial killers is after you."
+  },
+  {
+   "line": "Liu Pengli. China, 116 BC.",
+   "say": "Lew Pung-lee. China. One hundred sixteen BC."
+  },
+  {
+   "line": "You are absolutely cooked."
+  },
+  {
+   "line": "Everybody in this kingdom knows who the killer is.",
+   "key": "knows who the killer is"
+  },
+  {
+   "line": "Nobody can arrest him.",
+   "key": "Nobody"
+  },
+  {
+   "line": "It's 116 BC. You live in a small kingdom in China. When the sun goes down you lock your door.",
+   "key": "lock your door",
+   "say": "It's one hundred sixteen BC. You live in a small kingdom in China. When the sun goes down you lock your door."
+  },
+  {
+   "line": "Everybody does. At night there are men outside. Twenty or thirty of them.",
+   "key": "Twenty or thirty"
+  },
+  {
+   "line": "Some are slaves. Some are hiding from the law. They rob people and kill them.",
+   "key": "hiding from the law"
+  },
+  {
+   "line": "An old book says they did it for fun.",
+   "key": "for fun"
+  },
+  {
+   "line": "One evening your father is late.",
+   "key": "your father is late"
+  },
+  {
+   "line": "In the morning you find him. And you know who it was.",
+   "key": "you know who it was"
+  },
+  {
+   "line": "The man who leads them is Liu Pengli. He's the king.",
+   "key": "He's the king",
+   "say": "The man who leads them is Lew Pung-lee. He's the king."
+  },
+  {
+   "line": "Nobody here can help you. So you write to the emperor.",
+   "key": "write to the emperor"
+  },
+  {
+   "line": "The emperor sends his own people. They count more than a hundred dead.",
+   "key": "more than a hundred"
+  },
+  {
+   "line": "The judges want the king to die. But he's family. The emperor can't do it.",
+   "key": "he's family"
+  },
+  {
+   "line": "So he only loses his kingdom. They send him far away. And he lives.",
+   "key": "And he lives"
+  },
+  {
+   "line": "Some people call him the first serial killer in history. Your letter stopped him.",
+   "key": "Your letter stopped him"
+  },
+  {
+   "line": "Look up Liu Pengli.",
+   "key": "Liu Pengli",
+   "say": "Look up Lew Pung-lee.",
+   "end": true
+  }
+ ]
+}
