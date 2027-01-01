@@ -1,0 +1,30 @@
+name: put a long video on YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: "yourlife/long/NAME.py", required: true}
+      run: {description: "number of the drawing run that made it", required: true}
+      when: {description: "private, public, or a time like 2027-01-02T17:00:00-05:00", required: true, default: private}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: requirements-draw.txt}
+      - uses: actions/download-artifact@v4
+        with: {name: full, path: full, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y ffmpeg libcairo2 >/dev/null
+          pip install -q -r requirements-draw.txt
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          NAME: ${{ inputs.name }}
+          WHEN: ${{ inputs.when }}
+        run: python tools/long_post.py upload "$NAME" "full/$NAME.mp4" "$WHEN"
