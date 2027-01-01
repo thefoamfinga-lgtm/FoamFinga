@@ -17,12 +17,13 @@ jobs:
       list: ${{ steps.x.outputs.list }}
       parts: ${{ steps.x.outputs.parts }}
     steps:
+      - uses: actions/checkout@v4
       - id: x
         env: {EPS: "${{ inputs.episodes }}"}
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os
-          e = os.environ["EPS"].split(); n = min(15, 3 * len(e))
+          e = os.environ["EPS"].split(); n = min(15, max(3 * len(e), sum(len(json.load(open(f"yourlife/voice/{x}/lines.json"))) for x in e) // 14))
           print("list=" + json.dumps(e)); print("parts=" + json.dumps([f"{k}/{n}" for k in range(n)]))
           P
   read:
