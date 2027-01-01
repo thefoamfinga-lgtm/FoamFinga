@@ -1,0 +1,26 @@
+{
+ "title": "mood",
+ "ref": "Oh, great. Wow. What a good idea. No, really, I'm so happy for you. Yeah, sure, what could possibly go wrong. I am obviously thrilled to be here.",
+ "match": [
+  "snark"
+ ],
+ "pitch": {
+  "snark": 150
+ },
+ "like": {
+  "snark": "guy"
+ },
+ "refs": {
+  "snark": "Oh, great. Wow. What a good idea. No, really, I'm so happy for you. Yeah, sure, what could possibly go wrong. I am obviously thrilled to be here.",
+  "guy": "You can't hear him, so you turn it up! That was not the volume."
+ },
+ "voices": {
+  "snark": "A 20-year-old American guy, light young adult male voice, medium pitch. Extremely annoyed and sarcastic. He is sick of his friend: flat, dry, deadpan, unimpressed, rolling his eyes, slow drawn out words with heavy fake enthusiasm, a small sigh, natural talking, not shouting, not excited."
+ },
+ "lines": [
+  [
+   "snark",
+   "So your best friend made one fucking video."
+  ]
+ ]
+}

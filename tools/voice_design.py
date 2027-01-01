@@ -40,17 +40,23 @@ saved = Path("jobs/voice") / f"{v}.wav"
 if saved.exists():
     ref, sr = sf.read(saved, dtype="float32")
 else:
-    m = load("VoiceDesign"); best = None; want = HZ
+    m = load("VoiceDesign"); best = None; want = HZ; LIKE = J.get("like", {}).get(v); ALL = []
     for seed in range(7, 17 if want else 10):
         torch.manual_seed(seed)
         w, sr = m.generate_voice_design(text=REF, language="English", instruct=J["voices"][v], max_new_tokens=400)
         y = np.asarray(w[0], np.float32); r = score(y, sr, REF); hz = pitch(y, sr); print("design", seed, "%.2f" % r, "%.1fs" % (len(y) / sr), "%.0f Hz" % hz, flush=True)
         q = r - (abs(np.log2(hz / want)) if want else 0)
+        ALL.append((y, r, hz))
         if best is None or q > best[0] + 0.03:
             best = (q, y)
-        if want and r > .95 and abs(np.log2(hz / want)) < .2:
+        if not LIKE and want and r > .95 and abs(np.log2(hz / want)) < .2:
             break
     ref = best[1]; del m
+    if LIKE:                                                   # a new mood for a known voice: of all designs the one that sounds most like the saved voice LIKE
+        m = load("Base"); o, so = sf.read(Path("jobs/voice") / f"{LIKE}.wav", dtype="float32"); e = lambda y, s, t: (lambda x: x / x.norm())(m.create_voice_clone_prompt(ref_audio=(y, s), ref_text=t)[0].ref_spk_embedding.float().flatten()); base = e(o, so, J["refs"][LIKE]); R = []
+        for i, (y, r, hz) in enumerate(ALL):
+            sim = float((e(y, sr, REF) * base).sum()); R.append(sim - .35 * abs(float(np.log2(hz / HZ))) - 2 * max(0.0, .93 - r)); print("   design", i, "like %s %.3f" % (LIKE, sim), "%.0f Hz" % hz, "words %.2f" % r, flush=True)
+        ref = ALL[int(np.argmax(R))][0]; del m
 sf.write(out / "ref.wav", ref, sr)
 m = load("Base")
 pr = m.create_voice_clone_prompt(ref_audio=(ref, sr), ref_text=REF)
