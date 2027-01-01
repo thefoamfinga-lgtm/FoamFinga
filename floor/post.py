@@ -196,6 +196,8 @@ def views():
         for v in get("videos?part=status,snippet,statistics,contentDetails&id=" + ",".join(ids[i:i + 50]))["items"]:
             if v["status"]["privacyStatus"] == "public":
                 print("V", v["snippet"]["publishedAt"][:16], v["statistics"].get("viewCount"), "views", v["statistics"].get("likeCount"), "likes", v["statistics"].get("commentCount"), "comments", v["contentDetails"]["duration"], v["snippet"]["title"][:80])
+            elif v["status"].get("publishAt"):
+                print("SCHEDULED", v["status"]["publishAt"], v["status"].get("uploadStatus"), v["contentDetails"].get("definition"), v["contentDetails"]["duration"], "own thumbnail:", "maxres" in v["snippet"]["thumbnails"], v["status"].get("rejectionReason", ""), v["contentDetails"].get("contentRating") or "", v["snippet"]["title"][:80])
 
 
 def probe():
