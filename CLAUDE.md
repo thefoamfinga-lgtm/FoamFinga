@@ -14,6 +14,10 @@ they are in the owner's private claude.ai project, `claude/foamfinga-repo-privat
 - Videos are hosted for TikTok on the Pages site (1 GB limit). `today` first deletes the ones whose posts were sent, for good (files and history; `tiktok.clean`). Scheduled, failed or unknown ones stay.
 - On-screen text stays between y 275 and 1540 of 1080x1920 (`noir.SAFE_*`).
 
+### Long videos for YouTube ("case files", about 10 minutes, widescreen)
+- `yourlife/wide.py` renderer, `yourlife/long/` one file per case plus places (`sets.py`, `sets2.py`) and thumbnails, `floor/long/NAME.json` title, text, chapters, sources.
+- Record: `make.yml` with `draw=no`. Draw: `long.yml` (small copy in the branch `long`, full quality in the artifact `full`). Upload: `long_post.yml`, only after the owner said yes to that video.
+
 ## Others
 - `pipeline/`, `run.py`, `weekly.py`: sports-stats Shorts, stopped. `loops/`: physics loops. `blender/`: low-poly test.
 - `jobs/`: "You lied on your resume" 3D cartoons (test stage, nothing posted), see `docs/joke-videos.md`.
