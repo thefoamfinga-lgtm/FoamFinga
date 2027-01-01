@@ -10,7 +10,7 @@ def music(sh, end):
     h = sh["drift"][0]; press = spot(sh, "radio", D.PRESS); rd = sh["round_"]; n = sh["notany"]; go = n[1] - .55; P = [(0.0, press, FAINT), (press, sh["radio"][1], FULL * .85), (*sh["never"], FULL * .50), (*sh["drift"], FULL)]; w = 2 * math.pi / 4.6; t = rd[0]; k = 0
     near = lambda x: FULL * (.62 + .36 * -math.sin(-1.9 + (x - rd[0]) * 4.6))          # she comes close to us once every round
     while t < rd[1] - 1e-6:
-        b = min(rd[1], t + w / 6); P.append((t, b, (near(t), near(b)))); t = b
+        b = t + w / 6 if t + w / 6 < rd[1] - .05 else rd[1]; P.append((t, b, (near(t), near(b)))); t = b
     a, b = sh["wheels"]; m = (a + b) / 2; P += [(a, m, (FULL * .5, FULL)), (m, b, (FULL, FULL * .45)), (*sh["brother"], FULL * .40), (n[0], go, FULL * .60), (go, n[1], (FULL * .55, FULL * .04)), (sh["comment"][0], end - .02, FULL * .55)]; out = []
     for a, b, g in P:
         pos = DROP_AT + a - h

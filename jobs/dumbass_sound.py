@@ -54,7 +54,7 @@ def score(F, X, sh, end, rec):
     F(zap(900, 300, .25, .12), at("helmet", .55)); F(rec("thunk", 1.2), at("standoff", .03), .6); F(rec("thunk", 1.2), at("standoff", .45), .6)
     k = sh["kick"][0]; [F(rec("thunk", 1.5), k + .03 + .095 * i, .5) for i in range(6)]; F(rec("cine_slam", 1.1, 0, .6), k + D.HIT, .8); F(pop_(), k + D.HIT, .9); F(boing(), k + D.HIT + .02, .9); F(rec("scream_fall", 1.25, 0, .95), k + D.HIT + .08, .55); F(zap(500, 1900, .6, .14), k + D.HIT + .05)
     F(boing(240, .4), sh["squeak"][0] + .02, .7); F(whoosh(.2), at("again", .1), .3); [F(rec("snap", 1.0), at("love", u), .45) for u in (.72, .84)]
-    o = sh["over"][0]; F(rec("cine_slam", 1.1, 0, .5), o, .7); F(boing(), o + .02, .8); F(rec("scream_fall", 1.35, 0, L("over") - .1), o + .08, .6)
+    o = sh["over"][0]; F(rec("cine_slam", 1.1, 0, .5), o, .5); F(boing(), o + .02, .6); F(rec("scream_fall", 1.35, 0, L("over") - .1), o + .08, .38)
     F(rec("drops", 1.0, 0, 1.4), sh["ride_it"][0], .25); [F(whoosh(.22), sh["ride_it"][0] + .57 * i, .30) for i in range(int(L("ride_it") / .57))]; F(zap(1500, 2100, .05, .20), at("overthere", .85)); g = at("sitting", .52); F(rec("bass_trem", 1.0, 0, 1.2), g, .55); F(rec("creak", .6, 0, .5), g, .6)
     c = sh["chase"][0]; F(rec("scream_raw", 1.25, 0, L("chase")), c, .50); [F(rec("thunk", 1.6), c + .15 * i, .5) for i in range(int(L("chase") / .15))]; [F(rec("snap", .8), c + .25 + .37 * i, .4) for i in range(int((L("chase") - .3) / .37))]
     F(rec("chain", 1.3, 0, .6), sh["cartshot"][0], .6); F(rec("wood_slam", 1.1), sh["rampshot"][0], .7); F(rec("gong_soft", .8, 0, 1.6), sh["hillshot"][0], .35); F(rec("wind", 1.0, 1.0, L("hillshot") + L("brakes")), sh["hillshot"][0], .30); F(rec("creak", 1.5, 0, .4), at("brakes", .5), .4)
