@@ -81,11 +81,11 @@ def song(put, a, b, i0, e0, e1, vol, band):
 
 
 def cut_song(path, parts, end):
-    """The song only gets cut and turned up or down, never changed (the NCS rules). parts = (from, to, place in the song, loudness)"""
+    """The song only gets cut and turned up or down, never changed (the NCS rules). parts = (from, to, place in the song, loudness or (loudness at the start, at the end))"""
     p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True); y = np.frombuffer(p.stdout, np.float32).astype(float); y = y / (np.sqrt(np.mean(y[:30 * SR] ** 2)) + 1e-9) * .16
     N = int(end * SR); out = np.zeros(N); f = int(.012 * SR)
     for a, b, pos, g in parts:
-        n, m, k = int(a * SR), int(b * SR), int(pos * SR); assert k >= 0, (a, b, pos); q = y[k:k + m - n].copy() * g; e = np.ones(len(q)); e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f); out[n:n + len(q)] += (q * e)[:N - n]
+        n, m, k = int(a * SR), int(b * SR), int(pos * SR); assert k >= 0, (a, b, pos); q = y[k:k + m - n].copy(); q = q * (np.linspace(*g, len(q)) if isinstance(g, tuple) else g); e = np.ones(len(q)); e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f); out[n:n + len(q)] += (q * e)[:N - n]
     return out
 
 
