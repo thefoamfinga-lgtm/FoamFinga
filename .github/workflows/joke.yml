@@ -36,5 +36,5 @@ jobs:
           sudo apt-get update -q >/dev/null; sudo apt-get install -y ffmpeg >/dev/null; ls /tmp/frames | wc -l
           ffmpeg -v error -y -framerate 15 -pattern_type glob -i '/tmp/frames/*.jpg' -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p /tmp/${{ inputs.job }}.mp4
           git config user.name "joke video"; git config user.email "actions@users.noreply.github.com"
-          git checkout --orphan joke-frames && git rm -rfq . && cp /tmp/${{ inputs.job }}.mp4 . && git add ${{ inputs.job }}.mp4
-          git commit -qm "Frames" && git push -f -q origin joke-frames
+          git checkout --orphan joke-frames-${{ inputs.job }} && git rm -rfq . && cp /tmp/${{ inputs.job }}.mp4 . && git add ${{ inputs.job }}.mp4
+          git commit -qm "Frames" && git push -f -q origin joke-frames-${{ inputs.job }}

@@ -6,7 +6,7 @@ The same broke college grad (`KID` in `jobs/kit.py`: hoodie, backpack, graduatio
 2. Actions > "narrator for a joke video" (`design.yml`): job = NAME, voices = JSON list. It checks its own reading and the pitch and saves to `jobs/voice/NAME/VOICE/`. A voice with a saved `jobs/voice/VOICE.wav` is used again (`refs` must hold the words of that recording). The narrator is then lowered: `python tools/deepen.py jobs/voice/NAME/narrator 155` (once per recording).
 3. `jobs/NAME.py`: `SHOTS` = (id, line, share of the line, build), `REST` = extra quiet, `TAGS` = yellow labels, `BLUR` = fast shots (drawn four times per frame, slow), `touch` = 2D effects. People and things are in `jobs/kit.py`. `bounce(t)` moves on the beat, `talk()` flaps a mouth.
 4. Look: `python jobs/render.py NAME OUT --still [shot ...]`.
-5. `python jobs/cut.py NAME times`, commit, Actions > "draw a joke video" (`joke.yml`): 20 jobs, 25 to 35 minutes; the frames land as one silent mp4 in the branch `joke-frames`. One shot again: `render.py NAME OUT --part 0/1 --shot ID`.
+5. `python jobs/cut.py NAME times`, commit, Actions > "draw a joke video" (`joke.yml`): 20 jobs, 25 to 35 minutes; the frames land as one silent mp4 in the branch `joke-frames-NAME`. One shot again: `render.py NAME OUT --part 0/1 --shot ID`.
 6. `jobs/NAME_sound.py` = sounds and where the song is loud or faint, then `python jobs/cut.py NAME SILENT.mp4 OUT.mp4 jobs/music/la_playa.mp3`.
 
 **The earbud:** without it the song is very faint and the world is loud; with it the song is full and the world is dull (`ears`). Everything he gets wrong, he gets wrong because he can't hear. Cut between both sides.
