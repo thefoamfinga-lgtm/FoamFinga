@@ -7,6 +7,7 @@ floor/queue.json; what went out in history/floor.json. No repeats, and nothing i
     python floor/post.py today           schedule today's posts
     python floor/post.py now EPISODE     one episode, right away
     python floor/post.py youtube EPISODE one episode to YouTube only, right away
+    python floor/post.py views           public view counts on YouTube
     python floor/post.py clean [look]    delete videos that are out from the hosting site, for good ("look": only show which)
 
 `today` cleans first (ten videos a day add up fast; the site may hold 1 GB). Only videos whose post Buffer calls "sent" are deleted.
@@ -177,6 +178,26 @@ def listing(cfg):
         print("YT", v["id"], v["status"]["privacyStatus"], v["status"].get("publishAt"), v["status"]["uploadStatus"], v["snippet"]["title"][:60])
 
 
+def views():
+    """Public view counts of the channel's videos, and whether it may upload long videos."""
+    import urllib.request
+    from pipeline import publish as P
+    head = {"Authorization": "Bearer " + P.access_token()}
+    get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request("https://www.googleapis.com/youtube/v3/" + u, headers=head), timeout=60))
+    c = get("channels?part=contentDetails,statistics,status&mine=true")["items"][0]
+    print("channel: subscribers", c["statistics"].get("subscriberCount"), "| views", c["statistics"].get("viewCount"), "| videos", c["statistics"].get("videoCount"), "| long uploads:", c["status"].get("longUploadsStatus"))
+    up, ids, tok = c["contentDetails"]["relatedPlaylists"]["uploads"], [], ""
+    while len(ids) < 150:
+        r = get("playlistItems?part=contentDetails&maxResults=50&playlistId=" + up + ("&pageToken=" + tok if tok else ""))
+        ids += [x["contentDetails"]["videoId"] for x in r["items"]]; tok = r.get("nextPageToken", "")
+        if not tok:
+            break
+    for i in range(0, len(ids), 50):
+        for v in get("videos?part=status,snippet,statistics,contentDetails&id=" + ",".join(ids[i:i + 50]))["items"]:
+            if v["status"]["privacyStatus"] == "public":
+                print("V", v["snippet"]["publishedAt"][:16], v["statistics"].get("viewCount"), "views", v["statistics"].get("likeCount"), "likes", v["statistics"].get("commentCount"), "comments", v["contentDetails"]["duration"], v["snippet"]["title"][:80])
+
+
 def probe():
     """What this login may do (prints no secrets)."""
     import urllib.request
@@ -200,6 +221,8 @@ def main():
         return probe()
     if what == "clean":
         return clean(done, now, dry="look" in sys.argv[2:])
+    if what == "views":
+        return views()
     if what == "list":
         return listing(cfg)
     if what == "pull":                                        # pull ep1 ep2: take scheduled posts back so that they can be replaced
