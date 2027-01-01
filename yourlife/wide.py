@@ -120,7 +120,7 @@ def main():
         out.mkdir(parents=True, exist_ok=True); pick = [int(x) for x in sys.argv[4:]] or range(len(B))
         for k in pick:
             d = max(3.0, len(B[k]["line"].split()) * 0.36)
-            cv2.imwrite(str(out / f"{k:02d}.png"), one(B[k], B[k].get("still", 0.62) * d, d, k, k, B[k]["chap"], {})); print(k, flush=True)
+            cv2.imwrite(str(out / f"{k:02d}.png"), one(B[k], B[k].get("still", float(os.environ.get("AT", 0.62))) * d, d, k, k, B[k]["chap"], {})); print(k, flush=True)
         return
     audio, tl, total = sound(name, B); out.parent.mkdir(parents=True, exist_ok=True); wav = out.with_suffix(".wav"); N.mixdown(audio, tl, B, total, wav); marks = [math.ceil(s * FPS - 1e-6) for s, _, _ in tl] + [int(total * FPS)]
     (out.with_suffix(".json")).write_text(json.dumps([(round(s, 2), round(e, 2), B[k]["line"]) for k, (s, e, _) in enumerate(tl)])); store = out.parent / (out.stem + "_scenes"); store.mkdir(exist_ok=True); jobs = []

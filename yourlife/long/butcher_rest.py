@@ -502,7 +502,7 @@ def verdict(n, name, plus, minus, a, b, out=False):
                 else:
                     cross(c, x0, y, 58, ease((t - d * at) / 0.35), 28)
         if out:
-            cross(c, 430, 540, 300, ease((t - d * 0.86) / 0.3), 40)
+            cross(c, 430, 540, 300, ease((t - d * 0.78) / 0.3), 40)
     return f
 
 
@@ -537,11 +537,13 @@ def missing(c, t, d):
     u = ease((t - d * 0.60) / 0.6)
     for r, (y, s, n) in enumerate(((440, 0.44, 11), (620, 0.60, 8), (850, 0.82, 6))):
         for k in range(n):
-            x = 960 + (k - (n - 1) / 2) * (1800 / n); hole = (r, k) == (1, 4)
+            x = 960 + (k - (n - 1) / 2) * (1800 / n); hole = (r, k) == (2, 3)
             if hole:
                 alpha(c, 1 - u, lambda: person(c, C["a"], x, y, s, legs=False, look=(0, 0), **S.mood("calm", 0.5)))
+                if u > 0:
+                    alpha(c, u, lambda: (light(c, x, y - 190, 420, (1, 1, 1), 0.5), Z.silhouette(c, C["a"], x, y, s * 1.04, 0.0), text(c, "?", x, y - 110, 250, RED, "Anton", "center")))
             else:
-                person(c, C["abc"[(k * 2 + r) % 3]] if (k + r) % 4 else C["fronek"], x, y, s, legs=False, look=(0.0 if u < 0.3 else 0.8 * (1 if x < 1060 else -1), 0), **S.mood("calm", 0.5))
+                person(c, C["abc"[(k * 2 + r) % 3]] if (k + r) % 4 else C["fronek"], x, y, s, legs=False, look=(0.0 if u < 0.3 else 0.9 * (1 if x < 1100 else -1), 0), **S.mood("calm", 0.5))
 
 
 def names(c, t, d):
@@ -553,8 +555,8 @@ def open_file(c, t, d):
     """the four theories lie in the open file"""
     c.save(); c.translate(960, 560); shape(c, [(-880, -400), (-20, -420), (-20, 440), (-880, 460)], g(0.52), 11, smooth=False); shape(c, [(20, -420), (880, -400), (880, 460), (20, 440)], g(0.62), 11, smooth=False); c.restore()
     for k, (x, a, b) in enumerate(((310, "THE", "DOCTOR"), (720, "THE", "BRICKLAYER"), (1180, "THE MAN ON", "THE TRAIN"), (1600, "NO SINGLE", "KILLER"))):
-        u = ease((t - 0.14 * k) / 0.3); hot = int(t * 1.6) % 4 == k and t < d * 0.6; Z.card(c, x, 560 + 600 * (1 - u), 370, 600, (-0.03, 0.02, -0.02, 0.03)[k], 1.0 if hot else 0.9); text(c, str(k + 1), 0, 0, 260, DARK, "Anton", "center"); words(c, 0, 120, a, b, size=70); c.restore()
-    stamp(c, "STILL OPEN", 960, 880, 170, -0.05, ease((t - d * 0.66) / 0.12))
+        u = ease((t - 0.14 * k) / 0.3); hot = int(t * 1.6) % 4 == k and t < d * 0.6; Z.card(c, x, 480 + 600 * (1 - u), 370, 600, (-0.03, 0.02, -0.02, 0.03)[k], 1.0 if hot else 0.9); text(c, str(k + 1), 0, 0, 260, DARK, "Anton", "center"); words(c, 0, 120, a, b, size=70); c.restore()
+    stamp(c, "STILL OPEN", 960, 925, 130, -0.04, ease((t - d * 0.66) / 0.12))
 
 
 SH = lambda scene, bg=None, **k: dict(scene=scene, **({"bg": bg} if bg else {}), **k)
