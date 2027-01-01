@@ -5,6 +5,9 @@ on:
       episodes:
         description: "names, separated by spaces (scripts, shots and yourlife/voice/NAME/lines.json must be in the repo)"
         required: true
+      draw:
+        description: "no = only read (long videos have their own drawing job)"
+        default: "yes"
 permissions:
   contents: write
 jobs:
@@ -79,6 +82,7 @@ jobs:
         with: {name: ogg, path: /tmp/ogg}
   draw:
     needs: [names, save]
+    if: inputs.draw != 'no'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:

@@ -11,6 +11,8 @@ for name in sys.argv[1:]:
         if script.exists() and "hunt" in script.read_text() and i in (0, 2):
             continue                                          # the same in every video: yourlife/voice/hunt
         say = b.get("say") or b["line"]
+        if not say:
+            continue                                          # a chapter card: nobody speaks
         for j, p in enumerate([p.strip() for p in V.PIECE.findall(say) if p.strip()] or [say]):
             if any(ch.isalpha() for ch in p):
                 d[f"{i:02d}_{j}"] = p.replace("Goy-ahnia", "Goiânia").strip('"')
