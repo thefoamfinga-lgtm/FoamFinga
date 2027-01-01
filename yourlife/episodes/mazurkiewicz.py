@@ -34,7 +34,7 @@ def car(c):
 
 
 def bang(c, t, d):
-    hit = d * 0.56; u = S.ease((t - hit) / 0.16); HU.figure(c, K, 780, 930, 1.00, q=0.0, lit=False, legs=False)
+    hit = d * 0.463; u = S.ease((t - hit) / 0.16); HU.figure(c, K, 780, 930, 1.00, q=0.0, lit=False, legs=False)
     person(c, C["you"], 300, 950 - 14 * u, 1.00, legs=False, tilt=-0.30 * (1 - u), look=(0.5 * u, 0), **S.mood("wake" if u > 0 else "sleep", u)); X.dashboard(c, t, 780)
     if 0 <= t - hit < 0.20 and not I.HIDE[0]:
         a = 1 - (t - hit) / 0.20; light(c, 560, 760, 900, (1, 1, 1), 0.95 * a)
@@ -75,7 +75,7 @@ def found(c, t, d):
 
 
 def cops(c, t, d):
-    u = S.ease((t - d * 0.66) / (d * 0.24)); X.broken_floor(c, 540, 1290, 0.92, u, None) if u > 0 else None
+    u = S.ease((t - d * 0.71) / (d * 0.16)); X.broken_floor(c, 540, 1290, 0.92, u, None) if u > 0 else None
     for sx in (-1, 1):
         M.cop(c, C["cop"], 540 + sx * 330, 720, 0.84, "calm", 0.6, M.kepi, look=(-0.6 * sx, 0.9 if u > 0 else 0.0), legs=True)
 
@@ -111,7 +111,7 @@ def awake(c, t, d):
 
 
 SPEC, BEATS = S.episode(K, COL, C["you"], [
-    S.shot(bang, car, cam="slow", music=-3, sfx=[("engine", 0.0, 0.5), ("slam", 1.55, 1.1)], pause=0.6),
+    S.shot(bang, car, cam="slow", music=-3, sfx=[("engine", 0.0, 0.5), ("slam", 2.0, 1.1)], pause=0.6),
     S.shot(joke, car, cam="push", music=-3, sfx=[("engine", 0.0, 0.5), ("rub", 0.6)], pause=0.7),
     S.shot(watches, M.shop, cam="slow", music=-4),
     S.shot(his_car, X.krakow, cam="slow", music=-3, sfx=[("engine", 0.3, 0.6)]),
@@ -120,7 +120,7 @@ SPEC, BEATS = S.episode(K, COL, C["you"], [
     S.shot(doctor, PL.office, cam="slow", music=-1, sfx=[("creak", 0.3)]),
     S.shot(found, PL.concrete, cam="slam", music=3, calm=True, sfx=[("bow", 0.1), ("hit", "end", 1.1), ("gong", "end")], out="dark", pause=1.0),
     M.close(K, COL, PL.rays, music=4, sfx=[("scrape", 0.3), ("hit", "end", 1.1), ("gong", "end")], out="eye", pause=0.9),
-    S.shot(cops, X.garage, cam="push", music=0, sfx=[("door", 0.1, 0.6), ("slam", 2.9, 0.7)]),
+    S.shot(cops, X.garage, cam="push", music=0, sfx=[("door", 0.1, 0.6), ("slam", 3.62, 0.8)]),
     S.shot(sisters, PL.concrete, cam="slow", music=1, sfx=[("rub2", 0.3), ("gong_soft", "end")], out="bury", pause=0.8),
     S.shot(cash, S.cellar, cam="slow", music=0, sfx=[("rub", 0.6), ("gong_soft", "end")], out="lid", pause=0.7),
     S.shot(glasses, X.court, cam="left", music=-1, sfx=[("creak", 0.6)]),

@@ -117,7 +117,7 @@ def family(c, t, d):
 def sent_away(c, t, d):
     """Without his crown, a servant of nobody, out of the country."""
     u = S.ease(t / d); X.han(c, HU.WHO[K], 430, 860 - 30 * u + 5 * abs(math.sin(t * 5)), 0.84 - 0.22 * u, v=0.12, back=True, long=True)
-    c.save(); c.translate(800, 1440); c.rotate(0.22); c.scale(1.05, 1.05); c.rectangle(-240, -340, 480, 250); c.clip(); HU.wear(c, K); c.restore()
+    c.save(); c.translate(830, 1385); c.rotate(0.22); c.scale(1.05, 1.05); c.rectangle(-240, -340, 480, 250); c.clip(); HU.wear(c, K); c.restore()
 
 
 def last_light(c, t, d):
@@ -127,7 +127,7 @@ def last_light(c, t, d):
 SPEC, BEATS = S.episode(K, COL, C["you"], [
     S.shot(all_know, X.han_lane, cam="slow", music=-4, sfx=[("rub2", 0.5)], pause=0.6),
     S.shot(too_big, X.han_gate, cam="slam", music=1, sfx=[("creak", 0.1), ("hit", "end", 1.0), ("gong", "end")], pause=0.9),
-    S.shot(bolt, room, cam="push", music=-3, sfx=[("slam", 3.4, 0.6)]),
+    S.shot(bolt, room, cam="push", music=-3, sfx=[("slam", 6.35, 0.7)]),
     S.shot(torches, X.han_lane, cam="push", music=-1, sfx=[("rub", 0.3), ("rub2", 1.4)], pause=0.6),
     S.shot(band, PL.concrete, cam="slow", music=-1, sfx=[("bow", 0.4)]),
     S.shot(old_book, PL.rays, cam="push", music=0, calm=True, sfx=[("scrape", 0.4), ("gong_soft", "end")], out="burn", pause=0.8),

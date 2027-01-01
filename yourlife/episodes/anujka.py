@@ -100,7 +100,7 @@ def queue(c, t, d):
             person(c, C[w], x, y, s, look=(0, 0), **S.mood("calm", 0.5)); X.fedora(c, x, y, s, v=0.3) if not I.HIDE[0] else None
     u = S.ease((t - d * 0.68) / 0.4)
     if u > 0:
-        M.cop(c, C["cop"], 850 + 360 * (1 - u), 750, 1.04, "calm", 0.6, M.helmet, look=(0, 0))
+        M.cop(c, C["cop"], 850 + 360 * (1 - u), 750, 1.04, "calm", 0.6, M.kepi, look=(0, 0))
 
 
 def fifty(c, t, d):
@@ -133,7 +133,7 @@ def deaf(c, t, d):
 
 
 def home(c, t, d):
-    off = S.ease((t - d * 0.72) / 0.5); X.banat(c, () if off > 0.5 else (6,)); M.shade(c, K, 560, 1010, 0.56, COL, eyes=S.ease((t - d * 0.40) / 0.4) * (1 - off), v=0.0)
+    off = S.ease((t - d * 0.90) / 0.4); X.banat(c, () if off > 0.5 else (6,)); M.shade(c, K, 560, 1010, 0.56, COL, eyes=S.ease((t - d * 0.40) / 0.4) * (1 - off), v=0.0)
 
 
 SPEC, BEATS = S.episode(K, COL, C["you"], [
