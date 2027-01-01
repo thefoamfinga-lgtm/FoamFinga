@@ -7,12 +7,19 @@ import numpy as np, soundfile as sf
 H = Path(__file__).resolve().parent; ROOT = H.parent
 sys.path[:0] = [str(ROOT), str(H), str(ROOT / "blender")]
 SR, PACE, GAP = 48000, 1.14, 0.17
+FAST, HOLD = {"snark": 1.20}, {"snark": 0.20}                   # the slow sarcastic voice: a little quicker, no pause inside a line longer than HOLD seconds
 
 
 def line(name, v, k):
     y, s = sf.read(H / "voice" / name / v / f"{k:02d}.wav", dtype="float32"); y = y if y.ndim == 1 else y.mean(1)
     e = np.convolve(np.abs(y), np.ones(int(.02 * s)) / int(.02 * s), "same"); i = np.where(e > 0.010)[0]; y = y[max(0, i[0] - int(.03 * s)):i[-1] + int(.06 * s)]
-    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(s), "-ac", "1", "-i", "-", "-af", f"atempo={PACE},highpass=f=60", "-ar", str(SR), "-f", "f32le", "-"], input=y.tobytes(), capture_output=True, check=True)
+    if v in HOLD:
+        e = np.convolve(np.abs(y), np.ones(int(.02 * s)) / int(.02 * s), "same"); q = np.diff(np.r_[0, (e < 0.010).astype(int), 0]); keep = np.ones(len(y), bool); m = int(HOLD[v] * FAST.get(v, PACE) * s)
+        for a, b in zip(np.flatnonzero(q == 1), np.flatnonzero(q == -1)):
+            if b - a > m:
+                keep[a + m // 2:b - (m - m // 2)] = False
+        y = y[keep]
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(s), "-ac", "1", "-i", "-", "-af", f"atempo={FAST.get(v, PACE)},highpass=f=60", "-ar", str(SR), "-f", "f32le", "-"], input=y.tobytes(), capture_output=True, check=True)
     y = np.frombuffer(p.stdout, np.float32).copy(); n = int(.008 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); return y
 
 

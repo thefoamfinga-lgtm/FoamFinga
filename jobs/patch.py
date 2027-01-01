@@ -22,6 +22,6 @@ for s, a, b in Z:
         if s in shots:
             x = B[j]; j += 1
         else:
-            x = A[min(round(O[s][0] * FPS) + i, round(O[s][1] * FPS) - 1, len(A) - 1)]
+            x = A[min(round(O[s][0] * FPS) + int(i * (round(O[s][1] * FPS) - round(O[s][0] * FPS)) / (round(b * FPS) - round(a * FPS))), len(A) - 1)]
         e.stdin.write(x.tobytes()); n += 1
 e.stdin.close(); e.wait(); print(len(A), "old frames,", j, "of", len(B), "new ones used,", n, "in all"); assert j == len(B)
