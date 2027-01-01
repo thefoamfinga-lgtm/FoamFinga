@@ -30,12 +30,18 @@ NAMES = dict(holmes="H. H. HOLMES", ripper="JACK THE RIPPER", dyer="AMELIA DYER"
              ball="JOE BALL", cianciulli="L. CIANCIULLI", gilligan="AMY GILLIGAN", chapman="G. CHAPMAN", kiss="BÉLA KISS",
              weidmann="E. WEIDMANN", hahn="ANNA HAHN", bateman="MARY BATEMAN", butler="FRANK BUTLER", peete="LOUISE PEETE",
              lehmann="C. LEHMANN", komaroff="V. KOMAROFF", leonski="EDDIE LEONSKI", butcher="THE BUTCHER", watson="JAMES WATSON",
-             rowles="SNOWY ROWLES", whitehall="TORSO KILLER", dubois="EMILE DUBOIS", mors="FREDERICK MORS", boggia="ANTONIO BOGGIA")
+             rowles="SNOWY ROWLES", whitehall="TORSO KILLER", dubois="EMILE DUBOIS", mors="FREDERICK MORS", boggia="ANTONIO BOGGIA",
+             mazurkiewicz="W. MAZURKIEWICZ", gohl="BILLY GOHL", matallana="DOCTOR MATA", pengli="LIU PENGLI", anujka="BABA ANUJKA")
 # two people in one cell: who, x, y, size, tilt (far one first)
 PAIRS = {"burkehare": (("hare", 128, 26, 0.90, 0.06), ("burke", -104, 6, 0.95, -0.04)),
          "bender": (("benderson", 128, 0, 0.92, 0.05), ("kate", -100, 34, 0.93, -0.04))}
 # a new killer: one entry here and one in NAMES. "wear" / "coat" = hat or clothes of somebody who is already drawn; opening() finds him a cell.
 WHO = {
+    "mazurkiewicz": dict(hair="slick", hair_v=0.30, tone=0.90, top=0.14, pants=0.10, jaw=0.96, cheek=0.98, age=0.3, bags=0.8, build=1.0, brow=12, long=1.02, collar=False),
+    "gohl": dict(hair="short", hair_v=0.16, tone=0.76, top=0.09, pants=0.06, jaw=1.14, cheek=1.06, age=0.5, bags=1.1, stubble=True, build=1.16, brow=17, collar=False),
+    "matallana": dict(hair="slick", hair_v=0.20, tone=0.84, top=0.10, pants=0.08, jaw=1.0, cheek=1.10, age=0.7, bags=1.2, build=1.02, brow=12, collar=False),
+    "pengli": dict(hair="slick", hair_v=0.05, tone=0.90, top=0.12, pants=0.08, jaw=0.94, cheek=1.02, age=0.35, bags=1.0, build=1.02, brow=13, collar=False),
+    "anujka": dict(hair="slick", hair_v=0.90, tone=0.84, top=0.18, pants=0.12, jaw=0.88, cheek=0.92, age=1.0, bags=1.4, build=0.82, brow=8, collar=False),
     "rowles": dict(hair="short", hair_v=0.62, tone=0.82, top=0.46, pants=0.24, jaw=1.02, cheek=1.02, age=0.1, bags=0.6, build=0.98, brow=12),
     "whitehall": dict(hair="short", hair_v=0.10, tone=0.66, top=0.10, pants=0.06, jaw=1.08, age=0.8, bags=1.4, stubble=True, build=1.10, brow=16, collar=False),      # nobody knows who he was: a made-up face
     "dubois": dict(hair="slick", hair_v=0.04, tone=0.86, top=0.08, pants=0.06, jaw=0.90, cheek=0.96, age=0.35, bags=1.1, build=0.94, brow=14, long=1.04, collar=False),
@@ -246,6 +252,56 @@ def wear(c, who):
                 shape(c, [(sx * 98, -66), (sx * 110, -20), (sx * 122, 14), (sx * 114, 30), (sx * 126, 52), (sx * 113, 66), (sx * 120, 92), (sx * 102, 100), (sx * 104, 126), (sx * 82, 122), (sx * 78, 100), (sx * 92, 54), (sx * 98, -10)], g(0.93), 5, smooth=False, salt=1282 + sx)
                 for k in range(5):
                     brush(c, [(sx * (101 + k), -40 + k * 28), (sx * (108 - k * 2), -18 + k * 28), (sx * (106 - k * 5), 6 + k * 27)], 4, g(0.42), salt=1284 + k + sx)
+    elif who == "mazurkiewicz":                               # a big combed wave, a thin moustache
+        shape(c, [(-106, -62), (-120, -132), (-92, -200), (-26, -236), (54, -232), (112, -186), (118, -110), (100, -60), (94, -104), (58, -142), (-6, -128), (-60, -140), (-90, -106)], g(0.30), 5, salt=1500)
+        for k in range(7):
+            brush(c, [(-96 + k * 12, -116 - k * 5), (-50 + k * 14, -186 - k * 5), (28 + k * 10, -196 + k * 4), (104 - k * 4, -136 + k * 5)], 4, g(0.66), salt=1501 + k)
+        if not BACK[0]:
+            for sx in (-1, 1):
+                shape(c, [(sx * 5, 60), (sx * 34, 56), (sx * 62, 68), (sx * 34, 66), (sx * 5, 70)], g(0.10), 3, smooth=False, salt=1510 + sx)
+    elif who == "gohl":                                       # a captain's cap with a visor
+        shape(c, [(-96, -112), (-142, -168), (-128, -214), (-40, -238), (50, -238), (132, -212), (142, -166), (98, -112), (0, -96)], g(0.13), 6, salt=1520)
+        shape(c, [(-100, -142), (0, -124), (100, -142), (102, -100), (0, -80), (-102, -100)], g(0.05), 5, smooth=False, salt=1521)
+        for k in range(2):
+            brush(c, [(-99, -134 + k * 24), (0, -116 + k * 24), (99, -134 + k * 24)], 5, g(0.86), taper=0.03, salt=1522 + k)
+        if not BACK[0]:
+            shape(c, [(-98, -104), (0, -86), (98, -104), (108, -74), (60, -50), (0, -42), (-60, -50), (-108, -74)], g(0.03), 6, salt=1524); brush(c, [(-84, -72), (0, -56), (70, -70)], 5, g(0.5), salt=1525)
+            shape(c, [(0, -142), (18, -126), (12, -102), (0, -94), (-12, -102), (-18, -126)], g(0.92), 4, smooth=False, salt=1526)
+    elif who == "matallana":                                  # a black homburg, heavy round glasses, a grey moustache
+        shape(c, [(-92, -108), (-94, -198), (-62, -234), (-10, -212), (12, -212), (62, -234), (94, -198), (92, -108), (0, -92)], g(0.07), 6, salt=1530)
+        shape(c, [(-93, -140), (0, -122), (93, -140), (95, -108), (0, -90), (-95, -108)], g(0.30), 4, smooth=False, salt=1531)
+        shape(c, [(-160, -124), (-104, -108), (0, -96), (104, -108), (160, -124), (150, -88), (110, -76), (0, -60), (-110, -76), (-150, -88)], g(0.09), 6, salt=1532)
+        if not BACK[0]:
+            for sx in (-1, 1):
+                c.arc(sx * 47, -10, 43, 0, 7); c.set_source_rgb(*g(0.04)); c.set_line_width(13); c.stroke(); brush(c, [(sx * 90, -14), (sx * 104, -18), (sx * 116, -14)], 9, g(0.04), taper=0.05, salt=1533 + sx)
+            brush(c, [(-8, -16), (0, -21), (8, -16)], 9, g(0.04), taper=0.05, salt=1535)
+            for sx in (-1, 1):                                # a wide grey moustache
+                shape(c, [(0, 54), (sx * 30, 50), (sx * 66, 66), (sx * 84, 92), (sx * 50, 86), (sx * 22, 74), (0, 72)], g(0.50), 4, salt=1536 + sx); brush(c, [(sx * 8, 62), (sx * 40, 68), (sx * 70, 82)], 3, g(0.15), salt=1538 + sx)
+    elif who == "pengli":                                     # the tall cap of a king, a pin through it, ribbons
+        shape(c, [(-72, -112), (-64, -210), (-52, -300), (20, -318), (74, -292), (78, -200), (74, -112), (0, -98)], g(0.07), 6, smooth=False, salt=1540)
+        for k in range(4):
+            brush(c, [(-50 + k * 33, -124), (-42 + k * 31, -210), (-34 + k * 30, -296)], 5, g(0.42), taper=0.05, salt=1541 + k)
+        shape(c, [(-78, -144), (0, -128), (80, -144), (80, -108), (0, -92), (-78, -108)], g(0.90), 5, smooth=False, salt=1546); shape(c, [(-15, -136), (15, -136), (0, -102)], g(0.20), 4, smooth=False, salt=1547) if not BACK[0] else None
+        shape(c, [(-132, -186), (132, -198), (132, -184), (-132, -172)], g(0.94), 4, smooth=False, salt=1548); c.arc(-134, -179, 12, 0, 7); c.set_source_rgb(*g(0.94)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(4); c.stroke()
+        for sx in (-1, 1):
+            brush(c, [(sx * 82, -110), (sx * 112, -20), (sx * 104, 80), (sx * 54, 152)], 8, g(0.86), taper=0.04, salt=1549 + sx)
+    elif who == "anujka":                                     # a pale scarf with flowers, tied under the chin
+        shape(c, [(0, -206), (84, -190), (138, -106), (146, 20), (122, 110), (66, 168), (22, 180), (70, 118), (98, 40), (100, -50), (70, -112), (0, -134),
+                  (-70, -112), (-100, -50), (-98, 40), (-70, 118), (-22, 180), (-66, 168), (-122, 110), (-146, 20), (-138, -106), (-84, -190)], g(0.88), 6, salt=1560)
+        for sx in (-1, 1):
+            shape(c, [(0, 168), (sx * 34, 156), (sx * 84, 232), (sx * 60, 262), (sx * 30, 236)], g(0.84), 5, smooth=False, salt=1561 + sx)
+            for q, (x, y) in enumerate(((44, -164), (104, -112), (122, -30), (124, 54), (92, 124))):
+                for a in range(5):
+                    c.arc(sx * x + 9 * math.cos(a * 1.257), y + 9 * math.sin(a * 1.257), 6, 0, 7); c.set_source_rgb(*g(0.16)); c.fill()
+                c.arc(sx * x, y, 5, 0, 7); c.set_source_rgb(*g(0.9)); c.fill()
+        if not BACK[0]:                                       # very old
+            for sx in (-1, 1):
+                for k in range(4):
+                    brush(c, [(sx * (60 + k * 7), 18 + k * 11), (sx * (72 + k * 3), 40 + k * 13), (sx * (66 - k * 4), 70 + k * 11)], 4, g(0.16), salt=1566 + k + sx)
+            for k in range(3):
+                brush(c, [(-52, -88 + k * 15), (0, -98 + k * 15), (52, -88 + k * 15)], 4, g(0.16), salt=1572 + k)
+            for k in range(6):
+                brush(c, [(-25 + k * 10, 62), (-24 + k * 10, 72), (-26 + k * 10, 82)], 3, g(0.18), salt=1576 + k)
     if who in ("ripper", "cream"):
         h = 210 if who == "ripper" else 150
         shape(c, [(-84, -118), (-92, -118 - h), (92, -118 - h), (84, -118), (0, -106)], g(0.05), 6, smooth=False, salt=800)
@@ -468,6 +524,57 @@ def coat(c, who):
         for k in range(4):
             c.arc(0, 262 + k * 56, 8, 0, 7); c.set_source_rgb(*g(0.72)); c.fill()
         brush(c, [(6, 316), (50, 372), (100, 330)], 6, g(0.92), taper=0.03, salt=1487)
+    elif who == "mazurkiewicz":                               # an expensive pinstripe suit, a pale tie, a handkerchief
+        for k in range(13):
+            x = -144 + k * 24; brush(c, [(x, 70 + abs(x) * 0.1), (x * 0.95, 280), (x, 478)], 3, g(0.52), taper=0.03, salt=1600 + k)
+        shape(c, [(-46, -32), (0, -8), (46, -32), (56, 60), (0, 250), (-56, 60)], g(0.97), 5, smooth=False, salt=1614); shape(c, [(-17, 4), (17, 4), (26, 70), (0, 240), (-26, 70)], g(0.55), 4, smooth=False, salt=1615)
+        for k in range(5):
+            brush(c, [(-20 + k * 1, 40 + k * 32), (18 - k * 3, 22 + k * 32)], 5, g(0.12), taper=0.05, salt=1616 + k)
+        for sx in (-1, 1):
+            shape(c, [(sx * 42, -36), (sx * 98, 4), (sx * 132, 96), (sx * 80, 108), (sx * 108, 136), (sx * 2, 300), (sx * 40, 90)], g(0.24), 6, smooth=False, salt=1622 + sx)
+        shape(c, [(78, 160), (94, 138), (106, 156), (118, 136), (134, 162), (134, 178), (78, 178)], g(0.98), 4, smooth=False, salt=1625)
+        for k in range(2):
+            for sx in (-1, 1):
+                c.arc(sx * 46, 332 + k * 78, 9, 0, 7); c.set_source_rgb(*g(0.85)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(4); c.stroke()
+    elif who == "gohl":                                       # a heavy sea jacket over a wool sweater, two rows of brass buttons
+        shape(c, [(-52, -66), (52, -66), (64, 10), (30, 150), (-30, 150), (-64, 10)], g(0.62), 6, smooth=False, salt=1630)
+        for k in range(6):
+            brush(c, [(-46 + k * 18, -60), (-48 + k * 19, -20), (-50 + k * 20, 10)], 4, g(0.28), taper=0.05, salt=1631 + k)
+        for sx in (-1, 1):
+            shape(c, [(sx * 50, -56), (sx * 116, -10), (sx * 152, 120), (sx * 88, 146), (sx * 12, 196), (sx * 44, 60)], g(0.19), 6, smooth=False, salt=1638 + sx)
+            for k in range(4):
+                c.arc(sx * 62, 216 + k * 76, 13, 0, 7); c.set_source_rgb(*g(0.90)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(5); c.stroke()
+        brush(c, [(2, 194), (6, 340), (2, 486)], 5, g(0.35), taper=0.03, salt=1642)
+    elif who == "matallana":                                  # a black three-piece suit, a striped tie, a folded paper in the pocket
+        shape(c, [(-46, -34), (0, -8), (46, -34), (56, 30), (0, 180), (-56, 30)], g(0.96), 5, smooth=False, salt=1650); shape(c, [(-15, 2), (15, 2), (20, 110), (0, 160), (-20, 110)], g(0.20), 4, smooth=False, salt=1651)
+        for k in range(4):
+            brush(c, [(-16, 48 + k * 26), (16, 30 + k * 26)], 6, g(0.80), taper=0.05, salt=1652 + k)
+        for sx in (-1, 1):
+            shape(c, [(sx * 2, 176), (sx * 44, 100), (sx * 84, 130), (sx * 90, 450), (sx * 24, 486), (sx * 2, 440)], g(0.17), 5, smooth=False, salt=1656 + sx)
+            shape(c, [(sx * 44, -36), (sx * 100, 6), (sx * 126, 100), (sx * 84, 116), (sx * 104, 140), (sx * 74, 300), (sx * 40, 90)], g(0.13), 6, smooth=False, salt=1658 + sx); brush(c, [(sx * 76, 300), (sx * 92, 400), (sx * 96, 484)], 6, g(0.34), taper=0.03, salt=1660 + sx)
+        for k in range(4):
+            c.arc(0, 222 + k * 56, 8, 0, 7); c.set_source_rgb(*g(0.8)); c.fill()
+        brush(c, [(4, 282), (40, 332), (80, 296)], 6, g(0.92), taper=0.03, salt=1662); shape(c, [(112, 150), (150, 142), (156, 200), (118, 208)], g(0.95), 4, smooth=False, salt=1663)
+    elif who == "pengli":                                     # the wide robe of a king, crossed over the chest, a sash
+        shape(c, [(-76, -24), (-150, 30), (-206, 130), (-262, 420), (-272, 520), (-168, 548), (-148, 470), (-214, 1068), (214, 1068), (148, 470), (168, 548), (272, 520), (262, 420), (206, 130), (150, 30), (76, -24), (0, 60)], g(0.11), 7, smooth=False, salt=1670)
+        for sx in (-1, 1):
+            shape(c, [(sx * 168, 548), (sx * 272, 520), (sx * 270, 484), (sx * 160, 508)], g(0.84), 5, smooth=False, salt=1671 + sx); brush(c, [(sx * 150, 130), (sx * 166, 300), (sx * 150, 470)], 7, g(0.40), salt=1673 + sx)
+            for q in range(3):                                # clouds woven into the cloth
+                x, y = sx * (70 + 46 * (q % 2)), 620 + q * 130
+                for a in (20, 34):
+                    c.arc(x, y, a, 0.6 * q, 0.6 * q + 4.4); c.set_source_rgb(*g(0.62)); c.set_line_width(6); c.stroke()
+        shape(c, [(-62, -34), (-30, -40), (26, 100), (4, 130)], g(0.88), 5, smooth=False, salt=1676); shape(c, [(62, -38), (30, -42), (-112, 290), (-72, 300)], g(0.92), 5, smooth=False, salt=1677)
+        shape(c, [(-140, 286), (140, 286), (144, 356), (-144, 356)], g(0.74), 6, smooth=False, salt=1678); shape(c, [(-20, 356), (20, 356), (30, 660), (-30, 660)], g(0.70), 5, smooth=False, salt=1679); c.arc(0, 322, 24, 0, 7); c.set_source_rgb(*g(0.97)); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(7); c.stroke()
+        shape(c, [(-212, 1030), (212, 1030), (216, 1070), (-216, 1070)], g(0.84), 5, smooth=False, salt=1680)
+    elif who == "anujka":                                     # a dark dress, a shawl, an apron with woven stripes
+        shape(c, [(-124, 330), (124, 330), (226, 1060), (-226, 1060)], g(0.10), 7, salt=1690)
+        shape(c, [(-96, 326), (96, 326), (150, 960), (-150, 960)], g(0.80), 6, smooth=False, salt=1691)
+        for k in range(8):
+            y = 400 + k * 72; w = 104 + k * 6.4; brush(c, [(-w, y), (0, y + 8), (w, y)], 15 if k % 2 else 7, g(0.14), taper=0.02, salt=1692 + k)
+        for sx in (-1, 1):
+            shape(c, [(sx * 30, -50), (sx * 92, 2), (sx * 166, 96), (sx * 160, 240), (sx * 46, 350), (-sx * 14, 392), (sx * 10, 150)], g(0.30 + 0.06 * (sx < 0)), 7, salt=1701 + sx)
+            for k in range(6):
+                x, y = sx * (160 - k * 29), 246 + k * 25; brush(c, [(x, y), (x - sx * 2, y + 22), (x, y + 46)], 5, g(0.55), salt=1704 + k + sx)
     elif who == "petiot":                                     # doctor: open coat over a dark waistcoat, bow tie
         shape(c, [(-34, 0), (34, 0), (62, 480), (-62, 480)], g(0.10), 6, smooth=False, salt=846)
         for sx in (-1, 1):

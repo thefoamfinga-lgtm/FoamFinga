@@ -2800,3 +2800,691 @@ def file_box(c, x, y, s, title="", year="", col=None, u=1.0, draw=None):
     if k > 0.3 and title:
         K.text(c, title, -360 + 360 * k, -30, 84 * k, g(0.05), "Courier Prime", bold=True); K.text(c, year, -360 + 360 * k, 80, 104 * k, col or g(0.05), "Anton", bold=False)
     c.restore()
+
+
+# ------------------------------------------------------------------ 1/1/2027: Krakow 1955, a port in Washington 1909, Bogota 1947, China 116 BC, the Banat 1928
+def ring(c, x, y, r, v, lw=7, out=True):
+    """A filled disc with an outline."""
+    c.arc(x, y, r, 0, 7); c.set_source_rgb(*(v if isinstance(v, tuple) else g(v))); c.fill_preserve() if out else c.fill()
+    if out:
+        c.set_source_rgb(*I.INK); c.set_line_width(lw); c.stroke()
+
+
+def oval(c, x, y, rx, ry, v, lw=7):
+    c.save(); c.translate(x, y); c.scale(1, ry / rx); c.arc(0, 0, rx, 0, 7); c.restore(); c.set_source_rgb(*(v if isinstance(v, tuple) else g(v))); c.fill_preserve(); c.set_source_rgb(*I.INK); c.set_line_width(lw); c.stroke()
+
+
+def rect(c, x0, y0, x1, y1, v, lw=7, salt=0):
+    shape(c, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], v if isinstance(v, tuple) else g(v), lw, smooth=False, salt=salt)
+
+
+def cobbles(c, y0, seed=3, v=0.24):
+    r = random.Random(seed); y, k = y0, 0
+    while y < H + 60:
+        h = 16 + (y - y0) * 0.075; w = h * 2.3; x = -60 - (k % 2) * w / 2
+        while x < W + 60:
+            oval(c, x + w / 2, y + h / 2, w * 0.47, h * 0.45, v + r.uniform(-0.07, 0.07), 3); x += w
+        y += h; k += 1
+
+
+def krakow(c):
+    """A big market square at night: a church with two towers that don't match, a long hall with arches."""
+    PL.sky(c, 0.02, 0.24, 1000, moon=(880, 210, 46), seed=31, clouds=20)
+    for x, w, y, kind in ((250, 128, 330, 1), (480, 120, 470, 0)):                      # the higher tower has a crown of little spires
+        rect(c, x - w / 2, y, x + w / 2, 1120, 0.15, 9, x)
+        for q in range(4):
+            shape(c, [(x - 20, y + 130 + q * 150), (x - 20, y + 70 + q * 150), (x, y + 44 + q * 150), (x + 20, y + 70 + q * 150), (x + 20, y + 130 + q * 150)], g(0.92 if (q + kind) % 3 == 0 else 0.03), 5, smooth=False, salt=q)
+        if kind:
+            shape(c, [(x - 64, y), (x - 20, y - 90), (x, y - 220), (x + 20, y - 90), (x + 64, y)], g(0.10), 7, smooth=False)
+            for dx in (-58, -32, 32, 58):
+                shape(c, [(x + dx - 11, y), (x + dx, y - 104), (x + dx + 11, y)], g(0.12), 5, smooth=False)
+        else:
+            shape(c, [(x - 62, y), (x - 50, y - 46), (x, y - 92), (x + 50, y - 46), (x + 62, y)], g(0.12), 7); shape(c, [(x - 12, y - 86), (x, y - 160), (x + 12, y - 86)], g(0.10), 5, smooth=False)
+    shape(c, [(296, 1120), (296, 720), (366, 610), (436, 720), (436, 1120)], g(0.11), 8, smooth=False)
+    rect(c, 560, 760, 1160, 1130, 0.33, 9); shape(c, [(540, 764), (580, 690), (1180, 690), (1180, 764)], g(0.14), 8, smooth=False)
+    for k in range(9):
+        shape(c, [(566 + k * 72, 690), (566 + k * 72, 650), (584 + k * 72, 628), (602 + k * 72, 650), (602 + k * 72, 690)], g(0.36), 5, smooth=False, salt=k)
+    for k in range(5):
+        x = 630 + k * 118; shape(c, [(x - 42, 1130), (x - 42, 960), (x, 900), (x + 42, 960), (x + 42, 1130)], g(0.03 if k != 1 else 0.85), 7, smooth=False, salt=k)
+    cobbles(c, 1126)
+
+
+def sedan(c, x, y, s, v=0.46, flip=1, col=None):
+    """A round car from around 1940, from the side, no make. (x, y) = the middle, at the height of the axles."""
+    c.save(); c.translate(x, y); c.scale(s * flip, s)
+    oval(c, 0, 92, 520, 24, 0.02, 0)
+    shape(c, [(-470, 50), (-486, -30), (-440, -130), (-330, -196), (-210, -310), (-60, -350), (90, -330), (196, -190), (330, -172), (440, -120), (478, -30), (470, 50)], g(v), 12)
+    shape(c, [(-236, -190), (-176, -284), (-66, -310), (-60, -190)], g(0.06), 8, smooth=False); shape(c, [(-28, -190), (-26, -312), (76, -298), (146, -190)], g(0.06), 8, smooth=False); brush(c, [(-200, -210), (-150, -270), (-120, -286)], 7, g(0.7)); brush(c, [(0, -210), (30, -262), (50, -284)], 7, g(0.7))
+    brush(c, [(-430, -120), (0, -164), (420, -116)], 6, g(0.9), taper=0.1); brush(c, [(-44, -184), (-46, -60), (-40, 44)], 6, taper=0.05); brush(c, [(-20, -120), (10, -124), (36, -120)], 11, g(0.95), taper=0.1)
+    for q in (-292, 300):
+        shape(c, [(q - 142, 46), (q - 128, -60), (q - 60, -122), (q + 50, -124), (q + 126, -62), (q + 142, 46)], g(v * 0.80), 10); ring(c, q, 50, 88, 0.05, 9); ring(c, q, 50, 46, 0.72, 7); ring(c, q, 50, 16, 0.25, 5)
+    rect(c, -500, 20, -440, 44, 0.90, 7); rect(c, 440, 20, 500, 44, 0.90, 7); ring(c, 452, -86, 30, col or WHITE, 7); c.restore(); light(c, x + 470 * s * flip, y - 86 * s, 300 * s, col or (1, 1, 0.92), 0.6)
+
+
+def car_inside(c, t=0.0, road=True):
+    """Inside a car at night, seen through the windscreen: two seats, the small back window. People sit at x = 300 (wheel) and 780."""
+    grad(c, 0, 0, 0, H, 0.10, 0.20); shape(c, [(-80, 300), (540, 210), (1160, 300), (1160, 1000), (-80, 1000)], g(0.20), 9)
+    shape(c, [(250, 400), (540, 376), (830, 400), (850, 620), (540, 636), (230, 620)], g(0.06), 13)
+    if road:
+        c.save(); I.clip(c, [(250, 400), (540, 376), (830, 400), (850, 620), (540, 636), (230, 620)]); shape(c, [(480, 490), (600, 490), (760, 660), (320, 660)], g(0.26), 0, smooth=False)
+        for k in range(8):
+            q = (k / 8 + t * 0.16) % 1; z = 1 - q; x = 90 + 170 * z; h = 30 + 220 * z * z; shape(c, [(540 - 30 - 300 * z * z - 14, 500 + 90 * z), (540 - 30 - 300 * z * z, 500 - h), (540 - 30 - 300 * z * z + 14, 500 + 90 * z)], g(0.01), 3, smooth=False, salt=k); shape(c, [(540 + 30 + 300 * z * z - 14, 500 + 90 * z), (540 + 30 + 300 * z * z, 500 - h), (540 + 30 + 300 * z * z + 14, 500 + 90 * z)], g(0.01), 3, smooth=False, salt=k)
+        ring(c, 640, 430, 15, WHITE, 0, False); c.restore()
+    for x in (300, 780):
+        shape(c, [(x - 232, 1300), (x - 224, 740), (x - 150, 660), (x + 150, 660), (x + 224, 740), (x + 232, 1300)], g(0.31), 11)
+        for k in range(5):
+            brush(c, [(x - 130 + k * 65, 690), (x - 134 + k * 67, 900), (x - 130 + k * 65, 1200)], 6, g(0.12), taper=0.05, salt=k)
+
+
+def dashboard(c, t=0.0, wheel=300):
+    """In front of the people of car_inside: the frame of the windscreen, the dashboard, the wheel."""
+    shape(c, [(-90, 1210), (540, 1160), (1170, 1210), (1170, 2000), (-90, 2000)], g(0.16), 13); shape(c, [(-90, 1290), (540, 1244), (1170, 1290), (1170, 1322), (540, 1280), (-90, 1322)], g(0.55), 7)
+    for k, x in enumerate((470, 606)):
+        ring(c, x, 1404, 54, 0.90, 9); brush(c, [(x, 1404), (x + (26, -24)[k], 1372)], 7, taper=0.05)
+    gx = 1080 - wheel; rect(c, gx - 110, 1352, gx + 110, 1470, 0.24, 8); ring(c, gx, 1374, 9, 0.8, 4)
+    c.save(); c.translate(wheel, 1330); c.rotate(0.05 * math.sin(t * 1.4)); c.scale(1, 0.60)
+    for a in (0.3, math.pi - 0.3, math.pi * 1.5):
+        brush(c, [(0, 0), (120 * math.cos(a), 120 * math.sin(a)), (236 * math.cos(a), 236 * math.sin(a))], 24, g(0.45), taper=0.02)
+    for w, v in ((46, None), (30, 0.08)):
+        c.arc(0, 0, 240, 0, 7); c.set_source_rgb(*(I.INK if v is None else g(v))); c.set_line_width(w); c.stroke()
+    c.arc(0, 0, 240, 3.5, 5.6); c.set_source_rgb(*g(0.6)); c.set_line_width(7); c.stroke(); ring(c, 0, 0, 50, 0.30, 8); c.restore()
+    for sx in (-1, 1):
+        shape(c, [(540 + sx * 640, -80), (540 + sx * 520, -80), (540 + sx * 470, 250), (540 + sx * 546, 1230), (540 + sx * 660, 1230)], g(0.09), 11, smooth=False)
+    shape(c, [(-60, -80), (1140, -80), (1140, 250), (540, 190), (-60, 250)], g(0.09), 11); rect(c, 452, 214, 628, 290, 0.40, 9); brush(c, [(470, 236), (540, 230), (600, 236)], 6, g(0.85))
+
+
+def wristwatch(c, x, y, s, a=0.0, t=0.0, v=0.94, col=None, hh=1.2):
+    """A man's watch, lying flat."""
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s)
+    for sy in (-1, 1):
+        shape(c, [(-46, sy * 74), (46, sy * 74), (38, sy * 300), (0, sy * 318), (-38, sy * 300)], g(0.15), 8, smooth=False, salt=sy)
+        for k in range(3):
+            ring(c, 0, sy * (180 + k * 36), 6, 0.02, 0, False)
+        brush(c, [(-36, sy * 90), (-32, sy * 190), (-28, sy * 286)], 4, g(0.5), taper=0.05)
+    ring(c, 0, 0, 104, 0.70, 10); ring(c, 0, 0, 82, col or g(v), 6); rect(c, 100, -14, 122, 14, 0.7, 5)
+    for k in range(12):
+        b = k * math.pi / 6; c.move_to(70 * math.cos(b), 70 * math.sin(b)); c.line_to(58 * math.cos(b), 58 * math.sin(b)); c.set_source_rgb(*g(0.1)); c.set_line_width(7 if k % 3 == 0 else 4); c.stroke()
+    for L, w, b in ((36, 9, hh), (56, 6, hh * 12), (60, 2.5, math.floor(t * 4) * 0.4)):
+        c.move_to(0, 0); c.line_to(L * math.sin(b), -L * math.cos(b)); c.set_source_rgb(*g(0.05)); c.set_line_width(w); c.stroke()
+    c.restore()
+
+
+def xray(c, x, y, s, u=0.0, col=None, tilt=0.0):
+    """An X-ray of a head from the side on a light box. u 0..1 = the small thing that does not belong there lights up."""
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s); rect(c, -430, -520, 430, 520, 0.92, 13); rect(c, -380, -470, 380, 470, 0.05, 8)
+    shape(c, [(-250, 60), (-290, -90), (-262, -260), (-150, -380), (20, -412), (180, -366), (268, -240), (282, -110), (262, -20), (290, 50), (262, 74), (262, 130), (214, 150), (214, 200), (190, 262), (90, 300), (20, 262), (-10, 200), (-80, 170), (-170, 140)], g(0.50), 9)      # the skull
+    shape(c, [(-226, 30), (-256, -90), (-232, -236), (-136, -342), (16, -372), (160, -332), (234, -226), (230, -130), (120, -40), (-60, 20)], g(0.34), 0)
+    shape(c, [(140, -60), (210, -96), (256, -50), (240, 20), (180, 36), (136, 0)], g(0.06), 7); shape(c, [(244, 40), (268, 62), (250, 100), (222, 84)], g(0.06), 5)
+    shape(c, [(-40, 90), (10, 60), (60, 84), (40, 190), (-10, 200)], g(0.20), 5)
+    for k in range(6):
+        for q in (0, 1):
+            rect(c, 96 + k * 21, 146 + q * 36, 114 + k * 21, 178 + q * 36, 0.95, 4, k)
+    for k in range(5):
+        shape(c, [(-150 - k * 5, 176 + k * 58), (-66 - k * 5, 190 + k * 58), (-70 - k * 5, 234 + k * 58), (-156 - k * 5, 220 + k * 58)], g(0.72), 6, smooth=False, salt=k)
+    for k in range(4):
+        brush(c, [(-190 + k * 90, -300 - 20 * (k % 2)), (-170 + k * 90, -220), (-196 + k * 90, -150)], 4, g(0.62), salt=k)
+    if u > 0:
+        X0, Y0 = -196, -66; c.save(); c.translate(X0, Y0); c.rotate(0.35); shape(c, [(-30, -15), (6, -15), (32, 0), (6, 15), (-30, 15)], tuple(0.9 + (q - 0.9) * u for q in (col or WHITE)), 5, smooth=False); c.restore()
+    c.restore()
+    if u > 0:
+        light(c, x - 196 * s, y - 66 * s, 210 * s * u, col or WHITE, 0.95 * u); c.arc(x - 196 * s, y - 66 * s, (190 - 90 * u) * s, 0, 7); c.set_source_rgba(*(col or WHITE), u); c.set_line_width(9 * s); c.stroke()
+
+
+def garage(c):
+    """A narrow garage: double wooden doors at the back, tools, tyres, a smooth concrete floor."""
+    b = PL.Box(540, 760, 820, 760, 1060, 1.9); b.shell(c, 0.26, 0.16, 0.44, 0.10, 0.20, 0.6); (x0, y0), (x1, y1) = b.p(-1, -1, b.Z), b.p(1, 1, b.Z)
+    for k in range(8):
+        x = x0 + 30 + k * (x1 - x0 - 60) / 8; rect(c, x, y0 + 90, x + (x1 - x0 - 60) / 8, y1, 0.34 + 0.05 * (k % 2), 6, k)
+    brush(c, [(540, y0 + 90), (541, 900), (540, y1)], 13, taper=0.01)
+    for sx in (-1, 1):
+        brush(c, [(540 + sx * 20, 620), (540 + sx * 110, 622), (540 + sx * 200, 620)], 16, g(0.07), taper=0.05); brush(c, [(540 + sx * 20, 1130), (540 + sx * 110, 1132), (540 + sx * 200, 1130)], 16, g(0.07), taper=0.05)
+    rect(c, 486, 850, 594, 882, 0.72, 6); b.edges(c, 6)
+    for k in range(4):                                        # tools on the left wall, tyres on the right
+        brush(c, [(40 + k * 34, 640 + k * 12), (44 + k * 34, 760), (40 + k * 34, 860 - k * 8)], 13, g(0.72 - 0.1 * (k % 2)), taper=0.05, salt=k)
+    for k in range(3):
+        oval(c, 992, 1250 - k * 66, 92, 40, 0.07, 9); oval(c, 992, 1242 - k * 66, 46, 17, 0.22, 6)
+    PL.bulb(c, 540, 300)
+
+
+def broken_floor(c, x, y, s, u=1.0, col=None, seed=4):
+    """A hole in a concrete floor; u = how far it has been opened."""
+    r = random.Random(seed); c.save(); c.translate(x, y); c.scale(s, s); n = 15; P = []
+    for k in range(n):
+        a = k * 2 * math.pi / n; q = r.uniform(0.78, 1.08) * u; P.append((330 * q * math.cos(a), 128 * q * math.sin(a)))
+    for k in range(9):
+        a = r.uniform(0, 6.28); brush(c, [(300 * u * math.cos(a), 110 * u * math.sin(a)), (390 * math.cos(a) * (0.4 + 0.6 * u), 150 * math.sin(a) * (0.4 + 0.6 * u)), (470 * math.cos(a + 0.12) * (0.4 + 0.6 * u), 186 * math.sin(a + 0.12) * (0.4 + 0.6 * u))], 7, taper=0.5, salt=k)
+    if u > 0.03:
+        shape(c, [(px * 1.07, py * 1.1 - 8) for px, py in P], g(0.72), 8, smooth=False); shape(c, P, g(0.0), 8, smooth=False)
+        if col:
+            light(c, 0, 0, 330 * u, col, 0.75 * u)
+        for k in range(int(16 * u)):
+            a = r.uniform(0, 6.28); q = r.uniform(1.12, 1.45); w = r.uniform(18, 52); cx, cy = 330 * q * math.cos(a), 128 * q * math.sin(a); shape(c, [(cx - w, cy), (cx - w * 0.5, cy - w * 0.7), (cx + w * 0.6, cy - w * 0.55), (cx + w, cy + w * 0.1), (cx, cy + w * 0.35)], g(r.uniform(0.4, 0.75)), 6, smooth=False, salt=k)
+    c.restore()
+
+
+def opera_glasses(c, x, y, s, tilt=0.0, col=None):
+    """In front of somebody's eyes. (x, y) = the pit of his neck."""
+    c.save(); c.translate(x, y - 70 * s); c.rotate(tilt); c.scale(s, s); c.translate(0, -150)
+    brush(c, [(-30, -8), (0, -14), (30, -8)], 20, g(0.75), taper=0.05)
+    for sx in (-1, 1):
+        ring(c, sx * 50, -6, 54, 0.80, 8); ring(c, sx * 50, -6, 41, 0.04, 6); c.arc(sx * 50 - 12, -18, 12, 0, 7); c.set_source_rgb(*(col or WHITE)); c.fill()
+    c.restore()
+
+
+def holds_up(c, who, x, y, s, side=1):
+    """A forearm and a hand that hold something up in front of the face (opera_glasses)."""
+    c.save(); c.translate(x, y); c.scale(s, s); I.limb(c, [(side * 150, 130), (side * 232, 60), (side * 128, -150)], 80, 50, g(who.get("top", 0.3) * 0.8), salt=61); c.translate(side * 118, -164); c.scale(side, 1); c.rotate(-0.5)
+    shape(c, [(-30, 24), (-38, -26), (-16, -56), (26, -50), (40, -8), (26, 30)], g(who.get("tone", 0.8)), 6)
+    for k in range(3):
+        brush(c, [(-32, -28 + k * 18), (-10, -34 + k * 18), (10, -26 + k * 18)], 5, taper=0.2, salt=k)
+    c.restore()
+
+
+# ---- the port
+def piles(c, xs, y0, y1, v=0.16, w=38):
+    """Wooden posts in the water."""
+    for k, x in enumerate(xs):
+        rect(c, x - w / 2, y0, x + w / 2, y1, v, 8, k); oval(c, x, y0, w / 2, 10, v * 2.4, 5)
+        for q in range(3):
+            brush(c, [(x - w * 0.2 + q * w * 0.2, y0 + 30), (x - w * 0.16 + q * w * 0.2, (y0 + y1) / 2), (x - w * 0.2 + q * w * 0.2, y1 - 20)], 4, g(v * 2.2), salt=q)
+        oval(c, x, y1, w * 0.9, 9, 0.5, 4)
+
+
+def timber_port(c, planks=False):
+    """A lumber port around 1900: saw mills, masts, logs in the water, a wooden pier. planks = we stand on the pier."""
+    PL.sky(c, 0.03, 0.34, 860, moon=(820, 230, 40), seed=41, clouds=26)
+    for k, (x, h) in enumerate(((120, 300), (210, 360), (640, 330), (960, 380))):
+        shape(c, [(x - 18, 800), (x - 13, 800 - h), (x + 13, 800 - h), (x + 18, 800)], g(0.13), 6, smooth=False, salt=k); S.smoke(c, x, 800 - h, 120, 260, 3.0 + k, 0.45, 9, k, 0.6, 0.25)
+    for k, (x, w, h) in enumerate(((60, 260, 120), (330, 230, 160), (560, 250, 110), (830, 300, 150))):
+        shape(c, [(x, 810), (x, 810 - h), (x + w / 2, 810 - h - 70), (x + w, 810 - h), (x + w, 810)], g(0.17 + 0.05 * (k % 2)), 8, smooth=False, salt=k)
+        for q in range(3):
+            rect(c, x + 30 + q * w / 3.4, 776 - h / 2, x + 62 + q * w / 3.4, 812 - h / 2, 0.92 if (q + k) % 3 == 0 else 0.04, 5, q)
+    for x, h in ((440, 520), (500, 580), (1000, 540)):
+        brush(c, [(x, 830), (x + 2, 830 - h / 2), (x, 830 - h)], 11, g(0.07), taper=0.1)
+        for q in (0.35, 0.6, 0.82):
+            brush(c, [(x - 84 * (1.1 - q), 830 - h * q), (x, 826 - h * q), (x + 84 * (1.1 - q), 830 - h * q)], 7, g(0.07), taper=0.1)
+    grad(c, 0, 800, 0, H, 0.24, 0.04, [(-60, 806), (W + 60, 806), (W + 60, H + 60), (-60, H + 60)]); r = random.Random(7)
+    for k in range(60):
+        y = 820 + 1050 * r.random() ** 1.5; x = r.uniform(-40, 1100); w = 24 + (y - 800) * 0.12; brush(c, [(x - w, y), (x, y - 5), (x + w, y)], 3 + (y - 800) * 0.006, g(r.choice((0.05, 0.5, 0.66))), salt=k)
+    for k in range(7):                                        # a raft of logs
+        x, y = 690 + k * 62, 900 + 22 * (k % 2); shape(c, [(x - 150, y - 15), (x + 150, y - 21), (x + 162, y), (x + 150, y + 21), (x - 150, y + 15)], g(0.34 - 0.06 * (k % 2)), 6, salt=k); oval(c, x + 152, y, 11, 20, 0.66, 4)
+    if planks:
+        for k in range(12):
+            q0, q1 = (k / 12) ** 1.5, ((k + 1) / 12) ** 1.5; y0, y1 = 1180 + 800 * q0, 1180 + 800 * q1; w0, w1 = 420 + 420 * q0, 420 + 420 * q1; shape(c, [(540 - w0, y0), (540 + w0, y0), (540 + w1, y1 - 5), (540 - w1, y1 - 5)], g(0.30 + 0.07 * (k % 2)), 7, smooth=False, salt=k)
+        piles(c, (96, 984), 1030, 1230, 0.20, 58)
+
+
+def dark_water(c):
+    """Black water from above, with a wooden pier at the top edge."""
+    grad(c, 0, 0, 0, H, 0.20, 0.05); r = random.Random(12)
+    for k in range(90):
+        x, y = r.uniform(-40, 1100), r.uniform(330, 1940); w = r.uniform(30, 120); brush(c, [(x - w, y), (x - w * 0.3, y - 8), (x + w * 0.3, y + 6), (x + w, y - 2)], r.uniform(3, 7), g(r.choice((0.0, 0.42, 0.58))), salt=k)
+    for k in range(9):
+        rect(c, -60 + k * 134, -60, 66 + k * 134, 262 + 10 * (k % 3), 0.34 + 0.06 * (k % 2), 8, k)
+    rect(c, -60, 236, 1140, 300, 0.18, 9); piles(c, (150, 540, 930), 290, 420, 0.22, 52)
+
+
+def sea_cap(c, x, y, s, a=0.0, v=0.90, col=None, drift=0.0):
+    """A sailor's knitted cap, floating on the water."""
+    for k in range(3):
+        c.save(); c.translate(x, y + 62 * s); c.scale(1, 0.30); c.arc(0, 0, (128 + k * 48 + 44 * drift) * s, 0, 7); c.restore(); c.set_source_rgba(*g(0.72), 0.75 - 0.22 * k); c.set_line_width(6 * s); c.stroke()
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); f = col or g(v)
+    shape(c, [(-104, 20), (-108, -40), (-78, -104), (-16, -136), (52, -128), (100, -74), (106, 20)], tuple(0.86 * q for q in f), 9)
+    for k in range(6):
+        q = -78 + k * 31; brush(c, [(q, 10), (q * 0.86 - 3, -52), (q * 0.45 - 6, -112)], 6, g(0.12), salt=k)
+    shape(c, [(-118, 4), (0, 18), (118, 4), (122, 56), (0, 74), (-122, 56)], f, 9)
+    for k in range(10):
+        brush(c, [(-104 + k * 23, 10 + 6 * math.sin(k * 0.35)), (-105 + k * 23, 34), (-104 + k * 23, 60 + 6 * math.sin(k * 0.35))], 5, g(0.12), taper=0.1, salt=k)
+    c.restore()
+    if col:
+        light(c, x, y, 200 * s, col, 0.6)
+
+
+def sailor(c, who, x, y, s, m="calm", u=0.5, look=(0, 0), bag=False, hat=True, **k):
+    """Somebody in a sailor's jersey and a knitted cap."""
+    person(c, who, x, y, s, look=look, **S.mood(m, u), **k)
+    if I.HIDE[0]:
+        return
+    if hat:
+        c.save(); c.translate(x, y - 70 * s); c.rotate(k.get("tilt", 0)); c.scale(s, s); c.translate(0, -150); shape(c, [(-104, -84), (-110, -150), (-70, -212), (0, -228), (70, -212), (110, -150), (104, -84), (0, -68)], g(0.20), 7)
+        shape(c, [(-108, -118), (0, -100), (108, -118), (108, -70), (0, -50), (-108, -70)], g(0.32), 6)
+        for q in range(9):
+            brush(c, [(-96 + q * 24, -108 + 10 * math.sin(q * 0.4)), (-95 + q * 24, -90), (-96 + q * 24, -66 + 8 * math.sin(q * 0.4))], 4, g(0.10), salt=q)
+        c.restore()
+    if k.get("facing") != "back" and k.get("legs", True) is not None:
+        c.save(); c.translate(x, y); c.scale(s, s)
+        for q in range(5):
+            w = (162, 176, 166, 152, 148)[q] * who.get("build", 1); brush(c, [(-w, 120 + q * 76), (0, 136 + q * 76), (w, 120 + q * 76)], 17, g(0.90 if who.get("top", 0.3) < 0.5 else 0.12), taper=0.02, salt=q)
+        c.restore()
+    if bag:
+        c.save(); c.translate(x + 236 * s, y + 560 * s); c.scale(s, s); shape(c, [(-84, 460), (-100, 120), (-70, -60), (0, -100), (70, -60), (100, 120), (84, 460)], g(0.62), 10); brush(c, [(-70, -50), (0, -30), (70, -50)], 11, g(0.2), taper=0.05); brush(c, [(-60, 80), (-66, 240), (-50, 420)], 6, g(0.3)); c.restore()
+
+
+def union_office(c):
+    """An office around 1909: a wall of pigeonholes full of letters, a lamp, a door with glass."""
+    b = PL.Box(540, 780, 860, 860, 1150, 2.2); b.shell(c, 0.30, 0.18, 0.28, 0.14, 0.24, 0.7); b.boards(c, 10); b.edges(c, 6); r = random.Random(5); rect(c, 196, 360, 884, 1010, 0.40, 11)
+    for q in range(6):
+        for k in range(6):
+            x, y = 212 + k * 112, 376 + q * 104; rect(c, x, y, x + 98, y + 90, 0.05, 6, q * 6 + k)
+            for e in range(r.choice((0, 1, 2, 2, 3))):
+                shape(c, [(x + 10 + e * 22, y + 86), (x + 14 + e * 22, y + 20 + 9 * (e % 2)), (x + 30 + e * 22, y + 18 + 9 * (e % 2)), (x + 28 + e * 22, y + 86)], g(r.uniform(0.7, 0.96)), 4, smooth=False, salt=e)
+    shape(c, [(486, -60), (594, -60), (594, 190), (486, 190)], g(0.10), 0, smooth=False); brush(c, [(540, -40), (541, 90), (540, 190)], 7, taper=0.02); shape(c, [(430, 250), (480, 180), (600, 180), (650, 250)], g(0.16), 8, smooth=False); oval(c, 540, 256, 46, 20, WHITE, 5); light(c, 540, 300, 420, (1, 1, 0.94), 0.35)
+
+
+def tattoo_arm(c, x, y, s, u=0.0, col=None):
+    """A forearm across the picture with a ship and an anchor on it; u = the drawing lights up."""
+    c.save(); c.translate(x, y); c.scale(s, s); ink = tuple(0.10 + (q - 0.10) * u for q in (col or WHITE)) if u > 0 else g(0.10)
+    shape(c, [(-640, -200), (-300, -214), (60, -150), (300, -96), (330, 84), (60, 150), (-300, 214), (-640, 210)], g(0.84), 12); shape(c, [(-700, -240), (-470, -240), (-440, 0), (-470, 250), (-700, 250)], g(0.16), 12)
+    brush(c, [(-420, 150), (-100, 140), (240, 74)], 9, g(0.35)); shape(c, [(290, -100), (400, -110), (470, -60), (480, 60), (420, 110), (300, 92)], g(0.84), 11)
+    for k in range(4):
+        shape(c, [(440, -96 + k * 48), (560, -104 + k * 52), (600, -84 + k * 52), (560, -62 + k * 52), (450, -50 + k * 48)], g(0.82), 9, salt=k)
+    shape(c, [(320, -96), (400, -190), (456, -206), (470, -170), (420, -110)], g(0.80), 9)
+    c.set_line_width(9); c.set_source_rgb(*ink)                # the anchor
+    c.arc(40, -76, 18, 0, 7); c.stroke(); c.move_to(40, -58); c.line_to(40, 84); c.stroke(); c.move_to(4, -32); c.line_to(76, -32); c.stroke(); c.arc(40, 30, 54, 0.25, math.pi - 0.25); c.stroke()
+    for sx in (-1, 1):
+        c.move_to(40 + sx * 52, 42); c.line_to(40 + sx * 68, 22); c.line_to(40 + sx * 34, 30); c.close_path(); c.fill()
+    for k, (m, h) in enumerate(((-270, 120), (-200, 142), (-132, 118))):                      # the ship
+        c.move_to(m, 50); c.line_to(m, 50 - h); c.set_line_width(7); c.stroke()
+        for q in range(2):
+            w = 30 - q * 8; c.move_to(m - w, 30 - q * 46); c.curve_to(m, 42 - q * 46, m, 42 - q * 46, m + w, 30 - q * 46); c.line_to(m + w * 0.8, -4 - q * 46); c.line_to(m - w * 0.8, -4 - q * 46); c.close_path(); c.set_line_width(5); c.stroke()
+    c.move_to(-330, 46); c.line_to(-70, 46); c.line_to(-96, 88); c.line_to(-306, 88); c.close_path(); c.fill()
+    for k in range(5):
+        c.arc(-316 + k * 58, 108, 27, math.pi, 0); c.set_line_width(6); c.stroke()
+    c.restore()
+    if u > 0 and col:
+        light(c, x - 200 * s, y, 330 * s * u, col, 0.55 * u); light(c, x + 40 * s, y, 220 * s * u, col, 0.5 * u)
+
+
+def topper(c, x, y, s, tilt=0.0, v=0.07, h=150):
+    """A silk hat for anybody."""
+    c.save(); c.translate(x, y - 70 * s); c.rotate(tilt); c.scale(s, s); c.translate(0, -150); shape(c, [(-86, -116), (-94, -116 - h), (94, -116 - h), (86, -116), (0, -102)], g(v), 7, smooth=False); shape(c, [(-87, -146), (0, -132), (87, -146), (86, -116), (0, -102), (-86, -116)], g(0.40), 4, smooth=False)
+    brush(c, [(-64, -140), (-68, -190), (-66, -240)], 7, g(0.5)); shape(c, [(-152, -126), (-82, -112), (0, -104), (82, -112), (152, -126), (138, -94), (0, -76), (-138, -94)], g(v * 1.3), 6); c.restore()
+
+
+# ---- Bogota
+def hat_rack(c, x, y, s, n=5, col=None, u=0.0, sway=0.0):
+    """A coat stand with n hats that nobody has picked up. (x, y) = its foot."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for sx in (-1, 1):
+        brush(c, [(0, -60), (sx * 60, -16), (sx * 130, 0)], 24, g(0.34), taper=0.1, salt=sx)
+    shape(c, [(-15, 0), (-13, -1020), (0, -1060), (13, -1020), (15, 0)], g(0.34), 8, smooth=False)
+    P = ((-170, -930, -0.20), (176, -900, 0.22), (-150, -690, -0.14), (160, -650, 0.16), (-6, -1060, 0.04))[:n]
+    for k, (hx, hy, a) in enumerate(P):
+        if k < 4:
+            brush(c, [(0, hy + 120), (hx * 0.6, hy + 96), (hx, hy + 30)], 17, g(0.34), taper=0.1, salt=k)
+    for k, (hx, hy, a) in enumerate(P):
+        c.save(); c.translate(hx, hy); c.rotate(a + 0.03 * math.sin(sway * 1.6 + k)); v = (0.62, 0.10, 0.14, 0.50, 0.24)[k]
+        shape(c, [(-92, 0), (-90, -84), (-52, -122), (-8, -98), (42, -124), (88, -84), (92, 0), (0, 16)], g(v), 8); shape(c, [(-93, -34), (0, -18), (93, -34), (95, 0), (0, 18), (-95, 0)], (col if col and u > 0.5 else g(0.04 if v > 0.2 else 0.6)), 5, smooth=False); shape(c, [(-182, 6), (-110, -4), (0, 12), (110, -4), (182, 6), (134, 36), (0, 50), (-134, 36)], g(v * 0.9), 8); c.restore()
+    c.restore()
+
+
+def law_office(c, diploma=True):
+    """A lawyer's office in the forties: law books to the ceiling, a diploma in a frame, a tall window with rain."""
+    b = PL.Box(540, 780, 860, 880, 1130, 2.1); b.shell(c, 0.28, 0.18, 0.30, 0.14, 0.33, 0.7); b.boards(c, 9); b.edges(c, 6); r = random.Random(9); rect(c, 160, 420, 520, 1180, 0.16, 10)
+    for q in range(6):
+        y = 540 + q * 122; x = 174
+        while x < 500:
+            w, h = r.uniform(18, 34), r.uniform(76, 104); w = min(w, 508 - x); rect(c, x, y - h, x + w, y, r.choice((0.20, 0.34, 0.5, 0.66)), 4, int(x)); brush(c, [(x + 4, y - h * 0.7), (x + w / 2, y - h * 0.7), (x + w - 4, y - h * 0.7)], 4, g(0.9), taper=0.05); x += w
+        rect(c, 160, y, 520, y + 16, 0.42, 5)
+    PL.window(c, 740, 640, 150, 330, bars=(1, 2))
+    for k in range(9):
+        brush(c, [(750 + k * 15, 650 + 30 * (k % 4)), (746 + k * 15, 700 + 30 * (k % 4)), (744 + k * 15, 740 + 30 * (k % 4))], 4, g(0.6), salt=k)
+    if diploma:
+        rect(c, 560, 430, 860, 600, 0.30, 9); rect(c, 580, 450, 840, 580, 0.94, 5); K.text(c, "ABOGADO", 710, 498, 40, g(0.05), "Courier Prime", bold=True)
+        for k in range(2):
+            brush(c, [(610, 524 + k * 20), (700, 526 + k * 20), (790, 524 + k * 20)], 5, g(0.4), taper=0.02, salt=k)
+        ring(c, 812, 556, 15, 0.35, 4)
+
+
+def bogota(c):
+    """A street in old Bogota: wooden balconies, a steep mountain behind it with a small white church on top."""
+    PL.sky(c, 0.05, 0.40, 900, seed=51, clouds=34); shape(c, [(-60, 900), (60, 640), (250, 470), (400, 330), (520, 300), (640, 340), (800, 500), (980, 560), (1140, 700), (1140, 1000), (-60, 1000)], g(0.10), 9)
+    rect(c, 480, 262, 560, 306, 0.94, 5); shape(c, [(474, 264), (520, 226), (566, 264)], g(0.5), 5, smooth=False); rect(c, 548, 214, 576, 304, 0.94, 5); r = random.Random(3)
+    for k in range(60):
+        x = r.uniform(40, 1040); y = r.uniform(520, 860); brush(c, [(x, y), (x + 5, y - 20), (x + 2, y - 40)], 5, g(r.choice((0.03, 0.22))), salt=k)
+    b = PL.Box(540, 940, 620, 760, 820, 2.9)
+    for sx in (-1, 1):
+        q = b.wall(sx, -0.62, 1, 0.86, 2.9); grad(c, q[0][0], 0, q[1][0], 0, 0.66, 0.30, q); shape(c, q, None, 8, smooth=False)
+        q = b.wall(sx, -0.72, -0.60, 0.86, 2.9); grad(c, q[0][0], 0, q[1][0], 0, 0.20, 0.10, q); shape(c, q, None, 8, smooth=False)
+        for z in (0.98, 1.40, 1.95):
+            fill(c, b.wall(sx, 0.18, 1.0, z, z + 0.16), 0.07); shape(c, b.wall(sx, 0.18, 1.0, z, z + 0.16), None, 6, smooth=False); fill(c, b.wall(sx, -0.44, 0.0, z, z + 0.16), 0.10); shape(c, b.wall(sx, -0.44, 0.0, z, z + 0.16), None, 6, smooth=False)
+            q = b.wall(sx * 0.93, -0.16, 0.06, z - 0.05, z + 0.26); fill(c, q, 0.24); shape(c, q, None, 6, smooth=False)
+            for k in range(6):
+                a, e = b.p(sx * 0.93, -0.16, z - 0.05 + k * 0.062), b.p(sx * 0.93, 0.06, z - 0.05 + k * 0.062); brush(c, [a, ((a[0] + e[0]) / 2, (a[1] + e[1]) / 2), e], 5, g(0.7), taper=0.02, salt=k)
+    cobbles(c, 1224, 5, 0.27)
+
+
+def land_plan(c, x, y, s, u=1.0, col=None, tilt=-0.04):
+    """A drawing of a piece of land for sale: hills, a stream, a dotted border, a cross."""
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s); rect(c, -400, -300, 400, 300, 0.92, 12); rect(c, -376, -276, 376, 276, 0.92, 4)
+    for k in range(5):
+        brush(c, [(-350, -120 + k * 34), (-180, -210 + k * 40), (0, -130 + k * 36), (200, -220 + k * 42), (350, -140 + k * 36)], 5, g(0.55), taper=0.05, salt=k)
+    brush(c, [(-360, 210), (-200, 150), (-60, 220), (120, 160), (360, 230)], 11, g(0.25), taper=0.05); P = [(-60, -40), (200, -70), (260, 90), (40, 120), (-110, 60)]
+    for k in range(5):
+        (x0, y0), (x1, y1) = P[k], P[(k + 1) % 5]
+        for q in range(6):
+            if (k * 6 + q) / 30 < u:
+                a, b = q / 6, (q + 0.6) / 6; c.move_to(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a); c.line_to(x0 + (x1 - x0) * b, y0 + (y1 - y0) * b); c.set_source_rgb(*(tuple(0.7 * q2 for q2 in col) if col else g(0.03))); c.set_line_width(11); c.stroke()
+    if u > 0.9:
+        for a in (0.78, -0.78):
+            c.save(); c.translate(80, 24); c.rotate(a); rect(c, -44, -8, 44, 8, 0.03, 0); c.restore()
+    c.restore()
+
+
+def frailejon(c, x, y, s, seed=1, v=0.34):
+    """A plant of the high moors: a thick furry trunk and a crown of silver leaves."""
+    r = random.Random(seed); c.save(); c.translate(x, y); c.scale(s, s); shape(c, [(-46, 0), (-54, -200), (-40, -420), (40, -420), (54, -200), (46, 0)], g(v * 0.45), 8)
+    for k in range(16):
+        q = -20 - k * 26; brush(c, [(-44, q), (r.uniform(-10, 10), q + 22), (44, q)], 7, g(v * r.uniform(0.6, 1.1)), taper=0.3, salt=k)
+    for k in range(19):
+        a = math.pi * (k / 18) * 1.16 - 0.08 * math.pi; L = r.uniform(150, 210); dx, dy = math.cos(a) * L, -math.sin(a) * L * 0.9; shape(c, [(0, -420), (dx * 0.5 - dy * 0.11, -420 + dy * 0.5 + dx * 0.11), (dx, -420 + dy), (dx * 0.5 + dy * 0.11, -420 + dy * 0.5 - dx * 0.11)], g(v * (1.9 if k % 2 else 1.45)), 6, salt=k)
+    ring(c, 0, -440, 34, v * 1.2, 6); c.restore()
+
+
+def paramo(c, t=0.0):
+    """The cold moor high above Bogota, fog, strange plants."""
+    PL.sky(c, 0.22, 0.52, 960, seed=61, clouds=30)
+    for y, v, sd in ((700, 0.34, 1), (790, 0.25, 2), (890, 0.17, 3)):
+        r = random.Random(sd); shape(c, [(-60, y + 60)] + [(k * 180, y + r.uniform(-70, 60)) for k in range(7)] + [(1140, y + 40), (1140, 1300), (-60, 1300)], g(v), 7)
+    grad(c, 0, 960, 0, H, 0.20, 0.07, [(-60, 980), (300, 950), (700, 975), (1140, 950), (1140, H + 60), (-60, H + 60)]); r = random.Random(8)
+    for k in range(110):
+        x, y = r.uniform(-20, 1100), 990 + 920 * r.random() ** 1.3; h = 14 + (y - 960) * 0.05; brush(c, [(x, y), (x + h * 0.2, y - h), (x + h * 0.7, y - h * 1.7)], 3 + (y - 960) * 0.004, g(r.choice((0.04, 0.36, 0.48))), salt=k)
+    for k, (x, y, s) in enumerate(((170, 1010, 0.34), (330, 985, 0.26), (760, 990, 0.28), (930, 1020, 0.38), (610, 975, 0.20), (40, 1130, 0.62), (1030, 1160, 0.70))):
+        frailejon(c, x, y, s, k)
+    S.mist(c, t, 780, 1080, 0.9, 18, 6, 0.34)
+
+
+def soup(c, x, y, s, t=0.0, col=None, u=1.0):
+    """A bowl of hot soup with a spoon."""
+    c.save(); c.translate(x, y); c.scale(s, s); oval(c, 0, 150, 300, 44, 0.20, 8); shape(c, [(-330, -60), (-280, 90), (-150, 168), (150, 168), (280, 90), (330, -60)], g(0.88), 12); brush(c, [(-250, 40), (-200, 110), (-120, 146)], 9, g(0.5)); oval(c, 0, -60, 330, 78, 0.96, 12); oval(c, 0, -54, 282, 58, tuple(0.15 + (q - 0.15) * u for q in col) if col else g(0.42), 8)
+    for k in range(5):
+        ring(c, -150 + k * 74, -58 + 16 * math.sin(k * 2.2), 19 + 6 * (k % 2), 0.86 if k % 2 else 0.66, 5)
+    brush(c, [(120, -70), (290, -190), (430, -300)], 24, g(0.75), taper=0.1); c.restore()
+    if col:
+        light(c, x, y - 60 * s, 420 * s * u, col, 0.6 * u)
+    for k in range(9):
+        q = (k * 0.31 + t * 0.22) % 1; blob(c, x + (k - 4) * 44 * s + 26 * math.sin(q * 7 + k), y - (110 + 520 * q) * s, (70 + 110 * q) * s, 0.92, 0.30 * (1 - q))
+
+
+def tied(c, who, x, y, s, m="sick", u=0.5, look=(0, 0)):
+    """Somebody who stands with his back to a wooden post, a rope around him."""
+    rect(c, x - 44 * s, y - 560 * s, x + 44 * s, y + 1080 * s, 0.22, 10); person(c, who, x, y, s, look=look, **S.mood(m, u))
+    if not I.HIDE[0]:
+        for k in range(4):
+            brush(c, [(x - 196 * s, y + (220 + k * 34) * s), (x, y + (240 + k * 34) * s), (x + 196 * s, y + (220 + k * 34) * s)], 21 * s, g(0.05), taper=0.02, salt=k); brush(c, [(x - 196 * s, y + (219 + k * 34) * s), (x, y + (239 + k * 34) * s), (x + 196 * s, y + (219 + k * 34) * s)], 13 * s, g(0.74), taper=0.02, salt=k)
+
+
+# ---- China, more than two thousand years ago
+def han(c, who, x, y, s, m="calm", u=0.5, look=(0, 0), v=0.4, cap=False, long=False, back=False, band=0.82, **k):
+    """Somebody in a robe of that time: crossed over the chest, a sash, the hair tied up in a knot. cap = an official; long = robe down to the floor."""
+    if back:
+        person(c, who, x, y, s, "back", **k)
+    else:
+        person(c, {**who, "collar": False}, x, y, s, look=look, **S.mood(m, u), **k)
+    if I.HIDE[0]:
+        return
+    b = who.get("build", 1.0); e = 1050 if long else 790; c.save(); c.translate(x, y); c.scale(s * b, s)
+    if k.get("legs", True):
+        shape(c, [(-146, 440), (146, 440), (190, e), (-190, e)], g(v), 7, smooth=False)
+        for q in range(4):
+            brush(c, [(-96 + q * 64, 470), (-110 + q * 72, (440 + e) / 2), (-124 + q * 82, e - 16)], 5, g(v * 0.5), salt=q)
+    if k.get("arms", "down") == "down":
+        for sx in (-1, 1):                                    # wide sleeves
+            shape(c, [(sx * 116, 40), (sx * 168, 70), (sx * 236, 380), (sx * 244, 474), (sx * 150, 494), (sx * 136, 380), (sx * 130, 200)], g(v * (1.0 if sx < 0 else 0.72)), 7, smooth=False, salt=sx)
+    if not back:
+        shape(c, [(-60, -34), (-30, -42), (30, 96), (6, 124)], g(band), 5, smooth=False, salt=3); shape(c, [(60, -38), (28, -44), (-112, 280), (-74, 290)], g(band), 5, smooth=False, salt=4)
+    shape(c, [(-150, 280), (150, 280), (152, 338), (-152, 338)], g(band * 0.8 if v > 0.2 else 0.6), 6, smooth=False, salt=5); c.restore()
+    c.save(); c.translate(x, y - 70 * s); c.rotate(k.get("tilt", 0)); c.scale(s, s); c.translate(0, -150)
+    if cap:
+        shape(c, [(-84, -112), (-80, -178), (-20, -232), (70, -226), (86, -170), (84, -112), (0, -94)], g(0.06), 7, smooth=False); brush(c, [(-83, -130), (0, -112), (83, -130)], 10, g(0.7), taper=0.05)
+        for sx in (-1, 1):
+            brush(c, [(sx * 86, -104), (sx * 110, 0), (sx * 60, 140)], 6, g(0.1), taper=0.05, salt=sx)
+    else:
+        hv = who.get("hair_v", 0.1); shape(c, [(-30, -150), (-46, -196), (-26, -232), (20, -236), (44, -200), (30, -150)], g(hv), 7); brush(c, [(-34, -160), (0, -154), (34, -160)], 14, g(0.8), taper=0.05)
+    c.restore()
+
+
+def mian(c, x, y, s, tilt=0.0, sway=0.0):
+    """The emperor's crown: a flat board with strings of beads in front of the eyes."""
+    c.save(); c.translate(x, y - 70 * s); c.rotate(tilt); c.scale(s, s); c.translate(0, -150); shape(c, [(-82, -108), (-78, -206), (78, -206), (82, -108), (0, -92)], g(0.08), 7, smooth=False); brush(c, [(-82, -126), (0, -110), (82, -126)], 11, g(0.85), taper=0.05); shape(c, [(-176, -236), (176, -236), (150, -204), (-150, -204)], g(0.16), 8, smooth=False)
+    for q in range(9):
+        x0 = -152 + q * 38
+        for k in range(8):
+            ring(c, x0 + 7 * math.sin(sway * 1.5 + q * 0.3) * k / 7, -192 + k * 17, 7, 0.95 if k % 2 else 0.6, 2.5)
+    c.restore()
+
+
+def tiles_roof(c, x0, x1, y, h, up=34, v=0.13):
+    """A tiled roof whose corners rise a little."""
+    shape(c, [(x0 - 50, y - up), (x0 + 50, y - h * 0.50), (x0 + 120, y - h), (x1 - 120, y - h), (x1 - 50, y - h * 0.50), (x1 + 50, y - up), (x1 - 30, y + 8), (x0 + 30, y + 8)], g(v), 9, smooth=False, salt=int(x0) % 97); n = int((x1 - x0) / 34)
+    for k in range(n + 1):
+        q = k / n; brush(c, [(x0 + 124 + (x1 - x0 - 248) * q, y - h + 6), (x0 + 60 + (x1 - x0 - 120) * q, y - h * 0.5), (x0 + 24 + (x1 - x0 - 48) * q, y)], 6, g(v * 2.6), taper=0.05, salt=k)
+    shape(c, [(x0 + 104, y - h + 4), (x0 + 96, y - h - 26), (x1 - 96, y - h - 26), (x1 - 104, y - h + 4)], g(v * 1.6), 7, smooth=False)
+
+
+def han_lane(c, lit=(2,)):
+    """A lane of low houses with clay walls and tiled roofs, a watchtower at its end."""
+    PL.sky(c, 0.02, 0.22, 900, moon=(250, 230, 52), seed=71, clouds=18); rect(c, 452, 560, 628, 980, 0.13, 8); tiles_roof(c, 430, 650, 560, 90, 20); rect(c, 486, 620, 594, 690, 0.90, 6)
+    for k in range(3):
+        rect(c, 510 + k * 26, 620, 517 + k * 26, 690, 0.1, 3, k)
+    n = 0
+    for z, v in ((3, 0.16), (2, 0.22), (1, 0.29)):
+        w, y, h = (150, 1000, 190) if z == 3 else (270, 1110, 290) if z == 2 else (400, 1300, 430)
+        for sx in (-1, 1):
+            x0, x1 = (540 + sx * (540 - w * 0.5) - w * 0.55, 540 + sx * (540 - w * 0.5) + w * 0.55) if z == 1 else (540 + sx * (300 if z == 2 else 190) - w * 0.6, 540 + sx * (300 if z == 2 else 190) + w * 0.6)
+            rect(c, x0, y - h, x1, y, v, 9, n); xm = (x0 + x1) / 2 - sx * w * 0.06; rect(c, xm - w * 0.16, y - h * 0.68, xm + w * 0.16, y, 0.07, 7, n + 3); brush(c, [(xm, y - h * 0.66), (xm + 1, y - h * 0.3), (xm, y - 4)], 6, g(0.4), taper=0.02)
+            rect(c, xm - sx * w * 0.36 - w * 0.09, y - h * 0.62, xm - sx * w * 0.36 + w * 0.09, y - h * 0.36, 0.95 if n in lit else 0.04, 6, n + 7); tiles_roof(c, x0 - 20, x1 + 20, y - h, h * 0.40, 26, 0.10 + 0.03 * (3 - z)); n += 1
+    grad(c, 0, 1000, 0, H, 0.26, 0.08, [(300, 1000), (780, 1000), (1200, 1310), (1200, H + 60), (-120, H + 60), (-120, 1310)]); r = random.Random(4)
+    for k in range(50):
+        y = 1020 + 880 * r.random() ** 1.3; x = r.uniform(0, 1080); w = 12 + (y - 1000) * 0.06; brush(c, [(x - w, y), (x, y + 4), (x + w, y)], 4, g(r.choice((0.05, 0.4))), salt=k)
+
+
+def han_gate(c, open_=0.0):
+    """The gate of a palace at night: two towers, a heavy door with studs."""
+    PL.sky(c, 0.02, 0.26, 1000, moon=(540, 190, 50), seed=72, clouds=20)
+    for sx in (-1, 1):
+        rect(c, 540 + sx * 400 - 150, 560, 540 + sx * 400 + 150, 1400, 0.25, 11, sx); tiles_roof(c, 540 + sx * 400 - 200, 540 + sx * 400 + 200, 560, 150, 36)
+        for q in range(3):
+            rect(c, 540 + sx * 400 - 22, 650 + q * 130, 540 + sx * 400 + 22, 724 + q * 130, 0.9 if q == 0 else 0.03, 6, q)
+        for q in range(12):
+            brush(c, [(540 + sx * 400 - 146, 620 + q * 66), (540 + sx * 400, 624 + q * 66), (540 + sx * 400 + 146, 620 + q * 66)], 4, g(0.10), taper=0.05, salt=q)
+    rect(c, 286, 760, 794, 1400, 0.32, 11); tiles_roof(c, 270, 810, 760, 170, 30); rect(c, 340, 850, 740, 1400, 0.0, 9); w = 200 * (1 - 0.8 * open_)
+    for sx in (-1, 1):
+        x0 = 540 + sx * 200; rect(c, min(x0, x0 - sx * w), 850, max(x0, x0 - sx * w), 1400, 0.20, 9, sx)
+        for q in range(7):
+            for k in range(3):
+                ring(c, x0 - sx * w * (0.2 + 0.3 * k), 900 + q * 74, 11, 0.80, 4)
+        ring(c, x0 - sx * w * 0.90, 1130, 24, 0.55, 8)
+    grad(c, 0, 1400, 0, H, 0.28, 0.06, [(-60, 1400), (W + 60, 1400), (W + 60, H + 60), (-60, H + 60)])
+    for k in range(4):
+        y = 1420 + k * 110; brush(c, [(-20, y), (540, y + 6), (1100, y)], 6, g(0.05), taper=0.02, salt=k)
+
+
+def han_room(c, bar=1.0, door=0.0):
+    """A poor room: clay walls, a plank door with a wooden bar (bar 0..1), a window of sticks, a mat. door 0..1 = it stands open, the moon outside."""
+    b = PL.Box(540, 780, 860, 860, 1150, 2.2); b.shell(c, 0.32, 0.20, 0.24, 0.12, 0.38, 0.7); r = random.Random(6)
+    for k in range(14):
+        blob(c, r.uniform(180, 900), r.uniform(420, 1260), r.uniform(50, 130), r.choice((0.15, 0.6)), 0.25)
+    for k in range(5):
+        brush(c, [(170, 402 + k * 5), (540, 400 + k * 5), (910, 402 + k * 5)], 7, g(0.10), taper=0.01, salt=k)
+    rect(c, 360, 640, 720, 1304, 0.10, 10); rect(c, 388, 668, 692, 1304, 0.05, 6)
+    if door > 0:
+        c.save(); I.clip(c, [(388, 668), (692, 668), (692, 1304), (388, 1304)], smooth=False); PL.sky(c, 0.10, 0.44, 1160, moon=(560, 800, 44), seed=8, clouds=6); rect(c, 340, 1150, 740, 1320, 0.34, 6); c.restore(); light(c, 540, 960, 420 * door, (1, 1, 0.94), 0.5 * door)
+    w = 304 * (1 - 0.82 * door)
+    for k in range(5):
+        rect(c, 388 + k * w / 5, 668, 388 + (k + 1) * w / 5, 1304, 0.27 + 0.05 * (k % 2), 6, k)
+    rect(c, 790, 680, 880, 830, 0.03, 8)
+    for k in range(4):
+        rect(c, 804 + k * 21, 680, 811 + k * 21, 830, 0.6, 3, k)
+    b.edges(c, 6)
+    if bar > 0 and not door:
+        y = 960; x0 = -560 * (1 - bar); rect(c, 330 + x0, y - 26, 750 + x0, y + 26, 0.62, 9); brush(c, [(350 + x0, y), (540 + x0, y + 4), (730 + x0, y)], 5, g(0.3))
+        for x in (366, 714):
+            rect(c, x - 20, y - 44, x + 20, y + 44, 0.14, 7, x)
+
+
+def han_hall(c):
+    """The hall of a palace: thick columns, curtains, a low platform, two oil lamps."""
+    b = PL.Box(540, 720, 900, 900, 1120, 2.3); b.shell(c, 0.20, 0.12, 0.30, 0.10, 0.20, 0.6); b.tiles(c, 0.3, 1.0, 3) if False else None; b.edges(c, 6)
+    for sx in (-1, 1):
+        for x, w, y in ((470, 92, 1700), (300, 62, 1330)):
+            rect(c, 540 + sx * x - w / 2, -60, 540 + sx * x + w / 2, y, 0.34 if x == 470 else 0.26, 10, x + sx); oval(c, 540 + sx * x, y, w * 0.7, 20, 0.55, 7); brush(c, [(540 + sx * x - w * 0.24, 0), (540 + sx * x - w * 0.22, y * 0.5), (540 + sx * x - w * 0.24, y - 30)], 8, g(0.62), taper=0.05)
+        shape(c, [(540 + sx * 268, 300), (540, 330), (540 + sx * 30, 470), (540 + sx * 160, 620), (540 + sx * 236, 900), (540 + sx * 270, 900)], g(0.42), 8, salt=sx)
+        for k in range(4):
+            brush(c, [(540 + sx * (60 + k * 50), 350), (540 + sx * (150 + k * 30), 520 + k * 40), (540 + sx * (220 + k * 12), 860)], 5, g(0.12), salt=k)
+    shape(c, [(230, 1210), (850, 1210), (930, 1330), (150, 1330)], g(0.46), 9, smooth=False); rect(c, 150, 1330, 930, 1390, 0.22, 9)
+
+
+def oil_lamp(c, x, y, s, t=0.0, col=(1, 0.96, 0.84)):
+    """A bronze lamp on a tall foot. (x, y) = its foot."""
+    light(c, x, y - 560 * s, 420 * s, col, 0.7); c.save(); c.translate(x, y); c.scale(s, s); oval(c, 0, 0, 100, 24, 0.30, 7); shape(c, [(-15, -10), (-10, -470), (10, -470), (15, -10)], g(0.38), 7, smooth=False); shape(c, [(-100, -520), (-60, -470), (60, -470), (100, -520)], g(0.48), 7); f = 8 * math.sin(t * 9); shape(c, [(-20, -524), (-24 + f, -560), (f, -624), (24 + f, -560), (20, -524)], WHITE, 4); c.restore()
+
+
+def mounds(c, t, d, n=24, col=None, t1=0.8):
+    """Earth graves, more and more of them, far to near."""
+    k = 0
+    for q in range(6):
+        y, s, m = 930 + q * 96 + q * q * 8, 0.30 + q * 0.13, 7 - q // 2
+        for a in range(m):
+            k += 1; u = ease((t - d * t1 * ((k * 17) % 38) / 38) / 0.25)
+            if u <= 0:
+                continue
+            x = 540 + (a - (m - 1) / 2 + 0.5 * (q % 2)) * (190 + q * 22); shape(c, [(x - 210 * s, y), (x - 130 * s, y - 130 * s * u), (x, y - 196 * s * u), (x + 130 * s, y - 130 * s * u), (x + 210 * s, y)], g(0.30 + 0.03 * (k % 3)), 7, salt=k)
+            for e in range(3):
+                brush(c, [(x + (-100 + e * 80) * s, y - 40 * s * u), (x + (-90 + e * 80) * s, y - 90 * s * u), (x + (-70 + e * 80) * s, y - 120 * s * u)], 4, g(0.55), salt=e)
+            if col and (k * 7) % 5 == 0:
+                light(c, x, y - 60 * s, 260 * s, col, 0.55 * u)
+
+
+def slips(c, x, y, s, n=13, u=1.0, col=None, rows=9, tilt=0.0, seed=2):
+    """A book made of bamboo strips tied together; u = how much of it is written (from the right). The signs are only scribbles."""
+    r = random.Random(seed); c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s); w = 62; x0 = -n * w / 2
+    for k in range(n):
+        rect(c, x0 + k * w + 3, -430 + 6 * (k % 2), x0 + (k + 1) * w - 3, 430 - 5 * (k % 3), 0.80 + 0.07 * (k % 2), 6, k); done = (n - 1 - k + 1) / n <= u + 1e-6; part = max(0.0, min(1.0, u * n - (n - 1 - k)))
+        for q in range(rows):
+            yy = -350 + q * 700 / (rows - 1); seed_ = [(r.uniform(-17, 17), r.uniform(-22, 22), r.uniform(-17, 17), r.uniform(-22, 22)) for _ in range(5)]
+            if q / rows < part:
+                for a, b, e, f in seed_:
+                    brush(c, [(x0 + (k + 0.5) * w + a, yy + b), (x0 + (k + 0.5) * w + (a + e) / 2 + 3, yy + (b + f) / 2), (x0 + (k + 0.5) * w + e, yy + f)], 6, col if col and done else g(0.05), taper=0.4, salt=q)
+    for yy in (-250, 0, 250):
+        brush(c, [(x0 - 20, yy), (0, yy + 5), (-x0 + 20, yy)], 11, g(0.05), taper=0.01); brush(c, [(x0 - 20, yy - 1), (0, yy + 4), (-x0 + 20, yy - 1)], 5, g(0.7), taper=0.01)
+    c.restore()
+
+
+def brush_hand(c, x, y, s, tone=0.86, sleeve=0.4):
+    """Our own hand with a writing brush; (x, y) = the tip."""
+    c.save(); c.translate(x, y); c.scale(s, s); c.rotate(0.30); shape(c, [(-9, -60), (0, 0), (9, -60)], g(0.02), 4, smooth=False); rect(c, -10, -420, 10, -56, 0.60, 6); I.limb(c, [(190, 60), (330, 260), (470, 560)], 120, 150, g(sleeve), salt=5); shape(c, [(-30, -190), (20, -260), (110, -250), (190, -130), (236, 20), (170, 110), (80, 60), (20, -70)], g(tone), 9)
+    for k in range(3):
+        brush(c, [(-26, -176 + k * 40), (16, -190 + k * 42), (62, -168 + k * 44)], 7, taper=0.2, salt=k)
+    c.restore()
+
+
+def straw_hat(c, x, y, s, a=0.0):
+    """A farmer's wide woven hat, lying on the ground."""
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); oval(c, 0, 24, 236, 40, 0.0, 0); shape(c, [(-230, 16), (-120, -60), (-30, -128), (30, -128), (120, -60), (230, 16), (110, 44), (0, 52), (-110, 44)], g(0.66), 10)
+    for k in range(4):
+        q = 0.25 + k * 0.22; brush(c, [(-200 * q - 20, -128 + 150 * q), (0, -112 + 158 * q), (200 * q + 20, -128 + 150 * q)], 5, g(0.28), taper=0.05, salt=k)
+    for k in range(7):
+        brush(c, [(-18 + k * 6, -120), (-90 + k * 30, -40), (-180 + k * 60, 28)], 4, g(0.34), taper=0.1, salt=k)
+    c.restore()
+
+
+# ---- the Banat
+def banat(c, lit=(), people_=False):
+    """A village on the plain: long white houses side by side, a church with an onion top, a well with a long pole."""
+    PL.sky(c, 0.03, 0.30, 960, moon=(210, 240, 46), seed=81, clouds=22); grad(c, 0, 900, 0, H, 0.24, 0.06, [(-60, 940), (1140, 930), (1140, H + 60), (-60, H + 60)])
+    rect(c, 610, 560, 690, 930, 0.30, 7); shape(c, [(604, 562), (596, 510), (632, 470), (640, 430), (650, 400), (660, 430), (668, 470), (704, 510), (696, 562)], g(0.10), 7); brush(c, [(650, 400), (650, 370), (650, 344)], 6, g(0.7), taper=0.05); brush(c, [(636, 366), (650, 365), (664, 366)], 6, g(0.7), taper=0.05); rect(c, 636, 610, 664, 670, 0.05, 5)
+    n = 0
+    for x, w, y in ((350, 150, 1010), (520, 130, 980), (800, 170, 1020), (120, 250, 1120), (1000, 260, 1130)):
+        h = w * 0.82; rect(c, x - w / 2, y - h, x + w / 2, y, 0.74, 9, n); shape(c, [(x - w * 0.58, y - h + 4), (x, y - h - w * 0.52), (x + w * 0.58, y - h + 4)], g(0.13), 9, smooth=False, salt=n); ring(c, x, y - h - w * 0.16, w * 0.055, 0.03, 5)
+        for sx in (-1, 1):
+            q = n * 2 + (sx > 0); rect(c, x + sx * w * 0.22 - w * 0.10, y - h * 0.66, x + sx * w * 0.22 + w * 0.10, y - h * 0.24, 0.98 if q in lit else 0.05, 7, q); brush(c, [(x + sx * w * 0.22, y - h * 0.66), (x + sx * w * 0.22 + 1, y - h * 0.45), (x + sx * w * 0.22, y - h * 0.24)], 5, g(0.5), taper=0.02)
+            if q in lit:
+                light(c, x + sx * w * 0.22, y - h * 0.45, w * 0.8, (1, 1, 0.9), 0.5)
+        n += 1
+    brush(c, [(420, 1190), (424, 1060), (430, 900)], 19, g(0.10), taper=0.05); brush(c, [(300, 1060), (430, 910), (590, 720)], 13, g(0.10), taper=0.05); brush(c, [(590, 720), (592, 900), (590, 1100)], 5, g(0.10), taper=0.02); rect(c, 548, 1110, 634, 1190, 0.34, 8)
+    shape(c, [(440, 1130), (620, 1130), (980, 1960), (140, 1960)], g(0.30), 6, smooth=False)
+
+
+def herb_room(c):
+    """A low room: bundles of herbs under the beams, a shelf of little bottles, a small window."""
+    b = PL.Box(540, 800, 860, 700, 1120, 2.1); b.shell(c, 0.30, 0.18, 0.24, 0.12, 0.40, 0.7); b.boards(c, 9); b.edges(c, 6); rect(c, -60, 430, 1140, 476, 0.10, 9); r = random.Random(7)
+    for k in range(11):
+        x = 40 + k * 100; L = r.uniform(110, 190); brush(c, [(x, 476), (x + 2, 500), (x, 520)], 6, g(0.7), taper=0.05)
+        for q in range(9):
+            a = -0.5 + q * 0.125; brush(c, [(x, 516), (x + math.sin(a) * L * 0.5, 516 + L * 0.5), (x + math.sin(a) * L, 516 + math.cos(a) * L)], 9, g((0.12, 0.42, 0.28)[(q + k) % 3]), salt=q); oval(c, x + math.sin(a) * L * 0.9, 516 + math.cos(a) * L * 0.9, 9, 6, (0.5, 0.2, 0.62)[(q + k) % 3], 3)
+    PL.window(c, 220, 780, 130, 150, bars=(1, 1)); rect(c, 560, 800, 890, 818, 0.55, 6); rect(c, 560, 940, 890, 958, 0.55, 6)
+    for q, y in enumerate((800, 940)):
+        for k in range(6):
+            x = 588 + k * 53; h = r.uniform(50, 84); shape(c, [(x - 18, y), (x - 18, y - h * 0.6), (x - 7, y - h * 0.75), (x - 7, y - h), (x + 7, y - h), (x + 7, y - h * 0.75), (x + 18, y - h * 0.6), (x + 18, y)], g(r.choice((0.08, 0.6, 0.85))), 5, smooth=False, salt=k)
+
+
+def kerchief(c, x, y, s, v=0.30, tilt=0.0, back=False):
+    """A plain headscarf for anybody."""
+    if I.HIDE[0]:
+        return
+    c.save(); c.translate(x, y - 70 * s); c.rotate(tilt); c.scale(s, s); c.translate(0, -150)
+    if back:
+        shape(c, [(0, -196), (90, -176), (132, -90), (126, 20), (90, 90), (40, 190), (0, 210), (-40, 190), (-90, 90), (-126, 20), (-132, -90), (-90, -176)], g(v), 8); brush(c, [(-90, 60), (0, 20), (90, 60)], 6, g(v * 0.4))
+    else:
+        shape(c, [(0, -200), (84, -186), (134, -104), (140, 20), (114, 116), (58, 172), (22, 178), (70, 120), (98, 40), (102, -56), (72, -124), (0, -146), (-72, -124), (-102, -56), (-98, 40), (-70, 120), (-22, 178), (-58, 172), (-114, 116), (-140, 20), (-134, -104), (-84, -186)], g(v), 7)
+        for sx in (-1, 1):
+            shape(c, [(0, 168), (sx * 30, 158), (sx * 66, 232), (sx * 34, 246)], g(v), 5, smooth=False, salt=sx)
+            for k in range(3):
+                brush(c, [(sx * (40 + k * 24), -176 + k * 20), (sx * (98 + k * 9), -86 + k * 20), (sx * (112 + k * 5), 30)], 4, g(v * 1.9 if v < 0.5 else v * 0.5), salt=k + sx)
+    c.restore()
+
+
+def skirted(c, x, y, s, v=0.2, apron=None):
+    """A long skirt (and an apron) over a standing woman."""
+    if I.HIDE[0]:
+        return
+    c.save(); c.translate(x, y); c.scale(s, s); shape(c, [(-122, 420), (122, 420), (206, 1050), (-206, 1050)], g(v), 7, smooth=False)
+    for k in range(5):
+        brush(c, [(-80 + k * 40, 450), (-100 + k * 50, 720), (-140 + k * 70, 1030)], 5, g(v * 1.8 if v < 0.45 else v * 0.5), salt=k)
+    if apron:
+        shape(c, [(-84, 416), (84, 416), (122, 900), (-122, 900)], g(apron), 6, smooth=False)
+    c.restore()
+
+
+def scale(c, x, y, s, tip=0.0, left=None, right=None, col=None):
+    """A big old pair of scales. tip -1 = the left pan is down, 1 = the right one. left(c) / right(c) draw what lies in the pans (origin = the pan). (x, y) = the top of the post."""
+    c.save(); c.translate(x, y); c.scale(s, s); a = 0.24 * tip; shape(c, [(-18, 0), (-26, 900), (26, 900), (18, 0)], g(0.32), 9, smooth=False); shape(c, [(-220, 940), (-130, 890), (130, 890), (220, 940), (220, 970), (-220, 970)], g(0.24), 10); L = 350
+    for sx in (-1, 1):
+        px, py = sx * L * math.cos(a), sx * L * math.sin(a); yy = py + 470
+        for q in (-1, 1):
+            brush(c, [(px, py), (px + q * 80, py + 240), (px + q * 158, yy)], 7, g(0.75), taper=0.02, salt=q)
+        fn = left if sx < 0 else right
+        if fn:
+            c.save(); c.translate(px, yy); fn(c); c.restore()
+        shape(c, [(px - 172, yy), (px - 120, yy + 54), (px, yy + 76), (px + 120, yy + 54), (px + 172, yy)], g(0.66), 10); oval(c, px, yy, 172, 20, 0.40, 7) if not fn else None
+    c.save(); c.rotate(a); shape(c, [(-372, -14), (-60, -30), (0, -56), (60, -30), (372, -14), (372, 12), (60, 22), (-60, 22), (-372, 12)], g(0.55), 10); shape(c, [(-9, -40), (0, -180), (9, -40)], (col or g(0.95)), 5, smooth=False); c.restore(); ring(c, 0, -6, 26, 0.85, 8); c.restore()
+
+
+def vial(c, x, y, s, u=1.0, col=None, a=0.0, v=0.30):
+    """A small bottle with a cork, clear water or something else in it."""
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); shape(c, [(-92, 250), (-104, 210), (-104, -40), (-44, -120), (-40, -220), (40, -220), (44, -120), (104, -40), (104, 210), (92, 250)], g(v), 11, smooth=False)
+    if u > 0:
+        h = 232 * u; shape(c, [(-84, 232), (-88, 232 - h), (88, 232 - h), (84, 232)], col or g(0.78), 0, smooth=False)
+    brush(c, [(-74, -20), (-76, 90), (-72, 210)], 12, g(0.97), taper=0.4); shape(c, [(-34, -212), (-38, -290), (38, -290), (34, -212)], g(0.58), 8, smooth=False); c.restore()
+    if col:
+        light(c, x, y + 60 * s, 330 * s, col, 0.7)
+
+
+def tallies(c, x, y, s, n, v=0.94, col=None):
+    """Chalk marks on a wall, in fives."""
+    for k in range(int(n)):
+        q, e = divmod(k, 5); X0 = x + q * 190 * s
+        brush(c, [(X0 + e * 32 * s, y), (X0 + e * 32 * s + 5, y + 66 * s), (X0 + e * 32 * s - 2, y + 130 * s)] if e < 4 else [(X0 - 30 * s, y + 104 * s), (X0 + 50 * s, y + 66 * s), (X0 + 128 * s, y + 24 * s)], 13 * s, col if col and k == int(n) - 1 else g(v), taper=0.15, salt=k)
+
+
+def basket(c, x, y, s, seed=2):
+    """A basket full of herbs and roots."""
+    r = random.Random(seed); c.save(); c.translate(x, y); c.scale(s, s)
+    for k in range(26):
+        a = r.uniform(-1.1, 1.1); L = r.uniform(90, 190); brush(c, [(a * 90, -10), (a * 120, -L * 0.6), (a * 160 + r.uniform(-20, 20), -L)], 10, g(r.choice((0.14, 0.34, 0.55))), salt=k); oval(c, a * 158, -L, 15, 9, r.choice((0.3, 0.6, 0.9)), 4)
+    shape(c, [(-176, -20), (-130, 150), (130, 150), (176, -20)], g(0.46), 10, smooth=False)
+    for q in range(5):
+        for k in range(9):
+            w = 166 - q * 9; rect(c, -w + k * w / 4.5, -12 + q * 32, -w + (k + 0.9) * w / 4.5, 14 + q * 32, 0.62 if (k + q) % 2 else 0.36, 3, k)
+    c.arc(0, -20, 168, math.pi, 0); c.set_source_rgb(*I.INK); c.set_line_width(30); c.stroke(); c.arc(0, -20, 168, math.pi, 0); c.set_source_rgb(*g(0.52)); c.set_line_width(17); c.stroke(); c.restore()
