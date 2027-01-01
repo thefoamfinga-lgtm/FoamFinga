@@ -1,0 +1,154 @@
+{
+ "title": "dumbass",
+ "ref": "Bro, you are not going to believe this! He told them he could do the job, and they actually hired him! It's his first day, and nobody has checked anything!",
+ "match": [
+  "guy",
+  "kid",
+  "pal",
+  "granny"
+ ],
+ "pitch": {
+  "guy": 155,
+  "kid": 140,
+  "pal": 165,
+  "granny": 215
+ },
+ "refs": {
+  "guy": "You can't hear him, so you turn it up! That was not the volume.",
+  "kid": "Oh yeah, for sure. I've done this, like, a million times. Honestly, I could do it in my sleep. Wait, what does this button do?",
+  "pal": "Bro, I'm not even joking. I am a machine right now. People keep staring at me, bro. It's honestly kind of hard being this big.",
+  "granny": "Oh, hello there, sweetie. What a lovely day. I baked some cookies for you, and then I went to the gym."
+ },
+ "voices": {
+  "guy": "(saved: jobs/voice/guy.wav)",
+  "kid": "(saved: jobs/voice/kid.wav)",
+  "pal": "(saved: jobs/voice/pal.wav)",
+  "granny": "(saved: jobs/voice/granny.wav)"
+ },
+ "lines": [
+  [
+   "guy",
+   "Your best friend made one fucking video!"
+  ],
+  [
+   "guy",
+   "It got eleven views! Now he thinks he's an influencer!"
+  ],
+  [
+   "pal",
+   "I quit my job, bro. I'm a creator now."
+  ],
+  [
+   "kid",
+   "Nine of those views were me."
+  ],
+  [
+   "pal",
+   "So you're a fan."
+  ],
+  [
+   "guy",
+   "Today he's copying the guys who get hurt for a living!"
+  ],
+  [
+   "pal",
+   "I'm your best friend, and welcome to Dumbass!"
+  ],
+  [
+   "kid",
+   "Is that a salad bowl?"
+  ],
+  [
+   "pal",
+   "It's a helmet, bro."
+  ],
+  [
+   "guy",
+   "Stunt number one! He gets kicked in the nuts by a professional!"
+  ],
+  [
+   "granny",
+   "I played soccer for forty years, sweetie."
+  ],
+  [
+   "pal",
+   "Do your worst, ma'am."
+  ],
+  [
+   "",
+   1.7
+  ],
+  [
+   "pal",
+   "Did you get that?"
+  ],
+  [
+   "kid",
+   "No. Can you do it again?"
+  ],
+  [
+   "granny",
+   "Oh, I'd love to!"
+  ],
+  [
+   "",
+   0.9
+  ],
+  [
+   "guy",
+   "Stunt number two! He rides a blow up alligator!"
+  ],
+  [
+   "kid",
+   "Dude! The blow up one is over there!"
+  ],
+  [
+   "pal",
+   "Then what am I sitting on?"
+  ],
+  [
+   "",
+   2.2
+  ],
+  [
+   "guy",
+   "And for the big finish! A shopping cart, a ramp, and a giant fucking hill!"
+  ],
+  [
+   "kid",
+   "Where are the brakes?"
+  ],
+  [
+   "pal",
+   "Where's my theme song?"
+  ],
+  [
+   "",
+   7.4
+  ],
+  [
+   "guy",
+   "He lands in the only ambulance in town!"
+  ],
+  [
+   "pal",
+   "Tell me you got that."
+  ],
+  [
+   "kid",
+   "It was on selfie mode."
+  ],
+  [
+   "guy",
+   "And your fucking face got four million views!"
+  ],
+  [
+   "pal",
+   "Fine. Tomorrow, I'm giving away a million dollars!"
+  ],
+  [
+   "kid",
+   "You have nine dollars."
+  ]
+ ]
+}
