@@ -7,7 +7,7 @@ import numpy as np, soundfile as sf
 H = Path(__file__).resolve().parent; ROOT = H.parent
 sys.path[:0] = [str(ROOT), str(H), str(ROOT / "blender")]
 SR, PACE, GAP = 48000, 1.14, 0.17
-FAST, HOLD = {"snark": 1.20}, {"snark": 0.20, "rage": 0.16, "yell": 0.16}                   # the slow sarcastic voice: a little quicker, no pause inside a line longer than HOLD seconds
+FAST, HOLD = {"snark": 1.20, "yell": 1.24, "rage": 1.20}, {"snark": 0.20, "rage": 0.11, "yell": 0.11}                   # the slow sarcastic voice: a little quicker, no pause inside a line longer than HOLD seconds
 
 
 def line(name, v, k):
@@ -27,7 +27,7 @@ def plan(name):
     """J["lines"] = [who, words] or ["", seconds] for a shot without words"""
     J = json.loads((H / f"{name}.json").read_text()); m = importlib.import_module(name); t, L, S = 0.0, [], []
     for k, (who, x) in enumerate(J["lines"]):
-        a, b = m.REST.get(k, (0.0, 0.0)); s = t; e = t + a + 0.06 + len(line(name, who, k)) / SR + b + GAP if who else t + x; L.append([round(s, 3), round(s + a + 0.06, 3), round(e, 3)]); t = e; q = s
+        a, b = m.REST.get(k, (0.0, 0.0)); s = t; e = t + a + 0.06 + len(line(name, who, k)) / SR + b + getattr(m, "GAP", GAP) if who else t + x; L.append([round(s, 3), round(s + a + 0.06, 3), round(e, 3)]); t = e; q = s
         for sid, i, share, _ in m.SHOTS:
             if i == k:
                 S.append([sid, round(q, 3), round(q + (e - s) * share, 3)]); q += (e - s) * share

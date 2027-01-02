@@ -1,7 +1,7 @@
-"""The second look of the cartoons (Brett, 1/1/2027): big round heads, sleepy shiny eyes, tiny noses, stubby arms, warm evening light, blurred background. Our own people.
+"""The second look of the cartoons (1/1/2027): big round heads, sleepy shiny eyes, tiny noses, stubby arms, warm evening light, blurred background. Our own people.
 Bean has the same handles as kit.Guy (hand, mouth, talk, face, head), only other proportions: feet 0, hips 0.42, neck 0.88, top of the head about 1.95. People face -Y."""
 import math, random
-import bmesh
+import bpy, bmesh
 from kit import *
 from kit import L
 

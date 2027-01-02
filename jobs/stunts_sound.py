@@ -2,7 +2,12 @@
 from dumbass_sound import *
 import stunts as D, kit
 
-FX, GHOST, VOL = {}, {}, {3: .85, 28: .85}
+def shout(y):
+    """a microphone that is a little too close to somebody screaming"""
+    r = np.sqrt(np.mean(y[np.abs(y) > .02] ** 2)) + 1e-9; return np.tanh(y / r * .62).astype(np.float32)
+
+
+FX, GHOST, VOL = {k: shout for k in range(30) if k not in (3, 28)}, {}, {3: .85, 28: .85}
 
 
 def splash_(d=1.5):

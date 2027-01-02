@@ -24,5 +24,5 @@ Original characters only. Sounds: CC0 (`yourlife/sfx/CREDITS.md`).
 ## The round-head look with the yelling narrator (since 1/1/2027, the one to use)
 - `jobs/look.py`: class `Bean` (huge round head, egg body, half-closed glossy eyes), people `pal kid granny mama officer extra`, places `yard2 evening planks bulbs`, `cam2(place, look at, lens, f-stop, distance of focus)` = blurred background. `jobs/stunts.py` is the example.
 - Captions: `CAPS` in the video's file (font Poppins ExtraBold from `assets/fonts`, as written: key words in CAPS in the script, at two thirds of the height).
-- Narrator: `rage` (`jobs/voice/rage.wav`) or `yell`, a guy screaming at YOU. Short lines, one swear word per line, one absurd fact per line, every stunt tops the one before, and the end pays off the start.
+- Narrator: `yell` (`jobs/voice/yell.wav`, the loudest) or `rage`, a guy screaming at YOU. Short lines, one swear word per line, one absurd fact per line, every stunt tops the one before, and the end pays off the start.
 - `like` in the json now also saves every design as `design_SEED.wav`, so another one can be picked.

@@ -470,7 +470,8 @@ def touch(f, t, sh, end):
 
 
 BLUR = {"chase", "ninety"}
-REST = {3: (0.05, 0.30), 6: (0.0, 0.20), 8: (0.0, 0.10), 10: (0.0, 0.20), 13: (0.0, 0.15), 16: (0.0, 0.10), 17: (0.0, 0.45), 19: (0.0, 0.25), 21: (0.0, 0.35), 25: (0.0, 0.15), 28: (0.05, 0.40), 29: (0.0, 0.40)}
+GAP = 0.08                                                      # he hardly breathes
+REST = {3: (0.05, 0.30), 6: (0.0, 0.20), 8: (0.0, 0.10), 10: (0.0, 0.20), 13: (0.0, 0.15), 16: (0.0, 0.10), 17: (0.0, 0.35), 19: (0.0, 0.25), 21: (0.0, 0.30), 25: (0.0, 0.15), 28: (0.05, 0.35), 29: (0.0, 0.40)}
 SHOTS = [("post", 0, 1, post), ("eleven", 1, 0.42, eleven), ("moms", 1, 0.58, moms), ("quits", 2, 1, quits), ("creator", 3, 1, creator), ("still_in", 4, 1, still_in), ("helmet", 5, 1, helmet), ("salad", 6, 1, salad),
          ("versus", 7, 1, versus), ("noask", 8, 1, noask), ("kick", 9, 1, kick), ("lookup", 10, 1, lookup), ("pocket", 11, 1, pocket), ("again", 12, 1, again), ("cleats", 13, 1, cleats), ("orbit", 14, 1, orbit),
          ("rodeo", 15, 1, rodeo), ("there", 16, 1, there), ("sitting", 17, 1, sitting), ("chase", 18, 1, chase), ("pants", 19, 1, pants), ("cart", 20, 0.44, cart), ("hill", 20, 0.56, hill), ("nobrakes", 21, 0.62, nobrakes), ("theme", 21, 0.38, theme),
