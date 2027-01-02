@@ -470,6 +470,7 @@ def touch(f, t, sh, end):
 
 
 BLUR = {"chase", "ninety"}
+CAPY = {k: 1535 for k in ("eleven", "rodeo", "there", "sitting", "pants", "hill", "nobrakes", "theme", "cart")}      # lower where the joke is in the middle
 GAP = 0.08                                                      # he hardly breathes
 REST = {3: (0.05, 0.30), 6: (0.0, 0.20), 8: (0.0, 0.10), 10: (0.0, 0.20), 13: (0.0, 0.15), 16: (0.0, 0.10), 17: (0.0, 0.35), 19: (0.0, 0.25), 21: (0.0, 0.30), 25: (0.0, 0.15), 28: (0.05, 0.35), 29: (0.0, 0.40)}
 SHOTS = [("post", 0, 1, post), ("eleven", 1, 0.42, eleven), ("moms", 1, 0.58, moms), ("quits", 2, 1, quits), ("creator", 3, 1, creator), ("still_in", 4, 1, still_in), ("helmet", 5, 1, helmet), ("salad", 6, 1, salad),
