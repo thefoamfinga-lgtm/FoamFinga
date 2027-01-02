@@ -1,0 +1,34 @@
+{
+ "title": "mad",
+ "ref": "Are you kidding me? That's my car! Who the fuck is that guy? No. No, no, no. I am not okay with this! Put it down! What is wrong with you? I swear to God, I'm going home.",
+ "pitch": {
+  "guy": 155,
+  "mad": 150,
+  "coach": 125
+ },
+ "like": {
+  "mad": "guy",
+  "coach": "guy"
+ },
+ "match": [
+  "guy",
+  "mad",
+  "coach"
+ ],
+ "refs": {
+  "guy": "You can't hear him, so you turn it up! That was not the volume.",
+  "mad": "Are you kidding me? That's my car! Who the fuck is that guy? No. No, no, no. I am not okay with this! Put it down! What is wrong with you? I swear to God, I'm going home.",
+  "coach": "Are you kidding me? That's my car! Who the fuck is that guy? No. No, no, no. I am not okay with this! Put it down! What is wrong with you? I swear to God, I'm going home."
+ },
+ "voices": {
+  "guy": "(saved)",
+  "mad": "A 28-year-old American man with a low, full baritone voice. He is loud, pissed off and completely fed up, ranting at his friend. Low pitched, from the chest, a little hoarse, never shrill, never squeaky. Natural American speech, every word clear and easy to understand.",
+  "coach": "A deep-voiced American man in his thirties, like a football coach chewing out his team. Low, booming, gravelly, hoarse shouting from the chest. Low pitch, big and heavy, never high, never squeaky. Every word is clear."
+ },
+ "lines": [
+  "Your best friend got eleven views! So now he's giving away free cars!",
+  "It's your fucking car!",
+  "There's a strange man in your bed! And he's wearing your fucking pajamas!",
+  "She made him the good lasagna! She never made you the good fucking lasagna!"
+ ]
+}

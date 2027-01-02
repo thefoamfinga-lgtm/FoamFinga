@@ -28,3 +28,13 @@ def score(y, sr, text):
     r = SequenceMatcher(None, a, b, False).ratio()
     d, n = len(y) / sr, len(words(text))
     return r * (0.6 if d > 1.1 + 0.62 * n or d < 0.12 * n else 1.0)
+
+
+def exact(y, sr, text, model="small.en"):
+    """(share of the words that were understood exactly, what was understood): a bigger recogniser, word by word. One wrong word shows here; in score() it hides"""
+    from faster_whisper import WhisperModel
+    from scipy.signal import resample_poly
+    if model not in _M:
+        _M[model] = WhisperModel(model, device="cpu", compute_type="int8")
+    y = resample_poly(y, 16000, sr).astype(np.float32); y = np.concatenate([np.zeros(6000, np.float32), y / max(1e-6, abs(y).max()) * 0.7, np.zeros(9000, np.float32)])
+    h = " ".join(x.text for x in _M[model].transcribe(y, language="en", beam_size=5)[0]); a, b = words(text), words(h); return sum(m.size for m in SequenceMatcher(None, a, b, False).get_matching_blocks()) / max(len(a), len(b), 1), h.strip()

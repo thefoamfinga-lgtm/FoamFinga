@@ -5,7 +5,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np, soundfile as sf, torch
 from qwen_tts import Qwen3TTSModel
-from tools.heard import score
+from tools.heard import exact, score
+
+
+def say(x):
+    """words in CAPS are for the captions only: the voice reads them wrong"""
+    import re; return re.sub(r"\b[A-Z]{2,}\b", lambda m: m[0].lower(), x)
 
 def pitch(y, sr):
     """middle of the voice's pitch in Hz: a grown man is about 85 to 200, even excited; 250 and up sounds like a child"""
@@ -78,10 +83,10 @@ for k, text in LINES:
     best = None
     for seed in range(11, 19 if SAME else 16):
         torch.manual_seed(seed)
-        w, s2 = m.generate_voice_clone(text=text, language="English", voice_clone_prompt=pr, max_new_tokens=160)
+        w, s2 = m.generate_voice_clone(text=say(text), language="English", voice_clone_prompt=pr, max_new_tokens=160)
         y = np.asarray(w[0], np.float32); r = score(y, s2, text) - (0.5 * max(0.0, float(np.log2(pitch(y, s2) / HZ)) - 0.45) if HZ else 0)
         if SAME:
-            sim, hz = float((who(y, s2, text) * me).sum()), pitch(y, s2); ok = score(y, s2, text); r = sim - 0.35 * abs(float(np.log2(hz / HZ))) - 2 * max(0.0, 0.93 - ok); print("   take", k, seed, "words %.2f same voice %.3f %.0f Hz" % (ok, sim, hz), flush=True)
+            sim, hz = float((who(y, s2, text) * me).sum()), pitch(y, s2); ok, h = exact(y, s2, text); r = sim - 0.35 * abs(float(np.log2(hz / HZ))) - 2 * (1 - ok); print("   take", k, seed, "words %.2f same voice %.3f %.0f Hz" % (ok, sim, hz), h if ok < 1 else "", flush=True)
         if best is None or r > best[0]:
             best = (r, y, s2)
         if r > 0.9 and not SAME:
