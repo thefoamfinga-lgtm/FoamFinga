@@ -20,3 +20,9 @@ Original characters only. Sounds: CC0 (`yourlife/sfx/CREDITS.md`).
 **A new mood for a known voice:** `like` in the json (`{"snark": "guy"}`): of ten new voices the one that sounds most like the saved one wins (`jobs/mood.json`).
 **A voice that failed:** the others are saved anyway; run `design.yml` again with only that voice. `rescue_voices.yml` (run id + job) saves recordings of a run whose save job did not run.
 **Videos so far:** `crane` (48 s), `crane2` (80 s, the version to use), `gym` ("your meathead friend": `Bro` in `gym.py`, he has the earbud in, his legs stay in baggy pants until the last shot). `reta` ("your best friend", one week of gym; `reta_b.json` = the line without the name of the drug: copy `voice/reta` to `voice/reta_b`, put its `guy/05.wav` in, and cut with the same drawing), `surgeon` (script, voices and scenes are there, not drawn yet). `bits.py` = close-ups (`solo`), the earbud shot, a hospital. `kit.DROP` = the shot the drop of the song lands on. `FX` in the sound file = a voice through a radio or megaphone.
+
+## The round-head look with the yelling narrator (since 1/1/2027, the one to use)
+- `jobs/look.py`: class `Bean` (huge round head, egg body, half-closed glossy eyes), people `pal kid granny mama officer extra`, places `yard2 evening planks bulbs`, `cam2(place, look at, lens, f-stop, distance of focus)` = blurred background. `jobs/stunts.py` is the example.
+- Captions: `CAPS` in the video's file (font Poppins ExtraBold from `assets/fonts`, as written: key words in CAPS in the script, at two thirds of the height).
+- Narrator: `rage` (`jobs/voice/rage.wav`) or `yell`, a guy screaming at YOU. Short lines, one swear word per line, one absurd fact per line, every stunt tops the one before, and the end pays off the start.
+- `like` in the json now also saves every design as `design_SEED.wav`, so another one can be picked.
