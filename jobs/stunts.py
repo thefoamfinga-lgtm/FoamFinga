@@ -158,7 +158,7 @@ def kick():
         if q < -0.12:
             o.step(45 * w, -45 * w)
         else:
-            v = ease((q + 0.12) / 0.14); o.step(0, -50 + 165 * v); o.body.rotation_euler = (R(-20 * v), 0, 0)
+            v = ease((q + 0.12) / 0.14) * (1 - ease((q - 0.28) / 0.18)); w2 = ease((q - 0.30) / 0.2); o.step(0, (-50 * (q < 0.28) + 165) * v); o.body.rotation_euler = (R(-20 * v), 0, R(-50 * w2)); o.head(nod=-24 * w2); o.mouth("scream" if w2 < 0.5 else "grin"); [o.hand(z, (0.40 * z, -0.16, 0.42 + (0.34 + 0.06 * math.sin(q * 26)) * w2), "fist") for z in (-1, 1)]
         z = 0.0 if q < 0 else 10.0 * q; g.root.location = (0.42 + 0.3 * max(0, q), 0.1, z); g.root.rotation_euler = (0, R(-30 * min(1, max(0, q) / 0.3)), R(-88)); g.step(0, 0) if q < 0 else g.step(75, 75); [g.hand(s, (0.24 * s, -0.04, 0.88) if q < 0 else (0.12 * s, -0.36, 0.02), "fist", out=3.0 if q < 0 else 1.0) for s in (-1, 1)]; g.mouth("grin" if q < 0 else "scream"); g.face((0.10, 0.02) if q > 0 else (0.03, 0.05), 0.0 if q > 0 else 0.4, (0, 0), 0); g.head(turn=42 if q < 0 else 55); show(st, 0 <= q < 0.13); st.location = (0.26, -0.45, 0.52); st.scale = (1 + 4 * max(0, q),) * 3; s = 0.06 * math.sin(t * 80) * math.exp(-max(0, q) * 9) * (q > 0); cam2((s, -5.2, 1.5 + s), (0, 0, 1.12), 35, 2.2)
     return anim
 
