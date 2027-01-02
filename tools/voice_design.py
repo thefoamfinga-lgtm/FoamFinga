@@ -47,6 +47,8 @@ else:
         y = np.asarray(w[0], np.float32); r = score(y, sr, REF); hz = pitch(y, sr); print("design", seed, "%.2f" % r, "%.1fs" % (len(y) / sr), "%.0f Hz" % hz, flush=True)
         q = r - (abs(np.log2(hz / want)) if want else 0)
         ALL.append((y, r, hz))
+        if LIKE:
+            sf.write(out / f"design_{seed}.wav", y, sr)
         if best is None or q > best[0] + 0.03:
             best = (q, y)
         if not LIKE and want and r > .95 and abs(np.log2(hz / want)) < .2:
