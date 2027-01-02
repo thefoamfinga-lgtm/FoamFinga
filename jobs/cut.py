@@ -7,7 +7,7 @@ import numpy as np, soundfile as sf
 H = Path(__file__).resolve().parent; ROOT = H.parent
 sys.path[:0] = [str(ROOT), str(H), str(ROOT / "blender")]
 SR, PACE, GAP = 48000, 1.14, 0.17
-FAST, HOLD = {"snark": 1.20}, {"snark": 0.20}                   # the slow sarcastic voice: a little quicker, no pause inside a line longer than HOLD seconds
+FAST, HOLD = {"snark": 1.20}, {"snark": 0.20, "rage": 0.16, "yell": 0.16}                   # the slow sarcastic voice: a little quicker, no pause inside a line longer than HOLD seconds
 
 
 def line(name, v, k):

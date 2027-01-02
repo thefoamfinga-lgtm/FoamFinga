@@ -90,17 +90,18 @@ def cut_song(path, parts, end):
 
 
 # ------------------------------------------------------------------ captions
-def pic(words, size, col, edge=20, maxw=720, font="Anton", box=None):
-    sf_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8); c = cairo.Context(sf_); c.select_font_face(font); c.set_font_size(size); s = " ".join(w.upper() for w in words); tw = c.text_extents(s)[4]; k = min(1.0, maxw / tw); w, h = int(tw * k) + 70, int(size * 1.3 * k) + 50
+def pic(words, size, col, edge=20, maxw=720, font="Anton", box=None, upper=True):
+    words = [w.upper() if upper else w for w in words]
+    sf_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8); c = cairo.Context(sf_); c.select_font_face(font); c.set_font_size(size); s = " ".join(words); tw = c.text_extents(s)[4]; k = min(1.0, maxw / tw); w, h = int(tw * k) + 70, int(size * 1.3 * k) + 50
     sf_ = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(sf_)
     if box:
         c.set_source_rgb(*box); r = 22; c.arc(r, r, r, math.pi, 1.5 * math.pi); c.arc(w - r, r, r, -.5 * math.pi, 0); c.arc(w - r, h - r, r, 0, .5 * math.pi); c.arc(r, h - r, r, .5 * math.pi, math.pi); c.fill()
     c.translate(35, h / 2 + size * k * .43); c.scale(k, k); c.select_font_face(font); c.set_font_size(size); x = 0
     for i, wd in enumerate(words):
-        hot = "*" in wd; c.move_to(x, 0); c.text_path(wd.upper()); c.set_line_join(cairo.LINE_JOIN_ROUND)
+        hot = "*" in wd; c.move_to(x, 0); c.text_path(wd); c.set_line_join(cairo.LINE_JOIN_ROUND)
         if edge:
             c.set_source_rgb(.05, .05, .08); c.set_line_width(edge); c.stroke_preserve()
-        c.set_source_rgb(*((1, .26, .18) if hot else col)); c.fill(); x += c.text_extents(wd.upper() + " " if False else wd.upper())[4] + c.text_extents("n n")[4] - 2 * c.text_extents("n")[4]
+        c.set_source_rgb(*((1, .26, .18) if hot else col)); c.fill(); x += c.text_extents(wd)[4] + c.text_extents("n n")[4] - 2 * c.text_extents("n")[4]
     sf_.flush(); return np.ndarray((h, w, 4), np.uint8, sf_.get_data()).copy()
 
 
@@ -155,7 +156,7 @@ def main(name, silent, out, song_file, *swaps):
             if n > 0:
                 tr[i:i + n] += y[:n] * g
         return put
-    V, F, X = adder(vo), adder(fx), adder(hi)                    # X = sounds he hears himself, even with the earbud in
+    V, F, X = adder(vo), adder(fx), adder(hi); CS = {**dict(font="Anton", size=104, y=1400, upper=True, edge=20, maxw=720, n=3, chars=11), **getattr(__import__(name), "CAPS", {})}                    # X = sounds he hears himself, even with the earbud in
     for k, (who, text) in enumerate(J["lines"]):
         if not who:
             continue
@@ -164,8 +165,8 @@ def main(name, silent, out, song_file, *swaps):
             F(y, t1, g)
         for i, w in enumerate(ws):
             cur.append(w); s = " ".join(x[0] for x in cur)
-            if len(cur) == 3 or len(s) > 11 or w[0][-1] in ".,!?" or i == len(ws) - 1:
-                caps.append([cur[0][1], cur[-1][2], pic([clean(x[0]).rstrip(".,!") for x in cur], 104, COL[who])]); cur = []
+            if len(cur) == CS["n"] or len(s) > CS["chars"] or w[0][-1] in ".,!?" or i == len(ws) - 1:
+                caps.append([cur[0][1], cur[-1][2], pic([clean(x[0]).rstrip(".,!") for x in cur], CS["size"], COL.get(who, (1, 1, 1)), CS["edge"], CS["maxw"], CS["font"], upper=CS["upper"])]); cur = []
     for a, b in zip(caps, caps[1:]):
         a[1] = b[0] if b[0] - a[1] < .35 else a[1] + .22
     snd.score(F, X, sh, end, rec); parts, ears = snd.music(sh, end); mu = cut_song(song_file, parts, end)
@@ -194,7 +195,7 @@ def main(name, silent, out, song_file, *swaps):
                 blend(f, im, W / 2, getattr(m, "TAGY", {}).get(s_[0], 335), .6 + .4 * min(1, (t - a) / .12))
         c = [z for z in caps if z[0] - .02 <= t < z[1]]
         if c:
-            blend(f, c[-1][2], W / 2, getattr(m, "CAPY", {}).get(s_[0], 1400), .80 + .20 * min(1, (t - c[-1][0] + .03) / .09))
+            blend(f, c[-1][2], W / 2, getattr(m, "CAPY", {}).get(s_[0], CS["y"]), .80 + .20 * min(1, (t - c[-1][0] + .03) / .09))
         enc.stdin.write(f.tobytes())
     enc.stdin.close(); enc.wait(); dec.kill(); wav.unlink(); print(out, "%.1f s" % end)
 
